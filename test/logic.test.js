@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as S from '../src/srs.js';
-import { check, editTyped, heard } from '../src/answer.js';
+import { check, editSlots, heard, keepCorrect, newSlots, slotOk, slotText } from '../src/answer.js';
 import { parseDeck, userSentence, pickExample } from '../src/words.js';
 import { decode, parseCsv, importRows } from '../src/csv.js';
 import { buckets, calendar, duration, learnedSeries, totals } from '../src/stats.js';
@@ -164,13 +164,19 @@ test('추가 학습: 복습 7 + 새 단어 3, 모자라면 서로 채운다', ()
   assert.equal(S.nextQuestion(st, words, S.addDays(T, 1)).kind, 'review');
 });
 test('여러 단어: 자동으로 다음 단어로 가고 띄어쓰기는 채점하지 않는다', () => {
-  const run = (keys, a = 'in charge of') => keys.reduce((t, k) => editTyped(t, k, a), '');
-  assert.equal(run([...'inchargeof']), 'in charge of');
-  assert.equal(run([...'in charge of']), 'in charge of'); // 습관적으로 친 띄어쓰기는 무시
-  assert.equal(run([...'in', 'back']), 'i');
-  assert.equal(run([...'in', 'c', 'back']), 'in ');
-  assert.equal(run([...'i ', 'back']), 'i'); // 직접 넘어간 경우엔 띄어쓰기만 지운다
-  assert.equal(run([...'fine  '], 'fine'), 'fine');
+  const A = 'in charge of', run = (keys, a = A, s = newSlots(a)) => keys.reduce((x, k) => editSlots(x, k, a), s);
+  const txt = (...v) => slotText(run(...v));
+  assert.equal(txt([...'inchargeof']), A);
+  assert.equal(txt([...'in charge of']), A); // 습관적으로 친 띄어쓰기는 무시
+  assert.equal(txt([...'inx', 'back', 'back', 'back']), 'in'); // 맞힌 단어는 지워지지 않는다
+  assert.equal(txt([...'on', 'back']), 'o'); assert.equal(txt([...'i ', 'back']), '');
+  assert.equal(txt([...'fine  '], 'fine'), 'fine');
+  let s = run([...'onchargeof']); // 첫 단어만 틀림 → 그 칸으로 돌아가 새로 쓴다
+  assert.deepEqual([s.at, slotOk(s, 0, A), slotOk(s, 1, A), slotOk(s, 2, A)], [0, false, true, true]);
+  assert.equal(slotText(run([...'in'], A, s)), A);
+  s = keepCorrect(run([...'inchxxgeof']), A);
+  assert.deepEqual(s, { slots: ['in', '', 'of'], at: 1, fresh: false });
+  assert.equal(slotText(run([...'charge'], A, s)), A);
   assert.equal(check('incharge of', 'in charge of', 'in charge of'), 'correct');
   assert.equal(check('in charg of', 'in charge of', 'in charge of'), 'close');
 });

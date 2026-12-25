@@ -29,17 +29,40 @@ export const heard = (transcripts, expected) => {
   return transcripts.some((x) => ` ${normalize(x)} `.includes(` ${e} `));
 };
 
-/** 여러 단어 정답을 입력할 때 단어 단위로 커서를 옮긴다. 한 단어를 다 채우면 다음 단어로 넘어간다. */
-export function editTyped(typed, key, expected) {
-  const words = expected.split(' '), parts = typed.split(' '), i = parts.length - 1;
-  const full = (n) => n < words.length - 1 && parts[n].length >= words[n].length;
+/** 단어별 입력 칸. fresh는 틀린 채로 채워진 칸에 막 돌아왔다는 뜻이고, 이때 글자를 치면 새로 쓴다. */
+export const newSlots = (expected) => ({ slots: expected.split(' ').map(() => ''), at: 0, fresh: false });
+export const slotOk = (s, i, expected) => s.slots[i] !== '' && normalize(s.slots[i]) === normalize(expected.split(' ')[i]);
+export const slotText = (s) => s.slots.filter(Boolean).join(' ');
+const open = (s, expected) => s.slots.map((_, i) => i).filter((i) => !slotOk(s, i, expected));
+
+/** 한 글자 입력. 맞힌 단어는 잠기고, 커서는 아직 못 맞힌 칸으로만 움직인다. */
+export function editSlots(s, key, expected) {
+  const words = expected.split(' '), slots = [...s.slots], left = open(s, expected);
+  let { at } = s;
+  const put = (v) => { slots[at] = v; };
+  const move = (to) => ({ slots, at: to, fresh: slots[to] !== '' });
   if (key === 'back') {
-    // 자동으로 넘어온 빈 단어에서는 앞 단어의 글자까지 지운다
-    if (parts[i] === '' && i > 0 && full(i - 1)) return typed.slice(0, -2);
-    return typed.slice(0, -1);
+    if (slots[at] === '' || slotOk(s, at, expected)) {
+      const prev = left.filter((i) => i < at).at(-1);
+      if (prev === undefined) return s;
+      at = prev;
+    }
+    put(slots[at].slice(0, -1));
+    return { slots, at, fresh: false };
   }
-  if (key === ' ') return i < words.length - 1 && parts[i] ? `${typed} ` : typed;
-  if (typed.length >= expected.length + 6) return typed;
-  parts[i] += key;
-  return parts.join(' ') + (full(i) ? ' ' : '');
+  if (key === ' ') {
+    const to = left.find((i) => i > at);
+    return slots[at] && !s.fresh && to !== undefined ? move(to) : s;
+  }
+  const old = s.fresh ? '' : slots[at];
+  if (old.length >= words[at].length + 6) return s;
+  put(old + key);
+  const next = { slots, at, fresh: false }, rest = open(next, expected), after = rest.find((i) => i > at);
+  if (slotOk(next, at, expected)) return rest.length ? move(after ?? rest[0]) : next;
+  return slots[at].length >= words[at].length && after !== undefined ? move(after) : next;
+}
+/** 맞힌 단어만 남기고 첫 빈칸으로 간다 */
+export function keepCorrect(s, expected) {
+  const slots = s.slots.map((x, i) => (slotOk(s, i, expected) ? x : ''));
+  return { slots, at: Math.max(0, slots.indexOf('')), fresh: false };
 }

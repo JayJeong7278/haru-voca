@@ -1,5 +1,5 @@
 import * as S from './srs.js';
-import { check, editTyped, heard, normalize } from './answer.js';
+import { check, editSlots, heard, keepCorrect, newSlots, normalize, slotOk, slotText } from './answer.js';
 import { DECKS, parseDeck, allWords, pickExample, userSentence } from './words.js';
 import { decode, parseCsv, importRows, customId } from './csv.js';
 import * as T from './stats.js';
@@ -127,11 +127,13 @@ function loadQuestion() {
   persist();
   if (!nq) { q = null; return; }
   const word = byId.get(nq.id), card = state.cards[nq.id];
-  q = { ...nq, day: now(), word, ex: pickExample(word, card?.seen ?? 0), last: card?.last, typed: '', phase: 'ask', hinted: false, second: false, msg: '', tone: '' };
+  const ex = pickExample(word, card?.seen ?? 0);
+  q = { ...nq, day: now(), word, ex, last: card?.last, input: newSlots(ex.answer), typed: '', phase: 'ask', hinted: false, second: false, msg: '', tone: '' };
 }
 function study() {
   stopListening();
   if (q && q.phase === 'ask' && q.day !== now()) q = null; // 자정이 지나면 새 날의 문제로
+  if (!q && applyUpdate()) return;
   if (!q || !byId.has(q.id)) loadQuestion();
   if (!q) return doneScreen();
   drawStudy();
@@ -150,7 +152,7 @@ const dialog = (parts) => (parts.length < 2 ? h('div', {}, parts[0])
 const koNodes = (s) => s.split(/(\{[^}]*\})/).map((x) => (x.startsWith('{') ? h('em', {}, x.slice(1, -1)) : x));
 /** 빈칸. 정답이 여러 단어면 단어마다 밑줄을 따로 그린다. */
 function blank() {
-  const { answer } = q.ex, typed = q.typed.split(' ');
+  const { answer } = q.ex, { slots, at } = q.input;
   let from = 0;
   const cells = answer.split(' ').map((w, i, all) => {
     const el = h('span', { class: `blank ${q.phase === 'done' ? 'ok' : ''}` });
@@ -159,8 +161,8 @@ function blank() {
       const n = Math.min(w.length, Math.max(0, q.typed.length - from));
       el.append(h('span', { class: 't' }, w.slice(0, n)), h('u', {}, w.slice(n)));
     } else {
-      el.append((i === all.length - 1 ? typed.slice(i).join('') : typed[i]) || '\u00a0');
-      if (all.length > 1 && i === typed.length - 1) el.classList.add('now');
+      el.append(slots[i] || '\u00a0');
+      if (all.length > 1) el.classList.add(slotOk(q.input, i, answer) ? 'ok' : i === at ? 'now' : 'todo');
       el.style.minWidth = `${Math.max(1.4, w.length * 0.62 + 0.7)}em`;
     }
     from += w.length + 1;
@@ -246,8 +248,8 @@ function type(k) {
   if (k === 'enter') return submit();
   q.msg = ''; q.tone = '';
   if (q.phase === 'ask') {
-    q.typed = editTyped(q.typed, k, q.ex.answer);
-    if (check(q.typed, q.ex.answer, q.word.word) === 'correct') return submit(); // 다 맞게 쓰면 확인을 누르지 않아도 된다
+    q.input = editSlots(q.input, k, q.ex.answer);
+    if (check(slotText(q.input), q.ex.answer, q.word.word) === 'correct') return submit(); // 다 맞게 쓰면 확인을 누르지 않아도 된다
   }
   else if (k === 'back') q.typed = q.typed.slice(0, -1);
   else if (k !== q.ex.answer[q.typed.length]?.toLowerCase()) return buzz(30); // 따라 쓰기는 맞는 글자만 받는다
@@ -263,20 +265,33 @@ function shake(msg) { q.msg = msg; q.tone = 'bad'; buzz(60); drawStudy(); $app.q
 function grade(correct) { S.answer(state, q, { correct, hinted: q.hinted }, now()); flushTime(); persist(); }
 function submit() {
   if (q.phase === 'copy') return shake('주황색 글자를 따라 써 보세요.');
-  if (!normalize(q.typed)) return shake('모르겠으면 힌트를 눌러 보세요.');
-  const r = check(q.typed, q.ex.answer, q.word.word);
+  const typed = slotText(q.input);
+  if (!normalize(typed)) return shake('모르겠으면 힌트를 눌러 보세요.');
+  const r = check(typed, q.ex.answer, q.word.word);
   if (r === 'correct') { grade(true); return finish(); }
   if ((r === 'form' || r === 'close') && !q.second) {
     q.second = true;
     return shake(r === 'form' ? '단어는 맞아요. 문장에 맞게 형태를 바꿔 보세요.' : '거의 맞았어요. 한 글자만 다시 보세요.');
   }
+  const kept = keepCorrect(q.input, q.ex.answer);
+  if (!q.second && kept.slots.some(Boolean)) {
+    q.second = true; q.input = kept;
+    return shake('맞힌 단어는 그대로 뒀어요. 나머지를 다시 써 보세요.');
+  }
   const log = (state.wrongs[q.id] ??= []);
-  if (!log.includes(q.typed.trim())) log.unshift(q.typed.trim());
+  if (!log.includes(typed)) log.unshift(typed);
   state.wrongs[q.id] = log.slice(0, 5);
   toCopy('아쉬워요. 정답을 한 번 따라 써 보세요.');
 }
 function toCopy(msg) { stopListening(); grade(false); q.typed = ''; q.phase = 'copy'; q.failed = true; shake(msg); }
-function hint() { q.hinted = true; q.typed = q.ex.answer[0]; q.msg = '힌트를 쓰면 맞혀도 복습 간격이 늘지 않아요.'; q.tone = ''; drawStudy(); }
+/** 아직 못 맞힌 첫 단어의 첫 글자를 보여 준다 */
+function hint() {
+  q.hinted = true;
+  const kept = keepCorrect(q.input, q.ex.answer);
+  q.input = editSlots(kept, q.ex.answer.split(' ')[kept.at][0], q.ex.answer);
+  if (check(slotText(q.input), q.ex.answer, q.word.word) === 'correct') return submit();
+  q.msg = '힌트를 쓰면 맞혀도 복습 간격이 늘지 않아요.'; q.tone = ''; drawStudy();
+}
 function reveal() { toCopy('정답을 한 번 따라 써 보세요.'); }
 function finish() {
   stopListening();
@@ -302,7 +317,7 @@ function listen() {
     if (q !== cur || q.phase !== 'ask') return;
     const said = [...e.results[0]].map((x) => x.transcript);
     listening = null;
-    if (heard(said, q.ex.answer)) { q.typed = q.ex.answer; submit(); }
+    if (heard(said, q.ex.answer)) { q.input = { slots: q.ex.answer.split(' '), at: 0, fresh: false }; submit(); }
     else { q.msg = `“${said[0]}”(으)로 들렸어요. 다시 말하거나 입력해 보세요.`; q.tone = ''; drawStudy(); }
   };
   r.onerror = (e) => {
@@ -495,6 +510,7 @@ async function restore(file) {
 }
 const theme = () => { document.documentElement.dataset.theme = state.settings.theme; };
 function settings() {
+  const ver = h('span', { class: 'dim small' }, '버전 확인 중');
   const st = state.settings, put = (k, v) => { st[k] = v; persist(); };
   const row = (label, el) => h('label', { class: 'set' }, h('span', {}, label), el);
   const num = (k, max) => h('input', { type: 'number', min: 0, max, value: st[k], onchange: (e) => { const n = Math.min(max, Math.max(0, Math.round(+e.target.value) || 0)); e.target.value = n; put(k, n); } });
@@ -510,20 +526,38 @@ function settings() {
       row('화면', select([['dark', '어둡게'], ['light', '밝게']], st.theme, (v) => { put('theme', v); theme(); }, '화면'))),
     h('section', { class: 'card' }, h('h2', {}, '데이터'), h('p', { class: 'dim small' }, `기록은 이 폰에만 저장됩니다. 마지막 백업: ${state.lastBackup ?? '없음'}`),
       h('div', { class: 'row', style: 'flex-wrap:wrap' }, h('button', { class: 'btn primary', onclick: backup }, '백업 저장'), fileButton('백업 복원', '.json,application/json', restore), fileButton('단어 파일 가져오기', '.csv,text/csv', importCsv)),
-      h('p', { class: 'dim small' }, 'CSV 열: 단어, 뜻, 예문, 번역 (뒤의 두 개는 선택)')));
+      h('p', { class: 'dim small' }, 'CSV 열: 단어, 뜻, 예문, 번역 (뒤의 두 개는 선택)')),
+    h('section', { class: 'card' }, h('div', { class: 'row between' }, ver, h('button', { class: 'btn', onclick: checkUpdate }, '업데이트 확인'))));
+  globalThis.caches?.keys().then((ks) => { const k = ks.filter((x) => x.startsWith('haru-voca-')).at(-1); if (k) ver.textContent = `버전 ${k.slice(-6)}`; });
 }
 
 // ── 시작 ──
 const routes = { '#home': home, '#study': study, '#words': wordbook, '#wrong': wrongNote, '#stats': stats, '#settings': settings };
 function route() { (routes[location.hash] ?? home)(); }
 function go(hash) { if (location.hash === hash) route(); else location.hash = hash; }
-addEventListener('hashchange', () => { stopListening(); window.speechSynthesis?.cancel(); if (q?.phase === 'done' || q?.phase === 'copy') q = null; if ($sheet.open) $sheet.close(); scrollTo(0, 0); route(); });
+addEventListener('hashchange', () => { stopListening(); window.speechSynthesis?.cancel(); if (q?.phase === 'done' || q?.phase === 'copy') q = null; if ($sheet.open) $sheet.close(); scrollTo(0, 0); if (!applyUpdate()) route(); });
 document.addEventListener('visibilitychange', () => { if (!document.hidden && builtin.length && (location.hash !== '#study' || q?.phase === 'ask') && !$sheet.open) route(); });
 addEventListener('storage', (e) => { if (e.key === 'vocab.v1') { state = load().state; q = null; reindex(); route(); } });
 window.speechSynthesis?.addEventListener?.('voiceschanged', () => { if (location.hash === '#settings') route(); });
 
 theme();
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
+// 새 버전이 받아지면 저절로 다시 연다. 답을 쓰는 중이면 다음 문제로 넘어갈 때 연다.
+let updated = false, reg;
+function applyUpdate() {
+  const busy = $sheet.open || document.activeElement?.matches('input, textarea') || (location.hash === '#study' && q && (q.phase !== 'ask' || q.hinted || q.second || slotText(q.input)));
+  if (!updated || busy) return false;
+  updated = false; location.reload(); return true;
+}
+if ('serviceWorker' in navigator) {
+  const had = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (had) { updated = true; applyUpdate(); } });
+  navigator.serviceWorker.register('./sw.js').then((r) => { reg = r; }).catch(() => {});
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) { reg?.update().catch(() => {}); applyUpdate(); } });
+}
+async function checkUpdate() {
+  if (!reg) return toast('인터넷에 연결한 뒤 다시 열어 주세요.');
+  try { await reg.update(); toast(reg.installing || reg.waiting ? '새 버전을 받는 중이에요. 곧 다시 열려요.' : '최신 버전이에요.'); } catch { toast('인터넷 연결을 확인해 주세요.'); }
+}
 navigator.storage?.persist?.();
 try {
   const texts = await Promise.all(DECKS.map(async (d) => { const r = await fetch(d.file); if (!r.ok) throw new Error(d.file); return r.text(); }));
