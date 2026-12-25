@@ -65,11 +65,26 @@ function dueText(c) {
 }
 
 // ── 홈 ──
+const ICON = {
+  home: 'M11.2 3.3 3.6 9.6A1.6 1.6 0 0 0 3 10.9V19a2 2 0 0 0 2 2h4.2v-5.5a1 1 0 0 1 1-1h3.6a1 1 0 0 1 1 1V21H19a2 2 0 0 0 2-2v-8.1a1.6 1.6 0 0 0-.6-1.3l-7.6-6.3a1.3 1.3 0 0 0-1.6 0z',
+  words: 'M5 3h12.5A1.5 1.5 0 0 1 19 4.5v12a.5.5 0 0 1-.5.5H6.5a1.2 1.2 0 0 0 0 2.4h12a.8.8 0 0 1 0 1.6H6.2A3.2 3.2 0 0 1 3 17.8V5a2 2 0 0 1 2-2zm3 4a1 1 0 0 0 0 2h6a1 1 0 0 0 0-2z',
+  wrong: 'M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18zM9.7 8.3a1 1 0 0 0-1.4 1.4l2.3 2.3-2.3 2.3a1 1 0 0 0 1.4 1.4l2.3-2.3 2.3 2.3a1 1 0 0 0 1.4-1.4L13.4 12l2.3-2.3a1 1 0 0 0-1.4-1.4L12 10.6z',
+  stats: 'M5 12.5h2A1.5 1.5 0 0 1 8.5 14v5A1.5 1.5 0 0 1 7 20.5H5A1.5 1.5 0 0 1 3.5 19v-5A1.5 1.5 0 0 1 5 12.5zM11 3.5h2A1.5 1.5 0 0 1 14.5 5v14a1.5 1.5 0 0 1-1.5 1.5h-2A1.5 1.5 0 0 1 9.5 19V5A1.5 1.5 0 0 1 11 3.5zM17 8.5h2a1.5 1.5 0 0 1 1.5 1.5v9a1.5 1.5 0 0 1-1.5 1.5h-2a1.5 1.5 0 0 1-1.5-1.5v-9A1.5 1.5 0 0 1 17 8.5z',
+  settings: 'M5 5.5h7.2a3 3 0 0 1 5.6 0H19a1.25 1.25 0 0 1 0 2.5h-1.2a3 3 0 0 1-5.6 0H5a1.25 1.25 0 0 1 0-2.5zM5 16h1.2a3 3 0 0 1 5.6 0H19a1.25 1.25 0 0 1 0 2.5h-7.2a3 3 0 0 1-5.6 0H5A1.25 1.25 0 0 1 5 16z',
+  check: 'M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18zm4.2 6.2a1 1 0 0 0-1.4 0L10.9 13l-1.7-1.7a1 1 0 0 0-1.4 1.4l2.4 2.4a1 1 0 0 0 1.4 0l4.6-4.5a1 1 0 0 0 0-1.4z',
+};
+const icon = (name) => svg('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true' }, svg('path', { d: ICON[name], 'fill-rule': 'evenodd' }));
+const chev = () => h('span', { class: 'chev', 'aria-hidden': 'true' }, '›');
 function nav(cur) {
-  const item = (hash, label) => h('a', { href: hash, 'aria-current': cur === hash ? 'page' : null }, label);
-  return h('nav', {}, h('div', {}, item('#home', '홈'), item('#words', '단어장'), item('#wrong', '오답노트'), item('#stats', '기록'), item('#settings', '설정')));
+  const item = (key, label) => h('a', { href: `#${key}`, 'aria-current': cur === `#${key}` ? 'page' : null }, icon(key), label);
+  return h('nav', {}, h('div', {}, item('home', '홈'), item('words', '단어장'), item('wrong', '오답노트'), item('stats', '기록'), item('settings', '설정')));
 }
-const page = (cur, ...kids) => $app.replaceChildren(h('div', { class: 'page' }, ...kids), nav(cur));
+let shownPage = '';
+/** 다른 탭으로 옮길 때만 떠오르는 움직임을 준다 */
+function page(cur, ...kids) {
+  $app.replaceChildren(h('div', { class: `page ${shownPage !== cur ? 'enter' : ''}` }, ...kids), nav(cur));
+  shownPage = cur;
+}
 
 function home() {
   const t = now(), p = S.progress(state, words, t), acc = S.accuracy(state, t);
@@ -77,7 +92,6 @@ function home() {
   const canExtra = finished && (p.backlog > 0 || words.some((w) => !state.cards[w.id]));
   const first = !Object.keys(state.history).length && !Object.keys(state.cards).length;
   const days = Array.from({ length: 7 }, (_, i) => S.addDays(t, i - 6));
-  const top = Math.max(30, ...days.map((d) => state.history[d]?.n ?? 0));
   page('#home',
     broken && h('div', { class: 'card' }, '저장된 기록을 읽지 못해 새로 시작했어요. 백업 파일이 있으면 설정에서 복원해 주세요. ',
       h('button', { class: 'btn', onclick: () => download(localStorage.getItem('vocab.broken'), 'broken.json') }, '손상된 원본 저장')),
@@ -87,24 +101,25 @@ function home() {
     S.backupDue(state, t) && h('div', { class: 'card row between' }, h('span', {}, '백업한 지 7일이 지났어요.'), h('button', { class: 'btn', onclick: backup }, '백업')),
     streakCard(days, t),
     h('section', { class: 'card' },
-      h('div', { class: 'row between' }, h('h2', {}, '오늘의 어휘'), h('div', { class: 'goal' }, p.done, h('small', {}, ` / ${p.goal}`))),
+      h('div', { class: 'row between' }, h('span', { class: 'dim' }, '오늘의 어휘'), h('div', { class: 'goal' }, p.done, h('small', {}, ` / ${p.goal}`))),
+      h('div', { class: 'lead' }, finished ? '오늘 학습을 모두 끝냈어요' : p.done ? `${p.goal - p.done + p.retry}문제 남았어요` : `오늘은 ${p.goal}문제예요`),
       bar(p),
-      h('div', { class: 'counts' }, h('span', {}, '새 단어 ', h('b', {}, p.newGoal - p.newDone)), h('span', {}, '복습 ', h('b', {}, p.reviewGoal - p.reviewDone)), h('span', {}, '재도전 ', h('b', {}, p.retry))),
+      h('div', { class: 'counts' }, h('span', {}, '새 단어', h('b', {}, p.newGoal - p.newDone)), h('span', {}, '복습', h('b', {}, p.reviewGoal - p.reviewDone)), h('span', {}, '재도전', h('b', {}, p.retry))),
       !finished ? h('button', { class: 'btn primary block', onclick: () => go('#study') }, p.done ? '이어서 학습' : '학습 시작')
         : canExtra ? h('div', { class: 'row' }, stepper(), h('button', { class: 'btn primary block', onclick: startExtra }, '추가 학습'))
           : h('div', { class: 'dim' }, '오늘 볼 단어를 모두 끝냈어요.'),
       p.backlog > 0 && h('div', { class: 'dim small', style: 'margin-top:10px' }, `밀린 복습 ${p.backlog}개는 다음 날로 넘어갑니다.`)),
     weekCard(days, t),
-    h('a', { class: 'stats', href: '#stats', 'aria-label': '기록 자세히 보기' },
-      h('div', { class: 'card' }, h('b', {}, acc == null ? '–' : `${acc}%`), h('span', { class: 'dim small' }, '7일 복습 정답률')),
-      h('div', { class: 'card' }, h('b', {}, S.learnedCount(state)), h('span', { class: 'dim small' }, '외운 단어 (35일 이상)'))));
+    h('section', { class: 'card list' },
+      h('a', { class: 'tile', href: '#stats' }, h('span', { class: 'ic' }, icon('check')), h('span', {}, '복습 정답률', h('small', {}, '최근 7일')), h('b', {}, acc == null ? '–' : `${acc}%`), chev()),
+      h('a', { class: 'tile', href: '#words' }, h('span', { class: 'ic g' }, icon('words')), h('span', {}, '외운 단어', h('small', {}, '복습 간격 35일 이상')), h('b', {}, `${S.learnedCount(state)}개`), chev())));
 }
 /** 연속 학습일과 최근 7일 불꽃. 오늘에 가까울수록 진하고, 쉰 날은 빈 불꽃이다. */
 function streakCard(days, t) {
   const n = S.streak(state, t), goal = S.streakGoal(n);
   const flame = (d, i) => {
     const on = S.studied(state, d), name = d === t ? '오늘' : '일월화수목금토'[T.weekday(d)];
-    const icon = svg('svg', { viewBox: '0 0 32 36', 'aria-hidden': 'true', style: `--k:${40 + i * 10}%` },
+    const icon = svg('svg', { viewBox: '0 0 32 36', 'aria-hidden': 'true', style: `--k:${52 + i * 8}%` },
       svg('path', { d: 'M17 2c1 6 11 10 11 20a12 12 0 0 1-24 0c0-5 3-8 5-11 1 2 2 3 3 4 3-4 5-8 5-13z', class: 'fl' }),
       ...(on ? [svg('path', { d: 'M10.5 22.5l4 4 7-8', class: 'ck' })] : []));
     return h('div', { class: `${on ? 'on' : ''} ${d === t ? 'today' : ''}`, role: 'img', 'aria-label': `${name} ${on ? '공부함' : '아직 안 함'}` }, icon, h('span', {}, name));
@@ -112,7 +127,7 @@ function streakCard(days, t) {
   return h('section', { class: 'card' },
     h('div', { class: 'row between' }, h('h2', { class: 'sline' }, '연속 학습 ', h('span', { class: 'streak' }, `${n}일`)), h('span', { class: 'dim small' }, `목표 ${goal}일`)),
     h('div', { class: 'flames' }, days.map(flame)),
-    !state.history[t] && n > 0 && h('p', { class: 'dim small', style: 'margin:10px 0 0' }, '한 문제만 풀어도 연속일이 이어져요.'));
+    !state.history[t] && n > 0 && h('p', { class: 'tip' }, '한 문제만 풀어도 연속일이 이어져요.'));
 }
 /** 최근 7일 막대와 그날의 시간·문제 수. 막대를 누르면 그날 값으로 바뀐다. */
 function weekCard(days, t) {
@@ -129,7 +144,7 @@ function weekCard(days, t) {
     time.textContent = of(d).n && of(d).sec == null ? '–' : T.clock(of(d).sec ?? 0); count.textContent = of(d).n ?? 0;
   }
   pick(t);
-  return h('section', { class: 'card' }, h('a', { class: 'row between head', href: '#stats' }, h('h2', {}, '학습 정보'), h('span', {}, when, h('span', { class: 'dim', 'aria-hidden': 'true' }, ' ›'))),
+  return h('section', { class: 'card' }, h('a', { class: 'row between head', href: '#stats' }, h('h2', {}, '학습 정보'), h('span', { class: 'row', style: 'gap:0' }, when, chev())),
     h('div', { class: 'week' }, bars),
     h('div', { class: 'sum' }, h('div', {}, h('span', { class: 'dim' }, '시간'), time), h('div', {}, h('span', { class: 'dim' }, '문제'), count)));
 }
@@ -169,9 +184,11 @@ function study() {
 function doneScreen() {
   const t = now(), p = S.progress(state, words, t);
   const canExtra = p.backlog > 0 || words.some((w) => !state.cards[w.id]);
-  $app.replaceChildren(h('div', { class: 'page', style: 'display:grid;align-content:center;text-align:center' },
-    h('div', { class: 'streak' }, `${S.streak(state, t)}일 연속`), h('p', {}, `오늘 ${p.done}문제를 끝냈어요.`),
-    canExtra && h('div', { class: 'row', style: 'margin-bottom:10px' }, stepper(), h('button', { class: 'btn block', onclick: () => { startExtra(); study(); } }, '추가 학습')),
+  shownPage = '';
+  $app.replaceChildren(h('div', { class: 'done' },
+    h('div', { class: 'mid' }, h('div', { class: 'big' }, svg('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true' }, svg('path', { d: 'M5 12.5l4.5 4.5L19 7.5' }))),
+      h('h1', {}, `오늘 ${p.done}문제를 끝냈어요`), h('p', {}, h('span', { class: 'streak' }, `${S.streak(state, t)}일`), ' 연속으로 공부하고 있어요')),
+    canExtra && h('div', { class: 'row' }, stepper(), h('button', { class: 'btn block', style: 'margin:0', onclick: () => { startExtra(); study(); } }, '추가 학습')),
     h('button', { class: 'btn primary block', onclick: () => go('#home') }, '홈으로')));
 }
 /** ' // '로 나뉜 대화문을 A/B 줄로 */
@@ -209,14 +226,15 @@ function drawStudy() {
   const lines = [...pre.slice(0, -1).map((x) => [x]), [pre.at(-1), blank(), post[0]], ...post.slice(1).map((x) => [x])];
   const kind = { new: '새 단어', review: '복습', retry: '재도전' }[q.kind];
   const when = phase === 'ask' ? (q.last ? (S.daysBetween(q.last, now()) ? `${span(S.daysBetween(q.last, now()))} 전 학습` : '오늘 학습') : '') : dueText(state.cards[q.id]);
+  shownPage = '';
   $app.replaceChildren(h('div', { class: 'study' },
-    h('div', { class: 'top' }, h('button', { onclick: () => go('#home'), 'aria-label': '홈으로' }, '‹'), bar(p), h('span', { class: 'small dim' }, `${p.done}/${p.goal}`)),
+    h('div', { class: 'top' }, h('button', { onclick: () => go('#home'), 'aria-label': '홈으로' }, svg('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true' }, svg('path', { d: 'M15 5l-7 7 7 7' }))), bar(p), h('span', { class: 'small dim' }, `${p.done}/${p.goal}`)),
     h('div', { class: 'q' }, h('div', { class: 'qcard' },
       h('div', { class: 'tags' }, h('span', { class: 'tag' }, kind), q.kind === 'new' && word.level && h('span', {}, `난이도 ${word.level}`), when && h('span', {}, when), phase === 'ask' && h('button', { onclick: know }, '이미 알아요')),
       h('div', { class: 'ko' }, ex.ko ? dialog(ex.ko.split(' // ').map(koNodes)) : null, h('div', { class: ex.ko ? 'gloss' : '' }, word.meaning)),
       h('div', { class: 'en', lang: word.lang }, dialog(lines))),
     h('div', { class: `msg ${q.tone}`, role: 'status' }, q.msg),
-    phase === 'done' && state.memos[q.id] && h('div', { class: 'card small' }, `메모: ${state.memos[q.id]}`)),
+    phase === 'done' && state.memos[q.id] && h('div', { class: 'memo small' }, `메모: ${state.memos[q.id]}`)),
     phase === 'done' ? afterPanel() : typing()));
 }
 // 키를 누르는 순간 화면이 바뀌면 같은 터치의 click이 새 버튼에 떨어진다. 키보드에서 시작한 터치는 키보드 밖을 누르지 못하게 한다.
@@ -536,7 +554,13 @@ async function restore(file) {
   if (!confirm('지금 기록을 지우고 백업 파일의 기록으로 바꿀까요?')) return;
   state = s; broken = false; q = null; persist(); reindex(); theme(); route(); toast('복원했어요.');
 }
-const theme = () => { document.documentElement.dataset.theme = state.settings.theme; };
+const dark = matchMedia('(prefers-color-scheme: dark)');
+function theme() {
+  const { mode } = state.settings, on = mode === 'dark' || (mode === 'auto' && dark.matches);
+  document.documentElement.dataset.theme = on ? 'dark' : 'light';
+  document.querySelector('meta[name=theme-color]').content = on ? '#101013' : '#f2f4f6';
+}
+dark.addEventListener('change', theme);
 function settings() {
   const ver = h('span', { class: 'dim small' }, '버전 확인 중');
   const st = state.settings, put = (k, v) => { st[k] = v; persist(); };
@@ -551,7 +575,7 @@ function settings() {
       row('음성', select([['', '자동 (미국식)'], ...voicesFor('en').map((v) => [v.voiceURI, `${v.name} (${v.lang})`])], st.voice, (v) => { put('voice', v); speak('This is how I sound.'); }, '음성')),
       row('말하는 속도', select([['0.8', '느리게'], ['1', '보통'], ['1.2', '빠르게']], String(st.rate), (v) => { put('rate', +v); speak('This is how I sound.'); }, '속도')),
       row('답한 뒤 문장 읽어주기', tick('autoSpeak')), row('키보드 소리', select([['normal', '보통'], ['soft', '작게'], ['off', '끄기']], st.keySound, (v) => put('keySound', v), '키보드 소리')), row('진동', tick('vibrate')),
-      row('화면', select([['dark', '어둡게'], ['light', '밝게']], st.theme, (v) => { put('theme', v); theme(); }, '화면'))),
+      row('화면', select([['light', '밝게'], ['dark', '어둡게'], ['auto', '휴대폰 설정 따라']], st.mode, (v) => { put('mode', v); theme(); }, '화면'))),
     h('section', { class: 'card' }, h('h2', {}, '데이터'), h('p', { class: 'dim small' }, `기록은 이 폰에만 저장됩니다. 마지막 백업: ${state.lastBackup ?? '없음'}`),
       h('div', { class: 'row', style: 'flex-wrap:wrap' }, h('button', { class: 'btn primary', onclick: backup }, '백업 저장'), fileButton('백업 복원', '.json,application/json', restore), fileButton('단어 파일 가져오기', '.csv,text/csv', importCsv)),
       h('p', { class: 'dim small' }, 'CSV 열: 단어, 뜻, 예문, 번역 (뒤의 두 개는 선택)')),
