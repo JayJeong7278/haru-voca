@@ -20,7 +20,7 @@ export function newState(today = dayStr()) {
     settings: { newPerDay: 10, reviewPerDay: 20, voice: '', rate: 1, autoSpeak: true, vibrate: true, keySound: 'normal', difficulty: 'normal', mode: 'light' },
   };
 }
-const freshDay = (date) => ({ date, reviewed: [], news: [], retry: [], retryAt: {} });
+const freshDay = (date) => ({ date, reviewed: [], news: [], retry: [], retryAt: {}, missed: [] });
 
 export function rollDay(state, today) {
   if (state.today.date !== today) state.today = freshDay(today);
@@ -140,7 +140,7 @@ export function answer(state, { id, kind }, result, today, ms = Date.now()) {
   t.retry = t.retry.filter((x) => x !== id);
   t.retryAt ??= {};
   delete t.retryAt[id];
-  if (!result.correct) { t.retry.push(id); t.retryAt[id] = ms + RETRY_MS; }
+  if (!result.correct) { t.retry.push(id); t.retryAt[id] = ms + RETRY_MS; if (t.missed && !t.missed.includes(id)) t.missed.push(id); }
   const h = (state.history[today] ??= { n: 0, review: 0, correct: 0 });
   if (kind === 'new') { t.news.push(id); adjustLevel(state, result.correct && !result.hinted); }
   if (kind === 'review') {
@@ -152,6 +152,9 @@ export function answer(state, { id, kind }, result, today, ms = Date.now()) {
   h.learned = learnedCount(state);
   return state.cards[id];
 }
+
+/** 내일 복습할 단어 수 */
+export const dueTomorrow = (state, words, today) => words.filter((w) => { const c = state.cards[w.id]; return c && !c.known && c.due <= addDays(today, 1); }).length;
 
 export function setKnown(state, id, known, today) {
   const c = state.cards[id];

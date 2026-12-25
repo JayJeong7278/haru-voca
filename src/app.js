@@ -117,19 +117,19 @@ function home() {
       h('a', { class: 'tile', href: '#stats' }, h('span', { class: 'ic' }, icon('check')), h('span', {}, '복습 정답률', h('small', {}, '최근 7일')), h('b', {}, acc == null ? '–' : `${acc}%`), chev()),
       h('a', { class: 'tile', href: '#words' }, h('span', { class: 'ic g' }, icon('words')), h('span', {}, '외운 단어', h('small', {}, '복습 간격 35일 이상')), h('b', {}, `${S.learnedCount(state)}개`), chev())));
 }
+const FLAME = 'M17 2c1 6 11 10 11 20a12 12 0 0 1-24 0c0-5 3-8 5-11 1 2 2 3 3 4 3-4 5-8 5-13z';
+const flames = (days, t) => h('div', { class: 'flames' }, days.map((d, i) => {
+  const on = S.studied(state, d), name = d === t ? '오늘' : '일월화수목금토'[T.weekday(d)];
+  const icon = svg('svg', { viewBox: '0 0 32 36', 'aria-hidden': 'true', style: `--k:${52 + i * 8}%` },
+    svg('path', { d: FLAME, class: 'fl' }), ...(on ? [svg('path', { d: 'M10.5 22.5l4 4 7-8', class: 'ck' })] : []));
+  return h('div', { class: `${on ? 'on' : ''} ${d === t ? 'today' : ''}`, role: 'img', 'aria-label': `${name} ${on ? '공부함' : '아직 안 함'}` }, icon, h('span', {}, name));
+}));
 /** 연속 학습일과 최근 7일 불꽃. 오늘에 가까울수록 진하고, 쉰 날은 빈 불꽃이다. */
 function streakCard(days, t) {
   const n = S.streak(state, t), goal = S.streakGoal(n);
-  const flame = (d, i) => {
-    const on = S.studied(state, d), name = d === t ? '오늘' : '일월화수목금토'[T.weekday(d)];
-    const icon = svg('svg', { viewBox: '0 0 32 36', 'aria-hidden': 'true', style: `--k:${52 + i * 8}%` },
-      svg('path', { d: 'M17 2c1 6 11 10 11 20a12 12 0 0 1-24 0c0-5 3-8 5-11 1 2 2 3 3 4 3-4 5-8 5-13z', class: 'fl' }),
-      ...(on ? [svg('path', { d: 'M10.5 22.5l4 4 7-8', class: 'ck' })] : []));
-    return h('div', { class: `${on ? 'on' : ''} ${d === t ? 'today' : ''}`, role: 'img', 'aria-label': `${name} ${on ? '공부함' : '아직 안 함'}` }, icon, h('span', {}, name));
-  };
   return h('section', { class: 'card' },
     h('div', { class: 'row between' }, h('h2', { class: 'sline' }, '연속 학습 ', h('span', { class: 'streak' }, `${n}일`)), h('span', { class: 'dim small' }, `목표 ${goal}일`)),
-    h('div', { class: 'flames' }, days.map(flame)),
+    flames(days, t),
     !state.history[t] && n > 0 && h('p', { class: 'tip' }, '한 문제만 풀어도 연속일이 이어져요.'));
 }
 /** 최근 7일 막대와 그날의 시간·문제 수. 막대를 누르면 그날 값으로 바뀐다. */
@@ -184,15 +184,37 @@ function study() {
   if (!q) return doneScreen();
   drawStudy();
 }
+let cheered = ''; // 같은 결과를 다시 그릴 때는 축하 효과를 되풀이하지 않는다
+function confetti() {
+  const colors = ['#2272eb', '#ff7a1a', '#ffc53d', '#12b886', '#f06595'], r = Math.random;
+  return h('div', { class: 'confetti', 'aria-hidden': 'true' }, Array.from({ length: 36 }, (_, i) =>
+    h('i', { style: `left:${r() * 100}%;background:${colors[i % 5]};--x:${r() * 80 - 40}px;--r:${r() * 900 - 450}deg;animation-duration:${1.6 + r() * 1.4}s;animation-delay:${r() * 0.5}s` })));
+}
 function doneScreen() {
-  const t = now(), p = S.progress(state, words, t);
+  const t = now(), p = S.progress(state, words, t), day = state.history[t], c = T.cheer(state, t);
   const canExtra = p.backlog > 0 || words.some((w) => !state.cards[w.id]);
-  shownPage = '';
-  $app.replaceChildren(h('div', { class: 'done' },
-    h('div', { class: 'mid' }, h('div', { class: 'big' }, svg('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true' }, svg('path', { d: 'M5 12.5l4.5 4.5L19 7.5' }))),
-      h('h1', {}, `오늘 ${p.done}문제를 끝냈어요`), h('p', {}, h('span', { class: 'streak' }, `${S.streak(state, t)}일`), ' 연속으로 공부하고 있어요')),
+  const buttons = [
+    canExtra && h('p', { class: 'more' }, p.done ? '이 기세로 조금만 더 해 볼까요?' : '새로 공부를 시작해 볼까요?'),
     canExtra && h('div', { class: 'row' }, stepper(), h('button', { class: 'btn block', style: 'margin:0', onclick: () => { startExtra(); study(); } }, '추가 학습')),
-    h('button', { class: 'btn primary block', onclick: () => go('#home') }, '홈으로')));
+    h('button', { class: 'btn primary block', onclick: () => go('#home') }, '홈으로')];
+  shownPage = '';
+  if (!p.done) return $app.replaceChildren(h('div', { class: 'done' }, h('div', { class: 'mid' }, h('h1', {}, '지금 풀 문제가 없어요')), ...buttons.filter(Boolean)));
+  const key = `${t}:${p.done}`, fresh = cheered !== key;
+  cheered = key;
+  const miss = state.today.missed, first = miss && Math.max(0, Math.round(((p.done - miss.length) / p.done) * 100));
+  const fixed = (miss ?? []).map((id) => byId.get(id)?.word).filter(Boolean), tomorrow = S.dueTomorrow(state, words, t);
+  const stat = (v, label) => h('div', {}, h('b', {}, v), h('span', {}, label));
+  $app.replaceChildren(h('div', { class: `done ${fresh ? 'fresh' : ''}` }, fresh && confetti() || '',
+    h('div', { class: 'mid' },
+      h('div', { class: 'hero' }, svg('svg', { viewBox: '0 0 32 36', 'aria-hidden': 'true' }, svg('path', { d: FLAME })), h('b', { class: 'num' }, c.n)),
+      h('p', { class: 'eyebrow' }, `오늘 ${p.done}문제를 끝냈어요`), h('h1', {}, c.title), h('p', {}, c.sub),
+      h('div', { class: 'trio' }, stat(p.done, '푼 문제'), stat(day?.sec ? T.clock(day.sec) : '–', '공부 시간'), first == null ? stat(state.today.news.length, '새 단어') : stat(`${first}%`, '한 번에 맞힘')),
+      h('div', { class: 'card' }, flames(Array.from({ length: 7 }, (_, i) => S.addDays(t, i - 6)), t),
+        h('div', { class: 'row between goalrow' }, h('span', {}, `${c.goal}일 연속까지`), h('b', {}, `${c.left}일 남았어요`)), bar({ done: c.n, goal: c.goal })),
+      fixed.length > 0 && h('div', { class: 'card' }, h('h2', {}, '틀렸지만 다시 맞힌 단어'), h('div', { class: 'chips' }, fixed.slice(0, 6).map((w) => h('span', {}, w)), fixed.length > 6 && h('span', {}, `+${fixed.length - 6}`))),
+      tomorrow > 0 && h('p', { class: 'small' }, `내일은 복습할 단어 ${tomorrow}개가 기다려요.`)),
+    h('div', { class: 'foot' }, buttons)));
+  if (fresh) buzz(c.big ? [40, 60, 40, 60, 120] : [30, 50, 60]);
 }
 /** ' // '로 나뉜 대화문을 A/B 줄로 */
 const dialog = (parts) => (parts.length < 2 ? h('div', {}, parts[0])

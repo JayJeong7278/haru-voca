@@ -1,5 +1,5 @@
 // 기록 화면의 집계. 화면과 무관한 순수 로직.
-import { addDays, daysBetween } from './srs.js';
+import { addDays, daysBetween, streak, streakGoal } from './srs.js';
 const zero = { n: 0, review: 0, correct: 0, sec: 0 };
 const md = (d) => `${+d.slice(5, 7)}/${+d.slice(8)}`;
 export const weekday = (d) => new Date(`${d}T00:00Z`).getUTCDay();
@@ -67,4 +67,16 @@ export function duration(sec) {
 export function clock(sec) {
   const p = (n) => String(n).padStart(2, '0'), hr = Math.floor(sec / 3600), m = Math.floor(sec / 60) % 60;
   return `${hr ? `${hr}:${p(m)}` : m}:${p(sec % 60)}`;
+}
+/** 학습을 끝냈을 때 보여 줄 말. 실제 기록에서 가장 자랑할 만한 것을 고른다. */
+export function cheer(state, today) {
+  const n = streak(state, today), day = state.history[today] ?? zero, { missed } = state.today;
+  const before = Object.entries(state.history).filter(([d]) => d < today).map(([, x]) => x.n);
+  const goal = streakGoal(n), hit = n > 0 && streakGoal(n - 1) === n;
+  const title = hit ? `${n}일 연속 달성!` : n <= 1 ? '첫날을 해냈어요!' : `${n}일째 해냈어요!`;
+  const sub = before.length && day.n > Math.max(...before) ? '하루 최고 기록이에요. 지금까지 가장 많이 풀었어요.'
+    : missed?.length ? `틀렸던 ${missed.length}개도 끝까지 다시 맞혔어요.`
+      : missed ? '한 번도 틀리지 않고 끝냈어요.'
+        : '오늘 분량을 끝까지 해냈어요.';
+  return { n, title, sub, goal, left: goal - n, big: hit };
 }

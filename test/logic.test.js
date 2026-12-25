@@ -5,7 +5,7 @@ import * as S from '../src/srs.js';
 import { check, editSlots, heard, keepCorrect, newSlots, slotOk, slotText } from '../src/answer.js';
 import { parseDeck, userSentence, pickExample } from '../src/words.js';
 import { decode, parseCsv, importRows } from '../src/csv.js';
-import { buckets, calendar, clock, duration, learnedSeries, totals } from '../src/stats.js';
+import { buckets, calendar, cheer, clock, duration, learnedSeries, totals } from '../src/stats.js';
 import * as L from '../src/level.js';
 import { load, validate } from '../src/store.js';
 
@@ -217,4 +217,15 @@ test('틀린 단어는 맞힐 때까지 진행 바에 들어가지 않는다', (
     S.answer(st, q, q.kind === 'new' || n++ < 2 ? no : ok, T, 0);
   }
   const p = S.progress(st, words, T); assert.deepEqual([p.done, p.goal, p.retry], [10, 10, 0]);
+});
+test('완료 화면의 말은 실제 기록과 맞는다', () => {
+  const st = S.newState(T); st.history[T] = { n: 10, review: 0, correct: 0 };
+  assert.deepEqual(cheer(st, T), { n: 1, title: '첫날을 해냈어요!', sub: '한 번도 틀리지 않고 끝냈어요.', goal: 7, left: 6, big: false });
+  st.today.missed = ['a', 'b']; assert.match(cheer(st, T).sub, /틀렸던 2개/);
+  delete st.today.missed; assert.match(cheer(st, T).sub, /오늘 분량/);
+  st.streakBase = { count: 449, through: '2026-12-24' }; const c = cheer(st, T);
+  assert.deepEqual([c.title, c.big, c.goal], ['450일 연속 달성!', true, 500]);
+  st.streakBase.count = 413; assert.equal(cheer(st, T).title, '414일째 해냈어요!');
+  st.history['2026-12-23'] = { n: 9 }; assert.match(cheer(st, T).sub, /최고 기록/);
+  st.history['2026-12-23'].n = 10; assert.doesNotMatch(cheer(st, T).sub, /최고 기록/);
 });
