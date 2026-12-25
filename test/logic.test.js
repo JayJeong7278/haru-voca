@@ -1,3 +1,5 @@
+import { findStar, toggleStar, starQueue } from '../src/stars.js';
+import { validate as validateState } from '../src/store.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as S from '../src/srs.js';
@@ -241,4 +243,17 @@ test('새 단어는 고른 주제에서 번갈아 나온다', () => {
   assert.equal(S.freshWords(st, words).length, 4); assert.equal(S.pickNew(st, [...words, { id: 'my:1' }]).id, 'my:1');
   st.settings.topics = ['toefl']; assert.equal(S.pickNew(st, words), undefined);
   st.wanted = ['trip:3']; assert.equal(S.pickNew(st, words).id, 'trip:3'); // 먼저 배우기는 꺼 둔 주제라도 나온다
+});
+
+test('별표 문장: 켜고 끄고, 덜 연습한 것부터 뽑고, 백업에서 되살아난다', () => {
+  const st = S.newState('2026-01-01'), ex = (a) => ({ pre: 'I ', answer: a, post: '.', ko: '나' });
+  assert.equal(toggleStar(st, 'en:1', ex('a'), '2026-01-01'), true); toggleStar(st, 'en:1', ex('b'), '2026-01-01'); toggleStar(st, 'en:2', ex('c'), '2026-01-01');
+  assert.ok(findStar(st, 'en:1', ex('a'))); assert.equal(findStar(st, 'en:2', ex('a')), undefined);
+  st.stars.find((s) => s.answer === 'c').n = 2;
+  assert.equal(starQueue(st, () => true).at(-1).answer, 'c'); assert.equal(starQueue(st, () => true, 2).length, 2);
+  assert.deepEqual(starQueue(st, (id) => id === 'en:2').map((s) => s.answer), ['c']);
+  assert.deepEqual(validateState(JSON.parse(JSON.stringify(st))).stars, st.stars);
+  assert.throws(() => validateState({ ...st, stars: [{ id: 'x' }] }));
+  const old = JSON.parse(JSON.stringify(st)); delete old.stars; assert.deepEqual(validateState(old).stars, []);
+  assert.equal(toggleStar(st, 'en:1', ex('a'), '2026-01-02'), false); assert.equal(st.stars.length, 2);
 });

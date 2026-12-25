@@ -6,6 +6,7 @@ import * as T from './stats.js';
 import * as L from './level.js';
 import { load, save, validate } from './store.js';
 import * as D from './dict.js';
+import { findStar, toggleStar, starQueue } from './stars.js';
 
 const $app = document.getElementById('app'), $sheet = document.getElementById('sheet'), $toast = document.getElementById('toast');
 let { state, broken } = load();
@@ -68,6 +69,7 @@ function dueText(c) {
 
 // ── 홈 ──
 const ICON = {
+  star: 'M12 2.8a1 1 0 0 1 .9.56l2.5 5.06 5.6.82a1 1 0 0 1 .55 1.7l-4.04 3.94.95 5.56a1 1 0 0 1-1.45 1.05L12 18.87l-5 2.62a1 1 0 0 1-1.46-1.05l.96-5.56-4.05-3.94a1 1 0 0 1 .56-1.7l5.6-.82 2.5-5.06a1 1 0 0 1 .89-.56z',
   home: 'M11.2 3.3 3.6 9.6A1.6 1.6 0 0 0 3 10.9V19a2 2 0 0 0 2 2h4.2v-5.5a1 1 0 0 1 1-1h3.6a1 1 0 0 1 1 1V21H19a2 2 0 0 0 2-2v-8.1a1.6 1.6 0 0 0-.6-1.3l-7.6-6.3a1.3 1.3 0 0 0-1.6 0z',
   words: 'M5 3h12.5A1.5 1.5 0 0 1 19 4.5v12a.5.5 0 0 1-.5.5H6.5a1.2 1.2 0 0 0 0 2.4h12a.8.8 0 0 1 0 1.6H6.2A3.2 3.2 0 0 1 3 17.8V5a2 2 0 0 1 2-2zm3 4a1 1 0 0 0 0 2h6a1 1 0 0 0 0-2z',
   wrong: 'M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18zM9.7 8.3a1 1 0 0 0-1.4 1.4l2.3 2.3-2.3 2.3a1 1 0 0 0 1.4 1.4l2.3-2.3 2.3 2.3a1 1 0 0 0 1.4-1.4L13.4 12l2.3-2.3a1 1 0 0 0-1.4-1.4L12 10.6z',
@@ -115,6 +117,7 @@ function home() {
     weekCard(days, t),
     h('section', { class: 'card list' },
       h('a', { class: 'tile', href: '#topics' }, h('span', { class: 'ic' }, icon('words')), h('span', {}, '학습 주제', h('small', {}, topicNames())), chev()),
+      h('a', { class: 'tile', href: '#stars' }, h('span', { class: 'ic y' }, icon('star')), h('span', {}, '별표 문장', h('small', {}, '좋아하는 문장만 따로 공부')), h('b', {}, `${state.stars.length}개`), chev()),
       h('a', { class: 'tile', href: '#level' }, h('span', { class: 'ic o' }, icon('trophy')), h('span', {}, '내 어휘력', h('small', {}, vocab.need ? `새 단어 ${vocab.need}개 더 풀면 나와요` : `만난 새 단어 ${vocab.n}개로 추정`)), h('b', {}, vocab.need ? '–' : `상위 ${L.topPercent(vocab.size)}%`), chev()),
       h('a', { class: 'tile', href: '#stats' }, h('span', { class: 'ic' }, icon('check')), h('span', {}, '복습 정답률', h('small', {}, '최근 7일')), h('b', {}, acc == null ? '–' : `${acc}%`), chev()),
       h('a', { class: 'tile', href: '#words' }, h('span', { class: 'ic g' }, icon('words')), h('span', {}, '외운 단어', h('small', {}, '복습 간격 35일 이상')), h('b', {}, `${S.learnedCount(state)}개`), chev())));
@@ -170,7 +173,44 @@ function streakSheet() {
 }
 
 // ── 학습 ──
+let drill = null; // 별표 문장만 푸는 연습. 복습 일정, 오답, 오늘 문제 수에는 반영하지 않는다.
+function startDrill() {
+  const queue = starQueue(state, (id) => byId.has(id));
+  if (!queue.length) return toast('별표한 문장이 아직 없어요.');
+  drill = { queue, goal: queue.length, done: 0, clean: 0 }; q = null; go('#study');
+}
+/** 별표 단추. 켜고 끈 뒤 after를 부른다. */
+const starButton = (id, ex, after) => {
+  const on = !!findStar(state, id, ex);
+  return h('button', { class: 'star', 'aria-pressed': on, 'aria-label': on ? '별표 지우기' : '별표 문장에 보관', onclick: () => {
+    const before = state.stars, added = toggleStar(state, id, ex, now());
+    persist(); buzz(15); after();
+    if (added) toast('별표 문장에 보관했어요.');
+    else toast('별표를 지웠어요.', { label: '되돌리기', run: () => { state.stars = before; persist(); after(); } });
+  } }, icon('star'));
+};
+function starsPage() {
+  const list = state.stars.filter((s) => byId.has(s.id)), draw = () => { if (location.hash === '#stars') starsPage(); };
+  page('#stars', h('h1', {}, '별표 문장'),
+    !list.length ? h('div', { class: 'card' }, h('p', { class: 'dim' }, '아직 보관한 문장이 없어요. 문제를 맞힌 뒤 문장 위의 별을 눌러 보세요.'))
+      : [h('button', { class: 'btn primary block', onclick: startDrill }, list.length > 20 ? '20문장 공부하기' : `${list.length}문장 공부하기`),
+        h('p', { class: 'dim small' }, '문장을 누르면 읽어 줘요. 여기서 푼 결과는 복습 일정에 영향을 주지 않아요.'),
+        h('section', { class: 'card stars' }, list.map((s) => h('div', { class: 'row between' },
+          h('button', { class: 'say', onclick: () => speak(full(s)) }, h('span', { lang: 'en' }, s.pre.replaceAll(' // ', ' – '), h('b', {}, s.answer), s.post.replaceAll(' // ', ' – ')),
+            h('small', {}, s.ko.replace(/[{}]/g, '').replaceAll(' // ', ' – ') || byId.get(s.id).meaning)), starButton(s.id, s, draw))))]);
+}
+function drillDone() {
+  const { goal, clean } = drill;
+  shownPage = '';
+  $app.replaceChildren(h('div', { class: 'done' }, h('div', { class: 'mid' }, h('p', { class: 'eyebrow' }, `별표 문장 ${goal}개를 끝냈어요`), h('h1', {}, clean === goal ? '모두 한 번에 맞혔어요' : `${clean}개를 한 번에 맞혔어요`), h('p', {}, '자주 볼수록 입에 붙어요.')),
+    h('div', { class: 'foot' }, h('button', { class: 'btn primary block', onclick: startDrill }, '한 번 더'), h('button', { class: 'btn block', onclick: () => go('#stars') }, '별표 문장 보기'))));
+}
 function loadQuestion() {
+  if (drill) {
+    let s; do s = drill.queue.shift(); while (s && !byId.has(s.id));
+    q = s ? { id: s.id, kind: 'star', star: s, day: now(), word: byId.get(s.id), ex: s, input: newSlots(s.answer), typed: '', phase: 'ask', hinted: false, second: false, msg: '', tone: '' } : null;
+    return;
+  }
   const nq = S.nextQuestion(state, words, now());
   persist();
   if (!nq) { q = null; return; }
@@ -180,10 +220,10 @@ function loadQuestion() {
 }
 function study() {
   stopListening();
-  if (q && q.phase === 'ask' && q.day !== now()) q = null; // 자정이 지나면 새 날의 문제로
+  if (!drill && q && q.phase === 'ask' && q.day !== now()) q = null; // 자정이 지나면 새 날의 문제로
   if (!q && applyUpdate()) return;
   if (!q || !byId.has(q.id)) loadQuestion();
-  if (!q) return doneScreen();
+  if (!q) return drill ? drillDone() : doneScreen();
   drawStudy();
 }
 let cheered = ''; // 같은 결과를 다시 그릴 때는 축하 효과를 되풀이하지 않는다
@@ -250,17 +290,17 @@ function drawInput() {
   const m = $app.querySelector('.msg'); m.className = `msg ${q.tone}`; m.textContent = q.msg;
 }
 function drawStudy() {
-  const { ex, word, phase } = q, p = S.progress(state, words, now());
+  const { ex, word, phase } = q, p = drill ?? S.progress(state, words, now());
   const pre = ex.pre.split(' // '), post = ex.post.split(' // ');
   const t = phase === 'done' ? tapWords : (x) => x;
   const lines = [...pre.slice(0, -1).map((x) => [t(x)]), [t(pre.at(-1)), blank(), t(post[0])], ...post.slice(1).map((x) => [t(x)])];
-  const kind = { new: '새 단어', review: '복습', retry: '재도전' }[q.kind];
-  const when = phase === 'ask' ? (q.last ? (S.daysBetween(q.last, now()) ? `${span(S.daysBetween(q.last, now()))} 전 학습` : '오늘 학습') : '') : dueText(state.cards[q.id]);
+  const kind = { new: '새 단어', review: '복습', retry: '재도전', star: '별표 문장' }[q.kind];
+  const when = drill ? '' : phase === 'ask' ? (q.last ? (S.daysBetween(q.last, now()) ? `${span(S.daysBetween(q.last, now()))} 전 학습` : '오늘 학습') : '') : dueText(state.cards[q.id]);
   shownPage = '';
   $app.replaceChildren(h('div', { class: 'study' },
-    h('div', { class: 'top' }, h('button', { onclick: () => go('#home'), 'aria-label': '홈으로' }, svg('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true' }, svg('path', { d: 'M15 5l-7 7 7 7' }))), bar(p), h('span', { class: 'small dim' }, `${p.done}/${p.goal}`)),
+    h('div', { class: 'top' }, h('button', { onclick: () => go(drill ? '#stars' : '#home'), 'aria-label': drill ? '별표 문장으로' : '홈으로' }, svg('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true' }, svg('path', { d: 'M15 5l-7 7 7 7' }))), bar(p), h('span', { class: 'small dim' }, `${p.done}/${p.goal}`)),
     h('div', { class: 'q' }, h('div', { class: 'qcard' },
-      h('div', { class: 'tags' }, h('span', { class: 'tag' }, kind), q.kind === 'new' && word.level && h('span', {}, `${TOPICS.find((d) => d.topic === word.topic)?.name ?? ''} · 난이도 ${word.level}`), when && h('span', {}, when), phase === 'ask' && h('button', { onclick: know }, '이미 알아요')),
+      h('div', { class: 'tags' }, h('span', { class: 'tag' }, kind), q.kind === 'new' && word.level && h('span', {}, `${TOPICS.find((d) => d.topic === word.topic)?.name ?? ''} · 난이도 ${word.level}`), when && h('span', {}, when), phase === 'ask' && !drill && h('button', { onclick: know }, '이미 알아요'), phase === 'done' && starButton(q.id, ex, () => { if (q?.phase === 'done' && location.hash === '#study') drawStudy(); })),
       h('div', { class: 'ko' }, ex.ko ? dialog(ex.ko.split(' // ').map(koNodes)) : null, h('div', { class: ex.ko ? 'gloss' : '' }, word.meaning)),
       h('div', { class: 'en', lang: word.lang }, dialog(lines))),
     h('div', { class: `msg ${q.tone}`, role: 'status' }, q.msg),
@@ -339,6 +379,12 @@ function type(k) {
 }
 function shake(msg) { q.msg = msg; q.tone = 'bad'; buzz(60); drawStudy(); $app.querySelector('.qcard')?.classList.add('shake'); }
 function grade(correct) {
+  if (drill) {
+    if (!correct) drill.queue.push(q.star);
+    else { drill.done++; if (!q.hinted && !drill.missed?.includes(q.star)) { drill.clean++; q.star.n = (q.star.n ?? 0) + 1; } }
+    if (!correct) (drill.missed ??= []).push(q.star);
+    flushTime(); return persist();
+  }
   S.answer(state, q, { correct, hinted: q.hinted }, now());
   const { size } = q.kind === 'new' ? L.vocabulary(state, byId) : {};
   if (size) state.history[now()].vocab = size;
@@ -359,9 +405,11 @@ function submit() {
     q.second = true; q.input = kept;
     return shake('맞힌 단어는 그대로 뒀어요. 나머지를 다시 써 보세요.');
   }
-  const log = (state.wrongs[q.id] ??= []);
-  if (!log.includes(typed)) log.unshift(typed);
-  state.wrongs[q.id] = log.slice(0, 5);
+  if (!drill) {
+    const log = (state.wrongs[q.id] ??= []);
+    if (!log.includes(typed)) log.unshift(typed);
+    state.wrongs[q.id] = log.slice(0, 5);
+  }
   toCopy('아쉬워요. 정답을 한 번 따라 써 보세요.');
 }
 function toCopy(msg) { stopListening(); grade(false); q.typed = ''; q.phase = 'copy'; q.failed = true; shake(msg); }
@@ -371,13 +419,13 @@ function hint() {
   const kept = keepCorrect(q.input, q.ex.answer);
   q.input = editSlots(kept, q.ex.answer.split(' ')[kept.at][0], q.ex.answer);
   if (check(slotText(q.input), q.ex.answer, q.word.word) === 'correct') return submit();
-  q.msg = '힌트를 쓰면 맞혀도 복습 간격이 늘지 않아요.'; q.tone = ''; drawStudy();
+  q.msg = drill ? '첫 글자를 넣어 드렸어요.' : '힌트를 쓰면 맞혀도 복습 간격이 늘지 않아요.'; q.tone = ''; drawStudy();
 }
 function reveal() { toCopy('정답을 한 번 따라 써 보세요.'); }
 function finish() {
   stopListening();
   doneAt = Date.now();
-  q.phase = 'done'; q.msg = q.failed ? '5분쯤 뒤에 다시 나와요.' : '정답이에요.'; q.tone = q.failed ? '' : 'good';
+  q.phase = 'done'; q.msg = q.failed ? (drill ? '마지막에 한 번 더 나와요.' : '5분쯤 뒤에 다시 나와요.') : '정답이에요.'; q.tone = q.failed ? '' : 'good';
   buzz(20); drawStudy();
   if (state.settings.autoSpeak) speak(full(q.ex));
 }
@@ -463,7 +511,7 @@ function wordSheet(id) {
   sheet(h('div', { class: 'row between' }, h('h1', { style: 'margin:0' }, w.word), h('button', { class: 'btn', onclick: () => speak(w.word.replaceAll('~', '')) }, '듣기')),
     h('p', {}, w.meaning, w.pron && ` · ${w.pron}`),
     c && h('p', { class: 'dim small' }, `총 ${c.seen}회 학습 · ${c.lapses}회 잊음 · ${dueText(c)}`),
-    w.examples.map((ex) => h('div', { class: 'ex' }, ex.pre.replaceAll(' // ', ' – '), h('span', { class: 'good' }, ex.answer), ex.post.replaceAll(' // ', ' – '), h('small', {}, ex.ko.replace(/[{}]/g, '').replaceAll(' // ', ' – ')))),
+    w.examples.map((ex) => h('div', { class: 'ex' }, starButton(id, ex, () => { if ($sheet.open) wordSheet(id); }), ex.pre.replaceAll(' // ', ' – '), h('span', { class: 'good' }, ex.answer), ex.post.replaceAll(' // ', ' – '), h('small', {}, ex.ko.replace(/[{}]/g, '').replaceAll(' // ', ' – ')))),
     h('label', { class: 'field', style: 'margin-top:16px' }, h('span', {}, '메모'), memo),
     h('details', { class: 'field' }, h('summary', {}, '예문 추가'), h('div', { style: 'display:grid;gap:8px;margin-top:8px' }, en, ko, h('button', { class: 'btn', onclick: () => {
       const ex = userSentence(w.word, en.value, ko.value);
@@ -479,7 +527,7 @@ function wordSheet(id) {
       } }, state.wanted.includes(id) ? '먼저 배우기 취소' : '먼저 배우기'),
       id.startsWith('my:') && h('button', { class: 'btn', onclick: () => {
         if (!confirm(`“${w.word}”을(를) 삭제할까요? 학습 기록도 함께 지워집니다.`)) return;
-        state.custom = state.custom.filter((x) => x.id !== id);
+        state.custom = state.custom.filter((x) => x.id !== id); state.stars = state.stars.filter((x) => x.id !== id);
         for (const k of ['cards', 'memos', 'wrongs', 'extra']) delete state[k][id];
         for (const k of ['retry', 'reviewed', 'news']) state.today[k] = state.today[k].filter((x) => x !== id);
         if (q?.id === id) q = null;
@@ -711,10 +759,10 @@ function settings() {
 }
 
 // ── 시작 ──
-const routes = { '#home': home, '#study': study, '#words': wordbook, '#wrong': wrongNote, '#stats': stats, '#topics': topicsPage, '#level': levelPage, '#settings': settings };
+const routes = { '#home': home, '#study': study, '#words': wordbook, '#wrong': wrongNote, '#stats': stats, '#topics': topicsPage, '#level': levelPage, '#stars': starsPage, '#settings': settings };
 function route() { (routes[location.hash] ?? home)(); }
 function go(hash) { if (location.hash === hash) route(); else location.hash = hash; }
-addEventListener('hashchange', () => { stopListening(); window.speechSynthesis?.cancel(); if (q?.phase === 'done' || q?.phase === 'copy') q = null; if ($sheet.open) $sheet.close(); scrollTo(0, 0); if (!applyUpdate()) route(); });
+addEventListener('hashchange', () => { stopListening(); window.speechSynthesis?.cancel(); if (q?.phase === 'done' || q?.phase === 'copy') q = null; if (drill && location.hash !== '#study') drill = q = null; if ($sheet.open) $sheet.close(); scrollTo(0, 0); if (!applyUpdate()) route(); });
 document.addEventListener('visibilitychange', () => { if (!document.hidden && builtin.length && (location.hash !== '#study' || q?.phase === 'ask') && !$sheet.open) route(); });
 addEventListener('storage', (e) => { if (e.key === 'vocab.v1') { state = load().state; q = null; reindex(); route(); } });
 window.speechSynthesis?.addEventListener?.('voiceschanged', () => { if (location.hash === '#settings') route(); });
@@ -723,7 +771,7 @@ theme();
 // 새 버전이 받아지면 저절로 다시 연다. 답을 쓰는 중이면 다음 문제로 넘어갈 때 연다.
 let updated = false, reg;
 function applyUpdate() {
-  const busy = $sheet.open || document.activeElement?.matches('input, textarea') || (location.hash === '#study' && q && (q.phase !== 'ask' || q.hinted || q.second || slotText(q.input)));
+  const busy = drill || $sheet.open || document.activeElement?.matches('input, textarea') || (location.hash === '#study' && q && (q.phase !== 'ask' || q.hinted || q.second || slotText(q.input)));
   if (!updated || busy) return false;
   updated = false; location.reload(); return true;
 }
