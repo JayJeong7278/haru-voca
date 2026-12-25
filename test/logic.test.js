@@ -1,3 +1,4 @@
+import { tick, balloon } from '../src/feel.js';
 import { findStar, toggleStar, starQueue } from '../src/stars.js';
 import { validate as validateState } from '../src/store.js';
 import test from 'node:test';
@@ -256,4 +257,15 @@ test('별표 문장: 켜고 끄고, 덜 연습한 것부터 뽑고, 백업에서
   assert.throws(() => validateState({ ...st, stars: [{ id: 'x' }] }));
   const old = JSON.parse(JSON.stringify(st)); delete old.stars; assert.deepEqual(validateState(old).stars, []);
   assert.equal(toggleStar(st, 'en:1', ex('a'), '2026-01-02'), false); assert.equal(st.stars.length, 2);
+});
+
+test('키 소리는 짧고 깨지지 않으며, 말풍선은 화면 밖으로 나가지 않는다', () => {
+  for (const kind of ['key', 'back', 'mod']) {
+    const d = tick(kind, 48000), tail = d.slice(48000 * 0.05);
+    assert.ok(d.every((x) => Math.abs(x) <= 1)); assert.ok(d[0] === 0 && tail.every((x) => Math.abs(x) < 0.01), kind);
+  }
+  for (const l of [3, 160, 325]) {
+    const b = balloon({ l, r: l + 32, t: 10, b: 56 }, 360), xs = b.d.match(/[LHMV]?-?[\d.]+/g);
+    assert.ok(b.x - 25.6 >= 0.9 && b.x + 25.6 <= 359.1); assert.ok(b.y < 10 && !b.d.includes('NaN') && xs.length > 20);
+  }
 });

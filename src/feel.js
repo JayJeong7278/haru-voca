@@ -1,0 +1,59 @@
+// 키감과 손맛: 키보드 소리, 진동 세기, 말풍선 모양, 창 끌어 내리기.
+
+/** 진동(ms). 탭은 짧고 또렷하게, 성공은 두 번, 실패는 세 번 울린다. */
+export const HAPTIC = { tap: 10, ok: [14, 80, 22], bad: [18, 55, 18, 55, 26] };
+
+/** 소리는 직접 만든 짧은 울림이다. 글자, 지우기, 띄어쓰기·확인이 서로 조금씩 다르다. */
+const TONES = { key: [1750, 3100, 0.0065], back: [1300, 2350, 0.008], mod: [980, 1900, 0.0095] };
+export function tick(kind, rate) {
+  const [low, high, fade] = TONES[kind], n = Math.round(rate * 0.06), d = new Float32Array(n);
+  let peak = 0, smooth = 0;
+  for (let i = 0; i < n; i++) {
+    const t = i / rate, w = 2 * Math.PI * t;
+    smooth += 0.35 * (Math.random() * 2 - 1 - smooth); // 손톱이 유리에 닿는 듯한 첫 소리
+    d[i] = Math.min(1, t / 0.0004) * (0.75 * Math.sin(w * low) * Math.exp(-t / fade) + 0.3 * Math.sin(w * high) * Math.exp(-t / (fade * 0.45)) + 0.5 * smooth * Math.exp(-t / 0.0016));
+    peak = Math.max(peak, Math.abs(d[i]));
+  }
+  return d.map((x) => x / peak);
+}
+let audio;
+const made = {};
+export function playKey(key, volume) {
+  if (!volume) return;
+  try {
+    audio ??= new AudioContext({ latencyHint: 'interactive' });
+    if (audio.state === 'suspended') audio.resume();
+    const kind = key === 'back' ? 'back' : key === 'enter' || key === ' ' ? 'mod' : 'key';
+    if (!made[kind]) { made[kind] = audio.createBuffer(1, Math.round(audio.sampleRate * 0.06), audio.sampleRate); made[kind].getChannelData(0).set(tick(kind, audio.sampleRate)); }
+    const src = audio.createBufferSource(), gain = audio.createGain();
+    src.buffer = made[kind]; gain.gain.value = volume;
+    src.connect(gain).connect(audio.destination); src.start();
+  } catch { /* 소리를 못 내도 입력은 계속된다 */ }
+}
+
+/** 누른 키에서 위로 이어지는 말풍선. key는 키의 { l, r, t, b }, width는 키보드 폭 */
+export function balloon({ l, r, t, b }, width) {
+  const w = r - l, wide = w * 1.6, L = Math.max(1, Math.min((l + r) / 2 - wide / 2, width - 1 - wide)), R = L + wide, top = t - (b - t) * 1.12 - 8;
+  return { x: (L + R) / 2, y: (top + t - 10) / 2, d: `M${l} ${b - 6}V${t + 8}C${l} ${t - 4} ${L} ${t - 6} ${L} ${t - 20}V${top + 11}Q${L} ${top} ${L + 11} ${top}H${R - 11}Q${R} ${top} ${R} ${top + 11}V${t - 20}C${R} ${t - 6} ${r} ${t - 4} ${r} ${t + 8}V${b - 6}Q${r} ${b} ${r - 6} ${b}H${l + 6}Q${l} ${b} ${l} ${b - 6}Z` };
+}
+
+/** 아래에서 올라온 창을 손가락으로 끌어 내려 닫는다. */
+export function dragToClose(el) {
+  let from = null, y = 0, at = 0, pulling = false;
+  el.addEventListener('touchstart', (e) => { from = e.touches.length === 1 && el.scrollTop <= 0 && !e.target.closest('input, textarea, select') ? e.touches[0].clientY : null; y = 0; pulling = false; at = Date.now(); }, { passive: true });
+  el.addEventListener('touchmove', (e) => {
+    if (from == null) return;
+    y = e.touches[0].clientY - from;
+    if (!pulling && y < 6) { if (y < -4) from = null; return; }
+    pulling = true;
+    if (e.cancelable) e.preventDefault();
+    el.style.transition = 'none'; el.style.transform = `translateY(${Math.max(0, y)}px)`;
+  }, { passive: false });
+  const end = (e) => {
+    if (!pulling) return;
+    pulling = false; from = null;
+    el.style.transition = el.style.transform = '';
+    if (e.type === 'touchend' && (y > 110 || (y > 40 && y / (Date.now() - at) > 0.5))) el.close();
+  };
+  el.addEventListener('touchend', end); el.addEventListener('touchcancel', end);
+}

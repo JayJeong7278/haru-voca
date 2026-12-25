@@ -6,6 +6,7 @@ import * as T from './stats.js';
 import * as L from './level.js';
 import { load, save, validate } from './store.js';
 import * as D from './dict.js';
+import { HAPTIC, playKey, balloon, dragToClose } from './feel.js';
 import { findStar, toggleStar, starQueue } from './stars.js';
 
 const $app = document.getElementById('app'), $sheet = document.getElementById('sheet'), $toast = document.getElementById('toast');
@@ -42,6 +43,7 @@ function sheet(...kids) {
   if (!$sheet.open) $sheet.showModal();
 }
 $sheet.addEventListener('click', (e) => { if (e.target === $sheet) $sheet.close(); });
+dragToClose($sheet);
 
 // ── 음성 ──
 const voicesFor = (lang) => (window.speechSynthesis?.getVoices() ?? []).filter((v) => v.lang.replace('_', '-').toLowerCase().startsWith(lang));
@@ -105,7 +107,7 @@ function nav(cur) {
 let shownPage = '';
 /** 다른 탭으로 옮길 때만 떠오르는 움직임을 준다 */
 function page(cur, ...kids) {
-  $app.replaceChildren(h('div', { class: `page ${shownPage !== cur ? 'enter' : ''}` }, ...kids), nav(cur));
+  $app.replaceChildren(h('div', { class: 'page' }, ...kids), nav(cur));
   shownPage = cur;
 }
 
@@ -202,7 +204,7 @@ const starButton = (id, ex, after) => {
   const on = !!findStar(state, id, ex);
   return h('button', { class: 'star', 'aria-pressed': on, 'aria-label': on ? '별표 지우기' : '별표 문장에 보관', onclick: () => {
     const before = state.stars, added = toggleStar(state, id, ex, now());
-    persist(); buzz(15); after();
+    persist(); buzz(HAPTIC.tap); after(added);
     if (added) toast('별표 문장에 보관했어요.');
     else toast('별표를 지웠어요.', { label: '되돌리기', run: () => { state.stars = before; persist(); after(); } });
   } }, icon('star'));
@@ -333,38 +335,46 @@ document.addEventListener('pointerdown', (e) => { fromKey = !!e.target.closest?.
 document.addEventListener('click', (e) => {
   if (e.detail > 0 && !e.target.closest?.('.kb') && (fromKey || justDone())) { e.preventDefault(); e.stopPropagation(); }
 }, true);
-const press = (key) => (e) => { e.preventDefault(); feel(key, e.currentTarget); type(key); };
-let audio;
-/** 키감: 눌림 표시, 짧은 진동, 딸깍 소리 */
-function feel(key, el) {
-  el.classList.add('down'); setTimeout(() => el.classList.remove('down'), 110);
-  buzz(15);
-  const vol = { off: 0, soft: 0.12, normal: 0.3 }[state.settings.keySound];
-  if (!vol) return;
-  try {
-    audio ??= new AudioContext({ latencyHint: 'interactive' });
-    if (audio.state === 'suspended') audio.resume();
-    const t = audio.currentTime, big = key.length > 1 || key === ' ';
-    const buf = audio.createBuffer(1, audio.sampleRate * 0.03, audio.sampleRate), d = buf.getChannelData(0);
-    for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (d.length * 0.14));
-    const src = audio.createBufferSource(), tone = audio.createBiquadFilter(), gain = audio.createGain();
-    src.buffer = buf; tone.type = 'bandpass'; tone.Q.value = 1.1;
-    tone.frequency.value = (big ? 1100 : 1900) * (0.94 + Math.random() * 0.12);
-    gain.gain.value = vol * (big ? 1.4 : 1);
-    src.connect(tone).connect(gain).connect(audio.destination); src.start(t);
-  } catch { /* 소리를 못 내도 입력은 계속된다 */ }
+/** 손가락이 닿은 키. 키 사이 틈을 눌러도 가장 가까운 키로 친다. */
+function keyAt(kb, e) {
+  const hit = e.target.closest('button');
+  if (hit) return hit;
+  const far = (el) => { const b = el.getBoundingClientRect(); return Math.hypot(Math.max(b.left - e.clientX, 0, e.clientX - b.right), Math.max(b.top - e.clientY, 0, e.clientY - b.bottom)); };
+  return [...kb.querySelectorAll('button')].reduce((a, b) => (far(b) < far(a) ? b : a));
 }
+const lift = new Map(); // 누르고 있는 손가락마다 떼었을 때 할 일
+function press(e) {
+  e.preventDefault();
+  const kb = e.currentTarget, el = keyAt(kb, e), key = el.dataset.key, t0 = Date.now();
+  lift.get(e.pointerId)?.();
+  let pop, wait, again;
+  if (/^[a-z]$/.test(key)) {
+    const k = el.getBoundingClientRect(), box = kb.getBoundingClientRect();
+    const b = balloon({ l: k.left - box.left, r: k.right - box.left, t: k.top - box.top, b: k.bottom - box.top }, box.width);
+    kb.append(pop = svg('svg', { class: 'pop', 'aria-hidden': 'true' }, svg('path', { d: b.d }), svg('text', { x: b.x, y: b.y }, key)));
+  } else el.classList.add('down');
+  const stop = () => { clearTimeout(wait); clearTimeout(again); };
+  lift.set(e.pointerId, () => {
+    lift.delete(e.pointerId); stop();
+    setTimeout(() => { pop?.remove(); el.classList.remove('down'); }, Math.max(0, 80 - (Date.now() - t0)));
+  });
+  const hit = () => { buzz(HAPTIC.tap); playKey(key, { off: 0, soft: 0.14, normal: 0.36 }[state.settings.keySound]); type(key); };
+  hit();
+  // 지우기를 누르고 있으면 계속 지운다
+  if (key === 'back') { const loop = () => { if (!el.isConnected || document.hidden) return stop(); hit(); again = setTimeout(loop, 95); }; wait = setTimeout(loop, 420); }
+}
+for (const ev of ['pointerup', 'pointercancel']) addEventListener(ev, (e) => lift.get(e.pointerId)?.(), true);
 function typing() {
-  const key = (k, label = k, cls = '') => h('button', { class: cls, 'data-k': k.length === 1 && k !== ' ' ? k : null, onpointerdown: press(k), onclick: (e) => { if (e.detail === 0) type(k); }, 'aria-label': { back: '지우기', enter: '확인', ' ': '띄어쓰기' }[k] ?? k }, label);
+  const key = (k, label = k, cls = '') => h('button', { class: cls, 'data-key': k, onclick: (e) => { if (e.detail === 0) type(k); }, 'aria-label': { back: '지우기', enter: '확인', ' ': '띄어쓰기' }[k] ?? k }, label);
   const mic = window.SpeechRecognition ?? window.webkitSpeechRecognition;
   return h('div', {},
     q.phase === 'ask' && h('div', { class: 'tools' },
       q.hinted ? h('button', { onclick: reveal }, '정답 보기') : h('button', { onclick: hint }, '힌트 보기'),
       mic && h('button', { class: listening ? 'on' : '', onclick: listen }, listening ? '듣는 중… 누르면 중지' : '말로 답하기')),
-    h('div', { class: 'kb', lang: 'en' },
+    h('div', { class: 'kb', lang: 'en', onpointerdown: press, oncontextmenu: (e) => e.preventDefault() },
       h('div', {}, [...'qwertyuiop'].map((k) => key(k))), h('div', {}, [...'asdfghjkl'].map((k) => key(k))),
-      h('div', {}, key("'"), [...'zxcvbnm'].map((k) => key(k)), key('back', '⌫', 'w')),
-      h('div', {}, key('-', '-', 'w'), key(' ', '띄어쓰기', 'sp'), key('enter', '확인', 'go'))));
+      h('div', {}, key("'", "'", 'fn l'), [...'zxcvbnm'].map((k) => key(k)), key('back', svg('svg', { viewBox: '0 0 26 20', 'aria-hidden': 'true' }, svg('path', { d: 'M8.5 2H22a2.5 2.5 0 0 1 2.5 2.5v11A2.5 2.5 0 0 1 22 18H8.5a2.5 2.5 0 0 1-1.9-.9L1.5 10l5.1-7.1A2.5 2.5 0 0 1 8.5 2zM12 7l6 6M18 7l-6 6' })), 'fn r')),
+      h('div', {}, key('-', '-', 'fn w'), key(' ', '띄어쓰기', 'sp'), key('enter', '확인', 'go'))));
 }
 function afterPanel() {
   const { ex, word } = q, wrongs = state.wrongs[q.id] ?? [];
@@ -386,7 +396,7 @@ function type(k) {
     if (check(slotText(q.input), q.ex.answer, q.word.word) === 'correct') return submit(); // 다 맞게 쓰면 확인을 누르지 않아도 된다
   }
   else if (k === 'back') q.typed = q.typed.slice(0, -1);
-  else if (k !== q.ex.answer[q.typed.length]?.toLowerCase()) return buzz(30); // 따라 쓰기는 맞는 글자만 받는다
+  else if (k !== q.ex.answer[q.typed.length]?.toLowerCase()) return buzz(HAPTIC.bad); // 따라 쓰기는 맞는 글자만 받는다
   else q.typed += k;
   if (q.phase === 'copy') {
     // 따라 쓰기: 띄어쓰기와 기호는 자동으로 채운다
@@ -395,7 +405,7 @@ function type(k) {
   }
   drawInput();
 }
-function shake(msg) { q.msg = msg; q.tone = 'bad'; buzz(60); drawStudy(); $app.querySelector('.qcard')?.classList.add('shake'); }
+function shake(msg) { q.msg = msg; q.tone = 'bad'; buzz(HAPTIC.bad); drawStudy(); $app.querySelector('.qcard')?.classList.add('shake'); }
 function grade(correct) {
   if (drill) {
     if (!correct) drill.queue.push(q.star);
@@ -444,10 +454,11 @@ function finish() {
   stopListening();
   doneAt = Date.now();
   q.phase = 'done'; q.msg = q.failed ? (drill ? '마지막에 한 번 더 나와요.' : '5분쯤 뒤에 다시 나와요.') : '정답이에요.'; q.tone = q.failed ? '' : 'good';
-  buzz(20); drawStudy();
+  buzz(q.failed ? HAPTIC.tap : HAPTIC.ok); drawStudy();
+  if (!q.failed) document.getElementById('blank').classList.add('ding');
   if (state.settings.autoSpeak) speak(full(q.ex));
 }
-function next() { flushTime(); window.speechSynthesis?.cancel(); q = null; study(); }
+function next() { flushTime(); window.speechSynthesis?.cancel(); q = null; study(); $app.querySelector('.qcard')?.classList.add('in'); }
 function know() {
   const { id, kind } = q, before = state.level;
   S.setKnown(state, id, true, now());
@@ -780,7 +791,26 @@ function settings() {
 const routes = { '#home': home, '#study': study, '#words': wordbook, '#wrong': wrongNote, '#stats': stats, '#topics': topicsPage, '#level': levelPage, '#stars': starsPage, '#settings': settings };
 function route() { (routes[location.hash] ?? home)(); }
 function go(hash) { if (location.hash === hash) route(); else location.hash = hash; }
-addEventListener('hashchange', () => { stopListening(); window.speechSynthesis?.cancel(); if (q?.phase === 'done' || q?.phase === 'copy') q = null; if (drill && location.hash !== '#study') drill = q = null; if ($sheet.open) $sheet.close(); scrollTo(0, 0); if (!applyUpdate()) route(); });
+/** 화면 넘김. 안쪽 화면은 오른쪽에서 밀려 들어오고, 돌아갈 때는 오른쪽으로 빠진다. */
+const depth = (hash) => ({ '#topics': 1, '#level': 1, '#stars': 1, '#study': 2 }[hash] ?? 0);
+let lastHash = location.hash;
+function slide(draw) {
+  const d = depth(location.hash) - depth(lastHash);
+  document.documentElement.dataset.bar = [location.hash, lastHash].includes('#study') ? 'move' : 'stay'; // 학습 화면에는 아래 메뉴가 없으므로 함께 밀려난다
+  lastHash = location.hash;
+  if (!document.startViewTransition || document.hidden || matchMedia('(prefers-reduced-motion: reduce)').matches) return draw();
+  document.documentElement.dataset.nav = d > 0 ? 'push' : d < 0 ? 'back' : 'tab';
+  const v = document.startViewTransition(draw);
+  v.ready.catch(() => {}); v.finished.catch(() => {});
+}
+addEventListener('hashchange', () => {
+  stopListening(); window.speechSynthesis?.cancel();
+  if (q?.phase === 'done' || q?.phase === 'copy') q = null;
+  if (drill && location.hash !== '#study') drill = q = null;
+  if ($sheet.open) $sheet.close();
+  if (!applyUpdate()) slide(() => { scrollTo(0, 0); route(); });
+});
+document.addEventListener('click', (e) => { if (e.target.closest('input[type=checkbox], [aria-checked], nav a, .seg button, .stepper button, .pick button')) buzz(HAPTIC.tap); });
 document.addEventListener('visibilitychange', () => { if (!document.hidden && builtin.length && (location.hash !== '#study' || q?.phase === 'ask') && !$sheet.open) route(); });
 addEventListener('storage', (e) => { if (e.key === 'vocab.v1') { state = load().state; q = null; reindex(); route(); } });
 window.speechSynthesis?.addEventListener?.('voiceschanged', () => { if (location.hash === '#settings') route(); });
