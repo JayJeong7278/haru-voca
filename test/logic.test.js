@@ -1,0 +1,124 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import * as S from '../src/srs.js';
+import { check, heard } from '../src/answer.js';
+import { parseDeck, userSentence, pickExample } from '../src/words.js';
+import { decode, parseCsv, importRows } from '../src/csv.js';
+import { load, validate } from '../src/store.js';
+
+const T = '2026-12-25', ok = { correct: true, hinted: false }, no = { correct: false, hinted: false };
+const W = (n, p = 'w') => Array.from({ length: n }, (_, i) => ({ id: p + i, word: p + i, meaning: 'm', examples: [] }));
+
+test('날짜 계산은 연말·윤년을 넘긴다', () => {
+  assert.equal(S.addDays('2026-12-31', 1), '2027-01-01');
+  assert.equal(S.addDays('2028-02-28', 1), '2028-02-29');
+});
+test('처음에 바로 맞히면 180일 뒤, 힌트를 쓰면 1일 뒤', () => {
+  assert.equal(S.schedule(undefined, ok, T).due, S.addDays(T, 180));
+  assert.equal(S.schedule(undefined, { correct: true, hinted: true }, T).interval, 1);
+});
+test('틀린 단어는 1,3,7,16,35,80,180으로 늘고 180에서 멈춘다', () => {
+  let c = S.schedule(undefined, no, T);
+  assert.equal(c.due, T); assert.equal(c.lapses, 0);
+  const got = [];
+  for (let i = 0; i < 8; i++) { c = S.schedule(c, ok, T); got.push(c.interval); }
+  assert.deepEqual(got, [1, 3, 7, 16, 35, 80, 180, 180]);
+});
+test('힌트로 맞히면 간격 유지, 잊으면 횟수는 한 번만 증가', () => {
+  let c = { interval: 16, seen: 3, lapses: 2, due: T };
+  assert.equal(S.schedule(c, { correct: true, hinted: true }, T).interval, 16);
+  c = S.schedule(S.schedule(c, no, T), no, T);
+  assert.equal(c.lapses, 3); assert.equal(c.interval, 0);
+});
+test('옮긴 간격은 가까운 단계에서 이어지고 줄어들지 않는다', () => {
+  const n = (i) => S.schedule({ interval: i, seen: 1, lapses: 0 }, ok, T).interval;
+  assert.equal(n(9), 16); assert.equal(n(120), 180); assert.equal(n(270), 270);
+});
+test('복습은 많이 잊은 순으로 20개, 그다음 새 단어 10개', () => {
+  const st = S.newState(T), words = [...W(47, 'r'), ...W(30, 'n')];
+  for (let i = 0; i < 47; i++) st.cards['r' + i] = { interval: 1, due: T, seen: 1, lapses: i, known: false };
+  assert.equal(S.progress(st, words, T).goal, 30);
+  assert.equal(S.progress(st, words, T).backlog, 27);
+  const kinds = [];
+  for (let q; (q = S.nextQuestion(st, words, T));) { if (!kinds.length) assert.equal(q.id, 'r46'); kinds.push(q.kind); S.answer(st, q, ok, T); }
+  assert.deepEqual(kinds, [...Array(20).fill('review'), ...Array(10).fill('new')]);
+  assert.equal(S.progress(st, words, T).done, 30);
+});
+test('틀리면 몇 문제 뒤 다시 나오고 맞힐 때까지 끝나지 않는다', () => {
+  const st = S.newState(T), words = W(6), seq = []; let first = true;
+  for (let q; (q = S.nextQuestion(st, words, T));) { seq.push(q.id); S.answer(st, q, first ? no : ok, T); first = false; }
+  assert.deepEqual(seq, ['w0', 'w1', 'w2', 'w3', 'w0', 'w4', 'w5']);
+  assert.equal(st.cards.w0.due, S.addDays(T, 1));
+});
+test('자정이 지나면 새 날이 되고 못 푼 재출제는 복습으로 이어진다', () => {
+  const st = S.newState(T), words = W(3), next = S.addDays(T, 1);
+  S.answer(st, S.nextQuestion(st, words, T), no, T);
+  assert.deepEqual(S.nextQuestion(st, words, next), { id: 'w0', kind: 'review' });
+  assert.equal(S.progress(st, words, next).done, 0);
+});
+test('이미 알아요: 분량을 쓰지 않고 제외, 되돌리기 가능', () => {
+  const st = S.newState(T), words = W(2);
+  S.setKnown(st, 'w0', true, T);
+  assert.equal(S.nextQuestion(st, words, T).id, 'w1');
+  assert.equal(S.progress(st, words, T).done, 0);
+  S.setKnown(st, 'w0', false, T);
+  assert.deepEqual(S.nextQuestion(st, words, T), { id: 'w0', kind: 'new' });
+});
+test('연속일은 이어받은 날부터 세고 빠지면 끊긴다', () => {
+  const st = S.newState(T); st.streakBase = { count: 414, through: '2026-12-24' };
+  assert.equal(S.streak(st, T), 414);
+  st.history[T] = { n: 1, review: 0, correct: 0 };
+  assert.equal(S.streak(st, T), 415);
+  assert.equal(S.streak(st, '2026-12-26'), 415);
+  assert.equal(S.streak(st, '2026-12-27'), 0);
+});
+test('정답 판정', () => {
+  assert.equal(check(' Learned ', 'learned', 'learn'), 'correct');
+  assert.equal(check('learn', 'learned', 'learn'), 'form');
+  assert.equal(check('turbulance', 'turbulence', 'turbulence'), 'close');
+  assert.equal(check('recieve', 'receive', 'receive'), 'close');
+  assert.equal(check('', 'at', 'at'), 'wrong');
+  assert.equal(check('cat', 'learned', 'learn'), 'wrong');
+  assert.equal(check('don’t', "don't", "don't"), 'correct');
+  assert.ok(heard(['I learned it'], 'learned')); assert.ok(!heard(['unlearned'], 'learned'));
+});
+test('단어 파일: 추가 예문과 같은 단어의 다른 뜻', () => {
+  const d = parseDeck('down|우울한|I feel [down].|우울해.\n+Why so [down]?|왜 우울해?\ndown|아래로|Go [down].|내려가.', { prefix: 'en', lang: 'en' });
+  assert.deepEqual(d.map((w) => [w.id, w.examples.length]), [['en:down', 2], ['en:down~2', 1]]);
+  assert.equal(pickExample(d[0], 3).pre, 'Why so ');
+  assert.throws(() => parseDeck('x|y|no blank|z', { prefix: 'en', lang: 'en' }));
+});
+test('사용자 예문은 단어를 찾아 빈칸으로 만든다', () => {
+  assert.equal(userSentence('art', 'Party art is fun').pre, 'Party ');
+  assert.equal(userSentence('art', 'Party time'), null);
+});
+test('CSV: BOM, 따옴표, 줄바꿈, 엑셀 CP949', () => {
+  assert.deepEqual(parseCsv('\uFEFF단어,뜻\r\na,"가, ""나"""\r\n'), [['단어', '뜻'], ['a', '가, "나"']]);
+  assert.equal(decode(new Uint8Array([0xb4, 0xdc, 0xbe, 0xee])), '단어');
+});
+test('같은 파일을 두 번 가져와도 기록을 덮어쓰지 않는다', () => {
+  const st = S.newState(T), rows = parseCsv('단어,뜻,학습 횟수,다음 복습일,잊은 횟수,간격(일)\nw0,m,48,2027. 4. 24.,23,120\nnew,뜻,,,,');
+  const words = () => [...W(1), ...st.custom];
+  assert.deepEqual(importRows(st, words(), rows, T), { added: 1, progress: 1, skipped: 0 });
+  assert.equal(st.cards.w0.due, '2027-04-24');
+  st.cards.w0.seen = 99;
+  assert.deepEqual(importRows(st, words(), rows, T), { added: 0, progress: 0, skipped: 2 });
+  assert.equal(st.cards.w0.seen, 99);
+});
+test('손상된 저장 데이터는 보존하고 새로 시작, 잘못된 백업은 거부', () => {
+  const m = new Map([['vocab.v1', '{oops']]);
+  const r = load({ getItem: (k) => m.get(k) ?? null, setItem: (k, v) => m.set(k, v) });
+  assert.ok(r.broken); assert.equal(m.get('vocab.broken'), '{oops');
+  assert.throws(() => validate({ version: 1 }));
+  assert.deepEqual(validate(JSON.parse(JSON.stringify(S.newState(T)))), S.newState(T));
+});
+test('추가 학습: 복습 7 + 새 단어 3, 모자라면 서로 채운다', () => {
+  const st = S.newState(T), words = [...W(30, 'r'), ...W(12, 'n')];
+  for (let i = 0; i < 30; i++) st.cards['r' + i] = { interval: 1, due: T, seen: 1, lapses: 0, known: false };
+  const run = () => { let n = 0; for (let q; (q = S.nextQuestion(st, words, T));) { S.answer(st, q, ok, T); n++; } return n; };
+  assert.equal(run(), 30);
+  assert.deepEqual(S.addExtra(st, words, 10, T), { review: 8, news: 2 });
+  assert.equal(S.progress(st, words, T).goal, 40);
+  assert.equal(run(), 10);
+  assert.equal(S.nextQuestion(st, words, S.addDays(T, 1)).kind, 'review');
+});

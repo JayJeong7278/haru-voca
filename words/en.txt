@@ -1,0 +1,1001 @@
+# 새 단어. 쉬운 단어의 다른 뜻, 짧은 표현, 중상급 단어를 섞었다. 새 줄은 반드시 맨 아래에 추가할 것.
+postpone|미루다, 연기하다|They [postponed] the meeting until Friday.|그들은 회의를 금요일로 {미뤘다}.
+run|운영하다|She [runs] a small bakery downtown.|그녀는 시내에서 작은 빵집을 {운영한다}.
+figure out|알아내다|I can't [figure out] how to open this.|이걸 어떻게 여는지 {알아낼} 수가 없어.
+reluctant|꺼리는, 마지못한|He was [reluctant] to talk about his past.|그는 과거에 대해 말하기를 {꺼렸다}.
+fine|벌금|I got a [fine] for parking on the sidewalk.|인도에 주차했다가 {벌금}을 물었다.
+in charge of|~을 담당하는|Who is [in charge of] this project?|이 프로젝트를 누가 {담당하고} 있나요?
+meet|(요구·기한을) 충족하다|We worked all night to [meet] the deadline.|우리는 마감을 {맞추려고} 밤새 일했다.
+obvious|분명한, 명백한|It was [obvious] that he was lying.|그가 거짓말하고 있는 게 {분명했다}.
+turn down|거절하다|She [turned down] the job offer.|그녀는 그 일자리 제안을 {거절했다}.
+issue|(잡지 등의) 호|The latest [issue] of the magazine is out.|그 잡지의 최신{호}가 나왔다.
+convince|설득하다, 납득시키다|I [convinced] him to see a doctor.|나는 병원에 가 보라고 그를 {설득했다}.
+on purpose|일부러, 고의로|I didn't break it [on purpose].|{일부러} 깨뜨린 게 아니야.
+book|예약하다|I'd like to [book] a table for four.|네 명 자리를 {예약하고} 싶어요.
+awkward|어색한|There was an [awkward] silence after his joke.|그가 농담한 뒤 {어색한} 침묵이 흘렀다.
+end up|결국 ~하게 되다|We got lost and [ended up] in a tiny village.|우리는 길을 잃고 {결국} 작은 마을에 {가게 됐다}.
+charge|(요금을) 청구하다|They [charged] me twice for the same coffee.|같은 커피 값을 두 번 {청구했다}.
+rely on|~에 의지하다|You can always [rely on] me.|언제든지 나{에게 의지해도} 돼.
+overwhelmed|압도된, 벅찬|I feel [overwhelmed] by all this work.|이 많은 일에 {벅찬} 느낌이 들어.
+hold|(행사를) 열다, 개최하다|The company [holds] a party every December.|그 회사는 매년 12월에 파티를 {연다}.
+as long as|~하는 한|You can stay [as long as] you like.|있고 싶은 {만큼} 있어도 돼.
+thorough|철저한, 꼼꼼한|The police did a [thorough] search of the house.|경찰은 그 집을 {철저히} 수색했다.
+miss|그리워하다|I [miss] my mom's cooking.|엄마가 해 주신 음식이 {그리워}.
+look forward to|~을 고대하다|I [look forward to] meeting you.|만나 뵙기{를 고대합니다}.
+estimate|추정하다, 견적하다|They [estimate] that the repair will cost $500.|수리비가 500달러 들 것으로 {추정한다}.
+leave|남기다, 맡기다|Would you like to [leave] a message?|메시지를 {남기시겠어요}?
+make sense|말이 되다, 이해되다|His story doesn't [make sense].|그의 이야기는 {말이 되지} 않는다.
+stubborn|고집 센|My father is too [stubborn] to ask for help.|아버지는 {고집이 세서} 도움을 청하지 않으신다.
+fair|박람회|We met at a book [fair] in Paris.|우리는 파리의 도서 {박람회}에서 만났다.
+sooner or later|조만간, 언젠가는|[Sooner or later], he will find out the truth.|{언젠가는} 그가 진실을 알게 될 거야.
+ignore|무시하다|She [ignored] my text for three days.|그녀는 사흘 동안 내 문자를 {무시했다}.
+address|(문제를) 다루다, 해결하다|We need to [address] this problem right away.|우리는 이 문제를 당장 {다뤄야} 한다.
+put off|미루다|Stop [putting off] your homework.|숙제 좀 그만 {미뤄}.
+genuine|진짜의, 진심 어린|Her smile was warm and [genuine].|그녀의 미소는 따뜻하고 {진심 어렸다}.
+drop|(중도에) 그만두다|He [dropped] the class after one week.|그는 일주일 만에 그 수업을 {그만뒀다}.
+in advance|미리, 사전에|Please let me know [in advance] if you can't come.|못 오면 {미리} 알려 주세요.
+anxious|불안한|I always get [anxious] before a flight.|나는 비행기를 타기 전에 늘 {불안해진다}.
+cover|(비용을) 충당하다|Will $50 [cover] the taxi?|50달러면 택시비가 {될까}?
+come up with|(생각을) 떠올리다, 내놓다|She [came up with] a brilliant idea.|그녀가 기막힌 아이디어를 {떠올렸다}.
+temporary|일시적인, 임시의|This is only a [temporary] solution.|이건 {임시} 해결책일 뿐이다.
+stand|참다, 견디다|I can't [stand] this heat.|이 더위를 {참을} 수가 없어.
+in the first place|애초에|You shouldn't have told him [in the first place].|{애초에} 그에게 말하지 말았어야지.
+generous|후한, 너그러운|It was [generous] of you to pay for dinner.|저녁을 사 주시다니 정말 {후하시네요}.
+draw|(관심을) 끌다|The new store [drew] a huge crowd.|새 가게는 엄청난 인파를 {끌었다}.
+get along with|~와 잘 지내다|Do you [get along with] your coworkers?|동료들{과 잘 지내}?
+deliberately|의도적으로|He [deliberately] left the door unlocked.|그는 {의도적으로} 문을 잠그지 않았다.
+matter|중요하다|It doesn't [matter] what they think.|그들이 어떻게 생각하든 {중요하지} 않아.
+at least|적어도|You should drink [at least] six glasses of water.|물을 {적어도} 여섯 잔은 마셔야 해.
+decline|감소하다, 하락하다|Sales have [declined] for three months in a row.|매출이 석 달 연속 {감소했다}.
+sound|건전한, 타당한|My uncle gave me some [sound] advice.|삼촌은 내게 {타당한} 조언을 해 주셨다.
+run out of|~이 다 떨어지다|We've [run out of] milk.|우유{가 다 떨어졌어}.
+curious|궁금한, 호기심 많은|I'm [curious] about how it works.|그게 어떻게 작동하는지 {궁금해}.
+raise|(문제를) 제기하다|He [raised] an important question at the meeting.|그는 회의에서 중요한 질문을 {제기했다}.
+by accident|우연히, 실수로|I deleted the file [by accident].|{실수로} 파일을 지웠어.
+urgent|긴급한|I need to talk to you. It's [urgent].|너랑 얘기 좀 해야 해. {급한} 일이야.
+season|양념하다|[Season] the chicken with salt and pepper.|닭고기에 소금과 후추로 {간을 하세요}.
+take for granted|당연하게 여기다|Clean water is often [taken for granted].|깨끗한 물은 흔히 {당연하게 여겨진다}.
+accurate|정확한|The weather forecast was surprisingly [accurate].|일기 예보는 놀라울 만큼 {정확했다}.
+plant|공장|Two hundred people work at the car [plant].|그 자동차 {공장}에서 200명이 일한다.
+no matter what|무슨 일이 있어도|I'll support you [no matter what].|{무슨 일이 있어도} 널 응원할게.
+hesitate|망설이다|Don't [hesitate] to ask if you have questions.|질문이 있으면 {망설이지} 말고 물어보세요.
+save|(시간·돈을) 절약하다|Shopping online [saves] me a lot of time.|온라인 쇼핑은 시간을 많이 {절약해} 준다.
+break down|고장 나다|My car [broke down] on the highway.|내 차가 고속도로에서 {고장 났다}.
+ambitious|야심 찬|They set an [ambitious] goal for next year.|그들은 내년 목표를 {야심 차게} 세웠다.
+interest|이자|The bank raised its [interest] rates again.|은행이 {이자}율을 또 올렸다.
+on the other hand|반면에|It's expensive. [On the other hand], it will last for years.|그건 비싸. {반면에} 몇 년은 쓸 거야.
+barely|간신히, 거의 ~않다|I [barely] had time to eat lunch.|점심 먹을 시간이 {거의 없었다}.
+fire|해고하다|He was [fired] for stealing from the company.|그는 회사 물건을 훔쳐서 {해고됐다}.
+bring up|(화제를) 꺼내다|Don't [bring up] politics at dinner.|저녁 식사 때 정치 얘기는 {꺼내지} 마.
+relieved|안도한|I was [relieved] to hear that you were safe.|네가 무사하다는 소식을 듣고 {안심했어}.
+fix|(음식을) 준비하다|Let me [fix] you a sandwich.|샌드위치 하나 {만들어} 줄게.
+used to|(예전에) ~하곤 했다|I [used to] smoke, but I quit.|예전에는 담배를 {피웠는데} 끊었어.
+confident|자신 있는|She sounded [confident] during the interview.|그녀는 면접 내내 {자신 있어} 보였다.
+party|(정치) 정당|Which political [party] do you support?|어느 {정당}을 지지하세요?
+instead of|~ 대신에|I had tea [instead of] coffee this morning.|오늘 아침엔 커피 {대신} 차를 마셨다.
+exhausted|기진맥진한|I was [exhausted] after the hike.|등산을 하고 나니 {기진맥진했다}.
+present|현재의|The [present] owner bought the house in 2010.|{현재} 주인은 2010년에 그 집을 샀다.
+show up|나타나다|He [showed up] an hour late.|그는 한 시간 늦게 {나타났다}.
+essential|필수적인|Water is [essential] for life.|물은 생명에 {필수적이다}.
+beat|이기다|We [beat] them by two points.|우리는 두 점 차로 그들을 {이겼다}.
+in case|~할 경우에 대비해|Take an umbrella [in case] it rains.|비가 {올지 모르니} 우산을 가져가.
+suspicious|의심스러운, 수상한|I got a [suspicious] email from my bank.|은행에서 보낸 {수상한} 이메일을 받았다.
+spare|여분의|Do you have a [spare] key?|{여분의} 열쇠 있어?
+call off|취소하다|They [called off] the game because of rain.|비 때문에 경기를 {취소했다}.
+remarkable|놀랄 만한, 주목할 만한|She has made [remarkable] progress this year.|그녀는 올해 {놀라운} 발전을 이뤘다.
+bear|참다, 견디다|I can't [bear] to watch sad movies.|나는 슬픈 영화 보는 걸 {견디지} 못해.
+get rid of|~을 없애다, 처분하다|I want to [get rid of] this old sofa.|이 낡은 소파{를 처분하고} 싶어.
+complicated|복잡한|The rules are too [complicated] for me.|규칙이 나한테는 너무 {복잡해}.
+grade|채점하다|The teacher is [grading] our exams.|선생님이 우리 시험지를 {채점하고} 계신다.
+from now on|이제부터|[From now on], I'll go to bed early.|{이제부터} 일찍 잘 거야.
+admit|인정하다|He finally [admitted] that he was wrong.|그는 마침내 자기가 틀렸다고 {인정했다}.
+land|(일자리 등을) 얻다, 따내다|She [landed] a job at a big law firm.|그녀는 큰 로펌에 일자리를 {얻었다}.
+take off|이륙하다|The plane [took off] on time.|비행기는 제시간에 {이륙했다}.
+fragile|깨지기 쉬운|Be careful. That vase is very [fragile].|조심해. 그 꽃병은 아주 {깨지기 쉬워}.
+mean|못된, 심술궂은|Don't be so [mean] to your little sister.|여동생한테 그렇게 {못되게} 굴지 마.
+so far|지금까지|[So far], everything is going well.|{지금까지는} 모든 게 순조롭다.
+appreciate|고마워하다|I really [appreciate] your help.|도와줘서 정말 {고마워}.
+strike|파업|The bus drivers are on [strike].|버스 기사들이 {파업} 중이다.
+give up|포기하다|Don't [give up]. You're almost there.|{포기하지} 마. 거의 다 왔어.
+patient|환자|The doctor sees thirty [patients] a day.|그 의사는 하루에 {환자} 서른 명을 본다.
+rather than|~보다는|I'd like to walk [rather than] take the bus.|버스를 타기{보다는} 걷고 싶어.
+distract|주의를 산만하게 하다|The noise [distracted] me from my work.|소음이 일에 {집중하지 못하게 했다}.
+right away|즉시, 곧바로|I'll send it to you [right away].|{바로} 보내 줄게.
+promote|승진시키다|She was [promoted] to manager last month.|그녀는 지난달에 매니저로 {승진했다}.
+light|가벼운|I had a [light] breakfast this morning.|오늘 아침은 {가볍게} 먹었다.
+deal with|~을 처리하다, 다루다|I have to [deal with] a customer complaint.|고객 불만{을 처리해야} 해.
+embarrassed|창피한, 당황한|I was so [embarrassed] when I forgot her name.|그녀의 이름을 잊어버려서 너무 {창피했다}.
+object|반대하다|Nobody [objected] to the plan.|아무도 그 계획에 {반대하지} 않았다.
+in person|직접|I'd rather talk about it [in person].|그건 {직접} 만나서 얘기하고 싶어.
+efficient|효율적인|This is a more [efficient] way to work.|이게 더 {효율적으로} 일하는 방법이다.
+tip|(뾰족한) 끝|The word is on the [tip] of my tongue.|그 단어가 혀 {끝}에서 맴돌아.
+work out|운동하다|I [work out] three times a week.|나는 일주일에 세 번 {운동해}.
+permanent|영구적인|The accident caused [permanent] damage to his knee.|그 사고로 무릎에 {영구적인} 손상을 입었다.
+play|연극|We saw a [play] by Shakespeare last night.|어젯밤에 셰익스피어의 {연극}을 봤다.
+at first|처음에는|I didn't like him [at first].|{처음에는} 그가 마음에 들지 않았다.
+deny|부인하다|He [denied] taking the money.|그는 돈을 가져간 것을 {부인했다}.
+sentence|(형을) 선고하다|He was [sentenced] to five years in prison.|그는 징역 5년을 {선고받았다}.
+catch up|따라잡다|Go ahead. I'll [catch up] with you.|먼저 가. 금방 {따라갈게}.
+grateful|감사하는|I'm [grateful] for everything you've done.|해 주신 모든 일에 {감사드려요}.
+branch|지점, 지사|The bank opened a new [branch] near my house.|그 은행이 우리 집 근처에 새 {지점}을 열었다.
+according to|~에 따르면|[According to] the news, it will snow tonight.|뉴스{에 따르면} 오늘 밤 눈이 온대.
+apparently|듣자 하니, 보아하니|[Apparently], they broke up last week.|{듣자 하니} 걔네 지난주에 헤어졌대.
+last|지난|I saw her [last] night.|{어젯}밤에 그녀를 봤어.
+point out|지적하다|She [pointed out] a mistake in my report.|그녀는 내 보고서의 실수를 {지적했다}.
+flexible|유연한, 융통성 있는|My work schedule is [flexible].|내 근무 일정은 {유연하다}.
+type|타자를 치다|I can't [type] without looking at the keyboard.|나는 자판을 안 보고는 {타자를 못} 쳐.
+more or less|거의, 대체로|The work is [more or less] finished.|그 일은 {거의} 끝났다.
+acknowledge|인정하다|The company [acknowledged] its mistake.|그 회사는 실수를 {인정했다}.
+match|성냥|Do you have a [match] to light the candle?|촛불 켤 {성냥} 있어?
+hang out|어울려 놀다|We used to [hang out] every weekend.|우리는 주말마다 {어울려 놀곤} 했어.
+miserable|비참한|He felt [miserable] after losing the game.|그는 경기에 지고 {비참한} 기분이었다.
+current|해류, 흐름|The [current] was too strong to swim against.|{물살}이 너무 세서 거슬러 헤엄칠 수 없었다.
+in general|일반적으로|[In general], cats sleep more than dogs.|{일반적으로} 고양이는 개보다 많이 잔다.
+abandon|버리다, 포기하다|They had to [abandon] the car in the snow.|그들은 눈 속에 차를 {버려야} 했다.
+bill|지폐|Can you break a fifty-dollar [bill]?|50달러짜리 {지폐} 좀 바꿔 줄 수 있어요?
+find out|알게 되다, 알아내다|How did you [find out] about the party?|파티에 대해 어떻게 {알았어}?
+reasonable|합리적인, (가격이) 적당한|The food was good and the price was [reasonable].|음식도 맛있고 가격도 {적당했다}.
+check|수표|Can I pay by [check]?|{수표}로 내도 되나요?
+even though|비록 ~이지만|[Even though] it was raining, we went out.|비가 {왔지만} 우리는 밖에 나갔다.
+concentrate|집중하다|I can't [concentrate] with the TV on.|TV가 켜져 있으면 {집중할} 수가 없어.
+bat|박쥐|A [bat] flew out of the cave.|{박쥐}가 동굴에서 날아 나왔다.
+look into|조사하다, 살펴보다|We'll [look into] the problem right away.|그 문제를 바로 {살펴보겠습니다}.
+ridiculous|말도 안 되는, 터무니없는|That price is [ridiculous] for a T-shirt.|티셔츠 하나에 그 가격은 {말도 안 돼}.
+order|질서|The police tried to restore [order].|경찰은 {질서}를 회복하려고 했다.
+all of a sudden|갑자기|[All of a sudden], the lights went out.|{갑자기} 불이 꺼졌다.
+persuade|설득하다|I couldn't [persuade] her to stay.|나는 그녀에게 남으라고 {설득하지} 못했다.
+bank|강둑|We had a picnic on the [bank] of the river.|우리는 {강둑}에서 소풍을 즐겼다.
+turn out|(결국) ~로 밝혀지다|The rumor [turned out] to be true.|그 소문은 사실로 {밝혀졌다}.
+hilarious|아주 웃긴|That video was [hilarious].|그 영상 {진짜 웃겼어}.
+kind|종류|What [kind] of music do you like?|어떤 {종류}의 음악을 좋아해?
+in a row|연속으로|They won five games [in a row].|그들은 다섯 경기를 {연속으로} 이겼다.
+investigate|조사하다|Police are [investigating] the cause of the fire.|경찰이 화재 원인을 {조사하고} 있다.
+lie|눕다|[Lie] on your back and relax.|등을 대고 {누워서} 긴장을 푸세요.
+drop by|잠깐 들르다|Feel free to [drop by] anytime.|언제든지 편하게 {들러}.
+adequate|충분한, 적절한|Make sure you get [adequate] sleep.|{충분한} 수면을 취하도록 하세요.
+change|잔돈, 거스름돈|Keep the [change].|{잔돈}은 가지세요.
+at the last minute|막판에, 임박해서|He canceled [at the last minute].|그는 {막판에} 취소했다.
+blame|탓하다|Don't [blame] yourself for what happened.|그 일로 자신을 {탓하지} 마.
+second|(동의에) 재청하다, 찬성하다|I [second] that. Let's order pizza.|나도 {찬성이야}. 피자 시키자.
+go through|(어려움을) 겪다|She is [going through] a hard time.|그녀는 힘든 시기를 {겪고} 있다.
+modest|겸손한|He is very [modest] about his success.|그는 자신의 성공에 대해 아주 {겸손하다}.
+tie|동점, 무승부|The game ended in a [tie].|경기는 {무승부}로 끝났다.
+not to mention|~은 말할 것도 없고|He speaks French and Spanish, [not to mention] English.|그는 영어{는 말할 것도 없고} 프랑스어와 스페인어도 한다.
+contribute|기여하다|Everyone [contributed] to the success of the event.|모두가 행사의 성공에 {기여했다}.
+story|(건물의) 층|They live in a two-[story] house.|그들은 {2층}집에 산다.
+make up|화해하다|Did you two [make up] after the fight?|너희 둘 싸우고 나서 {화해했어}?
+annoying|짜증 나는|That beeping sound is so [annoying].|저 삐 소리 정말 {짜증 나}.
+company|함께 있음, 일행|Thanks for the [company]. I had fun.|{같이 있어} 줘서 고마워. 즐거웠어.
+to be honest|솔직히 말해서|[To be honest], I didn't like the movie.|{솔직히 말하면} 그 영화는 별로였어.
+recover|회복하다|It took him weeks to [recover] from surgery.|그가 수술에서 {회복하는} 데 몇 주가 걸렸다.
+square|광장|Thousands gathered in the town [square].|수천 명이 마을 {광장}에 모였다.
+set up|설치하다, 마련하다|Can you help me [set up] the tent?|텐트 {치는} 것 좀 도와줄래?
+harsh|가혹한, 혹독한|The winters here are long and [harsh].|이곳의 겨울은 길고 {혹독하다}.
+right|권리|Everyone has the [right] to speak.|누구나 말할 {권리}가 있다.
+sort of|좀, 어느 정도|I [sort of] knew this would happen.|이렇게 될 줄 {어느 정도} 알았어.
+encourage|격려하다, 권장하다|My teacher [encouraged] me to write more.|선생님은 글을 더 써 보라고 나를 {격려해} 주셨다.
+spring|용수철|One of the [springs] in the bed is broken.|침대 {스프링} 하나가 부러졌다.
+as far as I know|내가 알기로는|[As far as I know], she still lives here.|{내가 알기로는} 그녀는 아직 여기 살아.
+delicate|섬세한, 연약한|These flowers are very [delicate].|이 꽃들은 아주 {연약하다}.
+mind|꺼리다, 싫어하다|Do you [mind] if I open the window?|창문을 열어도 {괜찮을까요}?
+look up|(정보를) 찾아보다|I [looked up] the word in a dictionary.|나는 사전에서 그 단어를 {찾아봤다}.
+sensible|분별 있는, 합리적인|Wear [sensible] shoes for the trip.|여행에는 {실용적인} 신발을 신어.
+mine|광산|The old coal [mine] closed in 1990.|그 오래된 {탄광}은 1990년에 문을 닫았다.
+one way or another|어떻게든|We'll get there [one way or another].|우리는 {어떻게든} 거기 도착할 거야.
+sensitive|민감한, 예민한|My skin is very [sensitive] to the sun.|내 피부는 햇볕에 아주 {민감하다}.
+back|지지하다, 후원하다|Several companies are [backing] the project.|여러 회사가 그 프로젝트를 {후원하고} 있다.
+hand in|제출하다|Please [hand in] your essays by Monday.|월요일까지 에세이를 {제출하세요}.
+significant|상당한, 중요한|There was a [significant] drop in crime.|범죄가 {상당히} 줄었다.
+watch|손목시계|My [watch] is five minutes fast.|내 {시계}는 5분 빠르다.
+in the long run|장기적으로는|It will save you money [in the long run].|{장기적으로는} 돈을 아끼게 될 거야.
+suffer|고통받다, 시달리다|He [suffers] from terrible headaches.|그는 심한 두통에 {시달린다}.
+park|주차하다|Where did you [park] the car?|차를 어디에 {세웠어}?
+pick up|(차로) 데리러 가다|I have to [pick up] my kids at four.|네 시에 아이들을 {데리러 가야} 해.
+vivid|생생한|I had a [vivid] dream last night.|어젯밤에 {생생한} 꿈을 꿨다.
+race|인종|People of every [race] live in this city.|이 도시에는 모든 {인종}의 사람들이 산다.
+no longer|더 이상 ~않다|She [no longer] works here.|그녀는 {더 이상} 여기서 일하지 {않아요}.
+interrupt|방해하다, 말을 끊다|Sorry to [interrupt], but you have a call.|{말씀 중에} 죄송하지만 전화 왔어요.
+subject|과목|What was your favorite [subject] in school?|학교 다닐 때 좋아했던 {과목}이 뭐야?
+give it a try|한번 해 보다|It looks hard, but I'll [give it a try].|어려워 보이지만 {한번 해 볼게}.
+massive|거대한, 엄청난|A [massive] storm is heading this way.|{거대한} 폭풍이 이쪽으로 오고 있다.
+trip|발이 걸려 넘어지다|I [tripped] over my own shoelaces.|내 신발 끈에 {걸려 넘어졌다}.
+for the time being|당분간|You can stay with us [for the time being].|{당분간} 우리 집에 있어도 돼.
+struggle|힘겹게 노력하다, 고전하다|Many small shops are [struggling] to survive.|많은 작은 가게가 살아남으려고 {고군분투하고} 있다.
+seal|물개|The [seals] were sleeping on the rocks.|{물개}들이 바위 위에서 자고 있었다.
+calm down|진정하다|[Calm down] and tell me what happened.|{진정하고} 무슨 일인지 말해 봐.
+decent|괜찮은, 제대로 된|I just want a [decent] cup of coffee.|그냥 {괜찮은} 커피 한 잔을 마시고 싶어.
+appeal|항소하다|The lawyer said they would [appeal].|변호사는 {항소하겠다}고 말했다.
+keep in mind|명심하다|[Keep in mind] that the store closes at six.|가게가 여섯 시에 닫는다는 걸 {명심해}.
+vulnerable|취약한|Old people are more [vulnerable] to the heat.|노인은 더위에 더 {취약하다}.
+pretty|꽤, 상당히|The test was [pretty] hard.|시험이 {꽤} 어려웠어.
+stand out|눈에 띄다|Her red coat made her [stand out].|빨간 코트 때문에 그녀는 {눈에 띄었다}.
+inevitable|피할 수 없는|Change is [inevitable].|변화는 {피할 수 없다}.
+lead|납|Old paint often contains [lead].|오래된 페인트에는 {납}이 들어 있는 경우가 많다.
+on my way|가는 중인|I'm [on my way] home now.|지금 집에 {가는 길}이야.
+commute|통근하다|I [commute] to work by subway.|나는 지하철로 {출퇴근한다}.
+note|(음악) 음, 음표|She sang the high [note] perfectly.|그녀는 고{음}을 완벽하게 불렀다.
+fall apart|무너지다, 산산조각 나다|My old shoes are [falling apart].|내 오래된 신발이 {다 해지고} 있다.
+eager|간절히 바라는, 열심인|The students were [eager] to learn.|학생들은 배우려는 {열의가 넘쳤다}.
+well|우물|They get their water from a [well].|그들은 {우물}에서 물을 얻는다.
+in terms of|~의 면에서|[In terms of] price, this one is better.|가격 {면에서는} 이게 더 낫다.
+exaggerate|과장하다|He tends to [exaggerate] everything.|그는 뭐든 {과장하는} 경향이 있다.
+pound|쿵쿵 치다|Someone was [pounding] on the door.|누군가 문을 {쾅쾅 두드리고} 있었다.
+take place|일어나다, 개최되다|The wedding will [take place] in June.|결혼식은 6월에 {열린다}.
+ordinary|평범한|It was just an [ordinary] day.|그저 {평범한} 하루였다.
+content|만족하는|She is [content] with her simple life.|그녀는 소박한 삶에 {만족한다}.
+let down|실망시키다|He never [lets down] his friends.|그는 친구들을 절대 {실망시키지} 않는다.
+humid|습한|Summers here are hot and [humid].|이곳의 여름은 덥고 {습하다}.
+rest|나머지|I'll do the [rest] tomorrow.|{나머지}는 내일 할게.
+if anything|오히려|He isn't lazy. [If anything], he works too much.|그는 게으르지 않아. {오히려} 일을 너무 많이 해.
+insist|고집하다, 주장하다|She [insisted] on paying for lunch.|그녀는 점심값을 내겠다고 {고집했다}.
+stick|붙이다, 달라붙다|The label won't [stick] to the bottle.|라벨이 병에 {붙지} 않아.
+hold on|기다리다|[Hold on] a second. I'll be right back.|잠깐만 {기다려}. 금방 올게.
+steady|꾸준한, 안정된|The company has shown [steady] growth.|그 회사는 {꾸준한} 성장을 보였다.
+yard|마당|The kids are playing in the [yard].|아이들이 {마당}에서 놀고 있다.
+apart from|~을 제외하고|[Apart from] the weather, the trip was perfect.|날씨{를 빼면} 여행은 완벽했다.
+collapse|붕괴되다, 쓰러지다|The roof [collapsed] under the heavy snow.|폭설로 지붕이 {무너졌다}.
+like|~처럼, ~같이|She sings [like] an angel.|그녀는 천사{처럼} 노래한다.
+get over|극복하다, 회복하다|It took me a year to [get over] him.|그를 {잊는} 데 일 년이 걸렸다.
+enormous|거대한, 막대한|They live in an [enormous] house by the lake.|그들은 호숫가의 {거대한} 집에 산다.
+practice|(의사·변호사의) 영업, 개업|Dr. Lee has her own [practice] in town.|이 선생님은 시내에 자기 {병원}을 갖고 있다.
+settle down|정착하다|He wants to [settle down] and have kids.|그는 {정착해서} 아이를 갖고 싶어 한다.
+appropriate|적절한|Jeans are not [appropriate] for the interview.|면접에 청바지는 {적절하지} 않다.
+suit|어울리다|That color really [suits] you.|그 색 너한테 정말 잘 {어울려}.
+to some extent|어느 정도는|I agree with you [to some extent].|네 말에 {어느 정도는} 동의해.
+assume|추측하다, 당연히 여기다|I [assumed] you already knew.|네가 이미 아는 줄 {알았어}.
+bark|나무껍질|The [bark] of this tree is used as medicine.|이 나무의 {껍질}은 약으로 쓰인다.
+back up|지지하다, 뒷받침하다|You need facts to [back up] your claim.|주장을 {뒷받침할} 사실이 필요하다.
+rude|무례한|It's [rude] to talk with your mouth full.|입에 음식을 물고 말하는 건 {무례하다}.
+odd|이상한|That's [odd]. The door was open.|{이상하네}. 문이 열려 있었어.
+in the middle of|한창 ~하는 중에|I'm [in the middle of] a meeting right now.|나 지금 {한창} 회의 {중이야}.
+expose|노출시키다, 폭로하다|The report [exposed] the company's secrets.|그 보도는 회사의 비밀을 {폭로했다}.
+novel|새로운, 참신한|She suggested a [novel] way to save energy.|그녀는 에너지를 아끼는 {참신한} 방법을 제안했다.
+drop off|(차로) 내려 주다|Can you [drop off] the kids at school?|아이들을 학교에 {내려 줄} 수 있어?
+prove|증명하다|Can you [prove] that you were at home?|집에 있었다는 걸 {증명할} 수 있어요?
+bright|똑똑한|She is one of the [brightest] students in class.|그녀는 반에서 가장 {똑똑한} 학생 중 하나다.
+in favor of|~에 찬성하는|Most people are [in favor of] the new law.|대부분의 사람이 새 법{에 찬성한다}.
+cruel|잔인한|It's [cruel] to keep a dog in a cage all day.|개를 온종일 우리에 가두는 건 {잔인하다}.
+board|탑승하다|Passengers may now [board] the plane.|승객 여러분은 이제 {탑승하셔도} 됩니다.
+think over|곰곰이 생각하다|Take a few days to [think over] the offer.|며칠 동안 그 제안을 {잘 생각해} 봐.
+profit|이익, 수익|The shop made a small [profit] this year.|그 가게는 올해 약간의 {수익}을 냈다.
+flat|아파트|She rents a small [flat] in London.|그녀는 런던의 작은 {아파트}에 세 들어 산다.
+once in a while|가끔, 이따금|We still talk [once in a while].|우리는 아직도 {가끔} 얘기를 나눠.
+regret|후회하다|I [regret] not studying harder.|더 열심히 공부하지 않은 걸 {후회해}.
+fold|접다|Please [fold] the towels and put them away.|수건을 {접어서} 치워 줘.
+get away with|~을 하고도 무사히 넘어가다|He cheated and [got away with] it.|그는 부정행위를 {하고도 걸리지 않았다}.
+sophisticated|세련된, 정교한|The new system is highly [sophisticated].|새 시스템은 아주 {정교하다}.
+sharp|(시간) 정각에|The train leaves at nine [sharp].|기차는 아홉 시 {정각}에 떠난다.
+in need|어려움에 처한, 도움이 필요한|They give food to families [in need].|그들은 {도움이 필요한} 가정에 음식을 준다.
+threaten|위협하다|He [threatened] to call the police.|그는 경찰을 부르겠다고 {위협했다}.
+minute|아주 작은|There was a [minute] crack in the glass.|유리에 {아주 작은} 금이 가 있었다.
+throw up|토하다|I feel like I'm going to [throw up].|나 {토할} 것 같아.
+stable|안정적인|The patient is in [stable] condition.|환자는 {안정된} 상태다.
+gross|역겨운|Eww, that smells [gross].|으, 냄새 {역겨워}.
+at the same time|동시에|We arrived [at the same time].|우리는 {동시에} 도착했다.
+warn|경고하다|I [warned] you not to touch it.|만지지 말라고 {경고했잖아}.
+capital|자본|He needs more [capital] to start the business.|그는 사업을 시작하려면 {자본}이 더 필요하다.
+come across|우연히 발견하다|I [came across] an old photo of us.|우리의 옛날 사진을 {우연히 발견했어}.
+tedious|지루한, 지겨운|Entering data all day is [tedious].|온종일 데이터를 입력하는 건 {지루하다}.
+pick|고르다|[Pick] any card you like.|마음에 드는 카드를 아무거나 {골라}.
+now that|이제 ~이니까|[Now that] you're here, we can start.|{이제} 네가 {왔으니} 시작할 수 있겠다.
+compete|경쟁하다|Small stores can't [compete] with online shops.|작은 가게는 온라인 상점과 {경쟁할} 수 없다.
+degree|학위|She has a [degree] in economics.|그녀는 경제학 {학위}가 있다.
+hand out|나눠 주다|The teacher [handed out] the test papers.|선생님이 시험지를 {나눠 주셨다}.
+absurd|터무니없는|The idea sounds [absurd], but it might work.|그 생각은 {터무니없게} 들리지만 통할지도 몰라.
+engaged|약혼한|They got [engaged] on New Year's Eve.|그들은 섣달그믐날에 {약혼했다}.
+by far|단연코, 훨씬|This is [by far] the best pizza in town.|이건 {단연} 이 동네 최고의 피자야.
+imply|암시하다|Are you [implying] that I lied?|내가 거짓말했다는 {뜻이야}?
+toast|건배|Let's make a [toast] to the bride and groom.|신랑 신부를 위해 {건배}합시다.
+sign up|신청하다, 등록하다|I [signed up] for a yoga class.|요가 수업에 {등록했어}.
+gentle|온화한, 부드러운|Be [gentle] with the baby.|아기는 {살살} 다뤄야 해.
+deal|거래|We finally made a [deal] with the supplier.|우리는 마침내 공급업체와 {거래}를 맺었다.
+in the meantime|그동안에|Dinner is at seven. [In the meantime], have a snack.|저녁은 일곱 시야. {그동안} 간식 좀 먹어.
+distinguish|구별하다|I can't [distinguish] between the twins.|나는 그 쌍둥이를 {구별하지} 못하겠어.
+apply|(연고 등을) 바르다|[Apply] the cream twice a day.|크림을 하루에 두 번 {바르세요}.
+fill out|(양식을) 작성하다|Please [fill out] this form.|이 양식을 {작성해} 주세요.
+clumsy|서투른, 덤벙대는|I'm so [clumsy]. I dropped my phone again.|난 너무 {덤벙대}. 또 폰을 떨어뜨렸어.
+nail|손톱|Stop biting your [nails].|{손톱} 좀 그만 물어뜯어.
+on the contrary|그와는 반대로|I'm not angry. [On the contrary], I'm happy for you.|화난 거 아니야. {오히려 반대로} 잘돼서 기뻐.
+predict|예측하다|No one could [predict] the result.|아무도 결과를 {예측하지} 못했다.
+stage|단계|The project is still in its early [stages].|그 프로젝트는 아직 초기 {단계}다.
+go off|(알람이) 울리다|My alarm didn't [go off] this morning.|오늘 아침에 알람이 {울리지} 않았어.
+abundant|풍부한|The region has [abundant] natural resources.|그 지역은 천연자원이 {풍부하다}.
+odds|가능성, 확률|The [odds] of winning are very low.|이길 {확률}은 아주 낮다.
+if necessary|필요하다면|I can stay late [if necessary].|{필요하다면} 늦게까지 있을 수 있어요.
+complain|불평하다|He never [complains] about his job.|그는 자기 일에 대해 절대 {불평하지} 않는다.
+seat|앉히다|Please be [seated].|{앉아} 주십시오.
+run into|우연히 마주치다|I [ran into] my ex at the supermarket.|슈퍼에서 전 애인을 {우연히 마주쳤어}.
+rough|대략적인|Can you give me a [rough] idea of the cost?|비용이 {대략} 얼마인지 알려 주실래요?
+skip|건너뛰다|You shouldn't [skip] breakfast.|아침을 {거르면} 안 돼.
+as well|또한, 역시|I'll have the soup [as well].|수프{도} 주세요.
+obtain|얻다, 획득하다|You must [obtain] permission before filming.|촬영 전에 허가를 {받아야} 한다.
+sink|싱크대, 세면대|Just leave the dishes in the [sink].|설거지거리는 그냥 {싱크대}에 둬.
+get used to|~에 익숙해지다|You'll soon [get used to] the noise.|곧 소음{에 익숙해질} 거야.
+furious|몹시 화난|She was [furious] when she heard the news.|그녀는 그 소식을 듣고 {몹시 화를 냈다}.
+settle|(문제를) 해결하다, 합의하다|They [settled] the dispute out of court.|그들은 법정 밖에서 분쟁을 {해결했다}.
+at any rate|어쨌든|[At any rate], we got here safely.|{어쨌든} 우리는 무사히 도착했잖아.
+reveal|드러내다, 밝히다|She refused to [reveal] her age.|그녀는 나이를 {밝히기}를 거부했다.
+foot|(산·계단의) 아래, 밑|There's a cabin at the [foot] of the mountain.|그 산{기슭}에 오두막이 있다.
+cut down on|~을 줄이다|I'm trying to [cut down on] sugar.|설탕{을 줄이려고} 노력 중이야.
+subtle|미묘한|There is a [subtle] difference between the two.|둘 사이에는 {미묘한} 차이가 있다.
+odd|홀수의|One, three, and five are [odd] numbers.|1, 3, 5는 {홀}수다.
+on behalf of|~을 대표하여|I'd like to thank you [on behalf of] the team.|팀{을 대표해} 감사드립니다.
+ruin|망치다|The rain [ruined] our picnic.|비가 우리 소풍을 {망쳤다}.
+sheet|(종이) 한 장|Write your name on a [sheet] of paper.|종이 {한 장}에 이름을 쓰세요.
+hang up|전화를 끊다|Don't [hang up]. I have one more question.|{끊지} 마. 하나 더 물어볼 게 있어.
+decisive|결단력 있는, 결정적인|We need a [decisive] leader.|우리에겐 {결단력 있는} 지도자가 필요하다.
+model|모범|She is a [model] student.|그녀는 {모범}생이다.
+what if|~하면 어쩌지?|[What if] we miss the last train?|막차를 놓치{면 어쩌지}?
+cope|대처하다|How do you [cope] with stress?|스트레스에 어떻게 {대처하니}?
+tap|수도꼭지|Don't forget to turn off the [tap].|{수도꼭지} 잠그는 거 잊지 마.
+give in|굴복하다, 받아들이다|He finally [gave in] and bought her a puppy.|그는 결국 {두 손 들고} 강아지를 사 줬다.
+rare|드문, 희귀한|It's [rare] to see snow here in April.|여기서 4월에 눈을 보는 건 {드문} 일이다.
+rare|(고기가) 살짝 익힌|I'd like my steak [rare], please.|스테이크는 {살짝만 익혀} 주세요.
+without a doubt|의심할 여지 없이|He is [without a doubt] the best player.|그는 {의심할 여지 없이} 최고의 선수다.
+transform|완전히 바꾸다|The internet has [transformed] our lives.|인터넷은 우리 삶을 {완전히 바꿔 놓았다}.
+term|학기|The new [term] starts in March.|새 {학기}는 3월에 시작한다.
+warm up|준비 운동을 하다|Always [warm up] before you run.|달리기 전에는 꼭 {준비 운동을 해}.
+dull|따분한|The lecture was so [dull] that I fell asleep.|강의가 너무 {따분해서} 잠들어 버렸다.
+dull|(날이) 무딘|This knife is too [dull] to cut tomatoes.|이 칼은 너무 {무뎌서} 토마토가 안 썰려.
+in other words|다시 말해서|He's between jobs. [In other words], unemployed.|그는 쉬는 중이야. {다시 말해} 실업자지.
+hire|고용하다|We need to [hire] two more people.|우리는 두 명을 더 {고용해야} 한다.
+figure|수치|Sales [figures] will be released tomorrow.|매출 {수치}가 내일 발표된다.
+blow up|폭파하다, 부풀리다|Can you help me [blow up] these balloons?|이 풍선들 {부는} 것 좀 도와줄래?
+capable|~할 능력이 있는|She is [capable] of doing it alone.|그녀는 혼자서 그 일을 {해낼 능력이 있다}.
+pick on|괴롭히다|Stop [picking on] your brother.|동생 좀 그만 {괴롭혀}.
+trial|재판|The [trial] will begin next week.|{재판}은 다음 주에 시작된다.
+just in case|만약을 위해서|Bring some cash [just in case].|{만약을 위해} 현금 좀 챙겨.
+resist|저항하다, 참다|I can't [resist] chocolate.|나는 초콜릿을 {참지} 못한다.
+drill|(반복) 훈련|We had a fire [drill] at school today.|오늘 학교에서 화재 대피 {훈련}을 했다.
+get to|~할 기회를 얻다|I never [got to] say goodbye to her.|그녀에게 작별 인사를 할 {기회가 없었다}.
+messy|지저분한|Sorry, my room is a bit [messy].|미안, 내 방이 좀 {지저분해}.
+fan|선풍기|It's hot in here. Turn on the [fan].|여기 덥다. {선풍기} 좀 켜.
+ahead of time|예정보다 빨리, 미리|We finished the work [ahead of time].|우리는 일을 {예정보다 빨리} 끝냈다.
+determine|알아내다, 결정하다|Doctors are trying to [determine] the cause.|의사들이 원인을 {알아내려고} 하고 있다.
+cell|감방|He spent the night in a police [cell].|그는 경찰서 {유치장}에서 하룻밤을 보냈다.
+wake up|일어나다, 깨다|I [woke up] at five this morning.|오늘 아침 다섯 시에 {일어났다}.
+bold|대담한|Quitting her job was a [bold] move.|직장을 그만둔 건 {대담한} 행동이었다.
+bold|(글씨가) 굵은|The title should be in [bold] type.|제목은 {굵은} 글씨로 해야 한다.
+at your convenience|편하실 때|Please call me back [at your convenience].|{편하실 때} 전화 주세요.
+prevent|막다, 예방하다|This cream helps [prevent] sunburn.|이 크림은 햇볕 화상을 {예방하는} 데 도움이 된다.
+mark|점수|She got full [marks] on the test.|그녀는 시험에서 만{점}을 받았다.
+hold back|참다, 억제하다|She couldn't [hold back] her tears.|그녀는 눈물을 {참을} 수 없었다.
+humble|겸손한, 소박한|He comes from a [humble] background.|그는 {소박한} 집안 출신이다.
+season|제철, 시즌|Strawberries are in [season] now.|딸기가 지금 {제철}이다.
+as if|마치 ~인 것처럼|She looked at me [as if] I were crazy.|그녀는 {마치} 내가 미친 것{처럼} 쳐다봤다.
+translate|번역하다|Can you [translate] this into Korean?|이걸 한국어로 {번역해} 줄래?
+bug|귀찮게 하다|Stop [bugging] me. I'm trying to work.|그만 {귀찮게 해}. 일하려고 하잖아.
+pay off|(노력이) 성과를 내다|All your hard work will [pay off] someday.|네 노력은 언젠가 {결실을 맺을} 거야.
+notable|주목할 만한|The town is [notable] for its old churches.|그 마을은 오래된 교회로 {유명하다}.
+iron|다림질하다|I need to [iron] my shirt for tomorrow.|내일 입을 셔츠를 {다려야} 해.
+in particular|특히|I love fruit, mangoes [in particular].|나는 과일을 좋아하는데, {특히} 망고를 좋아해.
+accuse|비난하다, 고발하다|She [accused] him of stealing her idea.|그녀는 그가 자기 아이디어를 훔쳤다고 {비난했다}.
+tight|(일정·예산이) 빠듯한|We're on a [tight] budget this month.|이번 달은 예산이 {빠듯해}.
+get back to|~에게 다시 연락하다|I'll check and [get back to] you.|확인하고 {다시 연락}드릴게요.
+considerate|사려 깊은, 배려하는|It was [considerate] of you to call first.|먼저 전화해 주다니 {사려 깊구나}.
+fancy|고급의, 화려한|He took me to a [fancy] restaurant.|그는 나를 {고급} 식당에 데려갔다.
+for good|영원히|She left the city [for good].|그녀는 그 도시를 {영영} 떠났다.
+guarantee|보장하다|I can't [guarantee] that it will work.|그게 될 거라고 {보장할} 수는 없어.
+degree|(온도) 도|It's thirty [degrees] outside.|바깥 기온이 30{도}야.
+drop out|중퇴하다|He [dropped out] of college to start a band.|그는 밴드를 하려고 대학을 {중퇴했다}.
+severe|심각한, 극심한|He felt a [severe] pain in his chest.|그는 가슴에 {극심한} 통증을 느꼈다.
+court|법원, 법정|She has to appear in [court] tomorrow.|그녀는 내일 {법정}에 출석해야 한다.
+a great deal of|많은, 상당한 양의|It requires [a great deal of] effort.|그것은 {상당한} 노력이 필요하다.
+reject|거절하다, 거부하다|The editor [rejected] his first novel.|편집자는 그의 첫 소설을 {거절했다}.
+treat|한턱, 대접|Put your wallet away. It's my [treat].|지갑 넣어. 내가 {살게}.
+turn into|~으로 변하다|The rain [turned into] snow overnight.|밤사이 비가 눈{으로 변했다}.
+intense|강렬한, 극심한|The heat in the kitchen was [intense].|주방의 열기는 {극심했다}.
+article|(물건) 한 점, 품목|Each [article] of clothing must have a label.|옷 {한 점}마다 라벨이 있어야 한다.
+be about to|막 ~하려고 하다|I [was about to] call you.|{막} 너한테 전화{하려던 참이었어}.
+remind|상기시키다|[Remind] me to buy eggs later.|이따가 달걀 사라고 {알려} 줘.
+scale|규모|The factory works on a large [scale].|그 공장은 대{규모}로 운영된다.
+try on|입어 보다|Can I [try on] these jeans?|이 청바지 {입어 봐도} 돼요?
+lonely|외로운|He felt [lonely] after moving to a new city.|새 도시로 이사한 뒤 그는 {외로웠다}.
+free of charge|무료로|Delivery is [free of charge].|배송은 {무료}입니다.
+release|발매하다, 개봉하다|The band will [release] a new album in May.|그 밴드는 5월에 새 앨범을 {발매한다}.
+bitter|(맛이) 쓴|This coffee is too [bitter] for me.|이 커피는 나한테 너무 {써}.
+break up with|~와 헤어지다|She [broke up with] her boyfriend by text.|그녀는 문자로 남자친구{와 헤어졌다}.
+contemporary|현대의, 동시대의|The museum focuses on [contemporary] art.|그 미술관은 {현대} 미술에 중점을 둔다.
+bitter|쓰라린, 격렬한|They had a [bitter] argument over money.|그들은 돈 때문에 {격렬한} 말다툼을 했다.
+due to|~ 때문에|The flight was delayed [due to] fog.|안개 {때문에} 비행기가 지연됐다.
+attach|첨부하다, 붙이다|I forgot to [attach] the file to the email.|이메일에 파일을 {첨부하는} 걸 깜빡했어.
+crane|두루미|We saw a pair of [cranes] in the rice field.|우리는 논에서 {두루미} 한 쌍을 봤다.
+look down on|~을 깔보다|He [looks down on] people without degrees.|그는 학위 없는 사람들{을 깔본다}.
+typical|전형적인|This is a [typical] Korean breakfast.|이것은 {전형적인} 한국식 아침 식사다.
+present|발표하다, 제시하다|She will [present] her research tomorrow.|그녀는 내일 자신의 연구를 {발표한다}.
+all along|처음부터 죽, 내내|You knew it [all along], didn't you?|너 {처음부터} 알고 있었지?
+hide|숨기다, 숨다|He [hid] the letter under his bed.|그는 편지를 침대 밑에 {숨겼다}.
+tear|찢다|Be careful not to [tear] the page.|페이지를 {찢지} 않게 조심해.
+come down with|(병에) 걸리다|I think I'm [coming down with] a cold.|나 감기 {걸린} 것 같아.
+rapid|빠른, 급속한|The country has seen [rapid] economic growth.|그 나라는 {급속한} 경제 성장을 이뤘다.
+chair|의장을 맡다|Who will [chair] the meeting today?|오늘 회의는 누가 {주재하나요}?
+from time to time|가끔, 때때로|I visit my old school [from time to time].|나는 {가끔} 모교를 찾아간다.
+forgive|용서하다|Please [forgive] me for being late.|늦은 걸 {용서해} 주세요.
+hit|인기작, 히트|The song was a big [hit] in the nineties.|그 노래는 90년대에 큰 {인기}를 끌었다.
+cheer up|기운을 내다|[Cheer up]! Things will get better.|{기운 내}! 다 나아질 거야.
+precise|정확한, 정밀한|What was the [precise] time of the call?|전화가 온 {정확한} 시각이 언제였나요?
+custom|관습, 풍습|It's a [custom] to take off your shoes here.|여기서는 신발을 벗는 게 {관습}이다.
+at all costs|무슨 수를 써서라도|We must avoid war [at all costs].|{무슨 수를 써서라도} 전쟁은 피해야 한다.
+negotiate|협상하다|The union is [negotiating] for better pay.|노조는 임금 인상을 위해 {협상하고} 있다.
+cross|짜증 난, 화난|Don't be [cross] with me. It was a mistake.|나한테 {화내지} 마. 실수였어.
+count on|믿다, 의지하다|You can [count on] me to keep a secret.|비밀은 지킬 테니 날 {믿어도} 돼.
+mature|성숙한|She is very [mature] for her age.|그녀는 나이에 비해 아주 {성숙하다}.
+head|~로 향하다|I'm [heading] home now.|이제 집으로 {가는} 중이야.
+nothing but|오직, ~뿐인|He eats [nothing but] junk food.|그는 정크 푸드{만} 먹는다.
+eliminate|제거하다|We need to [eliminate] unnecessary costs.|불필요한 비용을 {없애야} 한다.
+pitch|(음의) 높이|Her voice rose in [pitch] as she got excited.|그녀는 흥분하자 목소리 {톤}이 높아졌다.
+get in the way|방해가 되다|Don't let your pride [get in the way].|자존심이 {방해가 되게} 하지 마.
+nervous|긴장한, 초조한|I'm [nervous] about the job interview.|면접 때문에 {긴장돼}.
+stand by|~의 곁을 지키다|She [stood by] him through everything.|그녀는 온갖 일을 겪으면서도 그의 {곁을 지켰다}.
+charge|충전하다|I forgot to [charge] my phone last night.|어젯밤에 폰 {충전하는} 걸 깜빡했어.
+in vain|헛되이|They searched [in vain] for the missing dog.|그들은 잃어버린 개를 찾아다녔지만 {허사였다}.
+frustrated|답답한, 좌절한|I get [frustrated] when the internet is slow.|인터넷이 느리면 {답답하다}.
+spot|발견하다, 알아채다|Can you [spot] the difference between the pictures?|두 그림의 다른 점을 {찾을} 수 있어?
+that's why|그래서 ~한 거다|He was sick. [That's why] he didn't come.|그는 아팠어. {그래서} 안 온 거야.
+survive|살아남다|Only two people [survived] the crash.|그 충돌 사고에서 단 두 명만 {살아남았다}.
+ring|(전화로) 연락, 전화|Give me a [ring] when you arrive.|도착하면 {전화} 줘.
+keep up with|~에 뒤지지 않다, 따라가다|He walks so fast that I can't [keep up with] him.|그는 너무 빨리 걸어서 {따라갈} 수가 없어.
+faint|희미한|I heard a [faint] sound from upstairs.|위층에서 {희미한} 소리가 들렸다.
+faint|기절하다|She nearly [fainted] from the heat.|그녀는 더위로 {기절할} 뻔했다.
+as a matter of fact|사실은|[As a matter of fact], I know him well.|{사실은} 내가 그를 잘 알아.
+negative|(검사가) 음성인|The test came back [negative].|검사 결과는 {음성}으로 나왔다.
+allow|허락하다|Smoking is not [allowed] in this building.|이 건물에서는 흡연이 {허용되지} 않습니다.
+pass out|기절하다|He [passed out] after running in the sun.|그는 뙤약볕에서 달리다가 {기절했다}.
+relevant|관련 있는|That question is not [relevant] to the topic.|그 질문은 주제와 {관련이} 없다.
+grave|무덤|They put flowers on her [grave].|그들은 그녀의 {무덤}에 꽃을 놓았다.
+in the end|결국|[In the end], we decided to stay home.|{결국} 우리는 집에 있기로 했다.
+grave|심각한|The company is in [grave] danger.|그 회사는 {심각한} 위기에 처해 있다.
+convenient|편리한|It's [convenient] to live near a station.|역 근처에 살면 {편리하다}.
+get out of hand|걷잡을 수 없게 되다|The party [got out of hand], and the police came.|파티가 {걷잡을 수 없게 되어} 경찰이 왔다.
+bow|활|He hunts with a [bow] and arrow.|그는 {활}과 화살로 사냥한다.
+frequent|잦은, 빈번한|He is a [frequent] visitor to our store.|그는 우리 가게에 {자주} 오는 손님이다.
+do without|~ 없이 지내다|I can't [do without] my morning coffee.|나는 아침 커피 {없이는 못 살아}.
+bow|(허리 굽혀) 인사하다|The actors [bowed] to the audience.|배우들은 관객에게 {허리 숙여 인사했다}.
+gradually|점차, 서서히|His health [gradually] improved.|그의 건강은 {서서히} 좋아졌다.
+that's it|바로 그거야, 그게 다야|[That's it] for today. See you tomorrow.|오늘은 {여기까지}. 내일 보자.
+long|간절히 바라다|She [longed] to see her family again.|그녀는 가족을 다시 만나기를 {간절히 바랐다}.
+be supposed to|~하기로 되어 있다|You [were supposed to] call me yesterday.|너 어제 나한테 전화하{기로 했잖아}.
+consequence|결과|You must accept the [consequences] of your actions.|네 행동의 {결과}를 받아들여야 한다.
+trunk|(차의) 트렁크|Put the bags in the [trunk].|가방들을 {트렁크}에 넣어.
+put up with|~을 참다|I can't [put up with] his behavior anymore.|그의 행동{을} 더는 {못 참겠어}.
+rarely|드물게, 좀처럼 ~않는|He [rarely] eats out.|그는 {좀처럼} 외식을 하지 {않는다}.
+trunk|(코끼리의) 코|The elephant picked up the apple with its [trunk].|코끼리가 {코}로 사과를 집어 올렸다.
+by heart|외워서|She knows the poem [by heart].|그녀는 그 시를 {외우고} 있다.
+reduce|줄이다|We must [reduce] the amount of plastic we use.|우리는 플라스틱 사용량을 {줄여야} 한다.
+note|메모|He left a [note] on the fridge.|그는 냉장고에 {메모}를 남겼다.
+tell apart|구별하다|The twins are hard to [tell apart].|그 쌍둥이는 {구별하기} 어렵다.
+fierce|맹렬한, 사나운|There was [fierce] competition for the job.|그 일자리를 두고 {치열한} 경쟁이 벌어졌다.
+stand|가판대|He bought a hot dog from a food [stand].|그는 음식 {가판대}에서 핫도그를 샀다.
+at once|즉시, 한꺼번에|Don't try to do everything [at once].|모든 일을 {한꺼번에} 하려고 하지 마.
+adapt|적응하다|It took me months to [adapt] to the new job.|새 직장에 {적응하는} 데 몇 달이 걸렸다.
+file|(소송을) 제기하다, 제출하다|She [filed] a complaint with the manager.|그녀는 관리자에게 불만을 {제기했다}.
+carry out|수행하다|The team [carried out] a series of tests.|그 팀은 일련의 실험을 {수행했다}.
+ashamed|부끄러워하는|You should be [ashamed] of yourself.|너 자신을 {부끄러워해야} 해.
+fine|미세한|The beach is covered in [fine] white sand.|그 해변은 {고운} 흰모래로 덮여 있다.
+under control|통제되고 있는|Don't worry. Everything is [under control].|걱정 마. 모든 게 {잘 통제되고} 있어.
+afford|~할 여유가 있다|I can't [afford] a new car right now.|지금은 새 차를 {살 여유가} 없어.
+cast|깁스|She had her arm in a [cast] for six weeks.|그녀는 6주 동안 팔에 {깁스}를 했다.
+make do with|~으로 견디다|We'll have to [make do with] what we have.|있는 것{으로 어떻게든 해야} 해.
+optimistic|낙관적인|I'm [optimistic] about the future.|나는 미래에 대해 {낙관적이다}.
+cast|출연진|The movie has an amazing [cast].|그 영화는 {출연진}이 굉장하다.
+no wonder|~하는 것도 당연하다|You skipped lunch? [No wonder] you're hungry.|점심을 걸렀어? 배고픈 게 {당연하네}.
+borrow|빌리다|Can I [borrow] your umbrella?|우산 좀 {빌려도} 될까?
+key|핵심적인|Trust is a [key] part of any friendship.|신뢰는 모든 우정의 {핵심} 요소다.
+speak up|크게 말하다, 의견을 말하다|Could you [speak up]? I can't hear you.|{더 크게 말씀해} 주시겠어요? 잘 안 들려요.
+grumpy|심술 난, 짜증 난|He's always [grumpy] in the morning.|그는 아침마다 {짜증이 나} 있다.
+suggest|시사하다, 암시하다|The evidence [suggests] that he was not there.|증거는 그가 거기 없었음을 {시사한다}.
+out of order|고장 난|The elevator is [out of order] again.|엘리베이터가 또 {고장 났다}.
+consist of|~으로 구성되다|The team [consists of] eight members.|그 팀은 여덟 명{으로 구성된다}.
+lean|기대다|Don't [lean] against the door.|문에 {기대지} 마세요.
+stay up|(늦게까지) 깨어 있다|I [stayed up] all night watching the show.|그 드라마를 보느라 밤새 {깨어 있었다}.
+brief|짧은, 간단한|He gave a [brief] speech.|그는 {짧은} 연설을 했다.
+lean|(고기가) 기름기 없는|[Lean] meat is better for your heart.|{기름기 적은} 고기가 심장에 더 좋다.
+when it comes to|~에 관한 한|[When it comes to] cooking, he is the best.|요리{에 관한 한} 그가 최고다.
+celebrate|축하하다, 기념하다|We [celebrated] our anniversary in Rome.|우리는 로마에서 결혼기념일을 {기념했다}.
+tank|(물·연료) 탱크|Fill up the [tank] before we leave.|출발하기 전에 기름{통}을 가득 채워.
+do over|다시 하다|This is full of mistakes and must be [done over].|이건 실수투성이라 {다시 해야} 해.
+fluent|유창한|She is [fluent] in three languages.|그녀는 3개 국어를 {유창하게} 한다.
+odds and ends|잡동사니|The drawer is full of [odds and ends].|서랍이 {잡동사니}로 가득하다.
+occur|발생하다|The accident [occurred] around midnight.|그 사고는 자정 무렵에 {발생했다}.
+occur to|(생각이) ~에게 떠오르다|It never [occurred to] me to ask him.|그에게 물어볼 생각이 전혀 {떠오르지} 않았어.
+long for|~을 갈망하다|He [longed for] a quiet weekend.|그는 조용한 주말{을 간절히 바랐다}.
+sweep|쓸다|I [swept] the kitchen floor.|나는 부엌 바닥을 {쓸었다}.
+stock|재고|That size is out of [stock].|그 사이즈는 {재고}가 없습니다.
+check in|(공항·호텔) 수속을 밟다|We need to [check in] two hours before the flight.|비행 두 시간 전에 {탑승 수속을 해야} 해.
+stock|주식|He made a lot of money on the [stock] market.|그는 {주식} 시장에서 돈을 많이 벌었다.
+nasty|못된, 끔찍한|She got a [nasty] cut on her finger.|그녀는 손가락을 {심하게} 베였다.
+other than|~외에는|I have no plans [other than] sleeping.|자는 것 {외에는} 아무 계획이 없어.
+approach|다가가다|The dog [approached] me slowly.|그 개가 내게 천천히 {다가왔다}.
+approach|접근법|We need a different [approach] to this problem.|이 문제에는 다른 {접근법}이 필요하다.
+wear off|(효과가) 사라지다|The painkiller is starting to [wear off].|진통제 효과가 {떨어지기} 시작했다.
+steep|가파른|The path up the hill is very [steep].|언덕으로 올라가는 길이 아주 {가파르다}.
+channel|해협, 경로|They swam across the English [Channel].|그들은 영국 {해협}을 헤엄쳐 건넜다.
+for sure|확실히|I don't know [for sure], but I think so.|{확실히는} 모르지만 그런 것 같아.
+declare|선언하다|The mayor [declared] a state of emergency.|시장은 비상사태를 {선포했다}.
+fit|몸이 건강한|She runs every day to keep [fit].|그녀는 {건강}을 유지하려고 매일 달린다.
+fit in|어울리다, 적응하다|He finds it hard to [fit in] at his new school.|그는 새 학교에서 {어울리는} 걸 힘들어한다.
+absent|결석한|Two students are [absent] today.|오늘 두 학생이 {결석했다}.
+staff|직원(전체)|The hotel [staff] were very friendly.|호텔 {직원}들이 아주 친절했다.
+at a loss|어쩔 줄 모르는|I was [at a loss] for words.|나는 {어쩔 줄 몰라} 말이 안 나왔다.
+inspire|영감을 주다|Her story [inspired] millions of people.|그녀의 이야기는 수백만 명에게 {영감을 주었다}.
+bond|유대|There is a strong [bond] between the sisters.|그 자매 사이에는 강한 {유대}가 있다.
+stick to|~을 고수하다|Let's [stick to] the original plan.|원래 계획{대로 하자}.
+awful|끔찍한|The food was [awful], but the view was nice.|음식은 {끔찍했지만} 전망은 좋았다.
+awfully|몹시, 아주|You're [awfully] quiet today.|너 오늘 {유난히} 조용하네.
+under pressure|압박을 받는|He works well [under pressure].|그는 {압박감 속에서도} 일을 잘한다.
+establish|설립하다|The school was [established] in 1920.|그 학교는 1920년에 {설립되었다}.
+tough|(고기가) 질긴|This steak is too [tough] to chew.|이 스테이크는 너무 {질겨서} 못 씹겠어.
+hear from|~에게서 소식을 듣다|Have you [heard from] Tom lately?|요즘 톰{한테서 연락 받은} 적 있어?
+handy|유용한, 편리한|A flashlight comes in [handy] when camping.|캠핑할 때 손전등이 {유용하다}.
+dish|요리|What's your favorite Korean [dish]?|가장 좋아하는 한국 {요리}가 뭐예요?
+let alone|~은 고사하고|He can't boil an egg, [let alone] cook dinner.|그는 저녁 요리{는커녕} 달걀도 못 삶는다.
+ensure|보장하다, 확실히 하다|Please [ensure] that all doors are locked.|모든 문이 잠겼는지 {확실히 확인해} 주세요.
+plain|무늬 없는, 평범한|He was wearing a [plain] white shirt.|그는 {무늬 없는} 흰 셔츠를 입고 있었다.
+take over|인계받다, 인수하다|His son will [take over] the business.|그의 아들이 사업을 {물려받을} 것이다.
+plain|평원|The river runs across a wide [plain].|강이 넓은 {평원}을 가로질러 흐른다.
+extraordinary|비범한, 놀라운|She has an [extraordinary] memory.|그녀는 {비범한} 기억력을 지녔다.
+make a living|생계를 꾸리다|He [makes a living] as a painter.|그는 화가로 {생계를 꾸린다}.
+quote|견적|The builder gave us a [quote] of $3,000.|시공업자가 3천 달러의 {견적}을 냈다.
+quote|인용하다|He likes to [quote] famous writers.|그는 유명 작가의 말을 {인용하기}를 좋아한다.
+watch out|조심하다|[Watch out]! There's a car coming.|{조심해}! 차가 오고 있어.
+numerous|수많은|There are [numerous] reasons to quit smoking.|담배를 끊어야 할 이유는 {수없이 많다}.
+bless you|(재채기한 사람에게) 몸조심하세요|[Bless you]! Do you have a cold?|{몸조심해}! 감기 걸렸어?
+maintain|유지하다|It's hard to [maintain] a healthy weight.|건강한 체중을 {유지하는} 건 어렵다.
+maintain|주장하다|He [maintains] that he is innocent.|그는 자신이 무죄라고 {주장한다}.
+drive someone crazy|~를 미치게 하다|That noise is [driving me crazy].|저 소음 때문에 {미치겠어}.
+sincere|진심 어린|Please accept my [sincere] apologies.|제 {진심 어린} 사과를 받아 주세요.
+tone|말투, 어조|I don't like your [tone] of voice.|네 {말투}가 마음에 안 들어.
+as soon as|~하자마자|Call me [as soon as] you land.|착륙하{자마자} 전화해.
+adopt|입양하다|They [adopted] a baby girl last year.|그들은 작년에 여자아이를 {입양했다}.
+adopt|채택하다|The company [adopted] a new policy.|회사는 새 정책을 {채택했다}.
+break into|침입하다|Someone [broke into] our house while we were away.|우리가 집을 비운 사이 누가 {침입했다}.
+visible|눈에 보이는|The island is [visible] from the shore.|그 섬은 해안에서 {보인다}.
+leg|(여행의) 한 구간|The last [leg] of the trip was the hardest.|여행의 마지막 {구간}이 가장 힘들었다.
+in public|사람들 앞에서|I hate speaking [in public].|나는 {사람들 앞에서} 말하는 게 싫어.
+criticism|비판|He doesn't take [criticism] very well.|그는 {비판}을 잘 받아들이지 못한다.
+root|뿌리, 근원|Money was the [root] of the problem.|돈이 그 문제의 {근원}이었다.
+root for|~을 응원하다|Which team are you [rooting for]?|어느 팀을 {응원해}?
+frankly|솔직히|[Frankly], I don't care what he does.|{솔직히} 그가 뭘 하든 관심 없어.
+bother|귀찮게 하다, 신경 쓰이게 하다|Does the music [bother] you?|음악이 {거슬리니}?
+can't help|~하지 않을 수 없다|I [can't help] laughing when I see him.|그를 보면 {웃지 않을 수가 없어}.
+trustworthy|신뢰할 수 있는|She is honest and [trustworthy].|그녀는 정직하고 {믿을 만하다}.
+volume|(책) 권, 용량|This is the third [volume] of the series.|이건 그 시리즈의 세 번째 {권}이다.
+stick with|~을 계속하다|If you [stick with] it, you'll improve.|{계속하면} 실력이 늘 거야.
+exclude|제외하다|The price [excludes] tax.|그 가격은 세금을 {제외한} 것이다.
+grab|(급히) 먹다, 잡다|Let's [grab] a bite before the movie.|영화 보기 전에 간단히 {먹자}.
+nowhere near|전혀 ~가 아닌|I'm [nowhere near] finished.|끝내려면 {아직 멀었어}.
+flavor|맛|What [flavor] of ice cream do you want?|무슨 {맛} 아이스크림 먹을래?
+nap|낮잠|I took a short [nap] after lunch.|점심 먹고 짧게 {낮잠}을 잤다.
+pull over|차를 세우다|The police officer told him to [pull over].|경찰관이 그에게 {차를 세우라}고 했다.
+arrogant|거만한|He's talented, but he's so [arrogant].|그는 재능은 있지만 너무 {거만해}.
+column|칼럼, 기고란|She writes a weekly [column] for the paper.|그녀는 그 신문에 주간 {칼럼}을 쓴다.
+at the very least|최소한|You could, [at the very least], say sorry.|{최소한} 미안하다고는 할 수 있잖아.
+convert|전환하다, 개조하다|They [converted] the garage into a gym.|그들은 차고를 헬스장으로 {개조했다}.
+temper|성질, 화|He has a short [temper].|그는 {성질}이 급하다.
+get the hang of|~의 요령을 터득하다|You'll [get the hang of] it soon.|금방 {요령을 알게 될} 거야.
+damp|축축한|My socks are still [damp].|내 양말이 아직 {축축해}.
+pressure|압박하다, 압력|I don't want to put [pressure] on you.|너에게 {부담}을 주고 싶지 않아.
+look after|돌보다|Can you [look after] my cat this weekend?|이번 주말에 우리 고양이 좀 {돌봐} 줄래?
+intend|의도하다|I didn't [intend] to hurt your feelings.|기분 상하게 하려던 {의도는} 아니었어.
+crash|(남의 집에서) 자다|Can I [crash] at your place tonight?|오늘 밤 너희 집에서 {자도} 돼?
+to begin with|우선, 애초에|He wasn't very healthy [to begin with].|그는 {애초에} 별로 건강하지 않았다.
+persuasive|설득력 있는|She made a very [persuasive] argument.|그녀는 매우 {설득력 있는} 주장을 했다.
+coat|(페인트) 칠|The wall needs another [coat] of paint.|벽에 페인트를 한 번 더 {칠해야} 해.
+pass away|돌아가시다|My grandmother [passed away] last spring.|할머니는 작년 봄에 {돌아가셨다}.
+inherit|물려받다|He [inherited] the farm from his father.|그는 아버지에게서 농장을 {물려받았다}.
+odd job|잡일|He does [odd jobs] around the neighborhood.|그는 동네에서 {잡일}을 한다.
+as usual|평소처럼|He was late, [as usual].|그는 {평소처럼} 지각했다.
+tempting|솔깃한, 구미가 당기는|That's a [tempting] offer, but no thanks.|{솔깃한} 제안이지만 사양할게요.
+bill|법안|The [bill] passed by a single vote.|그 {법안}은 한 표 차로 통과됐다.
+on second thought|다시 생각해 보니|[On second thought], I'll have the salad.|{다시 생각해 보니} 샐러드로 할게요.
+transfer|옮기다, 전근시키다|He was [transferred] to the Busan office.|그는 부산 사무소로 {전근했다}.
+transfer|환승하다|You need to [transfer] at City Hall station.|시청역에서 {갈아타야} 해요.
+cut off|중단하다, 끊다|They [cut off] our electricity.|그들이 우리 집 전기를 {끊었다}.
+reliable|믿을 만한|The bus service here isn't very [reliable].|이곳 버스는 별로 {믿을 만하지} 않다.
+operation|수술|My dad needs an [operation] on his knee.|아빠는 무릎 {수술}을 받으셔야 해.
+in spite of|~에도 불구하고|We went hiking [in spite of] the rain.|비가 오는{데도 불구하고} 우리는 등산을 갔다.
+cooperate|협력하다|The two teams agreed to [cooperate].|두 팀은 {협력하기}로 했다.
+crack|(농담을) 하다|He is always [cracking] jokes.|그는 늘 {농담을 한다}.
+rip off|바가지 씌우다|I got [ripped off] at that souvenir shop.|나 저 기념품 가게에서 {바가지 썼어}.
+sufficient|충분한|We don't have [sufficient] evidence.|우리에게는 {충분한} 증거가 없다.
+bargain|싸게 산 물건|These shoes were a real [bargain].|이 신발은 정말 {싸게 잘 샀어}.
+not at all|전혀 아니다|Are you cold? // [Not at all].|추워? // {전혀}.
+fade|희미해지다, 바래다|The color will [fade] if you wash it in hot water.|뜨거운 물에 빨면 색이 {바랠} 거야.
+notice|알아차리다|Did you [notice] anything strange?|뭔가 이상한 점 {눈치챘어}?
+notice|(사전) 통보, 공지|She quit without [notice].|그녀는 {예고} 없이 그만뒀다.
+go over|검토하다|Let's [go over] the details once more.|세부 사항을 한 번 더 {검토하자}.
+frightened|겁먹은|The puppy was [frightened] by the thunder.|강아지는 천둥소리에 {겁을 먹었다}.
+sort|분류하다|Please [sort] the mail by date.|우편물을 날짜별로 {분류해} 주세요.
+sort out|해결하다, 정리하다|We need to [sort out] our finances.|우리는 재정 문제를 {정리해야} 해.
+keen|열심인, 아주 좋아하는|He's a [keen] photographer.|그는 {열성적인} 사진가다.
+out of the blue|느닷없이|She called me [out of the blue].|그녀가 {느닷없이} 전화했어.
+punish|벌주다|He was [punished] for breaking the rules.|그는 규칙을 어겨서 {벌을 받았다}.
+serve|(음식을) 제공하다|Breakfast is [served] until ten.|아침 식사는 열 시까지 {제공됩니다}.
+it serves you right|쌤통이다, 자업자득이다|You ate too much? [It serves you right].|너무 많이 먹었어? {자업자득이네}.
+fortune|재산, 큰돈|This watch cost me a [fortune].|이 시계는 {엄청난 돈}이 들었어.
+hurry up|서두르다|[Hurry up], or we'll miss the bus.|{서둘러}, 안 그러면 버스 놓쳐.
+ancient|고대의|We visited an [ancient] temple in Greece.|우리는 그리스의 {고대} 사원을 방문했다.
+interpret|해석하다|How do you [interpret] this poem?|이 시를 어떻게 {해석하니}?
+odds are|아마 ~일 것이다|[Odds are] he won't even notice.|{아마} 그는 눈치도 못 챌 거야.
+bow out|물러나다|She decided to [bow out] of the race.|그녀는 경쟁에서 {물러나기}로 했다.
+chop|썰다|[Chop] the onions into small pieces.|양파를 잘게 {써세요}.
+row|(배를) 젓다|We [rowed] the boat across the lake.|우리는 노를 {저어} 호수를 건넜다.
+might as well|~하는 편이 낫다|It's late. We [might as well] stay here tonight.|늦었어. 오늘은 여기 있{는 게 낫겠어}.
+selfish|이기적인|It was [selfish] of him to eat all the cake.|케이크를 다 먹다니 그는 {이기적이었다}.
+draft|초안|This is just the first [draft] of my essay.|이건 내 에세이의 첫 {초안}일 뿐이야.
+drag|끌다|He [dragged] the heavy box across the floor.|그는 무거운 상자를 바닥에 {끌고} 갔다.
+drag on|질질 끌다|The meeting [dragged on] for hours.|회의가 몇 시간이고 {질질 이어졌다}.
+sincerely|진심으로|I [sincerely] hope you get well soon.|빨리 낫기를 {진심으로} 바랍니다.
+shade|그늘|Let's sit in the [shade] of that tree.|저 나무 {그늘}에 앉자.
+cost an arm and a leg|엄청나게 비싸다|The repairs [cost an arm and a leg].|수리비가 {엄청나게 들었어}.
+estimate|견적, 추정치|Can you give me an [estimate] for the repairs?|수리 {견적}을 내 주실 수 있나요?
+gather|모이다, 모으다|A crowd [gathered] outside the building.|건물 밖에 사람들이 {모였다}.
+gather|(정보로) 이해하다, 짐작하다|I [gather] that you two know each other.|두 분이 아는 사이인 {것 같네요}.
+chances are|아마도|[Chances are] it will rain tomorrow.|{아마} 내일 비가 올 거야.
+hollow|속이 빈|The old tree was completely [hollow].|그 고목은 {속이} 완전히 {비어} 있었다.
+volunteer|자원하다|She [volunteered] to stay late and help.|그녀는 늦게까지 남아 돕겠다고 {자원했다}.
+get in touch|연락하다|I'd love to [get in touch] with my old friends.|옛 친구들과 {연락하고} 싶어.
+unpredictable|예측할 수 없는|The weather in the mountains is [unpredictable].|산속 날씨는 {예측할 수 없다}.
+bench|(후보) 벤치에 앉히다|The coach [benched] him for the second half.|감독은 후반전에 그를 {벤치에 앉혔다}.
+as a result|그 결과|He missed two classes. [As a result], he failed.|그는 수업을 두 번 빠졌다. {그 결과} 낙제했다.
+obey|복종하다, 지키다|Drivers must [obey] the speed limit.|운전자는 제한 속도를 {지켜야} 한다.
+bang|쾅 부딪치다|I [banged] my knee on the table.|탁자에 무릎을 {세게 부딪쳤어}.
+to the point|간단명료한|His answer was short and [to the point].|그의 대답은 짧고 {핵심을 찔렀다}.
+enthusiastic|열정적인|The crowd was loud and [enthusiastic].|관중은 시끄럽고 {열광적이었다}.
+beam|환하게 웃다|She [beamed] when she saw the flowers.|그녀는 꽃을 보고 {환하게 웃었다}.
+no big deal|별일 아니다|Don't worry about it. It's [no big deal].|신경 쓰지 마. {별일 아니야}.
+violate|위반하다|You [violated] the terms of the agreement.|당신은 합의 조건을 {위반했습니다}.
+crush|짝사랑, 반함|He has a [crush] on his classmate.|그는 반 친구를 {짝사랑}하고 있다.
+heads up|미리 알림|Thanks for the [heads up] about the traffic.|차 막힌다고 {미리 알려} 줘서 고마워.
+primary|주된, 주요한|Safety is our [primary] concern.|안전이 우리의 {주된} 관심사다.
+badge|배지, 신분증|Visitors must wear a [badge] at all times.|방문객은 항상 {출입증}을 달아야 합니다.
+let go of|~을 놓다|Don't [let go of] my hand.|내 손{을 놓지} 마.
+consistent|일관된|You need [consistent] practice to improve.|실력이 늘려면 {꾸준한} 연습이 필요하다.
+pour|(비가) 퍼붓다|It's [pouring] outside.|밖에 비가 {퍼붓고} 있어.
+under the weather|몸이 좀 안 좋은|I'm feeling a bit [under the weather].|{몸이 좀 안 좋아}.
+seize|붙잡다, 압수하다|Police [seized] a large amount of cash.|경찰은 거액의 현금을 {압수했다}.
+gap|격차, 틈|The [gap] between rich and poor is growing.|빈부 {격차}가 커지고 있다.
+fed up with|~에 진절머리가 난|I'm [fed up with] this weather.|이런 날씨{에 진절머리가 나}.
+trim|다듬다|I just want to [trim] my hair a little.|머리를 조금만 {다듬고} 싶어요.
+glance|힐끗 보다|She [glanced] at her watch.|그녀는 시계를 {힐끗 봤다}.
+rule out|배제하다|We can't [rule out] the possibility of rain.|비가 올 가능성을 {배제할} 수 없다.
+vast|광대한|A [vast] desert covers the north.|{광대한} 사막이 북쪽을 덮고 있다.
+heel|발꿈치|My new shoes hurt my [heels].|새 신발 때문에 {발꿈치}가 아파.
+so to speak|말하자면|He is, [so to speak], a walking dictionary.|그는 {말하자면} 걸어 다니는 사전이야.
+resign|사임하다|The minister was forced to [resign].|그 장관은 {사임할} 수밖에 없었다.
+panic|공황 상태에 빠지다|Don't [panic]. Help is on the way.|{당황하지} 마. 도와줄 사람이 오고 있어.
+ripe|(과일이) 익은|These bananas aren't [ripe] yet.|이 바나나들은 아직 안 {익었어}.
+wrap up|마무리하다|Let's [wrap up] the meeting.|회의를 {마무리합시다}.
+substantial|상당한|He made a [substantial] amount of money.|그는 {상당한} 돈을 벌었다.
+bite|(간단한) 식사, 한 입|Can I have a [bite] of your sandwich?|네 샌드위치 {한 입}만 먹어도 돼?
+hold a grudge|앙심을 품다|She doesn't [hold a grudge] for long.|그녀는 오래 {앙심을 품지} 않는다.
+aware|알고 있는|Are you [aware] of the risks?|위험성을 {알고} 있나요?
+click|(사람끼리) 마음이 잘 맞다|We just [clicked] from the start.|우리는 처음부터 {마음이 잘 맞았어}.
+take after|~를 닮다|You really [take after] your mother.|너는 정말 어머니{를 닮았구나}.
+gloomy|우울한, 음침한|It's a [gloomy], rainy day.|{우중충하고} 비 오는 날이다.
+bridge|(격차를) 메우다|We must [bridge] the gap between the two groups.|두 집단 사이의 격차를 {메워야} 한다.
+in no time|금방, 순식간에|You'll feel better [in no time].|{금방} 나아질 거야.
+exceed|초과하다|Do not [exceed] the speed limit.|제한 속도를 {초과하지} 마시오.
+tend|~하는 경향이 있다|People [tend] to eat more in winter.|사람들은 겨울에 더 많이 먹는 {경향이 있다}.
+sleep in|늦잠 자다|I like to [sleep in] on Sundays.|나는 일요일마다 {늦잠 자는} 걸 좋아해.
+hostile|적대적인|The crowd was [hostile] to the visiting team.|관중은 원정 팀에 {적대적이었다}.
+lift|(차를) 태워 주기|Can you give me a [lift] to the station?|역까지 좀 {태워} 줄 수 있어?
+by the time|~할 때쯤에는|[By the time] I got there, everyone had left.|내가 도착했을 {때쯤엔} 모두 떠나고 없었다.
+exhibit|전시하다|Her paintings are [exhibited] in Seoul.|그녀의 그림이 서울에서 {전시되고} 있다.
+operate|수술하다|The doctors decided to [operate] immediately.|의사들은 즉시 {수술하기}로 결정했다.
+chicken out|겁먹고 그만두다|I was going to jump, but I [chickened out].|뛰어내리려다가 {겁나서 그만뒀어}.
+awake|깨어 있는|The baby is wide [awake].|아기가 완전히 {깨어} 있다.
+direct|감독하다|Who [directed] this movie?|이 영화는 누가 {감독했어}?
+to say the least|아무리 줄여 말해도|The trip was tiring, [to say the least].|{아무리 좋게 말해도} 피곤한 여행이었다.
+preserve|보존하다|We must [preserve] these old buildings.|이 오래된 건물들을 {보존해야} 한다.
+pile|더미|There's a [pile] of laundry on the bed.|침대 위에 빨래 {더미}가 있다.
+pile up|쌓이다|Work [piled up] while I was on vacation.|내가 휴가 간 사이 일이 {쌓였다}.
+rational|이성적인|Try to stay calm and [rational].|침착하고 {이성적으로} 행동하려고 해 봐.
+bound|~할 것이 거의 확실한|You're [bound] to pass if you study.|공부하면 {틀림없이} 합격할 거야.
+get by|그럭저럭 살아가다|We don't earn much, but we [get by].|많이 벌진 않지만 {그럭저럭 살아}.
+recognize|알아보다|I didn't [recognize] you with short hair.|머리가 짧아서 못 {알아봤어}.
+bug|(프로그램) 오류|There is a [bug] in the new app.|새 앱에 {오류}가 있다.
+have a point|일리가 있다|You [have a point] there.|그 말은 {일리가 있네}.
+reputation|평판|The hotel has a good [reputation].|그 호텔은 {평판}이 좋다.
+root out|뿌리 뽑다|The new chief promised to [root out] corruption.|새 청장은 부패를 {뿌리 뽑겠다}고 약속했다.
+cozy|아늑한|We stayed in a [cozy] little cabin.|우리는 {아늑하고} 작은 오두막에 묵었다.
+stretch|늘이다, 기지개를 켜다|He yawned and [stretched] his arms.|그는 하품을 하고 팔을 쭉 {뻗었다}.
+all in all|대체로, 전반적으로|[All in all], it was a great trip.|{전반적으로} 멋진 여행이었다.
+demand|수요|There is a high [demand] for electric cars.|전기차에 대한 {수요}가 높다.
+demand|요구하다|She [demanded] an explanation.|그녀는 설명을 {요구했다}.
+kick in|(약효가) 나타나기 시작하다|The medicine should [kick in] soon.|약효가 곧 {나타날} 거야.
+shallow|얕은|The kids played in the [shallow] end of the pool.|아이들은 수영장의 {얕은} 쪽에서 놀았다.
+frown|얼굴을 찌푸리다|He [frowned] at the bill.|그는 계산서를 보고 {얼굴을 찌푸렸다}.
+take turns|교대로 하다|We [took turns] driving.|우리는 {번갈아 가며} 운전했다.
+crucial|아주 중요한|Good communication is [crucial] in a team.|팀에서는 원활한 소통이 {아주 중요하다}.
+current|현재의|What is your [current] address?|{현재} 주소가 어떻게 되세요?
+keep an eye on|~을 지켜보다|Can you [keep an eye on] my bag?|제 가방 좀 {봐} 주실래요?
+imitate|흉내 내다|He can [imitate] anyone's voice.|그는 누구 목소리든 {흉내 낼} 수 있다.
+rush|서두르다|Take your time. There's no need to [rush].|천천히 해. {서두를} 필요 없어.
+off duty|비번인|The officer was [off duty] at the time.|그 경찰관은 당시 {비번이었다}.
+ingredient|재료|The [ingredients] are all fresh.|{재료}가 모두 신선하다.
+pop|펑 터지다|The balloon [popped] with a loud noise.|풍선이 큰 소리를 내며 {터졌다}.
+pop up|불쑥 나타나다|A strange message [popped up] on my screen.|화면에 이상한 메시지가 {불쑥 떴다}.
+invisible|보이지 않는|The stars are [invisible] in the city.|도시에서는 별이 {보이지 않는다}.
+spoil|상하다, 망치다|The milk will [spoil] if you leave it out.|우유를 밖에 두면 {상할} 거야.
+spoil|버릇없게 키우다|They [spoil] their only grandson.|그들은 하나뿐인 손자를 {응석받이로 키운다}.
+at stake|위태로운, 걸려 있는|Thousands of jobs are [at stake].|수천 개의 일자리가 {걸려 있다}.
+assist|돕다|A nurse [assisted] the doctor during surgery.|간호사가 수술 중에 의사를 {도왔다}.
+nod|고개를 끄덕이다|She [nodded] to show she agreed.|그녀는 동의한다는 뜻으로 {고개를 끄덕였다}.
+from scratch|맨 처음부터|I made this cake [from scratch].|이 케이크는 {처음부터 전부 직접} 만들었어.
+scratch|긁다|Don't [scratch] the mosquito bite.|모기 물린 데를 {긁지} 마.
+abroad|해외에서, 해외로|She wants to study [abroad].|그녀는 {해외에서} 공부하고 싶어 한다.
+pull off|(어려운 일을) 해내다|I never thought she would [pull off] that plan.|그녀가 그 계획을 {해낼} 줄은 몰랐어.
+evidence|증거|The police found no [evidence] of a crime.|경찰은 범죄의 {증거}를 찾지 못했다.
+fit|(옷이) 맞다|These pants don't [fit] me anymore.|이 바지는 이제 나한테 안 {맞아}.
+ask for|~을 요청하다|He was too shy to [ask for] help.|그는 너무 수줍어서 도움{을 청하지} 못했다.
+casual|격식 없는, 평상시의|The dress code is [casual].|복장은 {편하게} 입으시면 됩니다.
+blow|타격, 충격|Losing the contract was a big [blow] to us.|그 계약을 놓친 건 우리에게 큰 {타격}이었다.
+in detail|자세히|He explained the plan [in detail].|그는 계획을 {자세히} 설명했다.
+conceal|숨기다|She tried to [conceal] her anger.|그녀는 분노를 {숨기려고} 했다.
+fly|파리|There's a [fly] in my soup!|내 수프에 {파리}가 있어요!
+make it|(제시간에) 도착하다, 해내다|We just [made it] to the airport.|우리는 공항에 겨우 {제때 도착했다}.
+loyal|충성스러운|Dogs are [loyal] animals.|개는 {충성스러운} 동물이다.
+square|정사각형|Draw a [square] with four equal sides.|네 변이 같은 {정사각형}을 그리세요.
+such as|~와 같은|I like sports [such as] tennis and golf.|나는 테니스나 골프 {같은} 운동을 좋아해.
+decorate|장식하다|We [decorated] the tree with lights.|우리는 조명으로 나무를 {장식했다}.
+rate|비율|The birth [rate] is falling every year.|출생{률}이 매년 떨어지고 있다.
+rate|평가하다|How would you [rate] our service?|저희 서비스를 어떻게 {평가하시겠습니까}?
+throw away|버리다|Don't [throw away] the receipt.|영수증 {버리지} 마.
+jealous|질투하는|He gets [jealous] when she talks to other men.|그는 그녀가 다른 남자와 얘기하면 {질투한다}.
+point|요점, 의미|What's the [point] of arguing?|말다툼하는 게 무슨 {의미}가 있어?
+no offense|기분 나빠하지 마|[No offense], but that hat looks silly.|{기분 나빠하지 마}, 근데 그 모자 우스꽝스러워.
+struggle|투쟁, 힘든 일|Getting him out of bed is a daily [struggle].|그를 침대에서 일으키는 건 매일의 {전쟁}이다.
+gesture|몸짓, (호의의) 표시|Sending flowers was a kind [gesture].|꽃을 보낸 건 친절한 {표시}였다.
+be up to|~에게 달려 있다|It's [up to] you.|그건 너한테 {달렸어}.
+tidy|깔끔한|Her desk is always [tidy].|그녀의 책상은 늘 {깔끔하다}.
+bump|부딪치다|I [bumped] my head on the shelf.|선반에 머리를 {부딪쳤어}.
+bump into|우연히 만나다|Guess who I [bumped into] at the bank!|내가 은행에서 누굴 {우연히 만났게}!
+artificial|인공의|This drink has no [artificial] colors.|이 음료에는 {인공} 색소가 없다.
+drain|(물·기운을) 빼내다|[Drain] the pasta and add the sauce.|파스타의 {물을 빼고} 소스를 넣으세요.
+in the mood for|~하고 싶은 기분인|I'm not [in the mood for] pizza.|피자 {먹고 싶은 기분} 아니야.
+donate|기부하다|She [donated] her old clothes to charity.|그녀는 헌 옷을 자선 단체에 {기부했다}.
+trace|흔적|He disappeared without a [trace].|그는 {흔적}도 없이 사라졌다.
+slip|미끄러지다|I [slipped] on the wet floor.|젖은 바닥에서 {미끄러졌다}.
+slip my mind|깜빡 잊다|Sorry, it completely [slipped my mind].|미안, 완전히 {깜빡했어}.
+desperate|절박한|He was [desperate] for money.|그는 돈이 {절실했다}.
+roll|굴리다, 구르다|The ball [rolled] under the car.|공이 차 밑으로 {굴러갔다}.
+on a roll|승승장구하는|Three wins in a row? We're [on a roll]!|3연승이라고? 우리 {잘나가네}!
+combine|결합하다|[Combine] the flour and sugar in a bowl.|그릇에 밀가루와 설탕을 {섞으세요}.
+cabinet|(정부) 내각|The president met with his [cabinet].|대통령은 {내각}과 회의를 했다.
+pass up|(기회를) 놓치다|Don't [pass up] this chance.|이 기회를 {놓치지} 마.
+elegant|우아한|She wore an [elegant] black dress.|그녀는 {우아한} 검은 드레스를 입었다.
+credit|공로, 인정|He took all the [credit] for my work.|그는 내가 한 일의 {공}을 전부 가로챘다.
+owe|빚지다|I [owe] you ten dollars.|내가 너한테 10달러 {빚졌지}.
+owing to|~ 때문에|The game was canceled [owing to] bad weather.|악천후 {때문에} 경기가 취소됐다.
+brilliant|훌륭한, 눈부신|What a [brilliant] idea!|정말 {기발한} 생각이야!
+branch|나뭇가지|A bird is sitting on the [branch].|새가 {나뭇가지}에 앉아 있다.
+see to|~을 처리하다|Don't worry, I'll [see to] it.|걱정 마, 내가 {처리할게}.
+annual|연례의|The company holds its [annual] meeting in May.|그 회사는 5월에 {연례} 회의를 연다.
+spill|엎지르다|I [spilled] coffee on my shirt.|셔츠에 커피를 {쏟았어}.
+spill the beans|비밀을 누설하다|Who [spilled the beans] about the party?|파티 얘기 누가 {누설했어}?
+moderate|적당한, 보통의|[Moderate] exercise is good for you.|{적당한} 운동은 몸에 좋다.
+stroke|뇌졸중|He had a [stroke] last year.|그는 작년에 {뇌졸중}을 겪었다.
+cut in line|새치기하다|Hey, don't [cut in line]!|저기요, {새치기하지} 마세요!
+polite|예의 바른|He is always [polite] to customers.|그는 손님들에게 늘 {예의 바르다}.
+press|언론|The [press] gathered outside the court.|{기자}들이 법원 밖에 모였다.
+make fun of|~을 놀리다|They [made fun of] his haircut.|그들은 그의 머리 모양{을 놀렸다}.
+urge|강력히 권하다|I [urge] you to reconsider.|다시 생각해 보시길 {강력히 권합니다}.
+urge|충동|I felt an [urge] to laugh.|나는 웃고 싶은 {충동}을 느꼈다.
+odds are against|~에게 가망이 별로 없다|The [odds are against] us, but we'll try.|우리에게 {가망은 별로 없지만} 해 볼 거야.
+instant|즉각적인|The movie was an [instant] success.|그 영화는 {즉각적인} 성공을 거뒀다.
+sip|홀짝이다|She [sipped] her tea slowly.|그녀는 차를 천천히 {홀짝였다}.
+get cold feet|(막판에) 겁먹다|He [got cold feet] before the wedding.|그는 결혼식을 앞두고 {겁이 났다}.
+wound|상처|The nurse cleaned the [wound].|간호사가 {상처}를 소독했다.
+advance|진전, 발전|There have been great [advances] in medicine.|의학에 큰 {발전}이 있었다.
+if it weren't for|~이 없다면|[If it weren't for] you, I'd be lost.|네가 {없다면} 난 막막할 거야.
+upset|속상한|Why are you so [upset]?|왜 그렇게 {속상해} 하니?
+upset|(배가) 아픈, 탈이 난|I have an [upset] stomach.|배{탈이 났어}.
+mind your own business|네 일이나 신경 써|Just [mind your own business].|그냥 {네 일이나 신경 써}.
+hatred|증오|His eyes were full of [hatred].|그의 눈은 {증오}로 가득했다.
+bother to|굳이 ~하다|He didn't even [bother to] call.|그는 {굳이} 전화하려고도 안 했어.
+gain|(체중이) 늘다|I [gained] five kilos over the winter.|겨울 동안 5킬로그램이 {늘었어}.
+nothing to do with|~와 아무 상관 없는|I had [nothing to do with] it.|난 그 일{과 아무 상관이 없어}.
+apologize|사과하다|I want to [apologize] for what I said.|내가 한 말에 대해 {사과하고} 싶어.
+deposit|보증금, 예치금|You have to pay a [deposit] of $200.|200달러의 {보증금}을 내셔야 합니다.
+live up to|~에 부응하다|The hotel didn't [live up to] our expectations.|그 호텔은 우리 기대{에 미치지} 못했다.
+superficial|피상적인|His knowledge of history is [superficial].|그의 역사 지식은 {피상적이다}.
+drive|추진력, 의욕|She has the [drive] to succeed.|그녀에게는 성공하려는 {의욕}이 있다.
+beside the point|요점에서 벗어난|That's [beside the point].|그건 {요점에서 벗어난} 얘기야.
+starve|굶주리다|When's dinner? I'm [starving].|저녁 언제 먹어? {배고파 죽겠어}.
+fund|자금을 대다|The research is [funded] by the government.|그 연구는 정부가 {자금을 댄다}.
+hit the road|출발하다|It's getting late. Let's [hit the road].|늦어지네. {출발하자}.
+sticky|끈적끈적한|My fingers are [sticky] from the candy.|사탕 때문에 손가락이 {끈적거려}.
+appear|~인 것 같다|He [appears] to be asleep.|그는 자는 {것 같다}.
+as opposed to|~와는 대조적으로, ~이 아니라|I prefer calls [as opposed to] emails.|나는 이메일{이 아니라} 전화를 선호한다.
+disguise|변장|No one recognized him in his [disguise].|{변장}한 그를 아무도 알아보지 못했다.
+lose track of time|시간 가는 줄 모르다|I was reading and [lost track of time].|책을 읽다가 {시간 가는 줄 몰랐어}.
+dense|빽빽한, 짙은|They got lost in the [dense] forest.|그들은 {울창한} 숲에서 길을 잃었다.
+turn|차례|Whose [turn] is it?|누구 {차례}야?
+turn|(나이·시각이) 되다|My son [turns] five tomorrow.|우리 아들은 내일 다섯 살이 {된다}.
+in return|보답으로, 대가로|He helped me and asked for nothing [in return].|그는 {대가로} 아무것도 바라지 않고 날 도와줬다.
+exotic|이국적인|The market sells [exotic] fruit.|그 시장에서는 {이국적인} 과일을 판다.
+reach|연락하다|You can [reach] me at this number.|이 번호로 저에게 {연락하실} 수 있어요.
+reach out|손을 내밀다, 연락하다|Feel free to [reach out] if you need help.|도움이 필요하면 편하게 {연락하세요}.
+lately|최근에, 요즘|I haven't been sleeping well [lately].|{요즘} 잠을 잘 못 자.
+leak|새다|The kitchen pipe is [leaking].|부엌 파이프가 {새고} 있다.
+get carried away|흥분해서 도를 넘다|Sorry, I [got carried away].|미안, 내가 {너무 들떴네}.
+transparent|투명한|The box is made of [transparent] plastic.|그 상자는 {투명한} 플라스틱으로 만들어졌다.
+issue|발급하다|Your passport was [issued] in 2020.|귀하의 여권은 2020년에 {발급되었습니다}.
+neither|둘 다 아니다|[Neither] of my parents speaks English.|부모님 {두 분 다} 영어를 {못하신다}.
+burst|터지다|A water pipe [burst] last night.|어젯밤에 수도관이 {터졌다}.
+burst into tears|갑자기 울음을 터뜨리다|She [burst into tears] at the news.|그녀는 그 소식에 {울음을 터뜨렸다}.
+naive|순진한|I was young and [naive] back then.|그때 나는 어리고 {순진했다}.
+lose one's temper|화를 내다|He rarely [loses his temper].|그는 좀처럼 {화를 내지} 않는다.
+suspect|의심하다, 짐작하다|I [suspect] that he knows the truth.|그가 진실을 아는 게 아닐까 {의심스럽다}.
+suspect|용의자|The [suspect] was arrested this morning.|{용의자}가 오늘 아침 체포되었다.
+go with|~와 어울리다|Does this tie [go with] my shirt?|이 넥타이가 내 셔츠{랑 어울려}?
+elderly|연세가 드신|He helped an [elderly] woman cross the street.|그는 {연세 드신} 부인이 길 건너는 걸 도왔다.
+crop|농작물|Heavy rain destroyed the [crops].|폭우로 {농작물}이 망가졌다.
+have in common|공통점이 있다|What do you two [have in common]?|너희 둘은 {공통점이} 뭐가 {있어}?
+relieve|(고통을) 덜어 주다|This pill will [relieve] the pain.|이 약이 통증을 {덜어 줄} 거예요.
+reserve|예약하다, 남겨 두다|These seats are [reserved] for guests.|이 좌석은 내빈을 위해 {예약되어} 있습니다.
+fair enough|(그 말도) 일리 있네, 좋아|I'm too tired to go out. // [Fair enough]. Let's stay in.|너무 피곤해서 못 나가겠어. // {그래, 알겠어}. 집에 있자.
+thrilled|아주 신난|We were [thrilled] to hear about the baby.|아기 소식을 듣고 우리는 {뛸 듯이 기뻤다}.
+flood|홍수|The [flood] destroyed the bridge.|{홍수}가 다리를 파괴했다.
+be fond of|~을 좋아하다|She is very [fond of] cats.|그녀는 고양이{를} 아주 {좋아한다}.
+outgoing|외향적인|My sister is much more [outgoing] than me.|언니는 나보다 훨씬 {외향적이다}.
+outcome|결과|We are waiting for the [outcome] of the trial.|우리는 재판 {결과}를 기다리고 있다.
+get one's act together|정신 차리다|You need to [get your act together].|너 {정신 좀 차려야} 해.
+swallow|삼키다|It hurts when I [swallow].|{삼킬} 때 아파요.
+swallow|제비|[Swallows] fly south in the winter.|{제비}는 겨울에 남쪽으로 날아간다.
+sooner than expected|예상보다 빨리|The work was done [sooner than expected].|그 일은 {예상보다 빨리} 끝났다.
+dread|몹시 두려워하다|I [dread] going back to work on Monday.|월요일에 출근하기가 {너무 싫다}.
+range|범위|The price [range] is wide.|가격 {범위}가 넓다.
+have no choice but to|~할 수밖에 없다|We [have no choice but to] wait.|우리는 기다{릴 수밖에 없다}.
+appetite|식욕|I've lost my [appetite].|나 {식욕}을 잃었어.
+bother|수고, 성가신 일|Thanks, but don't go to any [bother].|고맙지만 {수고}하실 필요 없어요.
+come true|이루어지다|I hope all your dreams [come true].|네 모든 꿈이 {이루어지길} 바라.
+witness|목격자|The police are looking for [witnesses].|경찰이 {목격자}를 찾고 있다.
+witness|목격하다|Did anyone [witness] the accident?|그 사고를 {목격한} 사람 있나요?
+be better off|~하는 편이 낫다|You'd be [better off] without him.|넌 그 사람 없는 게 {더 나아}.
+narrow|좁은|The street is too [narrow] for a bus.|그 길은 버스가 다니기엔 너무 {좁다}.
+narrow down|좁히다|I've [narrowed down] the list to three.|목록을 세 개로 {좁혔어}.
+awkwardly|어색하게|He smiled [awkwardly] and looked away.|그는 {어색하게} 웃으며 고개를 돌렸다.
+bite the bullet|이를 악물고 하다|Let's just [bite the bullet] and pay it.|그냥 {눈 딱 감고} 내자.
+soak|흠뻑 적시다|The rain [soaked] us in seconds.|비가 순식간에 우리를 {흠뻑 적셨다}.
+beard|턱수염|He grew a [beard] over the summer.|그는 여름 동안 {턱수염}을 길렀다.
+as for me|나로 말하자면|[As for me], I'd rather stay home.|{나는} 차라리 집에 있을래.
+neat|깔끔한|His handwriting is very [neat].|그의 글씨는 아주 {깔끔하다}.
+sue|고소하다|She threatened to [sue] the company.|그녀는 회사를 {고소하겠다}고 으름장을 놓았다.
+out of date|구식인, 기한이 지난|This map is [out of date].|이 지도는 {옛날 거야}.
+up to date|최신의|Keep your software [up to date].|소프트웨어를 {최신 상태로} 유지하세요.
+wander|돌아다니다|We [wandered] around the old town.|우리는 구시가지를 {돌아다녔다}.
+make up one's mind|결정하다|I can't [make up my mind].|{결정을} 못 {하겠어}.
+vain|허영심 많은|He's so [vain] that he checks every mirror.|그는 어찌나 {허영심이 많은지} 거울마다 들여다본다.
+grocery|식료품|I need to do some [grocery] shopping.|{장}을 좀 봐야 해.
+split|나누다|Let's [split] the bill.|계산은 {나눠서} 하자.
+get the picture|이해하다, 감을 잡다|You don't have to go on. I [get the picture].|더 말 안 해도 돼. {무슨 말인지 알겠어}.
+solid|단단한, 확실한|The lake was frozen [solid].|호수가 {단단하게} 얼어 있었다.
+crawl|기어가다|The baby is learning to [crawl].|아기가 {기어가는} 법을 배우고 있다.
+in short|요컨대|[In short], the plan failed.|{요컨대} 그 계획은 실패했다.
+fatal|치명적인|A mistake here could be [fatal].|여기서 실수하면 {치명적일} 수 있다.
+conduct|실시하다|They [conducted] a survey of 500 people.|그들은 500명을 대상으로 설문을 {실시했다}.
+conduct|행실|He was punished for bad [conduct].|그는 나쁜 {행실}로 벌을 받았다.
+be cut out for|~에 적합하다|I'm not [cut out for] this job.|나는 이 일{에 안 맞아}.
+whisper|속삭이다|She [whispered] something in his ear.|그녀는 그의 귀에 뭔가 {속삭였다}.
+rusty|녹슨, (실력이) 녹슨|My French is a little [rusty].|내 프랑스어가 좀 {녹슬었어}.
+see eye to eye|의견이 일치하다|We don't always [see eye to eye].|우리가 늘 {의견이 맞는} 건 아니야.
+generate|발생시키다|Wind farms [generate] clean energy.|풍력 발전소는 청정에너지를 {생산한다}.
+bay|만|Ships were waiting in the [bay].|배들이 {만}에서 기다리고 있었다.
+put on weight|살찌다|I [put on weight] during the holidays.|연휴 동안 {살이 쪘어}.
+elaborate|정교한|She made an [elaborate] costume for the party.|그녀는 파티를 위해 {정교한} 의상을 만들었다.
+elaborate|자세히 설명하다|Could you [elaborate] on that?|그 점을 {더 자세히 설명해} 주시겠어요?
+speak of the devil|호랑이도 제 말 하면 온다|[Speak of the devil]! We were just talking about you.|{호랑이도 제 말 하면 온다더니}! 방금 네 얘기 하고 있었어.
+deserve|~을 받을 만하다|You worked hard. You [deserve] a break.|열심히 일했잖아. 쉴 {자격이 있어}.
+wage|임금|The minimum [wage] will go up next year.|내년에 최저 {임금}이 오른다.
+fall for|~에게 반하다, ~에 속다|I can't believe you [fell for] that trick.|네가 그 속임수{에 넘어가다니} 믿을 수가 없어.
+absorb|흡수하다|Dark colors [absorb] more heat.|어두운색은 열을 더 많이 {흡수한다}.
+mess up|망치다|I really [messed up] my presentation.|나 발표 완전히 {망쳤어}.
+abuse|학대, 남용|Drug [abuse] is a serious problem.|약물 {남용}은 심각한 문제다.
+fair|(피부·머리가) 옅은 색의|She has blue eyes and [fair] hair.|그녀는 파란 눈에 {금}발이다.
+one of a kind|독특한, 유일무이한|This ring is [one of a kind].|이 반지는 {세상에 하나뿐이다}.
+weird|이상한, 기묘한|I had a really [weird] dream.|정말 {이상한} 꿈을 꿨어.
+leave out|빼다, 생략하다|You [left out] the most important part.|가장 중요한 부분을 {빠뜨렸어}.
+convey|전달하다|Please [convey] my thanks to your family.|가족들에게 감사 인사를 {전해} 주세요.
+draw the line|선을 긋다|I like jokes, but I [draw the line] at insults.|농담은 좋지만 모욕에는 {선을 긋는다}.
+sour|신, 상한|These grapes are too [sour].|이 포도는 너무 {시다}.
+tribe|부족|The [tribe] has lived here for centuries.|그 {부족}은 수백 년간 이곳에 살아왔다.
+for one thing|우선 한 가지 이유는|I can't go. [For one thing], I have no money.|난 못 가. {우선} 돈이 없어.
+polish|광을 내다|He [polished] his shoes for the interview.|그는 면접을 위해 구두에 {광을 냈다}.
+play it by ear|상황을 봐 가며 하다|No plans yet. Let's just [play it by ear].|아직 계획은 없어. 그냥 {상황 봐서 하자}.
+suitable|적합한|This movie is not [suitable] for children.|이 영화는 아이들에게 {적합하지} 않다.
+pavement|인도, 포장도로|Leaves covered the [pavement].|낙엽이 {길바닥}을 덮고 있었다.
+sit back|편히 앉다|[Sit back] and enjoy the show.|{편히 앉아서} 공연을 즐기세요.
+humorous|재미있는, 익살스러운|He told a [humorous] story about his childhood.|그는 어린 시절의 {재미있는} 이야기를 들려줬다.
+break even|본전치기하다|We need 100 customers a day to [break even].|{본전이라도 건지려면} 하루에 손님 100명이 필요하다.
+revenge|복수|He wanted [revenge] for his brother.|그는 동생을 위해 {복수}하기를 원했다.
+cheat|부정행위를 하다, 속이다|He was caught [cheating] on the test.|그는 시험에서 {부정행위를 하다} 걸렸다.
+over and over|반복해서|She played the same song [over and over].|그녀는 같은 노래를 {계속 반복해서} 틀었다.
+yell|소리치다|You don't have to [yell]. I can hear you.|{소리 지를} 필요 없어. 다 들려.
+dawn|새벽|They left at [dawn] to avoid traffic.|그들은 교통 체증을 피하려고 {새벽}에 떠났다.
+dawn on|(생각이) ~에게 분명해지다|It finally [dawned on] me that he was joking.|그가 농담했다는 걸 마침내 {깨달았다}.
+insight|통찰(력)|The book offers great [insight] into human nature.|그 책은 인간 본성에 대한 훌륭한 {통찰}을 준다.
+speak for itself|(설명 없이도) 자명하다|The result [speaks for itself].|결과가 {모든 걸 말해 준다}.
+trap|가두다|Several people were [trapped] in the elevator.|여러 명이 엘리베이터에 {갇혔다}.
+wipe|닦다|[Wipe] your feet before you come in.|들어오기 전에 발을 {닦아}.
+in progress|진행 중인|Quiet, please. A test is [in progress].|조용히 해 주세요. 시험이 {진행 중입니다}.
+exception|예외|There are no [exceptions] to this rule.|이 규칙에는 {예외}가 없다.
+get lost|길을 잃다|We [got lost] on the way to the hotel.|호텔로 가는 길에 {길을 잃었다}.
+bury|묻다|The dog [buried] the bone in the yard.|개가 마당에 뼈를 {묻었다}.
+second-hand|중고의|I bought a [second-hand] bike online.|온라인에서 {중고} 자전거를 샀다.
+glimpse|언뜻 봄|I caught a [glimpse] of the singer.|나는 그 가수를 {언뜻} 봤다.
+hard feelings|나쁜 감정, 앙금|No [hard feelings], okay?|{앙금} 없는 거지, 응?
+portion|(음식) 1인분, 일부|The [portions] at this restaurant are huge.|이 식당은 {1인분} 양이 엄청나다.
+hit it off|금세 친해지다|They [hit it off] right away.|그들은 만나자마자 {금세 친해졌다}.
+compromise|타협하다|Both sides need to [compromise].|양측 모두 {타협해야} 한다.
+spontaneous|즉흥적인|We took a [spontaneous] trip to the beach.|우리는 {즉흥적으로} 바닷가로 여행을 갔다.
+wind|구불구불하다|The road [winds] through the hills.|그 길은 언덕 사이로 {구불구불 이어진다}.
+wind up|결국 ~하게 되다|If you keep that up, you'll [wind up] in the hospital.|계속 그러다간 {결국} 병원 {신세를 질} 거야.
+hardly|거의 ~않다|I can [hardly] hear you.|네 말이 {거의} 안 {들려}.
+tricky|까다로운|That's a [tricky] question.|그거 {까다로운} 질문이네.
+blend|섞다|[Blend] the butter and sugar together.|버터와 설탕을 함께 {섞으세요}.
+blend in|(주위와) 섞이다|He wore jeans to [blend in] with the students.|그는 학생들 사이에 {섞이려고} 청바지를 입었다.
+scold|꾸짖다|Mom [scolded] me for coming home late.|엄마는 늦게 들어왔다고 나를 {꾸짖으셨다}.
+in a nutshell|간단히 말해서|[In a nutshell], we need more money.|{간단히 말해서} 우리는 돈이 더 필요하다.
+delay|지연시키다|Our flight was [delayed] by two hours.|우리 비행기가 두 시간 {지연됐다}.
+hands-on|직접 해 보는, 실무의|The course offers [hands-on] training.|그 과정은 {실습} 위주의 교육을 제공한다.
+frost|서리|There was [frost] on the car window.|차창에 {서리}가 끼어 있었다.
+do the trick|효과가 있다|A little salt should [do the trick].|소금을 조금 넣으면 {될} 거야.
+alert|경계하는, 정신이 또렷한|Coffee helps me stay [alert].|커피를 마시면 {정신이 또렷하게} 유지된다.
+sigh|한숨 쉬다|He [sighed] and closed the book.|그는 {한숨을 쉬고} 책을 덮었다.
+be sick of|~에 질리다|I'm [sick of] eating the same thing.|똑같은 걸 먹는 게 {지긋지긋해}.
+humor|유머, 비위를 맞추다|She has a great sense of [humor].|그녀는 {유머} 감각이 뛰어나다.
+interfere|간섭하다|Don't [interfere] in other people's lives.|남의 인생에 {간섭하지} 마.
+barrier|장벽|The language [barrier] made things difficult.|언어 {장벽} 때문에 일이 어려웠다.
+sleep on it|하룻밤 자며 생각해 보다|You don't have to decide now. [Sleep on it].|지금 결정할 필요 없어. {하룻밤 자면서 생각해 봐}.
+fulfill|이행하다, 이루다|He finally [fulfilled] his childhood dream.|그는 마침내 어릴 적 꿈을 {이뤘다}.
+ironic|아이러니한|It's [ironic] that the fire station burned down.|소방서가 불타다니 {아이러니하다}.
+long story short|간단히 말하면|[Long story short], we missed the flight.|{간단히 말하면} 비행기를 놓쳤어.
+nuisance|골칫거리|The mosquitoes are a real [nuisance].|모기는 정말 {골칫거리}다.
+pack|(짐을) 싸다|Have you [packed] for the trip yet?|여행 {짐 쌌어}?
+packed|꽉 찬, 붐비는|The train was [packed] this morning.|오늘 아침 기차가 {꽉 찼다}.
+none of your business|네가 상관할 일이 아닌|That's [none of your business].|그건 {네가 상관할 일 아니야}.
+quit|그만두다|I [quit] my job last week.|나 지난주에 직장을 {그만뒀어}.
+thrive|번창하다, 잘 자라다|These plants [thrive] in warm weather.|이 식물들은 따뜻한 날씨에서 {잘 자란다}.
+speechless|말문이 막힌|His rude comment left me [speechless].|그의 무례한 말에 {말문이 막혔다}.
+keep one's word|약속을 지키다|He always [keeps his word].|그는 항상 {약속을 지킨다}.
+overlook|간과하다|We [overlooked] one small detail.|우리는 작은 세부 사항 하나를 {간과했다}.
+overlook|(건물이) 내려다보다|Our room [overlooks] the ocean.|우리 방은 바다를 {내려다본다}.
+twist|비틀다, 삐다|I [twisted] my ankle on the stairs.|계단에서 발목을 {삐었어}.
+twist|(예상 밖의) 반전|The movie has a surprising [twist] at the end.|그 영화는 마지막에 놀라운 {반전}이 있다.
+off the top of my head|당장 떠오르는 대로|I can't remember his name [off the top of my head].|그의 이름이 {당장은} 기억이 안 나.
+widespread|널리 퍼진|There is [widespread] support for the plan.|그 계획은 {폭넓은} 지지를 받고 있다.
+yawn|하품하다|I couldn't stop [yawning] in class.|수업 시간에 {하품이} 멈추지 {않았다}.
+be into|~에 관심이 많다, 푹 빠지다|He's really [into] cooking these days.|그는 요즘 요리에 푹 {빠져 있어}.
+ache|(지속적으로) 아프다|My legs [ache] from all that walking.|많이 걸었더니 다리가 {아프다}.
+cling|매달리다|The child [clung] to his mother's leg.|아이는 엄마 다리에 {매달렸다}.
+ask for it|(화를) 자초하다|You were [asking for it].|네가 {자초한 거야}.
+worn out|닳아 해진, 녹초가 된|I'm [worn out] from the long drive.|오래 운전했더니 {녹초가 됐어}.
+fascinating|매우 흥미로운|The history of this city is [fascinating].|이 도시의 역사는 {매우 흥미롭다}.
+boost|증진시키다|The good news [boosted] everyone's mood.|좋은 소식이 모두의 기분을 {끌어올렸다}.
+give away|거저 주다|She [gave away] all her old books.|그녀는 헌책을 모두 {나눠 줬다}.
+awesome|굉장한, 멋진|The concert last night was [awesome].|어젯밤 콘서트는 {끝내줬어}.
+lay off|(정리) 해고하다|The factory [laid off] fifty workers.|그 공장은 직원 50명을 {해고했다}.
+grasp|이해하다, 움켜쥐다|He couldn't [grasp] what I was saying.|그는 내 말을 {이해하지} 못했다.
+out of nowhere|난데없이|A deer appeared [out of nowhere].|사슴이 {난데없이} 나타났다.
+diligent|근면한|She is a [diligent] student.|그녀는 {성실한} 학생이다.
+sacrifice|희생하다|He [sacrificed] his weekend to help us.|그는 우리를 도우려고 주말을 {희생했다}.
+miss out|(좋은 기회를) 놓치다|Come with us, or you'll [miss out].|같이 가자, 안 그러면 {좋은 기회를 놓칠} 거야.
+harvest|수확하다|They [harvest] the rice in October.|그들은 10월에 벼를 {수확한다}.
+rumor|소문|There's a [rumor] that he's leaving.|그가 떠난다는 {소문}이 있어.
+have a crush on|~에게 반하다|I used to [have a crush on] my math teacher.|나는 예전에 수학 선생님을 {짝사랑했었어}.
+constant|끊임없는|The [constant] noise gave me a headache.|{끊임없는} 소음 때문에 머리가 아팠다.
+yield|양보하다, 산출하다|You must [yield] to pedestrians.|보행자에게 {양보해야} 한다.
+in the nick of time|아슬아슬하게 때맞춰|The ambulance arrived [in the nick of time].|구급차가 {아슬아슬하게 때맞춰} 도착했다.
+ultimately|궁극적으로, 결국|[Ultimately], the decision is yours.|{결국} 결정은 네 몫이야.
+pat|토닥이다|He [patted] me on the back.|그가 내 등을 {토닥였다}.
+piece of cake|식은 죽 먹기|The test was a [piece of cake].|시험은 {식은 죽 먹기}였어.
+ambiguous|애매모호한|The last question was [ambiguous].|마지막 문제는 {애매모호했다}.
+insult|모욕하다|I didn't mean to [insult] you.|널 {모욕하려던} 건 아니었어.
+better late than never|안 하는 것보다는 늦게라도 하는 게 낫다|Sorry I'm late. // [Better late than never].|늦어서 미안. // {안 오는 것보단 낫지}.
+hang in there|버티다, 견뎌 내다|[Hang in there]. It's almost Friday.|{조금만 버텨}. 거의 금요일이야.
+upside down|거꾸로, 뒤집혀|You're holding the map [upside down].|너 지도를 {거꾸로} 들고 있어.
+tremendous|엄청난|She felt a [tremendous] sense of relief.|그녀는 {엄청난} 안도감을 느꼈다.
+break the ice|어색한 분위기를 깨다|He told a joke to [break the ice].|그는 {어색한 분위기를 풀려고} 농담을 했다.
+call it a day|(하루 일을) 마치다|I'm tired. Let's [call it a day].|피곤하다. {오늘은 여기까지 하자}.
