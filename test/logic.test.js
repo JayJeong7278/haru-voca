@@ -240,4 +240,5 @@ test('새 단어는 고른 주제에서 번갈아 나온다', () => {
   st.settings.topics = ['trip']; assert.equal(next(), 'trip:0');
   assert.equal(S.freshWords(st, words).length, 4); assert.equal(S.pickNew(st, [...words, { id: 'my:1' }]).id, 'my:1');
   st.settings.topics = ['toefl']; assert.equal(S.pickNew(st, words), undefined);
+  st.wanted = ['trip:3']; assert.equal(S.pickNew(st, words).id, 'trip:3'); // 먼저 배우기는 꺼 둔 주제라도 나온다
 });

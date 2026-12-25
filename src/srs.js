@@ -16,7 +16,7 @@ export function newState(today = dayStr()) {
   return {
     version: 1, created: today, lastBackup: null, streakBase: null,
     cards: {}, custom: [], extra: {}, memos: {}, wrongs: {}, history: {},
-    today: freshDay(today), level: { v: 3, n: 0 }, firsts: {},
+    today: freshDay(today), level: { v: 3, n: 0 }, firsts: {}, wanted: [],
     settings: { newPerDay: 10, reviewPerDay: 20, voice: '', rate: 1, autoSpeak: true, vibrate: true, keySound: 'normal', difficulty: 'normal', mode: 'light', topics: ['basic', 'toeic', 'toefl', 'biz', 'trip'] },
   };
 }
@@ -107,11 +107,11 @@ export function adjustLevel(state, knew) {
   const v = state.level.v + (knew ? k * (1 - goal) : -k * goal);
   state.level = { v: Math.min(5, Math.max(1, Math.round(v * 1000) / 1000)), n: state.level.n + 1 };
 }
-/** 아직 배우지 않은 단어 중 고른 주제의 것. 직접 추가한 단어는 주제와 상관없이 나온다. */
-export const freshWords = (state, words) => words.filter((w) => !state.cards[w.id] && (w.id.startsWith('my:') || state.settings.topics.includes(w.topic ?? 'basic')));
-/** 직접 추가한 단어가 먼저, 그다음 주제를 번갈아 가며 지금 난이도에 가장 가까운 단어 */
+/** 아직 배우지 않은 단어 중 고른 주제의 것. 직접 추가했거나 먼저 배우기로 한 단어는 주제와 상관없이 나온다. */
+export const freshWords = (state, words) => words.filter((w) => !state.cards[w.id] && (w.id.startsWith('my:') || state.wanted?.includes(w.id) || state.settings.topics.includes(w.topic ?? 'basic')));
+/** 직접 추가했거나 먼저 배우기로 한 단어가 먼저, 그다음 주제를 번갈아 가며 지금 난이도에 가장 가까운 단어 */
 export function pickNew(state, words) {
-  const fresh = freshWords(state, words), mine = fresh.find((w) => w.id.startsWith('my:'));
+  const fresh = freshWords(state, words), mine = fresh.find((w) => w.id.startsWith('my:') || state.wanted?.includes(w.id));
   if (mine || !fresh.length) return mine;
   const { topics, difficulty } = state.settings, turn = state.today.news.length;
   const gap = (w) => (difficulty === 'order' ? 0 : Math.abs((w.level ?? 3) - state.level.v));

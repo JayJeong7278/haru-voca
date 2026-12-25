@@ -120,3 +120,8 @@ table{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px;font-va
 .sum b,.tile b{white-space:nowrap}.sum.tall>div{display:block}.sum.tall b{display:block;font-size:18px}.card>.row>.btn{padding:11px 12px;font-size:15px;white-space:nowrap}
 /* 학습 주제 */
 .topics .tile{width:100%;background:none;border:0;font:inherit;text-align:left;cursor:pointer}.topics .tile>span{flex:1}.sw{flex:none;width:50px;height:30px;border-radius:15px;background:var(--line);position:relative;transition:background .2s}.sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.2);transition:transform .2s}[aria-checked=true]>.sw{background:var(--accent)}[aria-checked=true]>.sw::after{transform:translateX(20px)}
+/* 사전 */
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}.pick:empty{display:none}.pick button{padding:10px 14px;border-radius:12px;background:var(--card2);font-size:16px;font-weight:600;color:var(--sub);text-align:left}.pick [aria-pressed=true]{background:var(--accent);color:#fff}
+.plus{flex:none;width:34px;height:34px;border-radius:50%;background:var(--card);color:var(--accent);font-size:24px;line-height:32px;text-align:center}.item.row{display:flex}
+.tap{font:inherit;color:inherit;padding:0;text-decoration:underline dotted color-mix(in srgb,var(--dim) 55%,transparent) 2px;text-underline-offset:6px}
+.lost .btn{background:var(--card)}

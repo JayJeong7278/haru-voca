@@ -5,6 +5,7 @@ import { DECKS, parseDeck, allWords } from '../src/words.js';
 import { decode, parseCsv, importRows } from '../src/csv.js';
 import { newState } from '../src/srs.js';
 import { check } from '../src/answer.js';
+import * as D from '../src/dict.js';
 import { version } from '../scripts/release.js';
 const decks = DECKS.map((d) => parseDeck(readFileSync(d.file, 'utf8'), d));
 const all = decks.flat();
@@ -37,4 +38,16 @@ test('개인 단어 파일의 104개가 모두 기본 단어와 짝지어지고 
 test('배포 버전이 현재 파일과 일치한다 (npm run release)', () => {
   const { sw, hash } = version();
   assert.ok(sw.includes(`VERSION = '${hash}'`));
+});
+test('사전: 모든 줄의 형식이 맞고 변화형과 한글로도 찾는다', () => {
+  const d = D.parseDict(readFileSync('words/dict-1.txt', 'utf8')), one = (w) => D.lookup(d, w)?.word;
+  assert.ok(d.words.size > 22000);
+  for (const e of d.list) {
+    assert.match(e.word, /^[a-z][a-z' -]*$/); assert.ok(e.means.every((m) => /[가-힣]/.test(m)), e.word);
+    if (e.ex) assert.match(e.ex, /^[^\[\]]*\[[^\[\]]+\][^\[\]]*$/, e.word);
+  }
+  for (const [, to] of d.forms) assert.ok(d.words.has(to), to);
+  assert.deepEqual(['Went', 'studies', 'stopped', 'making', 'children', 'hesitant,', 'quickly', "dog's", 'meticulous'].map(one), ['go', 'study', 'stop', 'make', 'child', 'hesitant', 'quickly', 'dog', 'meticulous']);
+  assert.equal(D.lookup(d, 'zzqx'), null); assert.equal(D.lookup(d, ' '), null);
+  assert.equal(D.search(d, 'metic')[0].word, 'meticulous'); assert.ok(D.search(d, '꼼꼼한').some((e) => e.word === 'meticulous')); assert.deepEqual(D.search(d, 'a'), []);
 });

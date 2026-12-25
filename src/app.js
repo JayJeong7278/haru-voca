@@ -5,6 +5,7 @@ import { decode, parseCsv, importRows, customId } from './csv.js';
 import * as T from './stats.js';
 import * as L from './level.js';
 import { load, save, validate } from './store.js';
+import * as D from './dict.js';
 
 const $app = document.getElementById('app'), $sheet = document.getElementById('sheet'), $toast = document.getElementById('toast');
 let { state, broken } = load();
@@ -217,6 +218,8 @@ function doneScreen() {
     h('div', { class: 'foot' }, buttons)));
   if (fresh) buzz(c.big ? [40, 60, 40, 60, 120] : [30, 50, 60]);
 }
+/** 예문에서 모르는 단어를 누르면 사전이 열린다. */
+const tapWords = (s) => s.split(/([A-Za-z][A-Za-z'’-]*)/).map((x, i) => (i % 2 ? h('button', { class: 'tap', onclick: () => addSheet(x) }, x) : x));
 /** ' // '로 나뉜 대화문을 A/B 줄로 */
 const dialog = (parts) => (parts.length < 2 ? h('div', {}, parts[0])
   : parts.map((x, i) => h('div', { class: 'line' }, h('span', {}, 'AB'[i % 2]), h('div', {}, x))));
@@ -249,7 +252,8 @@ function drawInput() {
 function drawStudy() {
   const { ex, word, phase } = q, p = S.progress(state, words, now());
   const pre = ex.pre.split(' // '), post = ex.post.split(' // ');
-  const lines = [...pre.slice(0, -1).map((x) => [x]), [pre.at(-1), blank(), post[0]], ...post.slice(1).map((x) => [x])];
+  const t = phase === 'done' ? tapWords : (x) => x;
+  const lines = [...pre.slice(0, -1).map((x) => [t(x)]), [t(pre.at(-1)), blank(), t(post[0])], ...post.slice(1).map((x) => [t(x)])];
   const kind = { new: '새 단어', review: '복습', retry: '재도전' }[q.kind];
   const when = phase === 'ask' ? (q.last ? (S.daysBetween(q.last, now()) ? `${span(S.daysBetween(q.last, now()))} 전 학습` : '오늘 학습') : '') : dueText(state.cards[q.id]);
   shownPage = '';
@@ -313,7 +317,7 @@ function afterPanel() {
     h('div', { class: 'after' }, h('button', { class: 'btn', onclick: () => speak(full(ex), 0.6) }, '느리게'),
       h('button', { class: 'btn', onclick: () => speak(full(ex)) }, '다시 듣기'), h('button', { class: 'btn primary', onclick: next }, '다음 문제')));
 }
-const dict = (w, cls = '') => h('a', { class: cls, href: `https://en.dict.naver.com/#/search?query=${encodeURIComponent(w.word.replaceAll('~', '').trim())}`, target: '_blank', rel: 'noopener' }, '사전');
+const dict = (w, cls = '', label = '사전') => h('a', { class: cls, href: `https://en.dict.naver.com/#/search?query=${encodeURIComponent(w.word.replaceAll('~', '').trim())}`, target: '_blank', rel: 'noopener' }, label);
 
 function type(k) {
   if (!q || q.phase === 'done') return;
@@ -419,18 +423,29 @@ function wordRow(w, extra) {
 }
 let query = '', filter = 'all', shown = 60;
 function wordbook() {
-  const list = h('div');
+  const list = h('div'), found = h('div');
   const draw = () => {
-    const s = query.trim().toLowerCase();
+    const s = query.trim().toLowerCase(), many = s ? Math.min(shown, 5 + shown - 60) : shown;
     const hit = words.filter((w) => (!s || w.word.toLowerCase().includes(s) || w.meaning.includes(s)) && {
       all: true, learning: state.cards[w.id] && !state.cards[w.id].known, known: state.cards[w.id]?.known, mine: w.id.startsWith('my:'),
     }[filter]);
-    list.replaceChildren(h('p', { class: 'dim small' }, `${hit.length}개`), ...hit.slice(0, shown).map((w) => wordRow(w)),
-      ...(hit.length > shown ? [h('button', { class: 'btn block', style: 'margin-top:12px', onclick: () => { shown += 100; draw(); } }, '더 보기')] : []));
+    if (s) hit.sort((a, b) => (b.word.toLowerCase() === s) - (a.word.toLowerCase() === s));
+    list.replaceChildren(h('p', { class: 'dim small' }, `${s ? '단어장 ' : ''}${hit.length.toLocaleString('ko')}개`), ...hit.slice(0, many).map((w) => wordRow(w)),
+      ...(hit.length > many ? [h('button', { class: 'btn block', style: 'margin-top:12px', onclick: () => { shown += 100; draw(); } }, '더 보기')] : []));
+    if (!s) return found.replaceChildren();
+    const head = h('h2', { style: 'margin:28px 0 4px' }, '사전에서 찾기');
+    if (!D.dict) {
+      found.replaceChildren(head, h('p', { class: 'dim small' }, '사전을 불러오는 중이에요.'));
+      return D.loadDict().then(() => list.isConnected && draw(), () => found.replaceChildren(head, h('p', { class: 'dim small' }, '사전을 받지 못했어요. 인터넷 연결을 확인해 주세요.')));
+    }
+    const es = D.search(D.dict, s, 8);
+    found.replaceChildren(head, ...(es.length ? es.map((e) => h('button', { class: 'item row between', onclick: () => addSheet(e.word) }, h('span', { style: 'min-width:0' }, h('b', {}, e.word), h('span', { class: 'dim', style: 'display:block' }, e.means.slice(0, 3).join(', '))), h('span', { class: 'plus', 'aria-hidden': 'true' }, '+')))
+      : [h('p', { class: 'dim small' }, '사전에 없는 말이에요.')]),
+    !es.length && /[a-z]/i.test(s) ? h('div', { class: 'row lost' }, h('button', { class: 'btn', onclick: () => addSheet(query.trim()) }, '직접 추가'), dict({ word: query }, 'btn', '네이버 사전')) : '');
   };
-  page('#words', h('div', { class: 'row between' }, h('h1', {}, '단어장'), h('button', { class: 'btn', onclick: () => editSheet() }, '단어 추가')),
+  page('#words', h('div', { class: 'row between' }, h('h1', {}, '단어장'), h('button', { class: 'btn', onclick: () => addSheet() }, '단어 추가')),
     h('div', { class: 'row' }, h('input', { type: 'search', placeholder: '단어나 뜻 검색', 'aria-label': '검색', value: query, oninput: (e) => { query = e.target.value; shown = 60; draw(); } }),
-      select([['all', '전체'], ['learning', '학습 중'], ['known', '아는 단어'], ['mine', '직접 추가']], filter, (v) => { filter = v; shown = 60; draw(); }, '보기')), list);
+      select([['all', '전체'], ['learning', '학습 중'], ['known', '아는 단어'], ['mine', '직접 추가']], filter, (v) => { filter = v; shown = 60; draw(); }, '보기')), list, found);
   draw();
 }
 function wrongNote() {
@@ -458,6 +473,10 @@ function wordSheet(id) {
     h('div', { class: 'row' },
       h('button', { class: 'btn', onclick: () => { S.setKnown(state, id, !c?.known, now()); persist(); if (q?.id === id && q.phase === 'ask') q = null; $sheet.close(); route(); } }, c?.known ? '다시 학습하기' : '이미 알아요'),
       dict(w, 'btn'),
+      !c && h('button', { class: 'btn', onclick: () => {
+        state.wanted = state.wanted.includes(id) ? state.wanted.filter((x) => x !== id) : [...state.wanted, id];
+        persist(); wordSheet(id); toast(state.wanted.includes(id) ? '새 단어로 먼저 나와요.' : '원래 순서대로 나와요.');
+      } }, state.wanted.includes(id) ? '먼저 배우기 취소' : '먼저 배우기'),
       id.startsWith('my:') && h('button', { class: 'btn', onclick: () => {
         if (!confirm(`“${w.word}”을(를) 삭제할까요? 학습 기록도 함께 지워집니다.`)) return;
         state.custom = state.custom.filter((x) => x.id !== id);
@@ -467,18 +486,49 @@ function wordSheet(id) {
         persist(); reindex(); $sheet.close(); route();
       } }, '삭제')));
 }
-function editSheet() {
-  const f = {}, field = (k, label, ph) => h('label', { class: 'field' }, h('span', {}, label), f[k] = h('input', { placeholder: ph }));
-  sheet(h('h2', {}, '단어 추가'), field('word', '영어 단어나 표현', 'postpone'), field('meaning', '뜻', '미루다'), field('en', '예문 (선택)', 'They [postponed] the meeting.'), field('ko', '번역 (선택)', '회의를 미뤘다.'),
-    h('button', { class: 'btn primary block', onclick: () => {
-      const word = f.word.value.trim(), meaning = f.meaning.value.trim();
-      if (!word || !meaning) return toast('단어와 뜻을 입력해 주세요.');
-      const ex = userSentence(word, f.en.value, f.ko.value);
-      if (f.en.value.trim() && !ex) return toast('예문에서 단어를 찾지 못했어요. 빈칸으로 만들 부분을 [ ]로 감싸 주세요.');
-      if (words.some((w) => w.word.toLowerCase() === word.toLowerCase() && w.meaning === meaning)) return toast('이미 있는 단어예요.');
-      state.custom.push({ id: customId(), lang: 'en', word, meaning, pron: '', examples: ex ? [ex] : [] });
-      persist(); reindex(); $sheet.close(); route(); toast('추가했어요. 새 단어로 먼저 나옵니다.');
-    } }, '추가'));
+/** 단어 추가. 영어를 치면 사전에서 뜻을 찾아 주고, 뜻은 눌러서 고른다. */
+function addSheet(start = '') {
+  let entry = null, picked = new Set(), exFrom = '';
+  const word = h('input', { value: start, placeholder: '예: meticulous', autocapitalize: 'off', autocomplete: 'off', spellcheck: false, oninput: () => find() });
+  const own = h('input', { placeholder: '뜻을 직접 써도 돼요' }), en = h('input', { placeholder: 'They [postponed] the meeting.' }), ko = h('input', { placeholder: '회의를 미뤘다.' });
+  const info = h('div'), chips = h('div', { class: 'pick' });
+  const drawChips = () => chips.replaceChildren(...(entry?.means ?? []).map((m) => h('button', { 'aria-pressed': picked.has(m), onclick: () => { if (!picked.delete(m)) picked.add(m); drawChips(); } }, m)));
+  const find = () => {
+    const w = word.value.trim(), was = entry;
+    entry = D.dict && w ? D.lookup(D.dict, w) : null;
+    if (entry !== was) {
+      picked = new Set(entry?.means.slice(0, 1));
+      if (en.value === exFrom) en.value = entry?.ex ?? ''; // 직접 고친 예문은 건드리지 않는다
+      exFrom = entry?.ex ?? '';
+    }
+    drawChips();
+    const base = entry && entry.word !== w.toLowerCase(), key = (entry?.word ?? w).toLowerCase(), have = words.filter((x) => x.word.toLowerCase() === key);
+    info.replaceChildren(
+      !D.dict && w ? h('p', { class: 'dim small' }, '사전을 불러오는 중이에요.') : '',
+      base ? h('p', { class: 'dim small' }, '기본형: ', h('b', {}, entry.word)) : '',
+      D.dict && w.length > 1 && !entry ? h('p', { class: 'dim small' }, '사전에 없는 말이에요. 뜻을 직접 써 주세요. ', dict({ word: w }, '', '네이버 사전에서 보기')) : '',
+      have.length ? h('div', {}, h('p', { class: 'dim small', style: 'margin-bottom:0' }, '이미 단어장에 있어요. 누르면 먼저 배울 수 있어요.'), ...have.map((x) => wordRow(x))) : '');
+  };
+  const add = () => {
+    const w = entry?.word ?? word.value.trim(), meaning = [...(entry?.means ?? []).filter((m) => picked.has(m)), own.value.trim()].filter(Boolean).join(', ');
+    if (!w) return toast('영어 단어를 입력해 주세요.');
+    if (!/^[a-z][a-z' -]*$/i.test(w)) return toast('영어 글자로 된 단어만 추가할 수 있어요.');
+    if (!meaning) return toast('뜻을 고르거나 직접 써 주세요.');
+    const ex = userSentence(w, en.value, ko.value);
+    if (en.value.trim() && !ex) return toast('예문에서 단어를 찾지 못했어요. 빈칸으로 만들 부분을 [ ]로 감싸 주세요.');
+    if (words.some((x) => x.word.toLowerCase() === w.toLowerCase() && x.meaning === meaning)) return toast('이미 단어장에 있어요.');
+    state.custom.push({ id: customId(), lang: 'en', word: w, meaning, pron: '', examples: ex ? [ex] : [] });
+    persist(); reindex(); $sheet.close(); if (location.hash !== '#study') route();
+    toast('추가했어요. 새 단어로 먼저 나와요.');
+  };
+  sheet(h('div', { class: 'row between' }, h('h2', { style: 'margin:0' }, '단어 추가'), h('button', { class: 'btn', onclick: () => { const w = entry?.word ?? word.value.trim(); if (w) speak(w); } }, '듣기')),
+    h('label', { class: 'field' }, h('span', {}, '영어 단어나 표현'), word), info,
+    h('div', { class: 'field' }, h('span', {}, '뜻 (여러 개 고를 수 있어요)'), chips, own),
+    h('details', { class: 'field' }, h('summary', {}, '예문 (선택)'), h('div', { style: 'display:grid;gap:8px;margin-top:8px' }, en, ko)),
+    h('button', { class: 'btn primary block', onclick: add }, '단어장에 추가'));
+  find();
+  if (!D.dict) D.loadDict().then(find, () => info.replaceChildren(h('p', { class: 'dim small' }, '사전을 받지 못했어요. 뜻을 직접 써서 추가할 수 있어요.')));
+  if (!start) word.focus();
 }
 
 // ── 기록 ──
