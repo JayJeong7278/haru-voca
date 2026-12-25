@@ -4,7 +4,7 @@ import * as S from '../src/srs.js';
 import { check, editSlots, heard, keepCorrect, newSlots, slotOk, slotText } from '../src/answer.js';
 import { parseDeck, userSentence, pickExample } from '../src/words.js';
 import { decode, parseCsv, importRows } from '../src/csv.js';
-import { buckets, calendar, duration, learnedSeries, totals } from '../src/stats.js';
+import { buckets, calendar, clock, duration, learnedSeries, totals } from '../src/stats.js';
 import { load, validate } from '../src/store.js';
 
 const T = '2026-12-25', ok = { correct: true, hinted: false }, no = { correct: false, hinted: false };
@@ -89,6 +89,7 @@ test('기록 집계: 기간, 외운 단어, 달력, 시간', () => {
   const c = calendar(st, T); assert.equal(c.length, 53);
   const cell = (d) => c.flat().find((x) => x?.day === d);
   assert.equal(cell('2026-12-23').lv, 3); assert.equal(cell(T).lv, 4); assert.equal(cell('2026-12-24').lv, 0); assert.equal(cell('2026-12-26'), undefined);
+  assert.deepEqual([0, 508, 3725].map(clock), ['0:00', '8:28', '1:02:05']);
   assert.deepEqual([duration(20), duration(480), duration(3600), duration(3900)], ['1분 미만', '8분', '1시간', '1시간 5분']);
 });
 test('자정이 지나면 새 날이 되고 못 푼 재출제는 복습으로 이어진다', () => {
@@ -108,6 +109,8 @@ test('이미 알아요: 분량을 쓰지 않고 제외, 되돌리기 가능', ()
 test('연속일은 이어받은 날부터 세고 빠지면 끊긴다', () => {
   const st = S.newState(T); st.streakBase = { count: 414, through: '2026-12-24' };
   assert.equal(S.streak(st, T), 414);
+  assert.deepEqual([T, '2026-12-24', '2025-11-06', '2025-11-05'].map((d) => S.studied(st, d)), [false, true, true, false]);
+  assert.deepEqual([0, 7, 50, 99, 100, 414].map(S.streakGoal), [7, 30, 100, 100, 150, 450]);
   st.history[T] = { n: 1, review: 0, correct: 0 };
   assert.equal(S.streak(st, T), 415);
   assert.equal(S.streak(st, '2026-12-26'), 415);

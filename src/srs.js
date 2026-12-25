@@ -174,6 +174,14 @@ export function streak(state, today) {
   }
 }
 
+/** 그날 공부했는지. 이어받은 연속일에 들어가는 날도 포함한다. */
+export function studied(state, d) {
+  const b = state.streakBase;
+  return !!state.history[d] || !!(b && d <= b.through && d > addDays(b.through, -b.count));
+}
+/** 다음 목표: 7, 30, 50, 100, 그 뒤로는 50일마다 */
+export const streakGoal = (n) => [7, 30, 50].find((g) => g > n) ?? (Math.floor(n / 50) + 1) * 50;
+
 export function accuracy(state, today, days = 7) {
   let r = 0, c = 0;
   for (let i = 0; i < days; i++) {

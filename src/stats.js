@@ -63,3 +63,8 @@ export function duration(sec) {
   const m = Math.round(sec / 60);
   return sec > 0 && m === 0 ? '1분 미만' : m < 60 ? `${m}분` : `${Math.floor(m / 60)}시간${m % 60 ? ` ${m % 60}분` : ''}`;
 }
+/** 8:28, 1:02:05 */
+export function clock(sec) {
+  const p = (n) => String(n).padStart(2, '0'), hr = Math.floor(sec / 3600), m = Math.floor(sec / 60) % 60;
+  return `${hr ? `${hr}:${p(m)}` : m}:${p(sec % 60)}`;
+}

@@ -1,5 +1,5 @@
 // VERSION은 `npm run release`가 파일 내용으로 계산해 넣는다.
-const VERSION = '581103df33';
+const VERSION = '0f35867246';
 const FILES = ['./', 'index.html', 'style.css', 'manifest.webmanifest', 'src/app.js', 'src/srs.js', 'src/stats.js', 'src/answer.js', 'src/words.js', 'src/csv.js', 'src/store.js', 'words/en.txt', 'words/en-review.txt', 'icons/icon-192.png', 'icons/icon-512.png'];
 const CACHE = `haru-voca-r-${VERSION}`;
 self.addEventListener('install', (e) => {

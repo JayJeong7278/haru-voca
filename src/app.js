@@ -85,14 +85,7 @@ function home() {
       h('p', { class: 'dim small' }, '정리해 둔 단어 파일(my-words.csv)을 가져오면 복습 일정까지 이어집니다.'),
       h('div', { class: 'row' }, fileButton('단어 파일 가져오기', '.csv,text/csv', importCsv), h('button', { class: 'btn', onclick: streakSheet }, '연속일 입력'))),
     S.backupDue(state, t) && h('div', { class: 'card row between' }, h('span', {}, '백업한 지 7일이 지났어요.'), h('button', { class: 'btn', onclick: backup }, '백업')),
-    h('section', { class: 'card' },
-      h('div', { class: 'row between' }, h('div', {}, h('div', { class: 'dim' }, '연속 학습'), h('div', { class: 'streak' }, `${S.streak(state, t)}일`)),
-        h('span', { class: 'dim small' }, state.history[t] ? '오늘 완료' : '오늘 아직 안 했어요')),
-      h('div', { class: 'week' }, days.map((d) => {
-        const n = state.history[d]?.n ?? 0;
-        const b = h('b'); b.style.height = `${(n / top) * 100}%`;
-        return h('div', { title: `${d} ${n}문제` }, h('i', {}, b), d === t ? '오늘' : '일월화수목금토'[new Date(`${d}T00:00`).getDay()]);
-      }))),
+    streakCard(days, t),
     h('section', { class: 'card' },
       h('div', { class: 'row between' }, h('h2', {}, '오늘의 어휘'), h('div', { class: 'goal' }, p.done, h('small', {}, ` / ${p.goal}`))),
       bar(p),
@@ -101,9 +94,44 @@ function home() {
         : canExtra ? h('div', { class: 'row' }, stepper(), h('button', { class: 'btn primary block', onclick: startExtra }, '추가 학습'))
           : h('div', { class: 'dim' }, '오늘 볼 단어를 모두 끝냈어요.'),
       p.backlog > 0 && h('div', { class: 'dim small', style: 'margin-top:10px' }, `밀린 복습 ${p.backlog}개는 다음 날로 넘어갑니다.`)),
+    weekCard(days, t),
     h('a', { class: 'stats', href: '#stats', 'aria-label': '기록 자세히 보기' },
       h('div', { class: 'card' }, h('b', {}, acc == null ? '–' : `${acc}%`), h('span', { class: 'dim small' }, '7일 복습 정답률')),
       h('div', { class: 'card' }, h('b', {}, S.learnedCount(state)), h('span', { class: 'dim small' }, '외운 단어 (35일 이상)'))));
+}
+/** 연속 학습일과 최근 7일 불꽃. 오늘에 가까울수록 진하고, 쉰 날은 빈 불꽃이다. */
+function streakCard(days, t) {
+  const n = S.streak(state, t), goal = S.streakGoal(n);
+  const flame = (d, i) => {
+    const on = S.studied(state, d), name = d === t ? '오늘' : '일월화수목금토'[T.weekday(d)];
+    const icon = svg('svg', { viewBox: '0 0 32 36', 'aria-hidden': 'true', style: `--k:${40 + i * 10}%` },
+      svg('path', { d: 'M17 2c1 6 11 10 11 20a12 12 0 0 1-24 0c0-5 3-8 5-11 1 2 2 3 3 4 3-4 5-8 5-13z', class: 'fl' }),
+      ...(on ? [svg('path', { d: 'M10.5 22.5l4 4 7-8', class: 'ck' })] : []));
+    return h('div', { class: `${on ? 'on' : ''} ${d === t ? 'today' : ''}`, role: 'img', 'aria-label': `${name} ${on ? '공부함' : '아직 안 함'}` }, icon, h('span', {}, name));
+  };
+  return h('section', { class: 'card' },
+    h('div', { class: 'row between' }, h('h2', { class: 'sline' }, '연속 학습 ', h('span', { class: 'streak' }, `${n}일`)), h('span', { class: 'dim small' }, `목표 ${goal}일`)),
+    h('div', { class: 'flames' }, days.map(flame)),
+    !state.history[t] && n > 0 && h('p', { class: 'dim small', style: 'margin:10px 0 0' }, '한 문제만 풀어도 연속일이 이어져요.'));
+}
+/** 최근 7일 막대와 그날의 시간·문제 수. 막대를 누르면 그날 값으로 바뀐다. */
+function weekCard(days, t) {
+  const of = (d) => state.history[d] ?? {}, top = Math.max(1, ...days.map((d) => of(d).n ?? 0));
+  const day = (d) => (d === t ? '오늘' : '일월화수목금토'[T.weekday(d)]);
+  const when = h('span', { class: 'dim small' }), time = h('b'), count = h('b');
+  const bars = days.map((d) => {
+    const n = of(d).n ?? 0, b = h('b'); b.style.height = `${(n / top) * 100}%`;
+    return h('button', { onclick: () => pick(d), 'aria-label': `${day(d)} ${n}문제, ${T.duration(of(d).sec ?? 0)}` }, h('i', {}, b), h('span', {}, day(d)));
+  });
+  function pick(d) {
+    bars.forEach((b, i) => b.setAttribute('aria-pressed', String(days[i] === d)));
+    when.textContent = d === t ? '오늘' : `${+d.slice(5, 7)}월 ${+d.slice(8)}일`;
+    time.textContent = of(d).n && of(d).sec == null ? '–' : T.clock(of(d).sec ?? 0); count.textContent = of(d).n ?? 0;
+  }
+  pick(t);
+  return h('section', { class: 'card' }, h('a', { class: 'row between head', href: '#stats' }, h('h2', {}, '학습 정보'), h('span', {}, when, h('span', { class: 'dim', 'aria-hidden': 'true' }, ' ›'))),
+    h('div', { class: 'week' }, bars),
+    h('div', { class: 'sum' }, h('div', {}, h('span', { class: 'dim' }, '시간'), time), h('div', {}, h('span', { class: 'dim' }, '문제'), count)));
 }
 function bar(p) { const i = h('i'); i.style.width = `${p.goal ? (p.done / p.goal) * 100 : 100}%`; return h('div', { class: 'bar' }, i); }
 function stepper() {
