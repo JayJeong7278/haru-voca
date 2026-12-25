@@ -1,4 +1,4 @@
-import { tick, balloon, vibration, vibeLevel, HAPTIC } from '../src/feel.js';
+import { tick, fanfare, FILLED, balloon, vibration, vibeLevel, HAPTIC } from '../src/feel.js';
 import { findStar, toggleStar, starQueue } from '../src/stars.js';
 import { validate as validateState } from '../src/store.js';
 import test from 'node:test';
@@ -275,4 +275,12 @@ test('진동: 예전 켬/끔 설정을 이어받고 세기에 따라 길이가 �
   assert.equal(vibration(HAPTIC.tap, false), null);
   const [a, b, c] = ['soft', true, 'strong'].map((v) => vibration(HAPTIC.tap, v)[0]); assert.ok(a >= 18 && a < b && b < c);
   assert.equal(vibration(HAPTIC.bad, 'strong')[1], HAPTIC.bad[1]);
+});
+
+test('달성 효과음은 깨지지 않고, 오늘 불꽃이 다 찰 때 종이 울리고, 조용히 끝난다', () => {
+  for (const big of [false, true]) {
+    const r = 24000, d = fanfare(r, big), loud = (a, b) => Math.sqrt(d.slice(a * r, b * r).reduce((x, y) => x + y * y, 0) / ((b - a) * r));
+    assert.ok(d.every((x) => Number.isFinite(x) && Math.abs(x) <= 1)); assert.ok(Math.abs(d.at(-1)) < 0.001);
+    assert.ok(loud(FILLED + 0.01, FILLED + 0.12) > loud(FILLED - 0.12, FILLED - 0.01));
+  }
 });

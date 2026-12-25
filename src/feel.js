@@ -34,6 +34,39 @@ export function playKey(key, volume) {
   } catch { /* 소리를 못 내도 입력은 계속된다 */ }
 }
 
+/** 달성 효과음(4초). 불이 확 붙는 소리 → 올라가는 종소리 → 오늘 불꽃이 다 찰 때 맑은 종 한 번 */
+export const FILLED = 1.75; // 오늘 불꽃이 다 차는 때(초). style.css의 움직임과 맞춘다
+export function fanfare(rate, big = false) {
+  const n = Math.round(rate * 4), d = new Float32Array(n);
+  let low = 0, lower = 0;
+  for (let i = 0; i < rate * 1.1; i++) {
+    const t = i / rate, open = 0.02 + 0.16 * Math.exp(-(((t - 0.16) / 0.16) ** 2));
+    low += open * (Math.random() * 2 - 1 - low); lower += 0.004 * (low - lower);
+    d[i] += (low - lower) * 1.5 * Math.min(1, t / 0.09) * Math.exp(-t / 0.26);
+  }
+  const bell = (at, hz, vol, long) => {
+    for (let i = Math.round(at * rate); i < n; i++) {
+      const t = i / rate - at, w = 2 * Math.PI * hz * t;
+      d[i] += vol * Math.min(1, t / 0.004) * (Math.sin(w) * Math.exp(-t / long) + 0.35 * Math.sin(2 * w) * Math.exp(-t / (long * 0.5)) + 0.14 * Math.sin(3.01 * w) * Math.exp(-t / (long * 0.25)));
+    }
+  };
+  [523.25, 659.25, 783.99, 1046.5].forEach((hz, i) => bell(0.28 + i * 0.105, hz, 0.24, i === 3 ? 0.75 : 0.4));
+  bell(FILLED, 1567.98, 0.17, 0.5); bell(FILLED + 0.07, 2093, 0.13, 0.6);
+  if (big) [1046.5, 1318.5, 1567.98].forEach((hz) => bell(FILLED + 0.2, hz, 0.14, 0.7));
+  let peak = 0;
+  for (let i = 0; i < n; i++) { d[i] *= Math.min(1, (n - i) / (rate * 0.4)); peak = Math.max(peak, Math.abs(d[i])); }
+  return d.map((x) => x / peak);
+}
+export function playFanfare(big) {
+  try {
+    audio ??= new AudioContext({ latencyHint: 'interactive' });
+    if (audio.state === 'suspended') audio.resume();
+    const wave = fanfare(audio.sampleRate, big), buf = audio.createBuffer(1, wave.length, audio.sampleRate), src = audio.createBufferSource(), gain = audio.createGain();
+    buf.getChannelData(0).set(wave); src.buffer = buf; gain.gain.value = 0.5;
+    src.connect(gain).connect(audio.destination); src.start();
+  } catch { /* 소리를 못 내도 화면은 나온다 */ }
+}
+
 /** 누른 키에서 위로 이어지는 말풍선. key는 키의 { l, r, t, b }, width는 키보드 폭 */
 export function balloon({ l, r, t, b }, width) {
   const w = r - l, wide = w * 1.6, L = Math.max(1, Math.min((l + r) / 2 - wide / 2, width - 1 - wide)), R = L + wide, top = t - (b - t) * 1.12 - 8;

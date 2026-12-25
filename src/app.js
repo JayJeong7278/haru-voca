@@ -6,7 +6,7 @@ import * as T from './stats.js';
 import * as L from './level.js';
 import { load, save, validate } from './store.js';
 import * as D from './dict.js';
-import { HAPTIC, vibration, vibeLevel, playKey, balloon, dragToClose } from './feel.js';
+import { HAPTIC, vibration, vibeLevel, playKey, playFanfare, balloon, dragToClose } from './feel.js';
 import { findStar, toggleStar, starQueue } from './stars.js';
 
 const $app = document.getElementById('app'), $sheet = document.getElementById('sheet'), $toast = document.getElementById('toast');
@@ -146,7 +146,7 @@ const FLAME = 'M17 2c1 6 11 10 11 20a12 12 0 0 1-24 0c0-5 3-8 5-11 1 2 2 3 3 4 3
 const flames = (days, t) => h('div', { class: 'flames' }, days.map((d, i) => {
   const on = S.studied(state, d), name = d === t ? '오늘' : '일월화수목금토'[T.weekday(d)];
   const icon = svg('svg', { viewBox: '0 0 32 36', 'aria-hidden': 'true', style: `--k:${52 + i * 8}%` },
-    svg('path', { d: FLAME, class: 'fl' }), ...(on ? [svg('path', { d: 'M10.5 22.5l4 4 7-8', class: 'ck' })] : []));
+    d === t && svg('path', { d: FLAME, class: 'base' }), svg('path', { d: FLAME, class: 'fl' }), ...(on ? [svg('path', { d: 'M10.5 22.5l4 4 7-8', class: 'ck' })] : []));
   return h('div', { class: `${on ? 'on' : ''} ${d === t ? 'today' : ''}`, role: 'img', 'aria-label': `${name} ${on ? '공부함' : '아직 안 함'}` }, icon, h('span', {}, name));
 }));
 /** 연속 학습일과 최근 7일 불꽃. 오늘에 가까울수록 진하고, 쉰 날은 빈 불꽃이다. */
@@ -252,6 +252,14 @@ function confetti() {
   return h('div', { class: 'confetti', 'aria-hidden': 'true' }, Array.from({ length: 36 }, (_, i) =>
     h('i', { style: `left:${r() * 100}%;background:${colors[i % 5]};--x:${r() * 80 - 40}px;--r:${r() * 900 - 450}deg;animation-duration:${1.6 + r() * 1.4}s;animation-delay:${r() * 0.5}s` })));
 }
+/** 타오르는 불. 겉불, 속불, 심지가 서로 다른 박자로 일렁이고 불티가 날린다. */
+const bonfire = () => svg('svg', { viewBox: '-8 -10 48 50', 'aria-hidden': 'true' },
+  svg('linearGradient', { id: 'fire1', x1: 0, y1: 0, x2: 0, y2: 1 }, svg('stop', { offset: 0, 'stop-color': '#ff5a1f' }), svg('stop', { offset: 1, 'stop-color': '#ff8a1a' })),
+  svg('linearGradient', { id: 'fire2', x1: 0, y1: 0, x2: 0, y2: 1 }, svg('stop', { offset: 0, 'stop-color': '#ff9b21' }), svg('stop', { offset: 1, 'stop-color': '#ffc02e' })),
+  ...[[7, 12, 0], [24, 9, 0.5], [15, 5, 0.9], [27, 16, 1.3], [4, 19, 1.7]].map(([cx, cy, delay], i) => svg('circle', { cx, cy, r: i % 2 ? 0.8 : 1.1, class: 'ember', style: `animation-delay:${delay}s` })),
+  svg('path', { d: FLAME, class: 'f1', fill: 'url(#fire1)' }),
+  svg('path', { d: 'M17.5 12c.5 4 6 6 6 12.5a7.5 7.5 0 0 1-15 0c0-3 1.7-4.9 3-6.7.6 1.2 1.2 1.8 1.9 2.3 2-2.3 3.9-4.9 4.1-8.1z', class: 'f2', fill: 'url(#fire2)' }),
+  svg('path', { d: 'M16.6 21c.3 2.3 3 3.4 3 6.6a3.7 3.7 0 0 1-7.4 0c0-1.7.9-2.7 1.6-3.6.4.6.7.9 1 1.1 1-1.1 1.7-2.4 1.8-4.1z', class: 'f3' }));
 function doneScreen() {
   const t = now(), p = S.progress(state, words, t), day = state.history[t], c = T.cheer(state, t);
   const canExtra = p.backlog > 0 || S.freshWords(state, words).length > 0;
@@ -268,7 +276,7 @@ function doneScreen() {
   const stat = (v, label) => h('div', {}, h('b', {}, v), h('span', {}, label));
   $app.replaceChildren(h('div', { class: `done ${fresh ? 'fresh' : ''}` }, fresh && confetti() || '',
     h('div', { class: 'mid' },
-      h('div', { class: 'hero' }, svg('svg', { viewBox: '0 0 32 36', 'aria-hidden': 'true' }, svg('path', { d: FLAME })), h('b', { class: 'num' }, c.n)),
+      h('div', { class: 'hero' }, bonfire()),
       h('p', { class: 'eyebrow' }, `오늘 ${p.done}문제를 끝냈어요`), h('h1', {}, c.title), h('p', {}, c.sub),
       h('div', { class: 'trio' }, stat(p.done, '푼 문제'), stat(day?.sec ? T.clock(day.sec) : '–', '공부 시간'), first == null ? stat(state.today.news.length, '새 단어') : stat(`${first}%`, '한 번에 맞힘')),
       h('div', { class: 'card' }, flames(Array.from({ length: 7 }, (_, i) => S.addDays(t, i - 6)), t),
@@ -276,7 +284,7 @@ function doneScreen() {
       fixed.length > 0 && h('div', { class: 'card' }, h('h2', {}, '틀렸지만 다시 맞힌 단어'), h('div', { class: 'chips' }, fixed.slice(0, 6).map((w) => h('span', {}, w)), fixed.length > 6 && h('span', {}, `+${fixed.length - 6}`))),
       tomorrow > 0 && h('p', { class: 'small' }, `내일은 복습할 단어 ${tomorrow}개가 기다려요.`)),
     h('div', { class: 'foot' }, buttons)));
-  if (fresh) buzz(c.big ? [40, 60, 40, 60, 120] : [30, 50, 60]);
+  if (fresh) { buzz(c.big ? [40, 60, 40, 60, 120] : [30, 50, 60]); if (state.settings.cheerSound !== false) playFanfare(c.big); }
 }
 /** 예문에서 모르는 단어를 누르면 사전이 열린다. */
 const tapWords = (s) => s.split(/([A-Za-z][A-Za-z'’-]*)/).map((x, i) => (i % 2 ? h('span', { class: 'tap', role: 'button', tabindex: 0, onclick: () => addSheet(x), onkeydown: (e) => { if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); addSheet(x); } } }, x) : x));
@@ -796,7 +804,7 @@ function settings() {
     h('section', { class: 'card' }, h('h2', {}, '소리와 화면'),
       row('음성', select([['', '자동 (미국식)'], ...voicesFor('en').map((v) => [v.voiceURI, `${v.name} (${v.lang})`])], st.voice, (v) => { put('voice', v); speak('This is how I sound.'); }, '음성')),
       row('말하는 속도', select([['0.8', '느리게'], ['1', '보통'], ['1.2', '빠르게']], String(st.rate), (v) => { put('rate', +v); speak('This is how I sound.'); }, '속도')),
-      row('답한 뒤 문장 읽어주기', tick('autoSpeak')), row('키보드 소리', select([['normal', '보통'], ['soft', '작게'], ['off', '끄기']], st.keySound, (v) => put('keySound', v), '키보드 소리')), row('진동', select([['strong', '강하게'], ['normal', '보통'], ['soft', '약하게'], ['off', '끄기']], vibeLevel(st.vibrate), (v) => { put('vibrate', v); buzz(HAPTIC.tap); }, '진동')),
+      row('답한 뒤 문장 읽어주기', tick('autoSpeak')), row('오늘 학습 달성 효과음', tick('cheerSound')), row('키보드 소리', select([['normal', '보통'], ['soft', '작게'], ['off', '끄기']], st.keySound, (v) => put('keySound', v), '키보드 소리')), row('진동', select([['strong', '강하게'], ['normal', '보통'], ['soft', '약하게'], ['off', '끄기']], vibeLevel(st.vibrate), (v) => { put('vibrate', v); buzz(HAPTIC.tap); }, '진동')),
       row('진동이 안 느껴지나요?', h('button', { class: 'btn', onclick: vibeTest }, '시험하기')),
       row('화면', select([['light', '밝게'], ['dark', '어둡게'], ['auto', '휴대폰 설정 따라']], st.mode, (v) => { put('mode', v); theme(); }, '화면'))),
     h('section', { class: 'card' }, h('h2', {}, '데이터'), h('p', { class: 'dim small' }, `기록은 이 폰에만 저장됩니다. 마지막 백업: ${state.lastBackup ?? '없음'}`),
