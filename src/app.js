@@ -89,7 +89,7 @@ function page(cur, ...kids) {
 }
 
 function home() {
-  const t = now(), p = S.progress(state, words, t), acc = S.accuracy(state, t);
+  const t = now(), p = S.progress(state, words, t), acc = S.accuracy(state, t), vocab = L.vocabulary(state, byId);
   const finished = p.done >= p.goal && !p.retry;
   const canExtra = finished && (p.backlog > 0 || words.some((w) => !state.cards[w.id]));
   const first = !Object.keys(state.history).length && !Object.keys(state.cards).length;
@@ -113,7 +113,7 @@ function home() {
       p.backlog > 0 && h('div', { class: 'dim small', style: 'margin-top:10px' }, `밀린 복습 ${p.backlog}개는 다음 날로 넘어갑니다.`)),
     weekCard(days, t),
     h('section', { class: 'card list' },
-      h('a', { class: 'tile', href: '#level' }, h('span', { class: 'ic o' }, icon('trophy')), h('span', {}, '내 어휘력', h('small', {}, lastTest() ? `${lastTest().date.replaceAll('-', '. ')} 측정` : '4분쯤 걸려요')), h('b', {}, lastTest() ? `상위 ${L.topPercent(lastTest().size)}%` : '측정하기'), chev()),
+      h('a', { class: 'tile', href: '#level' }, h('span', { class: 'ic o' }, icon('trophy')), h('span', {}, '내 어휘력', h('small', {}, vocab.need ? `새 단어 ${vocab.need}개만 더 만나면 나와요` : `만난 새 단어 ${vocab.n}개로 추정`)), h('b', {}, vocab.need ? '–' : `상위 ${L.topPercent(vocab.size)}%`), chev()),
       h('a', { class: 'tile', href: '#stats' }, h('span', { class: 'ic' }, icon('check')), h('span', {}, '복습 정답률', h('small', {}, '최근 7일')), h('b', {}, acc == null ? '–' : `${acc}%`), chev()),
       h('a', { class: 'tile', href: '#words' }, h('span', { class: 'ic g' }, icon('words')), h('span', {}, '외운 단어', h('small', {}, '복습 간격 35일 이상')), h('b', {}, `${S.learnedCount(state)}개`), chev())));
 }
@@ -333,7 +333,12 @@ function type(k) {
   drawInput();
 }
 function shake(msg) { q.msg = msg; q.tone = 'bad'; buzz(60); drawStudy(); $app.querySelector('.qcard')?.classList.add('shake'); }
-function grade(correct) { S.answer(state, q, { correct, hinted: q.hinted }, now()); flushTime(); persist(); }
+function grade(correct) {
+  S.answer(state, q, { correct, hinted: q.hinted }, now());
+  const { size } = q.kind === 'new' ? L.vocabulary(state, byId) : {};
+  if (size) state.history[now()].vocab = size;
+  flushTime(); persist();
+}
 function submit() {
   if (q.phase === 'copy') return shake('주황색 글자를 따라 써 보세요.');
   const typed = slotText(q.input);
@@ -556,65 +561,27 @@ function stats() {
   cal.scrollLeft = cal.scrollWidth;
 }
 
-// ── 어휘력 측정 ──
-let testItems = null, quiz = null;
-const lastTest = () => state.tests.at(-1);
+// ── 어휘력 ──
 const about = (n) => (Math.round(n / 100) * 100).toLocaleString('ko');
-function levelPage() { if (quiz) return askLevel(); return lastTest() ? levelResult() : levelIntro(); }
-function levelTop(right) {
-  return h('div', { class: 'top' }, h('button', { onclick: () => { quiz = null; go('#home'); }, 'aria-label': '홈으로' }, svg('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true' }, svg('path', { d: 'M15 5l-7 7 7 7' }))), right);
-}
-function levelIntro() {
-  shownPage = '';
-  $app.replaceChildren(h('div', { class: 'study' }, levelTop(),
-    h('div', { class: 'q' }, h('h1', { style: 'margin:12px 0 10px' }, '내 어휘력은', h('br'), '상위 몇 %일까요?'),
-      h('p', { class: 'dim', style: 'margin:0 0 24px' }, '영어를 외국어로 배우는 사람 약 28만 명의 분포와 비교해요.'),
-      [['뜻 고르기 40문제', '4분쯤 걸려요'], ['맞히면 어려워지고, 틀리면 쉬워져요', '그래서 절반쯤 틀리는 게 정상이에요'], ['모르면 “모르겠어요”를 눌러 주세요', '찍지 않아야 정확해요']].map(([a, b], i) =>
-        h('div', { class: 'tile', style: 'padding:12px 0' }, h('span', { class: 'ic' }, h('b', { style: 'color:var(--accent)' }, i + 1)), h('span', {}, a, h('small', {}, b))))),
-    h('div', { class: 'cta' }, h('button', { class: 'btn primary block', onclick: startLevel }, '측정 시작'))));
-}
-async function startLevel() {
-  try {
-    if (!testItems) { const r = await fetch('./words/test.txt'); if (!r.ok) throw new Error(); testItems = L.parseTest(await r.text()); }
-  } catch { return toast('문제를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.'); }
-  quiz = { answers: [] }; nextLevel();
-}
-function nextLevel() {
-  if (quiz.answers.length >= L.TEST_LEN) return finishLevel();
-  quiz.item = L.nextItem(testItems, quiz.answers, lastTest()?.words); quiz.opts = L.choices(testItems, quiz.item);
-  quiz.at = Date.now(); askLevel(); scrollTo(0, 0);
-}
-function askLevel() {
-  const { item, opts, answers } = quiz;
-  shownPage = '';
-  const reply = (m) => () => {
-    if (Date.now() - quiz.at < 250) return; // 두 번 눌러 다음 문제까지 답하는 것을 막는다
-    buzz(10); quiz.answers.push({ word: item.word, meaning: item.meaning, rank: item.rank, correct: m === item.meaning, skipped: m === null }); nextLevel();
-  };
-  $app.replaceChildren(h('div', { class: 'study' },
-    levelTop([bar({ done: answers.length, goal: L.TEST_LEN }), h('span', { class: 'small dim' }, `${answers.length + 1}/${L.TEST_LEN}`)]),
-    h('div', { class: 'q' }, h('div', { class: 'bigword', lang: 'en' }, item.word)),
-    h('div', { class: 'opts' }, opts.map((m) => h('button', { class: 'btn block', onclick: reply(m) }, m)), h('button', { class: 'btn block skip', onclick: reply(null) }, '모르겠어요'))));
-}
-function finishLevel() {
-  const { size, lo, hi } = L.estimate(quiz.answers), t = now();
-  const missed = quiz.answers.filter((a) => !a.correct).map(({ word, meaning, rank }) => ({ word, meaning, rank }));
-  state.tests.push({ date: t, size: Math.round(size), lo: Math.round(lo), hi: Math.round(hi), words: quiz.answers.map((a) => a.word), missed });
-  state.tests.slice(0, -1).forEach((x) => { x.words = []; delete x.missed; }); // 지난 문제 목록은 최근 것만 있으면 된다
-  quiz = null; persist(); levelResult(); scrollTo(0, 0);
-}
-function levelResult() {
-  const r = lastTest(), top = L.topPercent(r.size), a = L.topPercent(r.hi), b = L.topPercent(r.lo);
+function levelPage() {
+  const r = L.vocabulary(state, byId);
+  const how = h('section', { class: 'card' }, h('h2', {}, '이렇게 계산해요'),
+    h('p', { class: 'dim small', style: 'margin:0' }, '처음 만난 새 단어를 맞혔는지, 그 단어가 얼마나 드물게 쓰이는지로 아는 단어 수를 추정해요. 그다음 온라인 어휘력 검사(BRAVE)를 본 비원어민 27만 9천 명의 분포와 비교해요.'),
+    h('p', { class: 'dim small', style: 'margin:8px 0 0' }, '가볍게 보는 추정치예요. 직접 써서 맞혀야 아는 단어로 치기 때문에 실제보다 낮게 나올 수 있고, 한국인만의 순위도 아니에요. '),
+    h('a', { class: 'small', href: 'https://www.myvocab.info/en/results', target: '_blank', rel: 'noopener' }, '분포 자료 보기'));
+  if (r.need) {
+    return page('#home', h('h1', {}, '내 어휘력'), h('section', { class: 'card' }, h('div', { class: 'lead', style: 'margin-bottom:8px' }, `새 단어를 ${r.need}개만`, h('br'), '더 만나면 나와요'),
+      h('p', { class: 'dim', style: 'margin:0 0 18px' }, '시험은 없어요. 평소처럼 공부하면 저절로 계산돼요.'), bar({ done: r.n, goal: L.MIN_WORDS }), h('div', { class: 'row between small dim', style: 'margin-top:8px' }, h('span', {}, '만난 새 단어'), h('span', {}, `${r.n} / ${L.MIN_WORDS}`))),
+    h('button', { class: 'btn primary block', style: 'margin-bottom:12px', onclick: () => go('#study') }, '공부하러 가기'), how);
+  }
+  const top = L.topPercent(r.size), a = L.topPercent(r.hi), b = L.topPercent(r.lo);
+  const past = Object.keys(state.history).filter((d) => state.history[d].vocab).sort().slice(-60).map((d) => ({ name: `${+d.slice(5, 7)}/${+d.slice(8)}`, v: state.history[d].vocab }));
   page('#home', h('h1', {}, '내 어휘력'),
-    h('section', { class: 'card' }, h('div', { class: 'dim' }, `${r.date.replaceAll('-', '. ')} 측정`), h('div', { class: 'huge' }, '상위 ', h('b', {}, `${top}%`)),
+    h('section', { class: 'card' }, h('div', { class: 'dim' }, `만난 새 단어 ${r.n}개로 추정했어요`), h('div', { class: 'huge' }, '상위 ', h('b', {}, `${top}%`)),
       h('div', { class: 'gauge', role: 'img', 'aria-label': `영어 학습자 중 상위 ${top}%` }, h('i', { style: `left:${100 - top}%` }), [[50, '중간'], [75, '25%'], [90, '10%']].map(([x, l]) => h('span', { style: `left:${x}%` }, l))),
       h('div', { class: 'sum tall' }, h('div', {}, h('span', { class: 'dim' }, '아는 단어'), h('b', {}, `약 ${about(r.size)}개`)), h('div', {}, h('span', { class: 'dim' }, '예상 범위'), h('b', {}, a === b ? `${a}%` : `${a}~${b}%`))),
-      h('p', { class: 'dim small', style: 'margin:14px 0 0' }, `실제 값은 ${about(r.lo)}~${about(r.hi)}개 사이일 가능성이 높아요.`)),
-    state.tests.length > 1 && chart('아는 단어 변화', state.tests.slice(-12).map((x) => ({ name: `${+x.date.slice(5, 7)}/${+x.date.slice(8)}`, v: x.size })), { line: true, fmt: (x) => `약 ${about(x)}개` }),
-    r.missed?.length > 0 && h('details', { class: 'card' }, h('summary', {}, `몰랐던 단어 ${r.missed.length}개`), [...r.missed].sort((x, y) => x.rank - y.rank).map((w) => h('div', { class: 'item' }, h('b', {}, w.word), h('div', { class: 'dim' }, w.meaning)))),
-    h('section', { class: 'card' }, h('h2', {}, '이렇게 계산했어요'), h('p', { class: 'dim small', style: 'margin:0' }, '아는 단어 수를 추정한 뒤, 온라인 어휘력 검사(BRAVE)를 본 비원어민 27만 9천 명의 분포와 비교했어요. 응시자는 러시아와 우크라이나 사람이 많고 한국인만의 순위가 아니에요. 문제도 그 검사와 달라서 참고용 추정치예요. limit, limited, limitation처럼 뿌리가 같은 말은 한 단어로 세요. '),
-      h('a', { class: 'small', href: 'https://www.myvocab.info/en/results', target: '_blank', rel: 'noopener' }, '분포 자료 보기')),
-    h('button', { class: 'btn primary block', onclick: startLevel }, '다시 측정하기'), h('p', { class: 'dim small', style: 'text-align:center' }, '한 달에 한 번쯤 재면 변화를 보기 좋아요.'));
+      h('p', { class: 'dim small', style: 'margin:14px 0 0' }, r.n < 60 ? '아직은 대략적인 값이에요. 공부할수록 정확해져요.' : '공부할 때마다 새로 계산돼요.')),
+    past.length > 1 && chart('아는 단어 변화', past, { line: true, fmt: (x) => `약 ${about(x)}개` }), how);
 }
 
 // ── 설정 ──
@@ -684,7 +651,7 @@ theme();
 // 새 버전이 받아지면 저절로 다시 연다. 답을 쓰는 중이면 다음 문제로 넘어갈 때 연다.
 let updated = false, reg;
 function applyUpdate() {
-  const busy = $sheet.open || document.activeElement?.matches('input, textarea') || (location.hash === '#level' && quiz) || (location.hash === '#study' && q && (q.phase !== 'ask' || q.hinted || q.second || slotText(q.input)));
+  const busy = $sheet.open || document.activeElement?.matches('input, textarea') || (location.hash === '#study' && q && (q.phase !== 'ask' || q.hinted || q.second || slotText(q.input)));
   if (!updated || busy) return false;
   updated = false; location.reload(); return true;
 }

@@ -1,15 +1,10 @@
-// 어휘력 측정. 사용 빈도 순위가 매겨진 단어를 난이도를 맞춰 가며 묻고, 아는 단어 수를 추정한다.
+// 어휘력 추정. 따로 시험을 보지 않고, 처음 만난 새 단어를 알고 있었는지로 아는 단어 수를 추정한다.
 // 비교 기준: BRAVE 영어 어휘력 검사의 비원어민 응시자 279,000명 분포 (https://www.myvocab.info/en/results)
-export const TEST_LEN = 40;
+export const MIN_WORDS = 20;
+const RECENT = 150; // 실력이 느는 것을 따라가도록 최근에 만난 단어만 본다
 const REF = [[-0.6745, 3200], [0, 5500], [0.6745, 8600], [1.2816, 12300]].map(([z, v]) => [z, Math.log(v)]);
-const TOP = 19000, SLOPE = 2.5, SLIP = 0.03, TRUST = 0.6;
-
-export function parseTest(text) {
-  return text.split(/\r?\n/).filter((l) => l && !l.startsWith('#')).map((l) => {
-    const [word, pos, meaning, rank, group = ''] = l.split('|');
-    return { word, pos, meaning, rank: +rank, group: group ? group.split(',') : [] };
-  });
-}
+// SLIP: 알지만 못 쓰는 비율. TRUST: 어휘가 빈도순으로만 쌓이지 않는 만큼 확신을 줄인다.
+const TOP = 19000, SLOPE = 2.5, SLIP = 0.08, TRUST = 0.6;
 
 const knows = (rank, t) => 1 / (1 + (rank / t) ** SLOPE);
 /** t: 절반쯤 아는 순위. 그때 아는 단어 수는 순위별 확률의 합이다. */
@@ -34,42 +29,19 @@ export function topPercent(size) {
   return Math.min(99, Math.max(1, Math.round((zOf(size) > 0 ? tail : 1 - tail) * 100)));
 }
 
-/** answers: [{rank, correct, skipped}] → 아는 단어 수의 추정값과 범위(80%) */
+/** answers: [{rank, known}] → 아는 단어 수의 추정값과 범위(80%) */
 export function estimate(answers) {
-  let sum = 0;
-  // 모를 때 찍는 사람인지 '모르겠어요'를 누르는 사람인지 보고, 찍어서 맞힌 몫을 그만큼 뺀다
-  const skips = answers.filter((a) => a.skipped).length, wrongs = answers.filter((a) => !a.correct && !a.skipped).length / 0.75;
-  const guess = (0.25 * (wrongs + 0.5)) / (wrongs + skips + 1.5);
-  const w = GRID.map(({ t, size }) => {
-    let lp = -0.5 * (zOf(size) / 1.6) ** 2; // 처음에는 분포 가운데쯤으로 약하게만 가정한다
-    for (const a of answers) {
-      const k = knows(a.rank, t) * (1 - SLIP);
-      lp += TRUST * Math.log(a.correct ? k + (1 - k) * guess : 1 - k); // 실제 어휘는 순위대로만 쌓이지 않으므로 확신을 줄인다
-    }
-    return lp;
-  });
-  const top = Math.max(...w), p = w.map((x) => { const e = Math.exp(x - top); sum += e; return e; });
-  const at = (q) => { let c = 0; for (let i = 0; i < p.length; i++) { c += p[i] / sum; if (c >= q) return GRID[i]; } return GRID.at(-1); };
-  const mid = at(0.5);
-  return { t: mid.t, size: mid.size, lo: at(0.1).size, hi: at(0.9).size };
+  const w = GRID.map(({ t, size }) => answers.reduce((lp, a) => {
+    const k = knows(a.rank, t) * (1 - SLIP);
+    return lp + TRUST * Math.log(a.known ? k : 1 - k);
+  }, -0.5 * (zOf(size) / 1.6) ** 2)); // 처음에는 분포 가운데쯤으로 약하게만 가정한다
+  const top = Math.max(...w), p = w.map((x) => Math.exp(x - top)), sum = p.reduce((a, b) => a + b);
+  const at = (q) => { let c = 0; for (let i = 0; i < p.length; i++) { c += p[i] / sum; if (c >= q) return Math.round(GRID[i].size); } return Math.round(GRID.at(-1).size); };
+  return { size: at(0.5), lo: at(0.1), hi: at(0.9) };
 }
-
-const shuffle = (a, rnd) => { const x = [...a]; for (let i = x.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [x[i], x[j]] = [x[j], x[i]]; } return x; };
-const pick = (a, rnd) => a[Math.floor(rnd() * a.length)];
-
-/** 지금 추정한 실력 근처의 단어를 고른다. 지난번에 나온 단어는 되도록 피한다. */
-export function nextItem(items, answers, recent = [], rnd = Math.random) {
-  const used = new Set(answers.map((a) => a.word)), old = new Set(recent);
-  const target = estimate(answers).t * [1, 0.6, 1.5][answers.length % 3];
-  const gap = (x) => Math.abs(Math.log(x.rank / target)) + (old.has(x.word) ? 0.7 : 0);
-  return pick(items.filter((x) => !used.has(x.word)).sort((a, b) => gap(a) - gap(b)).slice(0, 6), rnd);
-}
-/** 정답과, 난이도가 비슷하고 뜻이 다른 같은 품사의 보기 3개 */
-export function choices(items, item, rnd = Math.random) {
-  const out = [item];
-  const near = items.filter((x) => x.pos === item.pos && x !== item).sort((a, b) => Math.abs(Math.log(a.rank / item.rank)) - Math.abs(Math.log(b.rank / item.rank)));
-  for (const x of shuffle(near.slice(0, 24), rnd)) {
-    if (out.length < 4 && !out.some((o) => o.group.some((g) => x.group.includes(g)))) out.push(x);
-  }
-  return shuffle(out.map((x) => x.meaning), rnd);
+/** 학습 기록으로 추정한다. 단어가 모자라면 need에 더 필요한 수가 들어간다. */
+export function vocabulary(state, byId) {
+  const seen = Object.entries(state.firsts).map(([id, known]) => ({ rank: byId.get(id)?.rank, known: !!known })).filter((a) => a.rank);
+  if (seen.length < MIN_WORDS) return { n: seen.length, need: MIN_WORDS - seen.length };
+  return { n: seen.length, need: 0, ...estimate(seen.slice(-RECENT)) };
 }

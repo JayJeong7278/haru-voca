@@ -16,7 +16,7 @@ export function newState(today = dayStr()) {
   return {
     version: 1, created: today, lastBackup: null, streakBase: null,
     cards: {}, custom: [], extra: {}, memos: {}, wrongs: {}, history: {},
-    today: freshDay(today), level: { v: 3, n: 0 }, tests: [],
+    today: freshDay(today), level: { v: 3, n: 0 }, firsts: {},
     settings: { newPerDay: 10, reviewPerDay: 20, voice: '', rate: 1, autoSpeak: true, vibrate: true, keySound: 'normal', difficulty: 'normal', mode: 'light' },
   };
 }
@@ -133,6 +133,16 @@ export function nextQuestion(state, words, today, ms = Date.now()) {
   return first ? { id: first, kind: 'retry' } : null;
 }
 
+/** 처음 만났을 때 알았는지(firsts)를 적지 않던 예전 기록에서 되살린다. 확실한 것만 쓴다. */
+export function firstsFrom(cards) {
+  const out = {};
+  for (const [id, c] of Object.entries(cards)) {
+    if (!id.startsWith('en:') || c.lapses > 0 || c.seen > 4) continue;
+    if (c.seen === 0) { if (c.known) out[id] = 1; } else out[id] = c.interval === KNOWN_FIRST_TRY_DAYS || (c.seen === 1 && c.interval > 0) ? 1 : 0;
+  }
+  return out;
+}
+
 export function answer(state, { id, kind }, result, today, ms = Date.now()) {
   rollDay(state, today);
   const t = state.today;
@@ -142,7 +152,7 @@ export function answer(state, { id, kind }, result, today, ms = Date.now()) {
   delete t.retryAt[id];
   if (!result.correct) { t.retry.push(id); t.retryAt[id] = ms + RETRY_MS; if (t.missed && !t.missed.includes(id)) t.missed.push(id); }
   const h = (state.history[today] ??= { n: 0, review: 0, correct: 0 });
-  if (kind === 'new') { t.news.push(id); adjustLevel(state, result.correct && !result.hinted); }
+  if (kind === 'new') { t.news.push(id); adjustLevel(state, result.correct && !result.hinted); state.firsts[id] = result.correct ? 1 : 0; }
   if (kind === 'review') {
     t.reviewed.push(id);
     h.review += 1;
@@ -159,9 +169,10 @@ export const dueTomorrow = (state, words, today) => words.filter((w) => { const 
 export function setKnown(state, id, known, today) {
   const c = state.cards[id];
   if (known) {
+    if (!c) state.firsts[id] = 1; // 처음 만난 단어를 이미 알고 있었다
     state.cards[id] = { ...(c ?? { interval: 0, seen: 0, lapses: 0, due: today, fresh: true }), known: true };
     state.today.retry = state.today.retry.filter((x) => x !== id);
-  } else if (c?.fresh) delete state.cards[id];
+  } else if (c?.fresh) { delete state.cards[id]; delete state.firsts[id]; }
   else if (c) c.known = false;
 }
 

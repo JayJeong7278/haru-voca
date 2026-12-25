@@ -10,7 +10,7 @@ const decks = DECKS.map((d) => parseDeck(readFileSync(d.file, 'utf8'), d));
 const all = decks.flat();
 
 test('새 단어 1,000개, 옮긴 단어 104개', () => assert.deepEqual(decks.map((d) => d.length), [1000, 104]));
-test('새 단어에는 모두 난이도 1~5가 있다', () => assert.ok(decks[0].every((w) => [1, 2, 3, 4, 5].includes(w.level))));
+test('새 단어에는 모두 난이도 1~5가 있다', () => assert.ok(decks[0].every((w) => [1, 2, 3, 4, 5].includes(w.level) && w.rank > 0)));
 test('id와 단어+뜻이 겹치지 않는다', () => {
   assert.equal(new Set(all.map((w) => w.id)).size, all.length);
   assert.equal(new Set(all.map((w) => `${w.word}|${w.meaning}`)).size, all.length);

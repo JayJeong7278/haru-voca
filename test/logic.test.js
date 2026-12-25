@@ -1,4 +1,3 @@
-import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as S from '../src/srs.js';
@@ -9,7 +8,6 @@ import { buckets, calendar, cheer, clock, duration, learnedSeries, totals } from
 import * as L from '../src/level.js';
 import { load, validate } from '../src/store.js';
 
-const ITEMS = L.parseTest(readFileSync('words/test.txt', 'utf8'));
 const T = '2026-12-25', ok = { correct: true, hinted: false }, no = { correct: false, hinted: false };
 const W = (n, p = 'w') => Array.from({ length: n }, (_, i) => ({ id: p + i, word: p + i, meaning: 'm', examples: [] }));
 
@@ -189,23 +187,28 @@ test('여러 단어: 자동으로 다음 단어로 가고 띄어쓰기는 채점
 
 test('어휘력: 기준 분포와 추정', () => {
   assert.deepEqual([3200, 5500, 8600, 12300].map(L.topPercent), [75, 50, 25, 10]);
-  assert.equal(L.topPercent(400), 99); assert.equal(L.topPercent(18900) >= 1, true);
-  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  const run = (limit) => { const a = []; for (let i = 0; i < L.TEST_LEN; i++) { const it = L.nextItem(ITEMS, a, [], rnd); a.push({ ...it, correct: it.rank <= limit, skipped: it.rank > limit }); } assert.equal(new Set(a.map((x) => x.word)).size, L.TEST_LEN); return L.estimate(a); };
-  const [a, b, c] = [1500, 5000, 11000].map(run);
-  assert.ok(a.size < b.size && b.size < c.size); assert.ok(b.size > 4000 && b.size < 7000, String(b.size)); assert.ok(b.lo < b.size && b.size < b.hi);
-  assert.ok(run(0).size < 1500); assert.ok(run(99999).size > 12300);
+  assert.equal(L.topPercent(400), 99);
+  const run = (limit) => L.estimate(Array.from({ length: 60 }, (_, i) => ({ rank: 300 + i * 120, known: 300 + i * 120 <= limit })));
+  const [a, b, c] = [1500, 3500, 6000].map(run);
+  assert.ok(a.size < b.size && b.size < c.size); assert.ok(b.lo < b.size && b.size < b.hi);
 });
-test('어휘력: 문제 파일', () => {
-  assert.ok(ITEMS.length >= 300); assert.equal(new Set(ITEMS.map((x) => x.word)).size, ITEMS.length);
-  assert.ok(ITEMS.every((x) => x.word && x.meaning && x.rank > 0 && ['n', 'v', 'a'].includes(x.pos)));
-  for (const it of ITEMS) { const c = L.choices(ITEMS, it); assert.equal(new Set(c).size, 4, it.word); assert.ok(c.includes(it.meaning)); }
-  const deck = new Set(['en', 'en-review'].flatMap((f) => parseDeck(readFileSync(`words/${f}.txt`, 'utf8'), { prefix: f, lang: 'en' }).map((w) => w.word)));
-  assert.deepEqual(ITEMS.filter((x) => deck.has(x.word)), []);
+test('어휘력: 처음 만난 새 단어만 센다', () => {
+  const st = S.newState(T), words = W(30).map((w) => ({ ...w, rank: 2000 })), by = new Map(words.map((w) => [w.id, w]));
+  assert.deepEqual(L.vocabulary(st, by), { n: 0, need: 20 });
+  S.answer(st, { id: 'w0', kind: 'new' }, no, T); S.answer(st, { id: 'w0', kind: 'retry' }, ok, T); assert.equal(st.firsts.w0, 0);
+  S.answer(st, { id: 'w1', kind: 'new' }, { correct: true, hinted: true }, T); assert.equal(st.firsts.w1, 1);
+  S.setKnown(st, 'w2', true, T); assert.equal(st.firsts.w2, 1); S.setKnown(st, 'w2', false, T); assert.equal('w2' in st.firsts, false);
+  S.setKnown(st, 'w0', true, T); assert.equal(st.firsts.w0, 0);
+  for (let i = 2; i < 20; i++) S.answer(st, { id: 'w' + i, kind: 'new' }, ok, T);
+  const v = L.vocabulary(st, by); assert.equal(v.n, 20); assert.ok(v.size > 3000);
+  assert.equal(L.vocabulary({ firsts: { ...st.firsts, 'my:1': 1, 'enr:x': 0 } }, by).n, 20);
 });
-test('측정 기록이 없는 예전 저장본도 열리고 잘못된 기록은 거른다', () => {
-  const st = JSON.parse(JSON.stringify(S.newState(T))); delete st.tests; assert.deepEqual(validate(st).tests, []);
-  assert.throws(() => validate({ ...st, tests: [{ date: T }] }));
+test('어휘력: 예전 기록에서 처음 결과를 되살린다', () => {
+  const st = S.newState(T), a = (id, r, kind = 'new') => S.answer(st, { id, kind }, r, T);
+  a('en:a', ok); a('en:b', { correct: true, hinted: true }); a('en:c', no); a('en:d', no); a('en:d', ok, 'retry'); S.setKnown(st, 'en:e', true, T);
+  const want = { ...st.firsts }; st.cards['en:f'] = { interval: 7, due: T, seen: 30, lapses: 9, known: false }; st.cards['enr:g'] = { ...st.cards['en:a'] };
+  const old = JSON.parse(JSON.stringify(st)); delete old.firsts; old.tests = [];
+  assert.deepEqual(validate(old).firsts, want); assert.equal('tests' in validate(old), false);
 });
 test('틀린 단어는 맞힐 때까지 진행 바에 들어가지 않는다', () => {
   const st = S.newState(T), words = W(10), done = () => S.progress(st, words, T).done;
