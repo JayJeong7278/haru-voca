@@ -1,5 +1,5 @@
 import * as S from './srs.js';
-import { check, heard, normalize } from './answer.js';
+import { check, editTyped, heard, normalize } from './answer.js';
 import { DECKS, parseDeck, allWords, pickExample, userSentence } from './words.js';
 import { decode, parseCsv, importRows, customId } from './csv.js';
 import { load, save, validate } from './store.js';
@@ -147,14 +147,30 @@ function doneScreen() {
 const dialog = (parts) => (parts.length < 2 ? h('div', {}, parts[0])
   : parts.map((x, i) => h('div', { class: 'line' }, h('span', {}, 'AB'[i % 2]), h('div', {}, x))));
 const koNodes = (s) => s.split(/(\{[^}]*\})/).map((x) => (x.startsWith('{') ? h('em', {}, x.slice(1, -1)) : x));
+/** 빈칸. 정답이 여러 단어면 단어마다 밑줄을 따로 그린다. */
 function blank() {
-  const a = q.ex.answer, el = h('span', { class: `blank ${q.phase === 'done' ? 'ok' : ''}`, 'aria-label': '빈칸' });
-  if (q.phase === 'done') el.append(a);
-  else if (q.phase === 'copy') {
-    let i = 0; while (i < q.typed.length && q.typed[i].toLowerCase() === a[i]?.toLowerCase()) i++;
-    el.append(h('span', { class: 't' }, a.slice(0, i)), h('u', {}, a.slice(i)));
-  } else { el.append(q.typed || '\u00a0'); el.style.minWidth = `${Math.max(2, a.length * 0.62 + 0.7)}em`; }
-  return el;
+  const { answer } = q.ex, typed = q.typed.split(' ');
+  let from = 0;
+  const cells = answer.split(' ').map((w, i, all) => {
+    const el = h('span', { class: `blank ${q.phase === 'done' ? 'ok' : ''}` });
+    if (q.phase === 'done') el.append(w);
+    else if (q.phase === 'copy') {
+      const n = Math.min(w.length, Math.max(0, q.typed.length - from));
+      el.append(h('span', { class: 't' }, w.slice(0, n)), h('u', {}, w.slice(n)));
+    } else {
+      el.append((i === all.length - 1 ? typed.slice(i).join('') : typed[i]) || '\u00a0');
+      if (all.length > 1 && i === typed.length - 1) el.classList.add('now');
+      el.style.minWidth = `${Math.max(1.4, w.length * 0.62 + 0.7)}em`;
+    }
+    from += w.length + 1;
+    return [i > 0 && ' ', el];
+  });
+  return h('span', { id: 'blank', 'aria-label': `빈칸, 단어 ${cells.length}개` }, cells);
+}
+/** 글자를 칠 때는 빈칸과 안내만 바꾼다. 키보드를 다시 그리면 눌림 효과가 끊긴다. */
+function drawInput() {
+  document.getElementById('blank').replaceWith(blank());
+  const m = $app.querySelector('.msg'); m.className = `msg ${q.tone}`; m.textContent = q.msg;
 }
 function drawStudy() {
   const { ex, word, phase } = q, p = S.progress(state, words, now());
@@ -172,9 +188,35 @@ function drawStudy() {
     phase === 'done' && state.memos[q.id] && h('div', { class: 'card small' }, `메모: ${state.memos[q.id]}`)),
     phase === 'done' ? afterPanel() : typing()));
 }
-const press = (key) => (e) => { e.preventDefault(); type(key); };
+// 키를 누르는 순간 화면이 바뀌면 같은 터치의 click이 새 버튼에 떨어진다. 키보드에서 시작한 터치는 키보드 밖을 누르지 못하게 한다.
+let fromKey = false;
+document.addEventListener('pointerdown', (e) => { fromKey = !!e.target.closest?.('.kb'); }, true);
+document.addEventListener('click', (e) => {
+  if (fromKey && e.detail > 0 && !e.target.closest?.('.kb')) { e.preventDefault(); e.stopPropagation(); }
+}, true);
+const press = (key) => (e) => { e.preventDefault(); feel(key, e.currentTarget); type(key); };
+let audio;
+/** 키감: 눌림 표시, 짧은 진동, 딸깍 소리 */
+function feel(key, el) {
+  el.classList.add('down'); setTimeout(() => el.classList.remove('down'), 110);
+  buzz(15);
+  const vol = { off: 0, soft: 0.12, normal: 0.3 }[state.settings.keySound];
+  if (!vol) return;
+  try {
+    audio ??= new AudioContext({ latencyHint: 'interactive' });
+    if (audio.state === 'suspended') audio.resume();
+    const t = audio.currentTime, big = key.length > 1 || key === ' ';
+    const buf = audio.createBuffer(1, audio.sampleRate * 0.03, audio.sampleRate), d = buf.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (d.length * 0.14));
+    const src = audio.createBufferSource(), tone = audio.createBiquadFilter(), gain = audio.createGain();
+    src.buffer = buf; tone.type = 'bandpass'; tone.Q.value = 1.1;
+    tone.frequency.value = (big ? 1100 : 1900) * (0.94 + Math.random() * 0.12);
+    gain.gain.value = vol * (big ? 1.4 : 1);
+    src.connect(tone).connect(gain).connect(audio.destination); src.start(t);
+  } catch { /* 소리를 못 내도 입력은 계속된다 */ }
+}
 function typing() {
-  const key = (k, label = k, cls = '') => h('button', { class: cls, onpointerdown: press(k), onclick: (e) => { if (e.detail === 0) type(k); }, 'aria-label': { back: '지우기', enter: '확인', ' ': '띄어쓰기' }[k] ?? k }, label);
+  const key = (k, label = k, cls = '') => h('button', { class: cls, 'data-k': k.length === 1 && k !== ' ' ? k : null, onpointerdown: press(k), onclick: (e) => { if (e.detail === 0) type(k); }, 'aria-label': { back: '지우기', enter: '확인', ' ': '띄어쓰기' }[k] ?? k }, label);
   const mic = window.SpeechRecognition ?? window.webkitSpeechRecognition;
   return h('div', {},
     q.phase === 'ask' && h('div', { class: 'tools' },
@@ -200,15 +242,16 @@ function type(k) {
   if (!q || q.phase === 'done') return;
   if (k === 'enter') return submit();
   q.msg = ''; q.tone = '';
-  if (k === 'back') q.typed = q.typed.slice(0, -1);
-  else if (q.phase === 'copy' && k !== q.ex.answer[q.typed.length]?.toLowerCase()) return buzz(30); // 따라 쓰기는 맞는 글자만 받는다
-  else if (q.typed.length < q.ex.answer.length + 6) q.typed += k;
+  if (q.phase === 'ask') q.typed = editTyped(q.typed, k, q.ex.answer);
+  else if (k === 'back') q.typed = q.typed.slice(0, -1);
+  else if (k !== q.ex.answer[q.typed.length]?.toLowerCase()) return buzz(30); // 따라 쓰기는 맞는 글자만 받는다
+  else q.typed += k;
   if (q.phase === 'copy') {
     // 따라 쓰기: 띄어쓰기와 기호는 자동으로 채운다
     while (q.typed.length < q.ex.answer.length && /[^\p{L}\p{N}]/u.test(q.ex.answer[q.typed.length]) && k !== 'back') q.typed += q.ex.answer[q.typed.length];
     if (normalize(q.typed) === normalize(q.ex.answer)) return finish();
   }
-  drawStudy();
+  drawInput();
 }
 function shake(msg) { q.msg = msg; q.tone = 'bad'; buzz(60); drawStudy(); $app.querySelector('.qcard')?.classList.add('shake'); }
 function grade(correct) { S.answer(state, q, { correct, hinted: q.hinted }, now()); persist(); }
@@ -372,7 +415,7 @@ function settings() {
     h('section', { class: 'card' }, h('h2', {}, '소리와 화면'),
       row('음성', select([['', '자동 (미국식)'], ...voicesFor('en').map((v) => [v.voiceURI, `${v.name} (${v.lang})`])], st.voice, (v) => { put('voice', v); speak('This is how I sound.'); }, '음성')),
       row('말하는 속도', select([['0.8', '느리게'], ['1', '보통'], ['1.2', '빠르게']], String(st.rate), (v) => { put('rate', +v); speak('This is how I sound.'); }, '속도')),
-      row('답한 뒤 문장 읽어주기', tick('autoSpeak')), row('진동', tick('vibrate')),
+      row('답한 뒤 문장 읽어주기', tick('autoSpeak')), row('키보드 소리', select([['normal', '보통'], ['soft', '작게'], ['off', '끄기']], st.keySound, (v) => put('keySound', v), '키보드 소리')), row('진동', tick('vibrate')),
       row('화면', select([['dark', '어둡게'], ['light', '밝게']], st.theme, (v) => { put('theme', v); theme(); }, '화면'))),
     h('section', { class: 'card' }, h('h2', {}, '데이터'), h('p', { class: 'dim small' }, `기록은 이 폰에만 저장됩니다. 마지막 백업: ${state.lastBackup ?? '없음'}`),
       h('div', { class: 'row', style: 'flex-wrap:wrap' }, h('button', { class: 'btn primary', onclick: backup }, '백업 저장'), fileButton('백업 복원', '.json,application/json', restore), fileButton('단어 파일 가져오기', '.csv,text/csv', importCsv)),

@@ -17,7 +17,7 @@ export function newState(today = dayStr()) {
     version: 1, created: today, lastBackup: null, streakBase: null,
     cards: {}, custom: [], extra: {}, memos: {}, wrongs: {}, history: {},
     today: freshDay(today),
-    settings: { newPerDay: 10, reviewPerDay: 20, voice: '', rate: 1, autoSpeak: true, vibrate: true, theme: 'dark' },
+    settings: { newPerDay: 10, reviewPerDay: 20, voice: '', rate: 1, autoSpeak: true, vibrate: true, keySound: 'normal', theme: 'dark' },
   };
 }
 const freshDay = (date) => ({ date, reviewed: [], news: [], retry: [] });

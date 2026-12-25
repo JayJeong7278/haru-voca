@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as S from '../src/srs.js';
-import { check, heard } from '../src/answer.js';
+import { check, editTyped, heard } from '../src/answer.js';
 import { parseDeck, userSentence, pickExample } from '../src/words.js';
 import { decode, parseCsv, importRows } from '../src/csv.js';
 import { load, validate } from '../src/store.js';
@@ -121,4 +121,15 @@ test('추가 학습: 복습 7 + 새 단어 3, 모자라면 서로 채운다', ()
   assert.equal(S.progress(st, words, T).goal, 40);
   assert.equal(run(), 10);
   assert.equal(S.nextQuestion(st, words, S.addDays(T, 1)).kind, 'review');
+});
+test('여러 단어: 자동으로 다음 단어로 가고 띄어쓰기는 채점하지 않는다', () => {
+  const run = (keys, a = 'in charge of') => keys.reduce((t, k) => editTyped(t, k, a), '');
+  assert.equal(run([...'inchargeof']), 'in charge of');
+  assert.equal(run([...'in charge of']), 'in charge of'); // 습관적으로 친 띄어쓰기는 무시
+  assert.equal(run([...'in', 'back']), 'i');
+  assert.equal(run([...'in', 'c', 'back']), 'in ');
+  assert.equal(run([...'i ', 'back']), 'i'); // 직접 넘어간 경우엔 띄어쓰기만 지운다
+  assert.equal(run([...'fine  '], 'fine'), 'fine');
+  assert.equal(check('incharge of', 'in charge of', 'in charge of'), 'correct');
+  assert.equal(check('in charg of', 'in charge of', 'in charge of'), 'close');
 });

@@ -40,15 +40,18 @@ nav a[aria-current]{color:var(--accent);box-shadow:inset 0 2px var(--accent)}
 .line{display:flex;gap:10px}.line>span:first-child{flex:none;font:600 12px/1 system-ui;background:var(--card2);border-radius:5px;padding:5px 7px;align-self:flex-start;margin-top:.4em}
 .en .line>span:first-child{margin-top:.75em}
 .blank{display:inline-block;background:var(--card2);border-radius:8px;padding:0 8px;line-height:1.45;white-space:pre-wrap;box-shadow:inset 0 -2px var(--accent);vertical-align:baseline}
-.blank.ok{color:var(--good);box-shadow:inset 0 -2px var(--good)}.blank u{text-decoration:none;color:var(--bad);opacity:.85}.blank .t{color:var(--good)}
+.blank.now{box-shadow:inset 0 -4px var(--accent)}.blank.ok{color:var(--good);box-shadow:inset 0 -2px var(--good)}.blank u{text-decoration:none;color:var(--bad);opacity:.85}.blank .t{color:var(--good)}
 .shake{animation:sh .3s}@keyframes sh{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
 .msg{min-height:26px;text-align:center;font-size:14px;color:var(--dim);margin-top:10px}.msg.bad{color:var(--bad)}.msg.good{color:var(--good)}
 .tools{display:flex;background:var(--card);border-top:1px solid var(--line)}.tools button,.tools a{flex:1;padding:12px 2px;font-size:14px;font-weight:600;color:var(--dim);min-height:48px;text-align:center;text-decoration:none}
 .tools .on{color:var(--accent)}
 .kb{background:var(--card);padding:6px 4px calc(10px + env(safe-area-inset-bottom));user-select:none;-webkit-user-select:none}
 .kb div{display:flex;justify-content:center;gap:5px;margin-bottom:7px}
-.kb button{flex:1;max-width:48px;height:48px;border-radius:7px;background:var(--key);font-size:20px;padding:0;box-shadow:0 1px 0 rgba(0,0,0,.25)}
-.kb button:active{background:var(--accent);color:var(--on)}.kb .w{max-width:none;flex:1.5;font-size:16px}.kb .sp{max-width:none;flex:4;font-size:14px;color:var(--dim)}.kb .go{max-width:none;flex:2;background:var(--accent);color:var(--on);font-size:16px;font-weight:700}
+.kb button{flex:1;max-width:48px;height:48px;border-radius:7px;background:var(--key);font-size:20px;padding:0;position:relative;box-shadow:0 3px 0 rgba(0,0,0,.38);transition:transform .09s,box-shadow .09s}
+.kb button.down{transform:translateY(3px);box-shadow:none;transition:none;filter:brightness(1.25)}
+.kb button[data-k].down::after{content:attr(data-k);position:absolute;left:50%;bottom:calc(100% + 6px);transform:translateX(-50%);min-width:52px;height:56px;line-height:54px;border-radius:10px;background:var(--accent);color:var(--on);font-size:28px;font-weight:600;z-index:3;pointer-events:none}
+.kb div:first-child button:first-child::after{left:26px!important}.kb div:first-child button:last-child::after{left:calc(100% - 26px)!important}
+.kb .w{max-width:none;flex:1.5;font-size:16px}.kb .sp{max-width:none;flex:4;font-size:14px;color:var(--dim)}.kb .go{max-width:none;flex:2;background:var(--accent);color:var(--on);font-size:16px;font-weight:700}
 .after{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:10px;padding:14px 14px calc(18px + env(safe-area-inset-bottom));background:var(--card)}.after button{min-height:76px;white-space:nowrap;padding:12px 6px}
 /* 목록 */
 .item{display:block;width:100%;text-align:left;padding:13px 0;border-bottom:1px solid var(--line)}.item b{font:600 18px var(--en)}
