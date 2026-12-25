@@ -6,6 +6,7 @@ import * as T from './stats.js';
 import * as L from './level.js';
 import { load, save, validate } from './store.js';
 import * as D from './dict.js';
+import * as Y from './etym.js';
 import { HAPTIC, vibration, vibeLevel, playKey, playFanfare, balloon, dragToClose } from './feel.js';
 import { findStar, toggleStar, starQueue } from './stars.js';
 
@@ -300,7 +301,11 @@ function blank() {
   const cells = answer.split(' ').map((w, i, all) => {
     // data-w는 보이지 않게 깔려 칸 폭을 단어 길이에 딱 맞춘다
     const text = h('span'), el = h('span', { class: 'blank', 'data-w': w }, text);
-    if (q.phase === 'done') { text.append(w); el.classList.add('ok'); }
+    if (q.phase === 'done') {
+      const open = () => etymSheet(q.word); // 맞힌 단어를 누르면 어원이 나온다
+      text.append(w); el.classList.add('ok', 'tap'); el.setAttribute('role', 'button'); el.setAttribute('aria-label', `${w}, 어원 보기`); el.tabIndex = 0;
+      el.addEventListener('click', open); el.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); open(); } });
+    }
     else if (q.phase === 'copy') {
       const n = Math.min(w.length, Math.max(0, q.typed.length - from)), here = q.typed.length >= from && n < w.length;
       text.append(h('span', { class: 't' }, w.slice(0, n)), here ? caret() : '', h('u', {}, w.slice(n)));
@@ -334,7 +339,7 @@ function drawStudy() {
       h('div', { class: 'tags' }, h('span', { class: 'tag' }, kind), q.kind === 'new' && word.level && h('span', {}, `${TOPICS.find((d) => d.topic === word.topic)?.name ?? ''} · 난이도 ${word.level}`), when && h('span', {}, when)),
       h('div', { class: 'ko' }, ex.ko ? dialog(ex.ko.split(' // ').map(koNodes)) : null, h('div', { class: ex.ko ? 'gloss' : '' }, word.meaning)),
       h('div', { class: 'en', lang: word.lang }, dialog(lines))),
-    phase === 'done' ? h('div', { class: 'peek' }, '문장 속 단어를 누르면 뜻이 나와요') : h('div', { class: `msg ${q.tone}`, role: 'status' }, q.msg),
+    phase === 'done' ? h('div', { class: 'peek' }, '파란 단어를 누르면 어원, 다른 단어를 누르면 뜻이 나와요') : h('div', { class: `msg ${q.tone}`, role: 'status' }, q.msg),
     phase === 'done' && state.memos[q.id] && h('div', { class: 'memo small' }, `메모: ${state.memos[q.id]}`)),
     phase === 'done' ? afterPanel() : typing()));
 }
@@ -564,7 +569,7 @@ function wordSheet(id) {
     } }, '예문 저장'))),
     h('div', { class: 'row' },
       h('button', { class: 'btn', onclick: () => { S.setKnown(state, id, !c?.known, now()); persist(); if (q?.id === id && q.phase === 'ask') q = null; $sheet.close(); route(); } }, c?.known ? '다시 학습하기' : '이미 알아요'),
-      dict(w, 'btn'),
+      h('button', { class: 'btn', onclick: () => etymSheet(w) }, '어원'), dict(w, 'btn'),
       !c && h('button', { class: 'btn', onclick: () => {
         state.wanted = state.wanted.includes(id) ? state.wanted.filter((x) => x !== id) : [...state.wanted, id];
         persist(); wordSheet(id); toast(state.wanted.includes(id) ? '새 단어로 먼저 나와요.' : '원래 순서대로 나와요.');
@@ -577,6 +582,26 @@ function wordSheet(id) {
         if (q?.id === id) q = null;
         persist(); reindex(); $sheet.close(); route();
       } }, '삭제')));
+}
+/** 어원. 숙어는 유래를 먼저, 이어서 단어마다 풀이한다. */
+async function etymSheet(w) {
+  const name = w.word.replaceAll('~', ' ').trim();
+  const draw = (...body) => sheet(h('div', { class: 'row between' }, h('h1', { style: 'margin:0' }, name), h('button', { class: 'btn', onclick: () => speak(name) }, '듣기')), h('p', {}, w.meaning), ...body);
+  if (!Y.etym) {
+    try { await Y.loadEtym(); } catch { return draw(h('p', { class: 'dim' }, '어원을 불러오지 못했어요. 인터넷에 연결한 뒤 다시 눌러 주세요.')); }
+  }
+  const { note, items } = Y.explain(Y.etym, w.word), known = new Map(words.filter((x) => !/[ ~]/.test(x.word)).map((x) => [x.word.toLowerCase(), x]).reverse());
+  const one = (e) => {
+    const kin = Y.kinOf(Y.etym, e, known);
+    return h('section', { class: 'etym' }, h('h3', {}, items.length > 1 || note ? `${e.word} ` : '어원 ', h('small', {}, e.from === '영어' ? '영어에서 만든 말' : `${e.from}에서 온 말`)),
+      h('div', { class: 'roots' }, e.parts.map((p, i) => [i > 0 && h('i', {}, e.either ? '·' : '+'), h('div', {}, h('b', {}, p.root), h('span', {}, p.means))])),
+      h('p', {}, e.base && `${e.base}에서 갈라진 말이에요. `, !e.parts.some((p) => p.means === e.why) && e.why, e.more && `. ${e.more}`),
+      kin.length > 0 && items.length === 1 && h('div', { class: 'kin' }, h('h3', {}, '뿌리가 같은 단어'), kin.map((k) => { const x = known.get(k); return h('button', { onclick: () => etymSheet(x) }, h('b', {}, x.word), h('span', {}, x.meaning)); })));
+  };
+  draw(note && h('section', { class: 'etym' }, h('h3', {}, '유래'), h('p', {}, note)), items.map(one),
+    !note && !items.length && h('p', { class: 'dim' }, '아직 어원 설명이 없는 단어예요. '),
+    h('div', { class: 'row' }, byId.has(w.id) && h('button', { class: 'btn', onclick: () => wordSheet(w.id) }, '단어 정보'), dict(w, 'btn', '네이버 사전')));
+  $sheet.scrollTop = 0;
 }
 /** 단어 추가. 영어를 치면 사전에서 뜻을 찾아 주고, 뜻은 눌러서 고른다. */
 function addSheet(start = '') {

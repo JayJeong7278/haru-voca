@@ -1,0 +1,2046 @@
+# 어원. 단어|말|뿌리 뜻+뿌리 뜻|설명   파생어=기준 단어|덧붙임   *숙어|유래
+# 말: 라=라틴어, 고=고대 영어, 영=영어, 그=그리스어, 프=프랑스어, 노=노르드어, 게=게르만어, 네=네덜란드어, 이=이탈리아어, 아=아랍어, 스=스페인어, 독=독일어
+abandon|프|a ~에+bandon 지배권|남의 손에 맡겨 버리다 → 버리다
+about|고|onbutan 바깥 둘레에|둘레에 → ~에 관하여
+abroad|영|a- ~에+broad 넓은|넓은 곳으로 → 해외로
+absent|라|ab- 벗어나+esse 있다|떨어져 있는 → 결석한
+absolutely=absolute
+absolute|라|ab- 벗어나+solvere 풀다|모든 데서 풀려난 → 절대적인
+absorb|라|ab- ~에서+sorbere 빨아들이다|빨아들이다 → 흡수하다
+abstract|라|ab- ~에서+trahere 끌다|끌어내어 떼어 놓은 → 추상적인
+absurd|라|ab- 벗어나+surdus 귀먹은, 둔한|가락에 맞지 않는 → 터무니없는
+abundant|라|ab- 벗어나+unda 물결|물이 넘쳐흐르는 → 풍부한
+abuse|라|ab- 벗어나+uti 쓰다|잘못 쓰다 → 남용하다
+accelerate|라|ad- ~에+celer 빠른|더 빠르게 하다 → 가속하다
+accident|라|ad- ~에+cadere 떨어지다|갑자기 떨어진 일 → 사고, 우연
+accommodation|라|ad- ~에+commodus 알맞은|알맞게 맞추어 줌 → 숙소
+accomplice|라|com- 함께+plicare 접다|함께 접혀 얽힌 사람 → 공범
+according|라|ad- ~에+cor 심장|마음을 맞추다 → ~에 따라
+account=accountability|셈하다 → 계좌, 설명
+accountability|라|ad- ~에+computare 계산하다|셈을 밝힐 수 있음 → 책임
+accountant=accountability|셈하는 사람 → 회계사
+accumulate|라|ad- ~에+cumulus 더미|더미로 쌓다 → 모으다
+accurate|라|ad- ~에+cura 돌봄, 관심|정성을 들인 → 정확한
+accuse|라|ad- ~로+causa 원인, 소송|소송으로 불러내다 → 고발하다
+ache|고|acan 아프다|아프다
+acknowledge|영|knowledge 앎|알고 있음을 드러내다 → 인정하다
+acquisition|라|ad- ~에+quaerere 구하다, 묻다|구하여 얻음 → 인수, 습득
+across|라|a ~에+crux 십자가|십자로 → 가로질러
+action|라|agere 움직이다, 하다|움직임 → 행동
+adapter=adapt|맞춰 주는 것 → 어댑터
+adapt|라|ad- ~에+aptus 알맞은|알맞게 맞추다 → 적응하다
+addition=additional
+additional|라|ad- ~에+dare 주다|덧붙여 준 → 추가의
+address|라|ad- ~로+directus 곧은|~ 쪽으로 똑바로 향하다 → 말을 걸다, 주소
+adequate|라|ad- ~에+aequus 같은|필요한 만큼과 같은 → 충분한
+adjacent|라|ad- ~에+jacere 놓여 있다|곁에 놓인 → 인접한
+admission=admit|들여보내 줌 → 입장, 입장료
+admit|라|ad- ~로+mittere 보내다|안으로 들여보내다 → 인정하다
+adolescent|라|ad- ~로+alescere 자라다|자라 가는 중인 → 청소년. adult는 ‘다 자란’
+adopt|라|ad- ~로+optare 고르다|골라서 들이다 → 채택하다, 입양하다
+advance|라|ab- ~에서+ante 앞에|앞으로 나아가다
+adventure|라|ad- ~로+venire 오다|다가올 일 → 모험
+adverse|라|ad- ~로+vertere 돌리다|맞서 돌아선 → 불리한
+advertisement=advertise
+advertise|라|ad- ~로+vertere 돌리다|눈길을 돌리게 하다 → 광고하다
+aesthetic|그|aisthanesthai 느끼다|느낌에 관한 → 미적인
+affect|라|ad- ~에+facere 만들다, 하다|~에 작용하다 → 영향을 주다
+afford|고|geforthian 해내다, 이루다|해낼 수 있다 → 여유가 되다
+agenda|라|agere 움직이다, 하다|해야 할 것들 → 의제
+agent|라|agere 움직이다, 하다|대신 움직이는 사람 → 대리인
+agreement|라|ad- ~에+gratus 고마운, 기쁜|마음에 들다 → 동의
+agriculture|라|ager 밭+colere 가꾸다|밭을 가꿈 → 농업
+ahead=head|머리 쪽으로 → 앞에
+airline|영|air 공중+line 노선|하늘의 노선 → 항공사
+airsick|영|air 공중+sick 속이 메스꺼운|비행기 멀미가 난
+aisle|라|ala 날개|건물의 날개 부분 → 통로. isle(섬)의 영향으로 s가 끼었어요
+alert|이|all'erta 망루로|“망루로!”라는 외침 → 경계하는
+allergic|그|allos 다른+ergon 일|몸이 다르게 반응하는
+allocate|라|ad- ~에+locus 자리|자리에 놓다 → 할당하다
+allowance=allow|허락된 몫 → 수당, 용돈
+allow|라|ad- ~에+laudare 칭찬하다; locare 놓다|두 말이 섞여 ‘승인하다’ → 허락하다
+alter|라|alter 다른 하나|다른 것으로 만들다 → 바꾸다
+amaze|고|amasian 어리둥절하게 하다|maze(미로)와 같은 뿌리 → 놀라게 하다
+amazing=amaze
+ambiguous|라|ambi- 양쪽으로+agere 움직이다, 하다|양쪽으로 움직이는 → 모호한
+ambitious|라|ambi- 두루+ire 가다|표를 얻으려 두루 돌아다니는 → 야심 있는
+ambulance|라|ambulare 걷다|걸어 다니는 병원(전쟁터의 이동 병원) → 구급차
+amendment|라|ex- 밖으로+menda 흠|흠을 없앰 → 수정
+analysis=analyze
+analyze|그|ana- 완전히+lyein 풀다|낱낱이 풀다 → 분석하다
+ancient|라|ante 앞에|앞선 시대의 → 고대의
+announcement=announce
+announce|라|ad- ~로+nuntius 전령|전령을 보내다 → 발표하다
+annoying=annoy
+annoy|라|in- 안에+odium 미움|미움 속에 있게 하다 → 짜증 나게 하다
+annual|라|annus 해, 년|해마다의
+anxious|라|angere 조이다, 목을 조르다|마음이 조여드는 → 불안한. anger와 먼 친척
+anything|고|ænig 어떤+thing 일, 것|어떤 것이든
+apart|라|a ~에+pars 부분|한쪽으로 떼어 → 따로
+apologize|그|apo- 떨어져+logos 말, 이성|벗어나려는 말, 변명 → 사과하다
+apparently=apparent
+apparent|라|ad- ~에+parere 나타나다|눈앞에 나타나는 → 분명한, ~인 듯한
+appeal|라|ad- ~로+pellere 몰다, 밀다|~에게 말을 걸어 부르다 → 호소하다, 마음을 끌다
+appear|라|ad- ~에+parere 나타나다|눈앞에 나타나다
+appetite|라|ad- ~로+petere 구하다, 향하다|~을 향해 구함 → 식욕
+appetizer=appetite|식욕을 돋우는 것 → 전채
+appliance=apply|일에 갖다 대어 쓰는 것 → 기기
+applicant=apply
+application=apply
+apply|라|ad- ~에+plicare 접다|~에 갖다 대다 → 적용하다, 지원하다
+appointment|라|ad- ~에+punctum 점|한 점을 정함 → 약속, 임명
+appraisal|라|ad- ~에+pretium 값|값을 매김 → 평가
+appreciate|라|ad- ~에+pretium 값|값을 매기다 → 가치를 알아보다 → 고마워하다
+approach|라|ad- ~로+prope 가까이|가까이 가다
+appropriate|라|ad- ~에+proprius 자기의|자기 것으로 꼭 맞는 → 적절한
+approval|라|ad- ~에+probare 시험하다|시험해 보고 좋다고 함 → 승인
+approximately|라|ad- ~에+proximus 가장 가까운|아주 가까이 → 대략
+arbitrary|라|arbiter 심판, 재판관|판정하는 사람 마음대로의 → 임의의
+archaeologist|그|arkhaios 옛날의+logos 말, 이성|옛것을 연구하는 사람 → 고고학자
+architecture=architect
+architect|그|arkhi- 으뜸+tekton 목수, 짓는 사람|으뜸 목수 → 건축가
+arctic|그|arktos 곰|곰자리(북쪽 별자리)의 → 북극의
+argue|라|arguere 분명히 하다|분명히 밝히다 → 주장하다
+arrival|라|ad- ~에+ripa 강가|강가에 닿음 → 도착
+arrogant|라|ad- ~로+rogare 요구하다|자기 것이라 우기는 → 거만한
+article|라|artus 마디, 관절|작은 마디 → 글의 한 조각, 기사
+artifact|라|ars 기술+facere 만들다, 하다|솜씨로 만든 것 → 유물
+artificial|라|ars 기술+facere 만들다, 하다|솜씨로 만든 → 인공의
+ashamed|고|scamu 부끄러움|shame에서 → 부끄러워하는
+ask|고|ascian 묻다, 청하다|묻다 → 부탁하다
+aspect|라|ad- ~로+specere 보다|그쪽에서 본 모습 → 측면
+assemble|라|ad- ~로+simul 함께|한데 모으다 → 조립하다
+assembly=assemble
+assessment=assess
+assess|라|ad- ~에+sedere 앉다|곁에 앉아 세금을 매기다 → 평가하다
+asset|라|ad- ~에+satis 충분한|빚을 갚기에 충분한 것 → 자산
+assignment|라|ad- ~에+signum 표시|몫을 표시해 줌 → 과제
+assist|라|ad- ~에+sistere 서다|곁에 서다 → 돕다
+assume|라|ad- ~로+sumere 취하다|~로 받아들이다 → 가정하다, 떠맡다
+assumption=assume
+atmosphere|그|atmos 증기+sphaira 공|공을 둘러싼 증기 → 대기, 분위기
+ATM|영|Automated 자동의+Teller 은행 창구 직원+Machine 기계|automated teller machine의 앞 글자 → 현금 자동 입출금기
+attachment=attach
+attach|프|a ~에+tache 못, 고리|고리로 걸다 → 붙이다
+attendance=attend
+attendant=attend
+attendee=attend|-ee는 ‘~하는 사람’
+attend|라|ad- ~로+tendere 뻗다, 당기다|마음을 그쪽으로 뻗다 → 참석하다
+attention=attend
+attribute|라|ad- ~에+tribuere 나누어 주다|~의 몫으로 돌리다 → ~ 때문으로 보다, 속성
+at|고|æt ~에|~에
+audience|라|audire 듣다|듣는 사람들 → 청중
+audit|라|audire 듣다|회계 보고를 귀로 들음 → 감사
+authorize|라|auctor 만든 사람|권한을 주다 → 허가하다. author와 같은 뿌리
+automate|그|autos 스스로|스스로 움직이는(automatic)에서 → 자동화하다
+availability=available
+available|라|valere 힘 있다, 값나가다|쓸모가 있는 → 이용할 수 있는
+awake|고|wacan 깨다|깨어 있는. wake에서
+award|프|es- 밖으로+warder 지켜보다|살펴보고 판정하다 → 상을 주다
+awareness=aware
+aware|고|wær 조심하는|경계하는 → 알고 있는. beware와 같은 뿌리
+away|고|on weg 길을 떠나|길(way)에 올라 → 떠나, 멀리
+awesome|영|awe 두려움+-some ~하게 하는|경외감을 일으키는 → 굉장한
+awfully=awful
+awful|고|awe 두려움+-ful 가득한|두려움이 가득한 → 끔찍한
+awkwardly=awkward
+awkward|노|öfugr 거꾸로 된+-ward 쪽으로|엉뚱한 쪽을 향한 → 어색한
+backorder|영|back 뒤로+order 주문|뒤로 밀린 주문
+backpack|영|back 등+pack 꾸러미|등에 지는 꾸러미 → 배낭
+back|고|bæc 등|등 → 뒤 → 뒤에서 받쳐 주다
+bacteria|그|bakterion 작은 막대|막대 모양으로 보인 것 → 세균
+badge|영|bage 표지|기사가 달던 표지. 더 앞선 뿌리는 몰라요
+baggage|프|bague 꾸러미|꾸러미들 → 짐
+balance|라|bi- 둘+lanx 접시|접시 두 개짜리 저울 → 균형, 잔액
+bandage|프|bande 묶는 띠|묶는 띠 → 붕대
+bang|노|banga 두드리다|쾅 치다
+bankrupt|이|banca 긴 의자, 탁자+rotta 부서진|환전상의 탁자가 부서진 → 파산한
+bank|이|banca 긴 의자, 탁자|환전상이 쓰던 탁자 → 은행
+banquet|이|banchetto 작은 긴 의자|긴 의자에 앉아 먹던 식사 → 연회
+barcode|영|bar 막대+code 부호|막대로 된 부호
+barely|고|bær 벌거벗은|맨몸으로 간신히 → 가까스로
+bargain|프|bargaignier 흥정하다|흥정 → 싸게 산 물건
+bark|고|beorcan 짖다|나무껍질(bark)은 노르드어에서 온 다른 말
+barren|프|baraigne 새끼를 못 낳는|아기를 못 갖는 → 메마른. 더 앞선 뿌리는 몰라요
+barrier|프|barre 막대|막대로 막은 것 → 장벽
+bat|고|batt 몽둥이|동물 박쥐는 노르드어 쪽에서 온 다른 말
+bay|라|baia 만|바다가 들어온 만
+beach|영|beach 자갈|바닷가의 자갈 → 해변. 더 앞선 뿌리는 몰라요
+beam|고|beam 나무|나무 → 들보 → 빛줄기
+beard|고|beard 수염|턱수염
+bear|고|beran 나르다, 낳다|짊어지다 → 참다. born, burden과 같은 뿌리
+beat|고|beatan 치다|계속 치다 → 이기다
+bed|고|bedd 잠자리|잠자리
+behalf|고|be 곁에+healf 반쪽, 편|~의 편에 서서 → ~을 대신하여
+behave|영|be- 완전히+have 가지다|자기 몸을 잘 가지다 → 처신하다
+behavior=behave
+bemoan|영|be- 두루+moan 신음하다|한탄하다
+benchmark|영|bench 받침대+mark 표시|측량할 때 받침을 대던 표시 → 기준
+bench|고|benc 긴 의자|bank(탁자)와 같은 뿌리
+benefits|라|bene 잘+facere 만들다, 하다|잘해 주는 것 → 혜택, 복리후생
+bestseller|영|best 가장 잘+seller 팔리는 것|가장 잘 팔리는 것
+best|고|betst 가장 좋은|가장 좋은
+beta|그|beta 그리스 글자의 둘째|첫째(alpha) 다음의 둘째 시험판
+better|고|betera 더 좋은|더 좋은
+beverage|라|bibere 마시다|마실 것
+bias|프|biais 비스듬함|한쪽으로 비스듬한 → 편견
+bibliography|그|biblion 책+graphein 쓰다|책을 적은 것 → 참고 문헌
+bid|고|beodan 내놓다; biddan 청하다|두 말이 섞여 ‘값을 부르다’ → 입찰
+bill|라|bulla 도장|도장 찍은 문서 → 계산서, 법안
+binding|고|bindan 묶다|묶는 → 구속력 있는
+bite|고|bitan 물다|물다
+bitter|고|biter 깨무는|혀를 깨무는 듯한 → 쓴. bite와 같은 뿌리
+blame|그|blasphemein 나쁘게 말하다|나쁘게 말하다 → 탓하다. blaspheme과 같은 뿌리
+blanket|프|blanc 흰|흰 모직 천 → 담요
+blend|노|blanda 섞다|섞다
+bless|고|blod 피|제물의 피를 뿌려 거룩하게 하다(추정) → 축복하다
+block|네|blok 통나무 토막|통나무 토막 → 덩어리 → 한 구역
+blow|고|blawan 불다|불다
+boarding=board|배의 판자 위에 오름 → 탑승
+board|고|bord 널빤지, 식탁|널빤지 → 판. 회의 탁자에 둘러앉은 사람들 → 이사회
+bold|고|beald 용감한|대담한
+bond|노|band 묶는 끈|묶는 것 → 유대, 채권. band, bind와 같은 뿌리
+bonus|라|bonus 좋은|좋은 것 → 덤, 상여금
+bookkeeping|영|book 장부+keeping 지킴|장부를 지키는 일 → 부기. 같은 글자가 oo, kk, ee로 세 번 이어져요
+book|고|boc 글이 적힌 것|너도밤나무(beech)와 이어진 말이라고도 해요. 장부에 적다 → 예약하다
+boost|영|boost 밀어 올리다|19세기 미국에서 쓰기 시작한 말. 어원은 몰라요
+booth|노|búth 머무는 곳|임시로 지은 곳 → 부스
+borrow|고|borgian 담보로 빌리다|담보를 맡기고 빌리다
+bother|영|bother 귀찮게 하다|아일랜드 쪽에서 쓰기 시작한 말로, 어원은 확실하지 않아요
+bottleneck|영|bottle 병+neck 목|병목처럼 좁아 막히는 곳
+boundary|라|bodina 경계|경계선
+bound|고|bindan 묶다|묶인 → ~할 수밖에 없는. ‘~행의’는 노르드어 búa(준비하다)에서
+bow|고|bugan 굽히다; boga 활|둘 다 ‘굽은 것’에서 나온 말
+brainstorm|영|brain 뇌+storm 폭풍|머릿속 폭풍 → 자유롭게 생각을 쏟아 내다
+branch|라|branca 짐승의 발|뻗은 발 모양 → 나뭇가지 → 지점
+brand|고|brand 불, 낙인|불로 찍은 낙인 → 상표
+breach|고|brecan 깨다|깨뜨림 → 위반. break와 같은 뿌리
+breakthrough|영|break 깨다+through 통과하여|뚫고 나아감 → 돌파구
+break|고|brecan 깨다|깨다
+bridge|고|brycg 다리|다리
+brief|라|brevis 짧은|짧은
+bright|고|beorht 빛나는|빛나는 → 똑똑한
+brilliant|이|brillare 반짝이다|반짝이는 → 훌륭한
+brochure|프|brocher 꿰매다|실로 꿰맨 얇은 책 → 안내 책자
+brush|프|broce 덤불|덤불 가지로 만든 솔
+budget|라|bulga 가죽 주머니|돈주머니 → 예산
+buffet|프|buffet 찬장|찬장에 차려 놓은 음식 → 뷔페
+bug|영|bugge 겁나는 것, 도깨비(추정)|벌레. 어원은 확실하지 않아요
+bulk|노|bulki 뱃짐|배에 실은 짐 → 큰 부피
+bullet|프|boule 공|작은 공 → 총알
+bump|영|bump 쿵 소리|부딪히는 소리를 흉내 낸 말
+bundle|네|bondel 묶음|묶은 것. bind와 같은 뿌리
+burnout|영|burn 타다+out 다|다 타 버림 → 극도의 피로
+burst|고|berstan 터지다|터지다
+bury|고|byrgan 묻다, 감추다|묻다
+business|고|bisig 바쁜+-ness 상태|바쁨 → 맡은 일 → 사업
+bus|라|omnibus 모두를 위하여|omnibus의 끝부분만 남은 말 → 버스
+buzz|영|buzz 윙윙 소리|벌 소리를 흉내 낸 말 → 입소문
+cabinet|프|cabine 작은 방|작은 방 → 보관장, 그 방에서 회의하던 내각
+call|노|kalla 부르다|부르다
+campaign|라|campus 들판|들판에서 벌이는 싸움 → 운동, 캠페인
+campsite|라|campus 들판+situs 자리|천막 치는 들판 자리 → 야영지
+canal|라|canna 갈대, 관|물이 흐르는 관 → 운하
+cancel|라|cancelli 격자|글 위에 격자 줄을 긋다 → 취소하다
+candidate|라|candidus 흰|흰 옷을 입고 표를 구하던 로마의 출마자 → 후보
+capable|라|capere 잡다|잡아 담을 수 있는 → 능력 있는
+capacity|라|capere 잡다|담을 수 있음 → 용량, 능력
+capital|라|caput 머리|머리가 되는 → 수도, 대문자, 자본
+card|그|khartes 파피루스 종이|종이 → 카드. chart와 같은 뿌리
+career|라|carrus 수레|수레가 달리는 길 → 살아온 길 → 경력
+cargo|스|cargar 짐을 싣다|실은 짐. charge와 같은 뿌리
+carpenter|라|carpentum 마차|마차를 만드는 사람 → 목수
+carry-on|영|carry 나르다+on 타고|들고 타는 → 기내용 가방
+carsick|영|car 차+sick 속이 메스꺼운|차멀미가 난
+cart|노|kartr 수레|수레
+case|라|cadere 떨어지다|일이 떨어짐 → 일어난 일 → 경우, 사례
+cashier|라|capsa 상자|돈 상자(cash)를 맡은 사람 → 계산원
+cash|라|capsa 상자|돈 상자 → 현금
+castle|라|castrum 요새|작은 요새 → 성
+cast|노|kasta 던지다|던지다 → 배역을 맡기다, 깁스
+casual|라|cadere 떨어지다|우연히 떨어진 → 우연한 → 격식 없는
+catalog|그|kata- 아래로+legein 고르다, 말하다|죽 골라 적은 것 → 목록
+category|그|kategoria 고발, 진술|말로 규정한 것 → 범주
+catering|라|ad- ~로+captare 잡으려 하다|사들여 대 주는 사람(acater)에서 → 음식 제공
+cathedral|그|kata- 아래로+hedra 자리|주교의 자리가 있는 교회 → 대성당. chair와 같은 뿌리
+cave|라|cavus 빈, 구멍|속이 빈 곳 → 동굴
+celebrate|라|celeber 사람이 붐비는|사람들이 모여 기리다 → 축하하다
+cell|라|cella 작은 방|작은 방 → 세포, 감방
+center|그|kentron 뾰족한 끝|컴퍼스의 뾰족한 끝이 닿는 점 → 가운데
+chain|라|catena 사슬|사슬
+chair|그|kata- 아래로+hedra 자리|앉는 자리 → 의자 → 의장
+chance|라|cadere 떨어지다|주사위가 떨어지는 모양 → 우연, 기회
+change|라|cambire 맞바꾸다|바꾸다. 켈트어에서 들어온 말로 봐요
+channel|라|canna 갈대, 관|물이 흐르는 관 → 수로, 통로. canal과 같은 뿌리
+characteristic|그|kharakter 새긴 자국|새겨진 표시 → 특징
+charger=charge|채워 넣는 것 → 충전기
+charge|라|carrus 수레|수레에 짐을 싣다 → 부담·책임·요금을 지우다
+chart|그|khartes 파피루스 종이|종이 → 도표. card와 같은 뿌리
+cheat|프|eschete 몰수된 땅|억지로 거둬들이던 관리에서 → 속이다
+checkout|영|check 확인+out 나감|확인하고 나감 → 퇴실, 계산대
+check|페르시아어|shah 왕|체스의 ‘왕 조심(장군)’ → 멈춰 세우다 → 확인하다
+choice|게|kausjan 맛보다, 고르다|고름 → 선택. choose와 같은 뿌리
+chopsticks|영|chop 빨리+sticks 막대|‘빠른’이라는 중국식 영어 chop에서 → 젓가락
+chop|영|choppen 자르다|싹둑 자르다. chap(트다)과 같은 말로 봐요
+circle|라|circus 둥근 것|작은 고리 → 원
+citizen|라|civis 시민|도시(city)에 사는 사람 → 시민
+civilization|라|civis 시민|시민답게 됨 → 문명
+claim|라|clamare 외치다|외치다 → 주장하다. exclaim과 같은 뿌리
+clarification=clarify
+clarify|라|clarus 맑은, 분명한+facere 만들다, 하다|분명하게 만들다 → 명확히 하다
+classify|라|classis 부류, 등급+facere 만들다, 하다|부류로 나누다 → 분류하다
+clause|라|claudere 닫다|끝맺은 글 토막 → 조항
+clerk|그|kleros 제비, 몫|성직자(글을 아는 사람) → 사무원
+click|영|click 딸깍 소리|소리를 흉내 낸 말
+client|라|cliens 보호받는 사람|힘 있는 이를 따르던 사람 → 의뢰인
+cliff|고|clif 벼랑|절벽
+climate|그|klinein 기울다|해가 기운 정도로 나눈 땅 → 기후
+cling|고|clingan 달라붙다|달라붙다
+clumsy|노|clumsen 추위로 굳다|손이 곱아 굳은 → 서투른
+coastal|라|costa 갈비뼈, 옆구리|땅의 옆구리 → 해안의
+coat|프|cote 겉옷|겉옷 → 덧칠
+cognitive|라|cognoscere 알다|아는 일의 → 인지의
+coin|라|cuneus 쐐기|쐐기꼴 도장으로 찍은 돈 → 동전
+collaborate|라|com- 함께+labor 노동|함께 일하다 → 협력하다
+collaboration=collaborate
+collapse|라|con- 함께+labi 미끄러지다|함께 무너져 내리다 → 붕괴하다
+collateral|라|com- 함께+latus 옆구리|나란히 옆에 둔 것 → 담보
+colleague|라|com- 함께+legare 맡겨 보내다|함께 임명된 사람 → 동료
+colony|라|colere 가꾸다|가꾸는 땅 → 식민지
+column|라|columna 기둥|기둥 → 세로 칸 → 기고란
+combine|라|com- 함께+bini 둘씩|둘을 한데 합치다 → 결합하다
+come|고|cuman 오다|오다
+commission=commit|맡겨 보낸 일의 대가 → 수수료
+commitment=commit
+commit|라|com- 함께+mittere 보내다|맡겨 보내다 → 전념하다, 저지르다
+commute|라|com- 완전히+mutare 바꾸다|표를 한꺼번에 바꾼 정기권(commutation ticket)에서 통근하다
+company|라|com- 함께+panis 빵|빵을 함께 먹는 사이 → 동료, 회사
+compass|라|com- 함께+passus 걸음|걸음으로 재다 → 컴퍼스, 나침반
+compete|라|com- 함께+petere 구하다, 향하다|같은 것을 함께 구하다 → 경쟁하다
+competitive=compete
+competitor=compete
+complaint=complain
+complain|라|com- 완전히+plangere 가슴을 치며 울다|가슴을 치며 한탄하다 → 불평하다
+complex|라|com- 함께+plectere 엮다|함께 엮인 → 복잡한
+compliance|라|com- 완전히+plere 채우다|요구를 다 채움 → 준수
+complicated|라|com- 함께+plicare 접다|여러 겹으로 접힌 → 복잡한
+complimentary|라|com- 완전히+plere 채우다|예의를 채우는 인사 → 칭찬하는, 무료의
+comply=compliance
+component|라|com- 함께+ponere 놓다|함께 놓인 것 → 구성 요소
+composer|라|com- 함께+ponere 놓다|음을 함께 놓는 사람 → 작곡가
+comprehensive|라|com- 함께+prehendere 붙잡다|한꺼번에 붙잡는 → 포괄적인
+compromise|라|com- 함께+promittere 약속하다|판정을 따르기로 함께 약속하다 → 타협
+conceal|라|con- 완전히+celare 숨기다|완전히 숨기다
+concentrate|라|con- 함께+centrum 중심|한가운데로 모으다 → 집중하다
+concept|라|con- 완전히+capere 잡다|마음에 잡아 품은 것 → 개념
+concession|라|con- 완전히+cedere 가다|물러나 줌 → 양보
+conclude|라|con- 완전히+claudere 닫다|완전히 닫다 → 결론짓다
+conclusion=conclude
+conditioner=condition|상태를 맞춰 주는 것
+condition|라|con- 함께+dicere 말하다|함께 말해 정한 것 → 조건
+conduct|라|con- 함께+ducere 이끌다|함께 이끌다 → 지휘하다, 수행하다
+conference|라|con- 함께+ferre 나르다|의견을 함께 가져옴 → 회의
+confidential|라|con- 완전히+fidere 믿다|믿고 맡긴 → 기밀의
+confident|라|con- 완전히+fidere 믿다|완전히 믿는 → 자신 있는
+confirmation=confirm
+confirm|라|con- 완전히+firmus 굳은|단단히 굳히다 → 확인하다
+connecting=connect
+connect|라|con- 함께+nectere 묶다|함께 묶다 → 잇다
+consensus|라|con- 함께+sentire 느끼다|함께 느낌 → 합의
+consequence|라|con- 함께+sequi 따르다|뒤따라오는 것 → 결과
+conservation|라|con- 함께+servare 지키다|잘 지킴 → 보존
+considerate|라|com- 함께+sidus 별|별을 살피듯 깊이 헤아리는 → 배려하는
+consistent|라|con- 함께+sistere 서다|함께 서 있는 → 일관된
+consist|라|con- 함께+sistere 서다|함께 서다 → 이루어지다
+console|라|con- 함께+solari 위로하다|함께 달래다 → 위로하다
+constant|라|con- 함께+stare 서다|굳게 서 있는 → 끊임없는
+constitution|라|con- 함께+statuere 세우다|함께 세운 것 → 헌법, 체질
+construct=construction
+construction|라|con- 함께+struere 쌓다|함께 쌓아 올림 → 건설
+consult=consultant
+consultant|라|consulere 의논하다|의논 상대가 되는 사람 → 상담가
+consumer|라|con- 완전히+sumere 취하다|다 써 버리는 사람 → 소비자
+contact|라|con- 함께+tangere 만지다|서로 닿음 → 연락
+container|라|con- 함께+tenere 잡다|안에 담아 두는 것 → 그릇
+contaminate|라|con- 함께+tangere 만지다|닿아서 더러워지다 → 오염시키다
+contemporary|라|con- 함께+tempus 시간|같은 시대의 → 동시대의, 현대의
+content|라|con- 함께+tenere 잡다|안에 담겨 있는 것 → 내용. 가득 차 있는 → 만족한
+contingency|라|con- 함께+tangere 만지다|우연히 맞닿은 일 → 뜻밖의 일
+contractor=contract
+contract|라|con- 함께+trahere 끌다|서로 끌어당겨 묶음 → 계약, 수축하다
+contradict|라|contra- 맞서+dicere 말하다|맞서 말하다 → 반박하다, 모순되다
+contrary|라|contra- 맞서|맞서 있는 → 반대의
+contribute|라|con- 함께+tribuere 나누어 주다|함께 내놓다 → 기여하다
+control|라|contra- 맞서+rotulus 두루마리|장부를 다른 두루마리와 맞대어 확인하다 → 통제하다
+controversial=controversy
+controversy|라|contra- 맞서+vertere 돌리다|맞서 돌아섬 → 논란
+convenience=convenient
+convenient|라|con- 함께+venire 오다|함께 잘 맞아 오는 → 편리한
+conversion=convert
+convert|라|con- 완전히+vertere 돌리다|완전히 돌려놓다 → 바꾸다
+convey|라|con- 함께+via 길|길을 함께 가다 → 나르다, 전하다
+convince|라|con- 완전히+vincere 이기다|말로 완전히 이기다 → 납득시키다
+cooperate|라|co- 함께+opus 일|함께 일하다 → 협력하다
+coordinate|라|co- 함께+ordo 줄, 순서|함께 순서를 맞추다 → 조정하다
+cope|그|kolaphos 주먹질|주먹을 주고받다 → 맞서다 → 대처하다
+copy|라|copia 풍부함|넉넉하게 베껴 놓음 → 사본. copious와 같은 뿌리
+core|라|cor 심장|심장(추정) → 핵심. 어원은 확실하지 않아요
+corner|라|cornu 뿔|뿔처럼 튀어나온 곳 → 모퉁이
+corporate|라|corpus 몸|한 몸을 이룬 → 기업의
+corporation=corporate
+correspondence|라|com- 함께+respondere 답하다|서로 답함 → 서신, 일치
+cost-effective|영|cost 비용+effective 효과적인|비용에 비해 효과가 큰
+cost|라|con- 함께+stare 서다|그 값에 서 있다 → 비용이 들다
+counteroffer|라|contra- 맞서+offer 제안|맞서 내놓은 제안
+count|라|com- 함께+putare 생각하다|함께 셈하다 → 세다. compute와 같은 말
+course|라|currere 달리다|달려가는 길 → 과정, 코스 요리
+courteous|라|cohors 울타리 친 마당|궁정(court)에 어울리는 → 정중한
+court|라|cohors 울타리 친 마당|궁정 → 법정, 경기장
+cover|라|co- 완전히+operire 덮다|완전히 덮다
+coworker|영|co- 함께+worker 일하는 사람|함께 일하는 사람 → 동료
+cozy|영|cosie 아늑한|스코틀랜드 말에서 온 것으로, 노르드어 쪽으로 봐요
+crack|고|cracian 갈라지는 소리를 내다|소리를 흉내 낸 말 → 금이 가다
+crane|고|cran 두루미|목이 긴 두루미를 닮은 기계 → 기중기
+crash|영|crash 부서지는 소리|부서지는 소리를 흉내 낸 말
+crawl|노|krafla 할퀴다, 기다|손발로 할퀴듯 기다
+credibility|라|credere 믿다|믿을 수 있음 → 신뢰성
+credit|라|credere 믿다|믿음 → 신용, 외상
+criteria|그|krinein 가르다, 판단하다|판단하는 잣대 → 기준
+criticism|그|krinein 가르다, 판단하다|가려서 판단함 → 비평
+criticize|그|krinein 가르다, 판단하다|가려서 판단하다 → 비판하다
+crop|고|cropp 식물의 윗부분, 이삭|이삭 → 농작물
+cross-sell|영|cross 가로질러+sell 팔다|다른 물건도 함께 팔다
+crosswalk|영|cross 가로지르다+walk 걷다|걸어서 건너는 길 → 횡단보도
+cross|라|crux 십자가|십자 → 가로지르다
+crucial|라|crux 십자가|갈림길의 십자 표지 → 결정적인
+crude|라|crudus 날것의, 피투성이의|날것의 → 거친
+cruel|라|crudus 날것의, 피투성이의|피도 눈물도 없는 → 잔인한. crude와 같은 뿌리
+cruise|네|kruisen 가로지르다|바다를 이리저리 가로지르다 → 유람선 여행. cross와 같은 뿌리
+crush|프|croissir 이를 갈다, 부수다|으스러뜨리다 → 홀딱 반함
+cubicle|라|cubare 눕다|눕는 작은 방 → 칸막이 자리
+cuisine|라|coquere 요리하다|부엌 → 요리법. kitchen과 같은 뿌리
+curious|라|cura 돌봄, 관심|관심이 많은 → 궁금해하는
+currency|라|currere 달리다|사람들 사이를 흘러 도는 것 → 화폐
+currently=current
+current|라|currere 달리다|달려 흐르는 → 흐름, 지금의
+customer=custom|습관처럼 오는 사람 → 고객
+customs=custom|관습으로 내던 돈 → 관세, 세관
+custom|라|con- 완전히+suescere 익숙해지다|몸에 밴 것 → 관습. costume과 같은 뿌리
+cutting-edge|영|cutting 자르는+edge 날|칼날의 맨 앞 → 최첨단의
+cut|영|cutten 자르다|자르다. 노르드어 쪽 말로 봐요
+damage|라|damnum 손해|손해
+damp|네|damp 김, 수증기|김 → 축축한
+database|영|data 자료+base 바탕|자료를 모아 둔 바탕
+date|라|dare 주다|편지 끝의 ‘(며칠에) 주었음’ → 날짜
+dawn|고|dæg 날|날이 되다 → 새벽
+day|고|dæg 날|날
+deadline|영|dead 죽음+line 선|넘으면 총을 맞던 감옥의 선 → 마감 시한
+deal|고|dæl 몫|몫을 나누다 → 거래하다, 다루다
+debt|라|debere 빚지다|빚진 것. b는 라틴어를 따라 나중에 끼워 넣어 소리 나지 않아요
+decent|라|decere 어울리다|격에 어울리는 → 괜찮은
+decisive|라|de- 떼어+caedere 자르다|딱 잘라 내는 → 결정적인
+declare|라|de- 완전히+clarus 맑은, 분명한|분명하게 밝히다 → 선언하다
+decline|라|de- 아래로+clinare 기울다|아래로 기울다 → 감소하다, 거절하다
+decorate|라|decus 장식, 명예|꾸미다
+dedicated|라|de- 따로+dicare 선언하다|신에게 바치기로 한 → 헌신적인, 전용의
+deductible|라|de- 아래로+ducere 이끌다|끌어내려 뺄 수 있는 → 공제되는
+defect=defective
+defective|라|de- 벗어나+facere 만들다, 하다|제대로 만들어지지 못한 → 결함 있는
+define|라|de- 완전히+finis 끝, 한계|한계를 정하다 → 정의하다
+degree|라|de- 아래로+gradus 걸음, 단계|계단 한 칸 → 정도, 학위
+delay|프|de- 떨어져+laier 남겨 두다|남겨 두다 → 미루다
+delegate|라|de- 떼어+legare 맡겨 보내다|맡겨 보내다 → 위임하다
+deliberately=deliberate
+deliberate|라|de- 완전히+libra 저울|저울에 달아 보듯 재다 → 신중한, 고의적인
+delicate|라|delicatus 고운, 기분 좋은|곱고 여린 → 섬세한
+deliverable=delivery|넘겨줄 것 → 결과물
+delivery|라|de- 완전히+liberare 놓아주다|손에서 놓아 넘겨줌 → 배달
+demand|라|de- 완전히+mandare 맡기다, 명하다|맡기며 요구하다 → 요구
+democracy|그|demos 사람들+kratos 힘|사람들의 힘으로 다스림 → 민주주의
+demographic|그|demos 사람들+graphein 쓰다|사람들을 적은 → 인구 통계의
+demolish|라|de- 아래로+moles 덩어리|쌓은 덩어리를 무너뜨리다 → 철거하다
+demonstrate|라|de- 완전히+monstrare 보여 주다|분명히 보여 주다 → 입증하다
+dense|라|densus 빽빽한|빽빽한 → 짙은
+density=dense
+deny|라|de- 완전히+negare 아니라고 하다|아니라고 잘라 말하다 → 부인하다
+department|라|de- 따로+pars 부분|따로 나눈 부분 → 부서
+departure|라|de- 따로+pars 부분|갈라져 떠남 → 출발
+depending=depend
+depend|라|de- 아래로+pendere 매달다, 무게를 달다|~에 매달리다 → 의존하다
+deposit|라|de- 아래로+ponere 놓다|내려놓다 → 맡긴 돈, 예금
+depreciation|라|de- 아래로+pretium 값|값이 내려감 → 가치 하락
+derive|라|de- ~에서+rivus 시내|시냇물을 끌어오다 → 비롯되다. river와는 다른 뿌리
+describe|라|de- 아래로+scribere 쓰다|적어 내려가다 → 묘사하다
+description=describe
+deserve|라|de- 완전히+servus 하인, 노예|잘 섬겨 얻다 → 받을 만하다
+desk|그|diskos 원반|둥근 상 → 책상. dish와 같은 뿌리
+desperate|라|de- 벗어나+sperare 희망하다|희망에서 벗어난 → 절망적인, 필사적인
+despite|라|de- 아래로+specere 보다|내려다봄, 업신여김 → ~에도 불구하고
+dessert|프|des- 치우다+servir 차려 내다|상을 치운 뒤 내는 것 → 후식
+destination|라|de- 완전히+stare 서다|굳게 정해 둔 곳 → 목적지
+detail|프|de- 완전히+tailler 자르다|잘게 자른 조각 → 세부
+determine|라|de- 완전히+terminus 끝, 경계|경계를 긋다 → 결정하다
+detour|프|des- 벗어나+tourner 돌다|벗어나 돌아감 → 우회로
+device|라|dividere 나누다|나누어 궁리한 것 → 장치
+devil|그|diabolos 헐뜯는 자|헐뜯는 자 → 악마
+diarrhea|그|dia- 통과하여+rhein 흐르다|흘러 나감 → 설사
+difference|라|dis- 따로+ferre 나르다|따로 나름 → 다름
+diligence=diligent
+diligent|라|dis- 따로+legere 고르다, 읽다|골라서 아끼는 → 부지런한
+diminish|라|minuere 줄이다|작게 하다 → 줄어들다
+dip|고|dyppan 담그다|담그다 → 살짝 내려가다. deep과 같은 뿌리
+director=direct
+direct|라|dis- 따로+regere 이끌다, 다스리다|곧게 이끌다 → 직접의, 지휘하다
+disclosure|라|dis- 벗어나+claudere 닫다|닫힌 것을 엶 → 공개
+discount|라|dis- 떼어+computare 계산하다|셈에서 떼어 냄 → 할인
+discussed=discuss
+discuss|라|dis- 따로+quatere 흔들다|흔들어 나누다 → 따져 보다 → 논의하다
+disguise|프|des- 벗어나+guise 차림새|평소 차림을 바꾸다 → 변장하다
+dish|그|diskos 원반|둥근 판 → 접시 → 요리. disk와 같은 뿌리
+dispute|라|dis- 따로+putare 생각하다|생각이 갈림 → 분쟁
+distance|라|dis- 따로+stare 서다|떨어져 서 있음 → 거리
+distinguish|라|dis- 따로+stinguere 찌르다|점을 찍어 갈라놓다 → 구별하다
+distortion|라|dis- 따로+torquere 비틀다|비틀어 어긋남 → 왜곡
+distract|라|dis- 따로+trahere 끌다|다른 데로 끌어가다 → 정신을 흩뜨리다
+distribute|라|dis- 따로+tribuere 나누어 주다|따로따로 나누어 주다 → 분배하다
+distribution=distribute
+distributor=distribute
+diverse|라|dis- 따로+vertere 돌리다|여러 쪽으로 돌아선 → 다양한
+diversify=diverse
+dividend|라|dividere 나누다|나눌 것 → 배당금
+dizzy|고|dysig 어리석은|멍한 → 어지러운
+document|라|docere 가르치다|가르쳐 주는 것 → 증거 문서
+domestic|라|domus 집|집의 → 국내의
+dominant|라|dominus 주인|주인 노릇하는 → 지배적인
+donate|라|donum 선물|선물로 주다 → 기부하다
+donation=donate
+dormitory|라|dormire 자다|자는 곳 → 기숙사
+double|라|duo 둘+plicare 접다|두 겹의
+doubt|라|dubius 두 갈래의|둘 사이에서 망설이다 → 의심하다. b는 나중에 끼워 넣어 소리 나지 않아요
+downsize|영|down 아래로+size 크기|크기를 줄이다 → 인원을 줄이다
+downtime|영|down 멈춘+time 시간|기계가 멈춘 시간 → 쉬는 시간
+downtown|영|down 아래+town 도시|뉴욕 아래쪽(남쪽)의 중심지 → 도심
+downturn|영|down 아래로+turn 돌다|아래로 돌아섬 → 침체
+down|고|of dune 언덕에서|언덕(dune)에서 내려온 → 아래로
+do|고|don 하다|하다
+draft|고|dragan 끌다|끌기, 그리기 → 밑그림, 초안
+drag|고|dragan 끌다|끌다
+drain|고|dreahnian 거르다|물을 걸러 빼다 → 배수하다. dry와 이어진 말
+drawer=draw|끌어당겨 여는 것 → 서랍
+draw|고|dragan 끌다|펜을 끌다 → 그리다. drag와 같은 뿌리
+dread|고|ondrædan 두려워하다|몹시 두려워하다
+drill|네|drillen 돌려 뚫다|구멍을 뚫다 → 반복 훈련하다
+drive|고|drifan 몰다|몰다 → 운전하다
+drop|고|dropa 방울|방울이 떨어지다 → 떨어뜨리다
+drought|고|drugath 마름|dry와 같은 뿌리 → 가뭄
+due|라|debere 빚지다|갚아야 할 → 하기로 되어 있는
+dull|게|dol 어리석은|둔한 → 무딘, 지루한
+durable|라|durus 단단한|단단히 버티는 → 오래가는
+duty-free=duty|free는 ‘없는’. 세금이 없는 → 면세의
+duty|라|debere 빚지다|갚아야 할 것 → 의무, 세금. debt와 같은 뿌리
+eager|라|acer 날카로운|날이 선 → 열심인
+earthquake|고|eorthe 땅+cwacian 떨다|땅이 떨림 → 지진
+economy|그|oikos 집+nomos 다스림, 법|집안 살림 → 경제
+ecosystem|그|oikos 집+systema 함께 세운 것|생물들의 집이 이루는 체계 → 생태계
+edition|라|ex- 밖으로+dare 주다|밖으로 내놓음 → 판
+editor=edition|내놓도록 다듬는 사람 → 편집자
+efficiency=efficient
+efficient|라|ex- 밖으로+facere 만들다, 하다|결과를 만들어 내는 → 효율적인
+elaborate|라|ex- 밖으로+labor 노동|공들여 만들어 낸 → 정교한
+elderly|고|eald 늙은|old의 비교급 elder에서 → 나이 지긋한
+electrician|그|elektron 호박(보석)|호박을 문지르면 생기는 힘 → 전기 → 전기 기사
+electricity=electrician|호박을 문지르면 생기는 힘 → 전기
+elegant|라|ex- 밖으로+legere 고르다, 읽다|잘 골라낸 → 우아한
+element|라|elementum 기본 요소|기본이 되는 것 → 요소. 더 앞선 뿌리는 몰라요
+elevator|라|ex- 위로+levis 가벼운|가볍게 들어 올리는 것 → 승강기
+eligible|라|ex- 밖으로+legere 고르다, 읽다|뽑힐 수 있는 → 자격이 있는
+eliminate|라|ex- 밖으로+limen 문턱|문턱 밖으로 내쫓다 → 제거하다
+embarrassed=embarrass
+embarrass|프|en- 안에+barre 막대|막대로 길을 막다 → 난처하게 하다
+embassy|라|ambactus 섬기는 사람|섬기러 보낸 사람(ambassador)의 집 → 대사관. 켈트어에서 들어온 말
+emergency=emerge|갑자기 솟아 나온 일 → 비상사태
+emerge|라|ex- 밖으로+mergere 물에 담그다|물 밖으로 나오다 → 나타나다
+emission|라|ex- 밖으로+mittere 보내다|밖으로 내보냄 → 배출
+emphasize|그|en- 안에+phainein 보이다|안에서 드러나 보이게 하다 → 강조하다
+empire|라|imperare 명령하다|명령이 미치는 땅 → 제국
+empirical|그|en- 안에+peira 시도|해 보아서 아는 → 경험에 의한
+employee|라|in- 안에+plicare 접다|안에 접어 넣어 엮다 → 고용하다. -ee는 ‘당하는 사람’
+employer=employee|-er는 ‘하는 사람’
+enclose|라|in- 안에+claudere 닫다|안에 넣고 닫다 → 동봉하다
+encourage|라|en- 안에+cor 심장|심장에 힘을 넣다 → 용기를 주다
+end|고|ende 끝|끝
+engaged=engage
+engagement=engage
+engage|프|en- 안에+gage 담보|담보를 걸다 → 약속하다, 참여시키다
+enhance|라|in- 하게 하다+altus 높은|높이다 → 향상시키다
+enormous|라|ex- 밖으로+norma 자, 기준|기준을 벗어난 → 거대한
+enroll|프|en- 안에+rolle 두루마리 명부|명부에 올리다 → 등록하다
+ensure|라|en- 하게 하다+securus 걱정 없는|확실하게 하다. sure, secure와 같은 뿌리
+enthusiastic|그|en- 안에+theos 신|신이 안에 들어온 듯한 → 열광적인
+entrance|라|intra 안으로|안으로 들어가는 곳 → 입구
+entrepreneur|프|entre- 사이에+prendre 잡다|사이에서 일을 떠맡는 사람 → 기업가
+environmentally=environment
+environment|프|en- 안에+viron 둘레|둘러싼 것 → 환경
+epidemic|그|epi- 위에+demos 사람들|사람들 위에 퍼진 → 유행병
+equipment|프|esquiper 배를 갖추다|배를 갖추는 데서 → 장비. ship과 먼 친척
+equitable|라|aequus 같은|고르게 나눈 → 공평한
+equity|라|aequus 같은|고르고 공평함 → 자기 몫, 지분
+era|라|aera 셈에 쓰는 수|햇수를 세는 기준 → 시대
+erosion|라|ex- 밖으로+rodere 갉다|갉아 냄 → 침식
+error|라|errare 헤매다|헤맴 → 잘못
+eruption|라|ex- 밖으로+rumpere 깨다|깨고 터져 나옴 → 분출
+essential|라|esse 있다|존재 자체에 필요한 → 필수적인
+establish|라|stare 서다|튼튼히 세우다 → 설립하다. stable과 같은 뿌리
+estate|라|stare 서다|서 있는 처지 → 재산, 땅
+estimate|라|aestimare 값을 매기다|값을 어림하다. esteem(존경)과 같은 뿌리
+ethics|그|ethos 습관, 성품|성품에 관한 것 → 윤리
+evaluate=evaluation
+evaluation|라|ex- 밖으로+valere 힘 있다, 값나가다|값을 밝혀냄 → 평가
+evaporate|라|ex- 밖으로+vapor 증기|증기가 되어 나가다 → 증발하다
+even|고|efen 평평한, 같은|평평한 → 고른 → ~조차
+evidence|라|ex- 밖으로+videre 보다|밖으로 환히 보이는 것 → 증거
+evolution=evolve
+evolve|라|ex- 밖으로+volvere 말다, 굴리다|말린 것을 펼치다 → 진화하다
+exaggerate|라|ex- 완전히+agger 더미|높이 쌓아 올리다 → 과장하다
+excavate|라|ex- 밖으로+cavus 빈, 구멍|파내어 구멍을 만들다 → 발굴하다
+exceed|라|ex- 밖으로+cedere 가다|한도 밖으로 가다 → 넘다
+exception|라|ex- 밖으로+capere 잡다|밖으로 집어냄 → 예외
+exchange|라|ex- 밖으로+cambire 맞바꾸다|서로 바꾸다 → 교환하다, 환전
+exclude|라|ex- 밖으로+claudere 닫다|밖에 두고 닫다 → 제외하다
+exclusive=exclude|남을 빼고 하는 → 독점적인
+execute|라|ex- 끝까지+sequi 따르다|끝까지 따라가다 → 실행하다
+executive|라|ex- 끝까지+sequi 따르다|끝까지 따라가 해내는 → 임원
+exhausted=exhaust
+exhaust|라|ex- 밖으로+haurire 퍼내다|물을 다 퍼내다 → 지치게 하다
+exhibitor=exhibit
+exhibit|라|ex- 밖으로+habere 가지다|밖으로 내보이다 → 전시하다
+exit|라|ex- 밖으로+ire 가다|라틴어로 ‘그는 나간다’(연극 대본의 말) → 출구
+exotic|그|exo 밖|바깥 나라의 → 이국적인
+expand|라|ex- 밖으로+pandere 펼치다|밖으로 펼치다 → 확장하다
+expansion=expand
+expectation=expect
+expect|라|ex- 밖으로+specere 보다|내다보다 → 기대하다
+expedite|라|ex- 밖으로+pes 발|묶인 발을 풀어 주다 → 서두르게 하다
+expenditure=expense
+expense|라|ex- 밖으로+pendere 매달다, 무게를 달다|무게를 달아 치러 냄 → 비용
+experienced|라|ex- 밖으로+periri 해 보다|직접 겪어 본 → 노련한
+experiment|라|ex- 밖으로+periri 해 보다|직접 해 봄 → 실험
+expert=expertise|많이 해 본 사람 → 전문가
+expertise|라|ex- 밖으로+periri 해 보다|많이 해 보아 얻은 것 → 전문 지식
+expiration=expire
+expire|라|ex- 밖으로+spirare 숨 쉬다|숨을 내쉬고 끝나다 → 만료되다
+explode|라|ex- 밖으로+plaudere 손뼉 치다|손뼉 쳐 배우를 쫓아내다 → 터지다
+exploit|라|ex- 밖으로+plicare 접다|펼쳐 써먹다 → 이용하다
+export|라|ex- 밖으로+portare 나르다|밖으로 나르다 → 수출하다
+expose|라|ex- 밖으로+ponere 놓다|밖에 내놓다 → 노출시키다
+express|라|ex- 밖으로+premere 누르다|밖으로 눌러 짜내다 → 표현하다
+extension|라|ex- 밖으로+tendere 뻗다, 당기다|밖으로 뻗음 → 연장, 내선
+extent=extension|뻗은 정도 → 범위
+extinction=extinct
+extinct|라|ex- 완전히+stinguere 끄다|불이 꺼진 → 멸종한
+extract|라|ex- 밖으로+trahere 끌다|밖으로 끌어내다 → 추출하다
+extraordinary|라|extra- 밖의+ordo 줄, 순서|보통의 순서를 벗어난 → 비범한
+fabric|라|faber 장인|장인이 만든 것 → 짜임새 → 천
+facilitate|라|facilis 하기 쉬운|쉽게 하다 → 돕다
+facility|라|facilis 하기 쉬운|일을 쉽게 해 주는 것 → 시설
+factor|라|facere 만들다, 하다|만들어 내는 것 → 요인
+fact|라|facere 만들다, 하다|이루어진 일 → 사실
+fade|프|fade 빛바랜, 맛없는|빛이 바래다 → 희미해지다
+faint|라|fingere 빚다|꾸민 → 힘없는 → 희미한, 기절하다. feign과 같은 뿌리
+fair|고|fæger 아름다운|보기 좋은 → 흠 없는 → 공정한
+fall|고|feallan 떨어지다|떨어지다
+family-owned|영|family 가족+owned 소유된|가족이 가진 → 가족 경영의
+fancy|그|phantasia 상상|fantasy가 줄어든 말 → 상상, 화려한
+fan|라|vannus 키(곡식 까부르는 도구)|부채. ‘팬’은 fanatic(광신자)을 줄인 말
+fare|고|faran 가다|길을 감 → 길 삯, 요금
+far|고|feor 먼|먼
+fascinate|라|fascinum 마법, 주문|주문을 걸다 → 매혹하다
+fascinating=fascinate
+fatal|라|fatum 신이 말한 것, 운명|운명으로 정해진 → 치명적인
+favor|라|favere 호의를 보이다|호의 → 부탁
+feasible|라|facere 만들다, 하다|할 수 있는 → 실현 가능한
+feature|라|facere 만들다, 하다|만들어진 모양 → 특징
+fed|고|fedan 먹이다|feed의 과거분사
+feedback|영|feed 먹이다+back 되돌려|결과를 되먹임 → 의견
+feelings|고|felan 만져 느끼다|만져 느끼다 → 감정
+fee|프|fief 봉토|섬기는 대가로 받은 땅 → 보수, 수수료
+ferry|고|ferian 나르다|실어 나르다 → 나룻배
+fertile|라|ferre 나르다|열매를 맺어 나르는 → 비옥한
+fever|라|febris 열|열
+fierce|라|ferus 야생의|길들지 않은 → 사나운
+fight|고|feohtan 싸우다|싸우다
+figure|라|fingere 빚다|빚어 만든 모양 → 모습, 숫자
+file|라|filum 실|서류를 실에 꿰어 두다 → 파일
+finalize|라|finis 끝, 한계|끝내다 → 마무리 짓다
+final|라|finis 끝, 한계|끝의
+financial|라|finis 끝, 한계|빚을 끝냄 → 돈의, 금융의
+fine|라|finis 끝, 한계|끝까지 완성된 → 훌륭한. 벌금은 ‘다툼을 끝내는 돈’에서
+fire|고|fyr 불|총을 쏘다(불을 붙이다) → 해고하다
+first|고|fyrst 맨 앞의|앞(fore)의 최상급 → 첫째의
+fiscal|라|fiscus 돈 바구니|나라의 돈 바구니 → 재정의
+fit|영|fitten 맞추다|알맞다. 더 앞선 뿌리는 확실하지 않아요
+fixed=fix
+fix|라|figere 고정하다|단단히 고정하다 → 고치다
+flashlight|영|flash 번쩍임+light 빛|번쩍 비추는 빛 → 손전등
+flat|노|flatr 평평한|평평한. 영국식 ‘아파트’는 바닥을 뜻한 옛말에서
+flavor|라|flare 불다|풍겨 오는 냄새 → 맛
+flea|고|fleah 벼룩|벼룩
+flexible|라|flectere 굽히다|잘 굽혀지는 → 유연한
+flight|고|flyht 날기|날기. fly에서
+flip|영|flip 휙 튀기다|손가락으로 튀기는 소리를 흉내 낸 말로 봐요
+flood|고|flod 흐르는 물|flow와 같은 뿌리 → 홍수
+fluctuate|라|fluere 흐르다|물결치다 → 오르내리다
+fluent|라|fluere 흐르다|물 흐르듯 하는 → 유창한
+fly|고|fleogan 날다|날다. 파리(fly)도 ‘나는 것’
+focus|라|focus 화덕|집의 화덕 → 가운데 → 초점
+fold|고|fealdan 접다|접다
+follow|고|folgian 따르다|따르다
+fond|영|fonned 어리석은|어리석은 → 어리석을 만큼 좋아하는
+food|고|foda 먹이|먹이. feed와 같은 뿌리
+foot|고|fot 발|‘비용을 대다’는 계산서 맨 아래(foot)에 합계를 적은 데서
+forecast|영|fore- 앞서+cast 던지다|미리 던져 봄 → 예측
+foreign|라|foris 문밖|문밖의 → 외국의. forest와 같은 뿌리
+forgive|고|for- 완전히+giefan 주다|완전히 내주다 → 용서하다
+fortune|라|fors 우연|우연이 가져다주는 것 → 운, 재산
+forward|고|fore 앞+-ward 쪽으로|앞쪽으로 → 전달하다
+fossil|라|fodere 파다|땅에서 파낸 것 → 화석
+founder|라|fundus 바닥|바닥을 놓는 사람 → 설립자
+fragile|라|frangere 부수다|잘 부서지는
+fragrance|라|fragrare 향기가 나다|향기
+franchise|프|franc 자유로운|자유롭게 할 권리 → 가맹점 영업권
+frankly=frank
+frank|게|Frank 프랑크족|자유민이던 프랑크족처럼 거리낌 없는 → 솔직한
+freelancer|영|free 자유로운+lance 창|주인 없이 돈 받고 싸우던 창기병 → 프리랜서
+freight|네|vracht 짐, 운임|실어 나르는 짐 → 화물
+frequent|라|frequens 붐비는|붐비는 → 잦은
+friction|라|fricare 문지르다|문지름 → 마찰
+friendly|고|freond 사랑하는 이+-ly 다운|친구다운 → 친근한
+frightened=frighten
+frighten|고|fyrhto 두려움|fright(공포)에서 → 겁주다
+front|라|frons 이마|이마 → 앞
+frost|고|forst 얼어붙음|freeze와 같은 뿌리 → 서리
+frown|프|froignier 코를 찡그리다|얼굴을 찌푸리다
+frustrated=frustrate
+frustrate|라|frustra 헛되이|헛되게 만들다 → 좌절시키다
+fuel|라|focus 화덕|화덕에 넣는 것 → 연료
+fulfillment=fulfill
+fulfill|고|full 가득+fyllan 채우다|가득 채우다 → 이행하다
+full-time|영|full 가득한+time 시간|시간을 꽉 채운 → 전일제의
+function|라|fungi 해내다|맡은 일을 해냄 → 기능
+fundamental|라|fundus 바닥|바닥의 → 근본적인
+funding=fund
+fund|라|fundus 바닥|바닥에 깔린 밑천 → 기금
+funk|영|funk 연기, 퀴퀴한 냄새|냄새 → 흙내 나는 음악. ‘침울함’의 어원은 확실하지 않아요
+furious|라|furia 미친 듯한 분노|복수의 여신 Furies와 같은 말 → 격노한
+furnished|프|fournir 갖추다, 해내다|다 갖춘 → 가구가 딸린
+furthermore|영|further 더 나아가+more 더|더 나아가 → 게다가
+gain|프|gaaignier 일해서 얻다|땅을 갈아 얻다 → 얻다
+galaxy|그|gala 젖|젖을 뿌린 듯한 길 → 은하
+gap|노|gap 벌어진 틈|틈
+gas|그|khaos 혼돈|chaos에서 따 만든 말 → 기체. gasoline도 여기서
+gate|고|geat 열린 곳, 문|문 → 탑승구
+gather|고|gaderian 모으다|함께(together) 모으다
+general|라|genus 태생, 종류|한 종류 전체의 → 일반적인
+generate|라|genus 태생, 종류|태어나게 하다 → 만들어 내다
+generous|라|genus 태생, 종류|귀한 집안에서 난 → 너그러운
+genetic=gene
+gene|그|genos 태생, 종족|태어남을 정하는 것 → 유전자
+genre|라|genus 태생, 종류|종류 → 장르
+gentle|라|gens 가문, 부족|좋은 집안의 → 점잖은 → 온화한
+genuine|라|genus 태생, 종류|타고난 그대로의 → 진짜의
+gesture|라|gerere 나르다|몸을 놀리는 방식 → 몸짓
+get|노|geta 얻다|얻다. forget도 같은 뿌리
+gift-wrap|영|gift 선물+wrap 싸다|선물용으로 싸다
+gift|노|gipt 선물|준 것. give와 같은 뿌리
+giveaway|영|give 주다+away 떠나보내|거저 줘 버리는 것 → 경품
+give|고|giefan 주다|주다
+glacier|라|glacies 얼음|얼음 덩어리 → 빙하
+glance|프|glacier 미끄러지다|스치듯 미끄러지다 → 흘끗 보다
+glimpse|영|glimsen 어렴풋이 빛나다|언뜻 빛나다 → 언뜻 보다. gleam과 이어진 말
+glitch|영|glitch 작은 고장|이디시어 ‘미끄러지다’에서 왔다고 봐요
+gloomy|영|gloumen 찌푸리다|찌푸린 → 어두운, 우울한
+good|고|god 좋은|좋은
+go|고|gan 가다|가다. 과거형 went는 wend(나아가다)에서 빌려 왔어요
+grab|네|grabben 움켜쥐다|움켜쥐다
+gracious|라|gratus 고마운, 기쁜|은혜로운 → 품위 있는
+grade|라|gradus 걸음, 단계|한 걸음 한 걸음 → 등급
+gradually|라|gradus 걸음, 단계|한 걸음씩 → 점차
+grant|라|credere 믿다|믿고 내주다 → 허락하다, 보조금
+grasp|영|graspen 움켜쥐다|움켜쥐다 → 이해하다. grope와 이어진 말
+grateful|라|gratus 고마운, 기쁜+-ful 가득한|고마움이 가득한
+grave|라|gravis 무거운|무거운 → 심각한. 무덤은 고대 영어 græf(판 곳)에서 온 다른 말
+gravity|라|gravis 무거운|무거움 → 중력
+grocery|라|grossus 굵은|도매로 크게 파는 상인(grocer) → 식료품점
+gross|라|grossus 굵은|굵고 큰 → 전체의, 역겨운
+growth|고|growan 자라다|자람. green과 같은 뿌리
+grudge|프|grouchier 투덜거리다|투덜거리다 → 원한
+grumpy|영|grump 툴툴거리는 소리|투덜대는 소리를 흉내 낸 말
+guarantee|게|warjan 지키다, 보증하다|warranty와 같은 말이 프랑스어를 거친 것
+guide=guidebook|이끌다 → 안내하다
+guidebook|프|guider 이끌다+book 책|길을 이끄는 책 → 여행 안내서
+habitat|라|habitare 살다|라틴어로 ‘그것은 산다’ → 서식지
+hair|고|hær 털|털, 머리카락
+hallway|고|heall 큰 방, 지붕 덮인 곳+way 길|방으로 이어지는 길 → 복도
+handout|영|hand 손+out 밖으로|손으로 나눠 주는 것 → 유인물
+hands-off|영|hands 손+off 떼어|손을 뗀 → 간섭하지 않는
+hands-on|영|hands 손+on 대고|손을 댄 → 직접 해 보는
+handy|고|hand 손|손에 닿는 → 편리한
+hand|고|hand 손|손 → 건네다
+hang|고|hangian 매달리다|매달리다
+harbor|고|here 군대+beorg 피할 곳|군대가 쉬는 곳 → 피난처 → 항구
+hardly|고|heard 굳은, 힘든|힘들게 → 간신히 → 거의 ~않다
+hard|고|heard 굳은, 힘든|굳은 → 어려운. hardly와 같은 말
+harmful|고|hearm 해, 슬픔+-ful 가득한|해가 가득한 → 해로운
+harsh|게|harsk 거친|북유럽 말에서 온 것으로 보여요. 맛이 떫고 거친 → 가혹한
+harvest|고|hærfest 가을|가을 → 추수
+hatred|고|hete 미움+-ræden 상태|미워하는 상태 → 증오
+have|고|habban 가지다|가지다
+headcount|영|head 머리+count 세다|머릿수 → 인원수
+headquarters|영|head 우두머리+quarters 숙소|우두머리가 머무는 곳 → 본부
+head|고|heafod 머리|머리 → 우두머리 → 향하다
+heart|고|heorte 심장|심장 → 마음
+hear|고|hieran 듣다|듣다
+heater|고|hætan 뜨겁게 하다|뜨겁게 하는 것 → 난방기
+heel|고|hela 발뒤꿈치|발뒤꿈치
+help|고|helpan 돕다|돕다
+hence|고|heonan 여기서부터|여기서부터 → 따라서
+here|고|her 여기|여기
+hesitate|라|haerere 달라붙다|발이 달라붙어 못 가다 → 망설이다
+hide|고|hydan 숨기다|동물 가죽(hide)은 다른 말
+hierarchy|그|hieros 신성한+arkhein 다스리다|성직자들의 서열 → 계급 체계
+highway|고|high 으뜸가는+way 길|으뜸가는 길 → 고속도로
+hike|영|hike 힘껏 걷다|사투리에서 온 말로, 어원은 몰라요
+hilarious|그|hilaros 유쾌한|아주 우스운
+hire|고|hyrian 품삯을 주고 쓰다|고용하다
+hit|노|hitta 우연히 만나다|맞닥뜨리다 → 치다
+hold|고|healdan 지키다, 돌보다|가축을 지키다 → 붙잡고 있다
+hollow|고|holh 구멍|속이 빈. hole과 이어진 말
+honest=honor|명예로운 → 정직한
+honeymoon|영|honey 꿀+moon 달|꿀처럼 달지만 달처럼 기우는 첫 달 → 신혼여행
+honor|라|honor 명예|명예
+hospital|라|hospes 손님, 주인|손님을 맞던 집 → 병원
+hostel|라|hospes 손님, 주인|손님을 재우는 곳. hotel, hospital과 같은 뿌리
+hostile|라|hostis 적|적의 → 적대적인
+hour|그|hora 때|때 → 시간
+human|라|homo 사람|사람의. 땅(humus)과 이어진 말
+humble|라|humus 땅|땅에 가까운 → 낮은 → 겸손한
+humid|라|umere 젖어 있다|촉촉한 → 습한
+humiliate|라|humus 땅|땅바닥까지 낮추다 → 굴욕을 주다
+humorous=humor
+humor|라|umor 체액, 물기|체액이 기질을 정한다고 본 데서 → 기분 → 유머
+hybrid|라|hybrida 섞여 난 새끼|집돼지와 멧돼지의 새끼 → 혼합의
+hypothesis|그|hypo- 아래에+thesis 놓음|밑에 깔아 둔 생각 → 가설
+ignore|라|in- 아닌+gnoscere 알다|알지 못하다 → 모른 체하다
+illustrate|라|in- 위에+lustrare 비추다|빛을 비추다 → 분명히 보여 주다
+image|라|imago 닮은 모습|닮은 모습. imitate와 이어진 말
+imitate|라|imitari 흉내 내다|본뜨다. image와 이어진 말
+immediately|라|in- 아닌+medius 가운데|사이에 낀 것 없이 → 즉시
+immigrant|라|in- 안으로+migrare 옮겨 가다|안으로 옮겨 온 사람 → 이민자
+immigration=immigrant
+immune|라|in- 아닌+munus 의무|의무를 지지 않는 → 면역의
+implement|라|in- 안에+plere 채우다|채워 넣어 이루는 것 → 실행하다, 도구
+imply|라|in- 안에+plicare 접다|안에 접어 넣다 → 넌지시 뜻하다
+import|라|in- 안으로+portare 나르다|안으로 나르다 → 수입하다
+impression|라|in- 안에+premere 누르다|마음에 눌러 찍힌 것 → 인상
+in-house|영|in 안+house 집|집 안의 → 회사 안에서 하는
+inbox|영|in 안+box 상자|들어온 것을 두는 상자 → 받은 편지함
+incentive|라|in- 안으로+canere 노래하다|노래로 북돋움 → 장려책
+inconvenience=convenient|in-은 ‘아닌’
+independence|라|in- 아닌+de- 아래로+pendere 매달다, 무게를 달다|매달려 있지 않음 → 독립
+indicate|라|in- ~로+dicare 선언하다|가리켜 알리다 → 나타내다. index와 같은 뿌리
+indigenous|라|indu 안에+gignere 낳다|그 땅에서 난 → 토착의
+industry|라|industria 부지런함|부지런함 → 산업
+inequality|라|in- 아닌+aequus 같은|같지 않음 → 불평등
+inevitable|라|in- 아닌+evitare 피하다|피할 수 없는
+infant|라|in- 아닌+fari 말하다|아직 말을 못 하는 아이 → 유아
+infection|라|in- 안에+facere 만들다, 하다|안에 물들임 → 감염
+infer|라|in- 안으로+ferre 나르다|생각을 끌어들이다 → 추론하다
+inflation|라|in- 안으로+flare 불다|바람을 불어 넣음 → 물가 상승
+influencer=influence
+influence|라|in- 안으로+fluere 흐르다|별의 기운이 흘러듦 → 영향
+information=inform
+inform|라|in- 안에+forma 모양|머릿속에 모양을 잡아 주다 → 알리다
+ingredient|라|in- 안으로+gradi 걷다|안으로 들어가는 것 → 재료
+inhabitant=inhabit
+inhabit|라|in- 안에+habitare 살다|안에 살다 → 거주하다
+inherent|라|in- 안에+haerere 달라붙다|안에 붙어 있는 → 타고난
+inherit|라|in- 안으로+heres 상속인|상속인이 되다 → 물려받다
+initially|라|in- 안으로+ire 가다|들어서는 때에 → 처음에
+initiative|라|in- 안으로+ire 가다|처음 들어섬 → 주도권, 새 계획
+injured=injure
+injure|라|in- 아닌+jus 법, 권리|권리를 해치다 → 다치게 하다
+innovation|라|in- 안으로+novus 새로운|새것을 들임 → 혁신
+inn|고|inn 머무는 집|안(in)에 드는 곳 → 여관
+input|영|in 안에+put 넣다|안에 넣은 것 → 입력, 의견
+inquire|라|in- 안으로+quaerere 구하다, 묻다|파고들어 묻다 → 문의하다
+inquiry=inquire
+insight|영|in 안+sight 봄|안을 들여다봄 → 통찰
+insist|라|in- 위에+sistere 서다|그 위에 버티고 서다 → 고집하다
+inspection=inspect
+inspect|라|in- 안으로+specere 보다|안을 들여다보다 → 점검하다
+inspire|라|in- 안으로+spirare 숨 쉬다|숨을 불어넣다 → 영감을 주다
+installation=install
+installment|프|estaler 정하다|갚을 때를 나누어 정함 → 할부금
+install|라|in- 안에+stallum 자리|제자리에 앉히다 → 설치하다
+instant|라|in- 위에+stare 서다|바로 앞에 서 있는 → 즉각의
+instead|고|in 안에+stede 자리|~의 자리에 → 대신에
+instinct|라|in- 안에서+stinguere 찌르다|안에서 찔러 움직이는 것 → 본능
+instructions|라|in- 안에+struere 쌓다|머릿속에 쌓아 줌 → 지시, 설명서
+insult|라|in- 위로+salire 뛰다|덤벼들다 → 모욕하다
+insurance|라|en- 하게 하다+securus 걱정 없는|걱정 없게 해 둠 → 보험
+intellectual|라|inter- 사이에+legere 고르다, 읽다|여럿 가운데 가려내는 → 지적인
+intend|라|in- ~로+tendere 뻗다, 당기다|마음을 그쪽으로 뻗다 → 의도하다
+intense|라|in- 안으로+tendere 뻗다, 당기다|팽팽하게 당긴 → 강렬한
+interest|라|inter- 사이에+esse 있다|사이에 끼어 있다 → 관계가 있다 → 관심, 이자
+interfere|라|inter- 사이에+ferire 치다|서로 부딪치다 → 간섭하다
+intern|라|internus 안의|병원 안에 살며 배우던 의사 → 인턴
+interpret|라|interpres 중개인, 통역|사이에서 풀어 주다 → 해석하다
+interrupt|라|inter- 사이에+rumpere 깨다|사이를 깨고 들어가다 → 방해하다
+intersection|라|inter- 서로+secare 자르다|서로 가로지르는 곳 → 교차로
+interviewer|라|inter- 서로+videre 보다|서로 마주 보다 → 면접하다
+intrusive|라|in- 안으로+trudere 밀다|밀고 들어오는 → 거슬리는
+inventory|라|in- 안으로+venire 오다|찾아낸 것들의 목록 → 재고. invent와 같은 뿌리
+investigate|라|in- 안으로+vestigium 발자국|발자국을 쫓아가다 → 조사하다
+investment|라|in- 안에+vestis 옷|옷을 입히다 → 돈에 새 모습을 입힘 → 투자
+investor=investment
+invisible|라|in- 아닌+videre 보다|볼 수 없는
+invoice|프|envois 보낸 것들|보낸 물건 목록 → 청구서. envoy와 같은 뿌리
+in|고|in 안에|안에
+ironic|그|eironeia 모르는 척함|모르는 척 꾸밈 → 반어적인
+iron|고|iren 쇠|쇠 → 쇠로 만든 다리미
+irrigation|라|in- 안으로+rigare 물을 대다|물을 끌어 댐 → 관개
+island|고|ieg 섬+land 땅|섬 땅. s는 isle을 잘못 따라 끼워 넣어 소리 나지 않아요
+issue|라|ex- 밖으로+ire 가다|밖으로 나온 것 → 발행, 쟁점
+itemized=item
+item|라|item 마찬가지로|목록에서 ‘또 하나’라고 쓰던 말 → 항목
+itinerary|라|iter 여행, 길|길의 → 여행 일정표
+jacket|프|jaque 짧은 웃옷|짧은 웃옷 → 재킷
+jealous|그|zelos 열정, 질투|열정 → 질투하는. zealous와 같은 뿌리
+job|영|jobbe 일감 한 토막|한 토막의 일 → 일자리. 어원은 확실하지 않아요
+joint|라|jungere 잇다|이어진 → 공동의
+juggle|라|jocus 농담, 놀이|재주를 부리다 → 여러 일을 한꺼번에 하다
+just|라|jus 법, 권리|법에 맞는 → 딱 맞는 → 바로, 막
+keen|고|cene 용감한|용감한 → 날카로운 → 열심인
+keep|고|cepan 붙잡다, 살피다|지키다 → 유지하다
+keynote|영|key 으뜸이 되는+note 음|곡의 으뜸음 → 기조 연설
+key|고|cæg 열쇠|영어에만 있는 말로, 더 앞선 뿌리는 몰라요
+kind|고|cynd 태생, 종류|한 핏줄을 대하는 듯한 → 친절한. kin과 같은 뿌리
+knowledgeable|고|cnawan 알다|아는 것이 많은
+know|고|cnawan 알다|알다
+label|프|label 띠|띠 → 꼬리표
+labor-intensive|영|labor 노동+intensive 집중된|일손이 많이 드는
+labor|라|labor 노동|노동
+lack|게|lac 모자람|모자람
+ladder|고|hlæder 사다리|기대다(lean)와 같은 뿌리 → 사다리
+landlord|고|land 땅+hlaford 주인|땅의 주인. lord는 본래 ‘빵을 지키는 사람’
+landmark|고|land 땅+mark 표시|땅의 경계 표시 → 눈에 띄는 건물
+land|고|land 땅|땅에 닿다 → 착륙하다
+last|고|latost 가장 늦은|late의 최상급. ‘지속하다’는 læstan(따라가다)에서 온 다른 말
+lately|고|læt 늦은, 느린|늦은 때에 → 최근에
+late|고|læt 늦은, 느린|느린 → 늦은
+launch|라|lancea 창|창을 던지다 → 발사하다, 출시하다
+laundry|라|lavare 씻다|씻을 것 → 빨래
+lawsuit|고|law 법+suit 뒤쫓음|법으로 뒤쫓음 → 소송
+layer|영|lay 놓다+-er 것|놓아 쌓은 것 → 층
+layoff|영|lay 놓다+off 떼어|일에서 떼어 놓음 → 해고
+layover|영|lay 놓다+over 넘겨|잠시 머물러 둠 → 경유
+leadership|고|lædan 데리고 가다|이끄는 능력. lead에서
+lead|고|lædan 데리고 가다|이끌다. 금속 납(lead)은 다른 말
+leak|게|leken 새다|물이 새다. lack과 먼 친척
+lean|고|hleonian 기대다|‘마른’은 고대 영어 hlæne에서 온 다른 말
+learn|고|leornian 배우다|배우다. lore(전해진 지식)와 같은 뿌리
+lease|라|laxus 느슨한|풀어 내주다 → 임대하다
+least|고|læs 더 적은|less의 최상급 → 가장 적은
+leave|고|læfan 남겨 두다|남겨 두고 가다 → 떠나다
+lecture|라|legere 고르다, 읽다|읽어 줌 → 강의
+leftovers|영|left 남은+over 넘게|남은 음식
+legislation|라|lex 법+latus 옮겨진|법을 내놓음 → 입법
+leg|노|leggr 다리|다리
+less|고|læs 더 적은|더 적은
+let|고|lætan 놓아두다|놓아두다 → 하게 하다
+level|라|libra 저울|수평을 재는 작은 저울 → 수준
+leverage|라|levis 가벼운|지렛대(lever)로 가볍게 드는 힘 → 활용하다
+liability|라|ligare 묶다|묶여 있음 → 법적 책임, 부채
+license|라|licere 허락되다|허락 → 면허
+lie|고|licgan 눕다; leogan 거짓말하다|두 뜻은 본래 다른 단어예요
+lifeguard|영|life 생명+guard 지키는 사람|생명을 지키는 사람 → 인명 구조원
+lift|노|lypta 공중으로 올리다|하늘(loft)로 올리다 → 들어 올리다
+light|고|leoht 빛, 가벼운|빛과 가벼운은 본래 다른 두 단어가 같은 꼴이 된 것
+like|고|lician 마음에 들다|마음에 들다 → 좋아하다. ‘~ 같은’은 ‘같은 몸·모양’이라는 말에서
+limit|라|limes 경계|경계 → 한도
+literature|라|littera 글자|글자로 쓴 것 → 문학
+litter|라|lectus 침대|침대에 깔던 짚 → 흩어진 쓰레기
+loan|노|lán 빌려준 것|lend와 같은 뿌리 → 대출
+lobby|라|lobia 지붕 덮인 통로|지붕 덮인 통로 → 로비. 의회 로비에서 의원을 만나던 데서 ‘로비하다’
+local|라|locus 자리|그 자리의 → 지역의
+located|라|locus 자리|자리에 놓인 → 위치한
+logistics|프|loger 묵게 하다|군대의 숙소와 보급을 맡는 일 → 물류
+lonely|영|alone 혼자|all one(온통 혼자)에서 alone → lone → lonely
+long-term|영|long 긴+term 기간|기간이 긴 → 장기의
+long|고|lang 긴|‘간절히 바라다’도 ‘길게 느껴지다’에서 나온 말
+look|고|locian 보다|보다
+loyalty=loyal
+loyal|라|lex 법|법을 지키는 → 충실한. legal과 같은 뿌리
+lucrative|라|lucrum 이득|이득이 되는 → 수익성 좋은
+luggage|영|lug 끌고 가다+-age 것|끌고 다니는 것 → 짐
+maintain|라|manus 손+tenere 잡다|손으로 붙들고 있다 → 유지하다
+maintenance=maintain
+main|고|mægen 힘|힘 → 가장 중요한
+major|라|magnus 큰|더 큰 → 주요한
+make|고|macian 만들다|만들다
+malfunction|라|malus 나쁜+fungi 해내다|제대로 해내지 못함 → 고장
+mammal|라|mamma 젖가슴|젖을 먹이는 동물 → 포유류
+manage|라|manus 손|손으로 말을 다루다 → 관리하다
+mandatory|라|mandare 맡기다, 명하다|명령된 → 의무적인
+manner|라|manus 손|손으로 다루는 법 → 방식, 태도
+manual|라|manus 손|손의 → 손으로 하는, 손에 드는 책
+manufacture=manufacturer
+manufacturer|라|manus 손+facere 만들다, 하다|손으로 만드는 사람 → 제조사
+manufacturing=manufacturer
+map|라|mappa 천, 냅킨|천에 그린 세계 그림 → 지도. napkin과 같은 뿌리
+margin|라|margo 가장자리|가장자리 → 여백, 이익 폭
+marketing=market
+market|라|merx 상품|상품을 사고파는 곳 → 시장
+mark|고|mearc 경계|경계 표시 → 표시, 점수
+massive|라|massa 반죽 덩어리|덩어리진 → 거대한
+masterpiece|영|master 장인+piece 작품|장인 자격을 얻으려고 낸 작품 → 걸작
+match|고|gemæcca 짝|맞는 짝 → 어울리다, 시합
+material|라|materia 재료, 물질|재료
+maternity|라|mater 어머니|어머니가 됨 → 임산부의
+matter|라|materia 재료, 물질|다룰 재료 → 문제 → 중요하다
+mature|라|maturus 익은|다 익은 → 성숙한
+maximize|라|maximus 가장 큰|가장 크게 하다
+mean|고|mænan 뜻하다|‘평균의’는 라틴어 medius(가운데)에서 온 다른 말
+medieval|라|medius 가운데+aevum 시대|가운데 시대의 → 중세의
+medium|라|medius 가운데|가운데 → 중간의
+meeting=meet
+meet|고|metan 만나다|모임(moot)과 같은 뿌리
+mention|라|mens 마음, 정신|마음에 불러냄 → 언급하다
+mentor|그|Mentor 오디세우스의 친구 멘토르|왕의 아들을 돌보고 가르친 사람 → 조언자
+menu|라|minuere 줄이다|작고 자세한 목록 → 차림표. minute와 같은 뿌리
+merchandise|라|merx 상품|사고파는 물건
+merger|라|mergere 물에 담그다|하나 속에 잠김 → 합병
+messy|라|mittere 보내다|식탁에 보낸 음식(mess) → 뒤섞인 음식 → 엉망인
+metaphor|그|meta- 건너서+pherein 나르다|뜻을 옮겨 나름 → 은유
+metric|그|metron 재는 것|재는 잣대 → 측정 기준
+micromanage|그|mikros 작은+manage 관리하다|작은 것까지 관리하다
+microscope|그|mikros 작은+skopein 보다|작은 것을 보는 것 → 현미경
+migrate|라|migrare 옮겨 가다|옮겨 가다 → 이주하다
+migration=migrate
+milestone|영|mile 마일+stone 돌|1마일마다 세운 돌 → 중요한 단계
+mind|고|gemynd 기억, 생각|마음 → 신경 쓰다
+mineral|라|minera 광석|광석에서 난 것 → 광물
+mine|켈트어|mina 광석(추정)|광산. ‘나의 것’은 고대 영어 min에서 온 다른 말
+minimize|라|minimus 가장 작은|가장 작게 하다
+minimum|라|minimus 가장 작은|가장 작은 → 최소
+minutes|라|minuere 줄이다|작게 줄여 적은 것 → 회의록
+minute|라|minuere 줄이다|잘게 나눈 조각 → 분. ‘아주 작은’도 같은 뿌리
+miserable|라|miser 불쌍한|가엾은 → 비참한
+mission|라|mittere 보내다|보냄 → 맡은 일
+miss|고|missan 빗나가다|맞히지 못하다 → 놓치다
+mobile|라|movere 움직이다|움직일 수 있는
+mock|프|mocquer 놀리다|놀리다. 더 앞선 뿌리는 확실하지 않아요
+model|라|modus 척도, 정도|작은 척도 → 본보기
+moderate|라|modus 척도, 정도|정도에 맞춘 → 적당한
+modest|라|modus 척도, 정도|정도를 지키는 → 겸손한
+modify|라|modus 척도, 정도+facere 만들다, 하다|정도에 맞추다 → 수정하다
+moisture|프|moiste 축축한|축축함 → 습기
+molecule|라|moles 덩어리|작은 덩어리 → 분자
+monarchy|그|monos 하나+arkhein 다스리다|한 사람이 다스림 → 군주제
+monopoly|그|monos 하나+polein 팔다|혼자 팖 → 독점
+monument|라|monere 일깨우다|기억을 일깨우는 것 → 기념물
+mood|고|mod 마음|마음 → 기분
+more|고|mara 더 큰|더 큰 → 더 많은
+mortgage|프|mort 죽은+gage 담보|빚을 갚으면 ‘죽는’(끝나는) 담보 → 주택 대출
+motivation|라|movere 움직이다|움직이게 하는 것 → 동기
+move|라|movere 움직이다|움직이다
+multinational|라|multus 많은+natio 태어난 무리, 민족|여러 나라의 → 다국적의
+mural|라|murus 벽|벽의 → 벽화
+must-see|영|must 꼭 ~해야 하다+see 보다|꼭 봐야 하는 것
+mute|라|mutus 말 못 하는|소리 없는 → 음 소거
+nail|고|nægl 손톱, 못|손톱 → 못
+naive|라|nasci 태어나다|태어난 그대로의 → 순진한. native와 같은 뿌리
+napkin|라|mappa 천, 냅킨|작은 천 → 냅킨. map과 같은 뿌리
+nap|고|hnappian 졸다|졸다 → 낮잠
+narrative|라|narrare 이야기하다|이야기한 것 → 서사
+narrow|고|nearu 좁은|좁은
+nasty|영|nasty 더러운|아주 더러운 → 못된. 더 앞선 뿌리는 몰라요
+native|라|nasci 태어나다|태어난 곳의 → 토박이의
+nearly|고|neah 가까운|가깝게 → 거의
+near|고|neah 가까운|본래 ‘더 가까운’ → 가까운
+neat|라|nitere 빛나다|윤이 나는 → 깔끔한
+necessary|라|ne- 아닌+cedere 가다|물러날 수 없는 → 꼭 필요한
+negative|라|negare 아니라고 하다|아니라고 하는 → 부정적인
+negotiate|라|neg- 아닌+otium 여가|여가가 아닌 것(일) → 협상하다
+negotiation=negotiate
+neither|고|na 아닌+hwæther 둘 중 하나|둘 중 어느 것도 아닌
+nervous|라|nervus 힘줄, 신경|신경이 곤두선 → 긴장한
+networking|영|net 그물+work 짜임|그물처럼 엮음 → 인맥 쌓기
+net|라|nitere 빛나다|깨끗한 → 뺄 것 다 뺀 → 순수한. 그물(net)은 다른 말
+nevertheless|영|never 결코+the 그만큼+less 덜|그렇다고 조금도 덜하지 않게 → 그럼에도
+never|고|ne 아닌+æfre 언제나|결코 ~않다
+niche|프|niche 벽의 움푹한 자리|딱 맞는 자리 → 틈새시장
+nine-to-five|영|nine 아홉 시+to 부터 ~까지+five 다섯 시|아침 9시부터 5시까지 → 평범한 직장 일의
+nod|영|nodden 고개를 끄덕이다|끄덕이다. 더 앞선 뿌리는 확실하지 않아요
+nomadic|그|nomas 풀밭을 찾아 떠도는|떠돌며 가축을 먹이는 → 유목의
+nominate|라|nomen 이름|이름을 부르다 → 지명하다
+nondisclosure=disclosure|non-은 ‘아닌’ → 비공개
+nonprofit=profit|non-은 ‘아닌’
+notable|라|nota 표시|표시할 만한 → 주목할 만한
+note|라|nota 표시|표시해 두다 → 적다
+nothing|고|nan 하나도 ~아닌+thing 일, 것|아무것도 아님
+notice|라|noscere 알다|알게 됨 → 알아차리다, 공고
+notify|라|noscere 알다+facere 만들다, 하다|알게 만들다 → 통지하다
+novel|라|novus 새로운|새로운 → 새 이야기 → 소설
+now|고|nu 지금|지금
+no|고|na 아닌|아니
+nuisance|라|nocere 해치다|해로운 것 → 골칫거리. innocent와 같은 뿌리
+numerous|라|numerus 수|수가 많은
+nutrient|라|nutrire 기르다, 먹이다|먹여 기르는 것 → 영양소. nurse와 같은 뿌리
+obey|라|ob- ~에게+audire 듣다|귀 기울이다 → 따르다
+objective=object|눈앞에 놓인 대로의 → 객관적인, 목표
+object|라|ob- 앞에+jacere 던지다|앞에 던져진 것 → 물건. 맞서 던지다 → 반대하다
+observe|라|ob- ~를 향해+servare 지키다|눈을 떼지 않고 지켜보다 → 관찰하다
+obtain|라|ob- 앞에+tenere 잡다|단단히 붙잡다 → 얻다
+obvious|라|ob- 앞에+via 길|길 앞에 놓여 있는 → 바로 눈에 띄는
+occupied|라|ob- 완전히+capere 잡다|차지한 → 사용 중인
+occur|라|ob- 앞에+currere 달리다|앞으로 달려오다 → 일어나다, 떠오르다
+ocean|그|okeanos 땅을 두른 큰 강|땅을 두른 큰 강 → 대양
+odds=odd|들쭉날쭉 차이 나는 것 → 가능성
+odd|노|oddi 뾰족한 끝, 세모|짝에서 하나 튀어나온 것 → 홀수의, 이상한
+off-season|영|off 벗어난+season 철|철에서 벗어난 → 비수기
+offense|라|ob- 맞서+fendere 치다|부딪침 → 기분 상하게 함
+offer|라|ob- 앞에+ferre 나르다|앞으로 가져오다 → 제안하다
+office|라|opus 일+facere 만들다, 하다|일을 함 → 직무 → 사무실
+offspring|고|of ~에서+springan 솟아오르다|~에게서 솟아난 것 → 자손
+off|고|of 떨어져|of와 본래 같은 말. 힘주어 읽던 꼴이 off
+onboarding|영|on 위에+board 배의 판자|배에 올라탐 → 신입 적응 교육
+once|고|an 하나|하나(one)에서 → 한 번
+one-on-one|영|one 하나+on 대고+one 하나|한 사람 대 한 사람의
+opening|고|open 열린|열림 → 빈자리. up과 이어진 말
+operate|라|opus 일|일하다 → 작동하다, 수술하다
+operation|라|opus 일|일을 함 → 작업, 수술
+opinion|라|opinari 생각하다|생각 → 의견
+opposed=opposite
+opposite|라|ob- 맞서+ponere 놓다|맞은편에 놓인 → 반대의
+optimistic|라|optimus 가장 좋은|가장 좋게 보는 → 낙관적인
+optimize|라|optimus 가장 좋은|가장 좋게 만들다 → 최적화하다
+orbit|라|orbis 원, 둥근 것|둥근 길 → 궤도
+order|라|ordo 줄, 순서|줄을 세우다 → 순서, 명령, 주문
+ordinary|라|ordo 줄, 순서|순서대로의 → 평범한
+organic|그|organon 도구, 기관|기관을 갖춘 → 유기의
+organism|그|organon 도구, 기관|기관을 갖춘 것 → 유기체
+originate|라|oriri 솟아오르다|처음 솟아나다 → 비롯되다. orient와 같은 뿌리
+other|고|other 둘 중 다른 하나|다른
+outbreak|영|out 밖으로+break 깨지다|터져 나옴 → 발발
+outcome|영|out 밖으로+come 오다|밖으로 나온 것 → 결과
+outgoing|영|out 밖으로+going 나가는|밖으로 나가는 → 사교적인
+outlet|영|out 밖으로+let 내보내다|밖으로 내보내는 곳 → 콘센트, 할인점
+outlook|영|out 밖+look 보다|밖을 내다봄 → 전망
+outperform=performance|out은 ‘넘어서’. 남보다 잘하다
+output|영|out 밖으로+put 놓다|밖으로 내놓은 것 → 생산량
+outsource|영|outside 바깥+resource 자원|바깥 자원을 쓰다 → 외주를 주다
+outstanding|영|out 밖으로+standing 서 있는|밖으로 튀어나와 선 → 뛰어난, 미지불의
+out|고|ut 밖으로|밖으로
+overdue|라|over 넘어서+debere 빚지다|갚을 때가 지난 → 기한이 지난
+overhead|영|over 위에+head 머리|머리 위에 늘 얹힌 비용 → 간접비
+overlook|영|over 위로+look 보다|위로 넘겨 보다 → 못 보고 지나치다
+overseas|영|over 건너+sea 바다|바다 건너의 → 해외의
+oversee|영|over 위에서+see 보다|위에서 보다 → 감독하다
+overstock=stock|over는 ‘지나치게’
+overtime|영|over 넘어서+time 시간|정해진 시간을 넘어 → 초과 근무
+overweight|영|over 넘어서+weight 무게|무게를 넘은 → 과체중의, 중량 초과의
+overwhelmed=overwhelm
+overwhelm|고|over- 위로+whelmen 뒤집어엎다|위에서 덮쳐 뒤엎다 → 압도하다
+owe|고|agan 가지다|가지다 → 갚아야 할 것을 가지다 → 빚지다. own과 같은 뿌리
+packaging=pack
+packed=pack
+pack|네|pak 꾸러미|꾸러미 → 싸다
+page|라|pagina 글을 적은 판|책의 한 면
+paid=pay
+painkiller|영|pain 고통+killer 없애는 것|고통을 없애는 것 → 진통제
+palace|라|Palatium 로마의 팔라티노 언덕|황제의 집이 있던 언덕 이름 → 궁전
+pamphlet|라|Pamphilus 라틴어 연애시의 제목|널리 읽힌 짧은 시집 이름 → 소책자
+panic|그|Pan 목신 판|목신 판이 갑자기 일으킨다는 공포 → 공황
+paper|그|papyros 파피루스|파피루스로 만든 종이
+paraphrase|그|para- 곁에+phrazein 말하다|옆에 다른 말로 두다 → 바꾸어 말하다
+parking=park
+park|프|parc 울타리 친 땅|왕의 사냥터 → 공원. 차를 한곳에 넣어 두다 → 주차하다
+part-time|영|part 일부+time 시간|시간의 일부만 쓰는 → 시간제의
+participant|라|pars 부분+capere 잡다|한 부분을 맡은 사람 → 참가자
+participate=participant
+particle|라|pars 부분|아주 작은 부분 → 입자
+partnership|라|pars 부분|몫을 나누는 사이 → 동업
+party|라|pars 부분|나뉜 한 무리 → 정당, 모임
+passenger|라|passus 걸음|지나가는 사람 → 승객
+passport|프|passer 지나가다+port 항구|항구를 지나가는 허가 → 여권
+pass|라|passus 걸음|걸어 지나가다
+patent|라|patere 열려 있다|모두가 보게 열어 둔 허가장 → 특허
+pathetic|그|pathos 고통, 감정|감정을 건드리는 → 애처로운, 한심한
+patient|라|pati 견디다, 겪다|고통을 견디는 → 참을성 있는, 환자
+pat|영|pat 톡 소리|가볍게 두드리는 소리를 흉내 낸 말
+pavement|라|pavire 다져 깔다|다져 깐 바닥 → 포장도로
+payable=pay
+paycheck|영|pay 급여+check 수표|급여 수표
+payment=pay
+payroll|영|pay 지불+roll 두루마리|급여를 적은 두루마리 명단
+pay|라|pax 평화|상대를 달래어 평화롭게 하다 → 갚다. peace와 같은 뿌리
+peak|영|pike 뾰족한 끝|뾰족한 꼭대기 → 절정
+pedestrian|라|pes 발|발로 걷는 사람 → 보행자
+penalty|라|poena 벌|벌 → 벌금
+penetrate|라|penitus 깊은 속|깊은 속까지 들어가다 → 관통하다
+peninsula|라|paene 거의+insula 섬|거의 섬 → 반도
+pension|라|pendere 매달다, 무게를 달다|무게를 달아 치르는 돈 → 연금
+perceive|라|per- 완전히+capere 잡다|완전히 잡아내다 → 알아차리다
+perception=perceive
+performance|프|per- 완전히+fournir 갖추다, 해내다|끝까지 해냄 → 수행, 공연
+perk|라|per- 완전히+quaerere 구하다, 묻다|perquisite를 줄인 말. 덤으로 얻은 것 → 특전
+permanent|라|per- 끝까지+manere 머무르다|끝까지 머무르는 → 영구적인
+persist=persistent
+persistent|라|per- 끝까지+sistere 서다|끝까지 버티고 서는 → 끈질긴
+personnel|라|persona 가면, 사람|사람들 → 직원. person과 같은 뿌리
+perspective|라|per- 통과하여+specere 보다|꿰뚫어 봄 → 원근법 → 관점
+persuade|라|per- 완전히+suadere 권하다|끝까지 권하다 → 설득하다
+persuasive=persuade
+petty|프|petit 작은|작은 → 사소한
+pharmacy|그|pharmakon 약, 독|약을 다루는 곳 → 약국
+phase|그|phainein 보이다|달이 보이는 모습 → 단계
+phenomenon|그|phainein 보이다|눈에 보이는 것 → 현상
+philosophy|그|philos 사랑하는+sophos 지혜로운|지혜를 사랑함 → 철학
+phone|그|phone 소리|telephone(멀리+소리)을 줄인 말
+photocopy|그|phos 빛+copy 베끼다|빛으로 베낌 → 복사
+photosynthesis|그|phos 빛+syn- 함께+thesis 놓음|빛으로 합쳐 만듦 → 광합성
+pickpocket|영|pick 집다+pocket 주머니|주머니에서 집어 가는 사람 → 소매치기
+pick|영|picken 쪼다, 찌르다|콕 집다 → 고르다
+picture|라|pingere 그리다|그린 것 → 그림. paint와 같은 뿌리
+piece|라|petia 조각|조각. 켈트어에서 들어온 말로 봐요
+pile|라|pila 기둥|기둥 → 쌓아 올린 더미
+pillow|라|pulvinus 방석|베개
+pilot|그|pedon 키, 노|배의 키를 잡는 사람 → 조종사
+pipeline|영|pipe 관+line 선|관으로 이어진 줄 → 진행 중인 일
+pitch|영|picchen 박다, 던지다|말뚝을 박다 → 던지다 → 제안하다
+place|그|platys 넓은|넓은 길 → 장소. plaza와 같은 뿌리
+plagiarism|라|plagiarius 유괴범|남의 글을 훔쳐 감 → 표절
+plain|라|planus 평평한|평평한 → 숨김없는 → 평범한
+planet|그|planasthai 떠돌다|떠도는 별 → 행성
+plant|라|planta 새싹, 발바닥|발로 눌러 심다 → 식물, 심다
+plan|라|planus 평평한|평평한 데 그린 도면 → 계획
+platform|프|plat 평평한+forme 모양|평평하게 만든 곳 → 승강장
+plausible|라|plaudere 손뼉 치다|박수받을 만한 → 그럴듯한
+play|고|plegan 움직이다, 놀다|활발히 움직이다 → 놀다
+plumber|라|plumbum 납|납으로 수도관을 만들던 사람 → 배관공. pb의 b는 소리 나지 않아요
+plummet|라|plumbum 납|줄에 매단 납덩이 → 뚝 떨어지다
+point|라|pungere 찌르다|찌른 점 → 요점, 가리키다
+poised=poise
+poise|라|pendere 매달다, 무게를 달다|무게를 맞추다 → 균형, 침착
+poisoning|라|potare 마시다|마시는 것 → 독이 든 음료 → 독
+police|그|polis 도시, 나라|도시를 다스림 → 경찰
+policy|그|polis 도시, 나라|나라를 다스리는 방법 → 정책. 보험 증권은 다른 말
+polish|라|polire 닦다, 윤내다|닦아 윤내다
+polite|라|polire 닦다, 윤내다|잘 닦인 → 예의 바른. polish와 같은 뿌리
+pollution|라|polluere 더럽히다|더럽힘 → 오염
+poor|라|pauper 가난한|가난한
+population|라|populus 사람들|사람들의 수 → 인구
+pop|영|pop 펑 소리|소리를 흉내 낸 말. 음악의 pop은 popular를 줄인 것
+porch|라|porta 문|문 앞의 지붕 있는 곳 → 현관
+portfolio|이|portare 나르다+foglio 종이|종이를 넣어 나르는 가방 → 작품집, 투자 목록
+portion|라|pars 부분|나눈 몫 → 부분
+positioning|라|ponere 놓다|자리에 놓음 → 위치 선정
+possible|라|posse 할 수 있다|할 수 있는
+postcard|영|post 우편+card 종이|우편으로 보내는 카드 → 엽서
+postpone|라|post- 뒤에+ponere 놓다|뒤로 놓아두다 → 미루다
+pound|라|pondus 무게|무게 단위 → 돈 단위. ‘두드리다’는 고대 영어 punian에서
+pour|영|pouren 붓다|붓다. 더 앞선 뿌리는 확실하지 않아요
+poverty|라|pauper 가난한|가난함. poor와 같은 뿌리
+practice|그|prassein 하다|실제로 하다 → 연습하다
+precede|라|prae- 앞에+cedere 가다|앞서 가다 → 선행하다
+precise|라|prae- 앞에+caedere 자르다|앞을 짧게 잘라 낸 → 정확한
+predator|라|praeda 사냥감, 전리품|사냥감을 잡는 것 → 포식자
+predict|라|prae- 앞에+dicere 말하다|미리 말하다 → 예측하다
+predominant|라|prae- 앞에+dominus 주인|주인처럼 앞선 → 우세한
+prehistoric|그|pre- 앞의+historia 알아낸 것, 이야기|역사 이전의 → 선사 시대의
+prescription|라|prae- 앞에+scribere 쓰다|미리 써 준 것 → 처방전
+presentation=present|눈앞에 내놓음 → 발표
+present|라|prae- 앞에+esse 있다|눈앞에 있는 → 현재의. 앞에 내놓는 것 → 선물
+preserve|라|prae- 앞에+servare 지키다|미리 지키다 → 보존하다
+pressure|라|premere 누르다|누르는 힘 → 압박
+press|라|premere 누르다|누르다 → 인쇄기 → 언론
+pretend|라|prae- 앞에+tendere 뻗다, 당기다|앞에 내세우다 → ~인 척하다
+pretty|고|prættig 꾀 많은|꾀 많은 → 솜씨 좋은 → 예쁜
+prevent|라|prae- 앞에+venire 오다|먼저 와서 막다 → 예방하다
+previously|라|prae- 앞에+via 길|앞서 간 길의 → 이전에
+prey|라|praeda 사냥감, 전리품|사냥감
+price|라|pretium 값|값
+primarily=primary
+primary|라|primus 첫째|첫째가는 → 주요한
+primitive|라|primus 첫째|맨 처음의 → 원시적인
+print=press
+prioritize=priority
+priority|라|prior 더 앞선|더 앞선 것 → 우선순위
+prior|라|prior 더 앞선|더 앞선
+private|라|privus 따로 떨어진|따로 떨어진 → 사적인
+probability|라|probare 시험하다|증명될 만함 → 확률
+probation|라|probare 시험하다|시험해 보는 기간 → 수습, 집행 유예
+procedure|라|pro- 앞으로+cedere 가다|앞으로 나아가는 순서 → 절차
+procurement|라|pro- 대신하여+cura 돌봄, 관심|대신 챙겨 구함 → 조달
+produce|라|pro- 앞으로+ducere 이끌다|앞으로 끌어내다 → 생산하다
+product=produce
+productivity=produce
+professor|라|pro- 앞에+fateri 말하다, 인정하다|사람들 앞에서 말하는 이 → 교수
+profitable=profit
+profit|라|pro- 앞으로+facere 만들다, 하다|앞으로 나아가게 하다 → 이익
+profound|라|pro- 앞으로+fundus 바닥|바닥까지 내려간 → 깊은
+program|그|pro- 앞에+graphein 쓰다|미리 써 둔 것 → 계획
+progress|라|pro- 앞으로+gradi 걷다|앞으로 걸어감 → 진행
+project=projection|앞으로 던진 계획 → 과제
+projection|라|pro- 앞으로+jacere 던지다|앞으로 던짐 → 예상, 투사
+projector=projection|빛을 앞으로 던지는 것 → 영사기
+prominent|라|pro- 앞으로+minere 튀어나오다|앞으로 튀어나온 → 두드러진
+promote|라|pro- 앞으로+movere 움직이다|앞으로 움직이다 → 승진시키다, 홍보하다
+promotion=promote
+promptly=prompt
+prompt|라|pro- 앞으로+emere 취하다|바로 꺼내 놓은 → 즉각적인
+prone|라|pronus 앞으로 기운|앞으로 기운 → ~하기 쉬운
+proof=prove
+proofread|영|proof 시험 인쇄+read 읽다|시험 인쇄한 것을 읽다 → 교정보다
+property|라|proprius 자기의|자기 것 → 재산, 부동산
+proportion|라|pro- ~에 따라+portio 몫|몫에 따름 → 비율
+proposal|라|pro- 앞에+ponere 놓다|앞에 내놓은 것 → 제안
+proprietor=property
+prosperity|라|prosperus 잘되어 가는|바라는 대로 잘됨 → 번영
+prototype|그|protos 첫째+typos 찍힌 자국|첫 틀 → 시제품
+prove|라|probare 시험하다|시험해 보다 → 증명하다
+psychology|그|psykhe 숨, 영혼+logos 말, 이성|마음을 연구하는 학문 → 심리학
+publication|라|publicus 모두의|모두에게 알림 → 출판
+public|라|populus 사람들|사람들 모두의
+pull|고|pullian 잡아 뜯다|잡아 뜯다 → 당기다
+punish|라|poena 벌|벌하다. pain, penalty와 같은 뿌리
+purchase|프|pur- 앞으로+chacier 쫓다|쫓아가 손에 넣다 → 구입하다. chase와 같은 뿌리
+purpose|라|pro- 앞에+ponere 놓다|앞에 놓아둔 것 → 목적
+put|고|putian 밀다, 놓다|놓다
+qualification|라|qualis 어떤 종류의+facere 만들다, 하다|알맞은 성질을 갖춤 → 자격
+qualified=qualification
+quality|라|qualis 어떤 종류의|어떠한가 → 질
+quantity|라|quantus 얼마나 많은|얼마나 많은가 → 양
+quarter|라|quattuor 넷|넷으로 나눈 하나 → 4분의 1, 분기
+questionnaire|라|quaerere 구하다, 묻다|물음을 모은 것 → 설문지
+question|라|quaerere 구하다, 묻다|물음
+quit|라|quietus 조용한, 쉬는|놓여나 쉬는 → 그만두다. quiet와 같은 뿌리
+quotation=quote
+quota|라|quot 몇 번째|몇 번째 몫 → 할당량
+quote|라|quot 몇 번째|번호를 매기다 → 인용하다, 견적을 내다
+race|노|rás 달리기|경주. ‘인종’은 이탈리아어 razza에서 온 다른 말
+raise|노|reisa 일으키다|일어나게 하다. rise와 같은 뿌리
+range|프|rang 줄|줄지어 놓다 → 범위. rank와 같은 뿌리
+rapid|라|rapere 잡아채다|잡아채듯 빠른 → 신속한
+rarely=rare
+rare|라|rarus 성긴|드문드문한 → 드문. 고기의 ‘덜 익은’은 다른 말
+rate|라|reri 계산하다, 생각하다|계산된 몫 → 비율
+rather|고|hrathor 더 빨리|더 빨리 → 차라리
+rational|라|ratio 계산, 이치|이치를 따지는 → 이성적인
+ratio|라|ratio 계산, 이치|계산 → 비율
+raw|고|hreaw 날것의|날것의
+reach|고|ræcan 손을 뻗다|손을 뻗다 → 닿다
+reasonable|라|ratio 계산, 이치|이치에 맞는 → 합리적인
+rebrand|고|re- 다시+brand 불, 낙인|불로 찍는 낙인 → 상표. 상표를 새로 하다
+recall|영|re- 되돌려+call 부르다|도로 불러들이다 → 회수하다, 떠올리다
+recap|라|re- 다시+caput 머리|recapitulate를 줄인 말. 머리글을 되짚다 → 요약하다
+receipt|라|re- 되돌려+capere 잡다|받았다는 표시 → 영수증. receive와 같은 뿌리
+recently=recent
+recent|라|recens 새로운, 갓 온|갓 생긴 → 최근의
+receptionist|라|re- 되돌려+capere 잡다|손님을 맞아들이는 사람 → 접수원
+recession|라|re- 뒤로+cedere 가다|뒤로 물러남 → 불황
+recipient|라|re- 되돌려+capere 잡다|받아 드는 사람 → 수령인
+recognition=recognize
+recognize|라|re- 다시+cognoscere 알다|다시 알아보다 → 인정하다
+recommendation=recommend
+recommend|라|re- 다시+commendare 맡기다, 칭찬하다|거듭 칭찬하다 → 추천하다
+record|라|re- 다시+cor 심장|마음에 다시 새기다 → 기록하다
+recover|라|re- 다시+capere 잡다|다시 손에 넣다 → 회복하다
+recruit|라|re- 다시+crescere 자라다|다시 자라 채워진 병사 → 신입, 모집하다
+recycle|그|re- 다시+kyklos 바퀴, 원|다시 돌리다 → 재활용하다
+reduce|라|re- 뒤로+ducere 이끌다|뒤로 끌어 되돌리다 → 줄이다
+reference|라|re- 되돌려+ferre 나르다|되짚어 가져감 → 참고, 추천서
+refill|영|re- 다시+fill 채우다|다시 채우다
+reflect|라|re- 뒤로+flectere 굽히다|되굽히다 → 반사하다 → 되돌아보다
+refreshments|프|re- 다시+fresche 신선한|기운을 다시 살리는 것 → 다과
+refund|라|re- 되돌려+fundere 붓다|도로 부어 주다 → 환불하다
+regard=regarding
+regarding|프|re- 다시+garder 지켜보다|~을 바라보며 → ~에 관하여
+registration|라|re- 되돌려+gerere 나르다|기록에 옮겨 적음 → 등록
+regret|프|re- 다시+greter 울다(추정)|돌아보며 울다 → 후회하다
+regulation|라|regula 자, 규칙|자로 잰 듯한 규칙 → 규정
+reimbursement=reimburse
+reimburse|라|re- 되돌려+in- 안에+bursa 지갑|지갑에 도로 넣어 주다 → 변제하다
+reject|라|re- 뒤로+jacere 던지다|되던지다 → 거절하다
+relatively|라|re- 되돌려+latus 옮겨진|다른 것에 견주어 → 비교적
+release|라|re- 뒤로+laxus 느슨한|풀어 느슨하게 하다 → 놓아주다. relax와 같은 뿌리
+relevant|라|re- 다시+levis 가벼운|들어 올려 돕는 → 관련 있는
+reliable|라|re- 다시+ligare 묶다|묶어 둘 수 있는 → 믿을 만한. rely에서 온 말
+relieved=relieve
+relieve|라|re- 다시+levis 가벼운|다시 가볍게 하다 → 덜어 주다
+reluctant|라|re- 맞서+luctari 씨름하다|맞서 버티다 → 마지못해하는
+rely|라|re- 다시+ligare 묶다|묶다 → 의지하다
+remarkable|프|re- 다시+marquer 표시하다|표시해 둘 만한 → 놀라운
+remind|영|re- 다시+mind 마음|다시 마음에 두게 하다 → 상기시키다
+remote|라|re- 뒤로+movere 움직이다|멀리 옮겨진 → 외딴, 원격의
+renewable=renew
+renewal=renew
+renew|영|re- 다시+new 새로운|다시 새롭게 하다 → 갱신하다
+renovation|라|re- 다시+novus 새로운|다시 새롭게 함 → 보수
+rental=rent
+rent|라|re- 되돌려+dare 주다|돌려받는 돈 → 집세
+replacement|영|re- 다시+place 자리|자리를 다시 채움 → 교체
+reply|라|re- 되돌려+plicare 접다|되접어 보내다 → 답하다
+report|라|re- 되돌려+portare 나르다|소식을 되돌려 나르다 → 보고하다
+representative|라|re- 다시+prae- 앞에+esse 있다|대신 앞에 나타나는 사람 → 대표
+reproduce|라|re- 다시+pro- 앞으로+ducere 이끌다|다시 만들어 내다 → 번식하다, 복제하다
+reptile|라|repere 기다|기어 다니는 것 → 파충류
+reputation|라|re- 다시+putare 생각하다|거듭 생각한 평가 → 평판
+request=require
+require|라|re- 다시+quaerere 구하다, 묻다|거듭 구하다 → 요구하다
+reschedule=schedule|re-는 ‘다시’
+research|라|re- 다시+circare 돌아다니다|두루 다시 찾아보다 → 연구. circle과 같은 뿌리
+reservation=reserve
+reserve|라|re- 뒤로+servare 지키다|뒤에 지켜 두다 → 예약하다
+resignation=resign
+resign|라|re- 되돌려+signum 표시|서명을 거두다 → 사임하다
+resist|라|re- 맞서+sistere 서다|맞서 서다 → 저항하다
+resolve|라|re- 다시+solvere 풀다|풀어내다 → 해결하다
+resource|라|re- 다시+surgere 솟아오르다|다시 솟는 것 → 자원
+response=responsibility|되돌려 약속함 → 응답
+responsibility|라|re- 되돌려+spondere 약속하다|약속에 답할 수 있음 → 책임
+responsible=responsibility
+restock=stock|re-는 ‘다시’
+restore|라|re- 다시+staurare 세우다|다시 세우다 → 복원하다
+restroom|영|rest 쉼+room 방|쉬는 방 → 화장실
+restructure=structure|re-는 ‘다시’
+rest|고|ræst 쉼|쉬다. ‘나머지’는 라틴어 re-+stare(남아 서다)에서 온 다른 말
+result|라|re- 되돌려+salire 뛰다|되튀어 나온 것 → 결과
+resume|라|re- 다시+sumere 취하다|다시 잡다 → 재개하다. 이력서는 ‘요약한 것’이라는 프랑스어
+retail|프|re- 다시+tailler 자르다|잘게 잘라 팔다 → 소매
+retain|라|re- 뒤에+tenere 잡다|뒤에 붙잡아 두다 → 유지하다
+retargeting|프|re- 다시+targe 방패|작은 방패 → 과녁(target) → 다시 겨냥함
+retirement=retire
+retire|프|re- 뒤로+tirer 당기다|뒤로 물러나다 → 은퇴하다
+return|그|re- 되돌려+tornos 돌림판|되돌아오다. turn에서
+reveal|라|re- 뒤로+velum 덮개|덮개를 걷다 → 드러내다
+revenge|라|re- 되돌려+vindicare 갚다, 주장하다|되갚다 → 복수
+revenue|라|re- 되돌려+venire 오다|돌아오는 돈 → 수입
+review|라|re- 다시+videre 보다|다시 보다 → 검토, 평가
+revolution|라|re- 되돌려+volvere 말다, 굴리다|한 바퀴 굴러 뒤집힘 → 회전, 혁명
+ridiculous|라|ridere 웃다|비웃음을 살 만한 → 터무니없는
+right|고|riht 곧은|곧은 → 옳은 → 권리, 오른쪽
+rigid|라|rigere 뻣뻣하다|뻣뻣한 → 엄격한
+ring|고|hring 고리; hringan 울리다|반지와 울리다는 본래 다른 단어예요
+rip-off|영|rip 찢다+off 떼어|뜯어감 → 바가지
+ripe|고|ripe 거둘 때가 된|거두다(reap)와 이어진 말 → 익은
+risk|이|risco 위험|위험. 더 앞선 뿌리는 확실하지 않아요
+rollout|영|roll 굴리다+out 밖으로|새 비행기를 굴려 내보임 → 출시
+roll|라|rota 바퀴|작은 바퀴 → 구르다
+root|노|rót 뿌리|뿌리
+rough|고|ruh 거친, 털이 많은|거친 → 대략의
+round|라|rota 바퀴|바퀴 같은 → 둥근
+route|라|rumpere 깨다|깨고 낸 길 → 노선
+row|고|raw 줄; rowan 노 젓다|줄과 노 젓다는 본래 다른 단어예요
+rude|라|rudis 다듬지 않은|거친 그대로의 → 무례한
+ruins=ruin
+ruin|라|ruere 무너지다|무너짐 → 망치다
+rule|라|regula 자, 규칙|곧은 자 → 규칙, 선을 긋다
+rumor|라|rumor 웅성거림|웅성거림 → 소문
+run|고|rinnan 달리다, 흐르다|물이 흐르듯 빠르게 움직이다
+rural|라|rus 시골|시골의
+rush|프|ruser 물리치다, 비켜나다|몰아내다 → 돌진하다
+rusty|고|rust 녹|붉은 것 → 녹슨. red와 같은 뿌리
+sacrifice|라|sacer 신성한+facere 만들다, 하다|신성하게 바치다 → 희생
+salary|라|sal 소금|소금과 관련된 돈(salarium) → 급여. 왜 소금인지는 분명하지 않아요
+sale|노|sala 넘겨줌|팔아 넘김. sell과 같은 뿌리
+salty|고|sealt 소금|소금기 있는 → 짠
+sample|라|ex- 밖으로+emere 취하다|꺼내 온 것 → 견본. example과 같은 말
+satisfaction=satisfied
+satisfied|라|satis 충분한+facere 만들다, 하다|충분하게 해 준 → 만족한
+save|라|salvus 안전한|안전하게 하다 → 구하다, 모으다. safe와 같은 뿌리
+scale|라|scala 사다리|계단식 눈금 → 규모. 저울은 노르드어 skál(접시)에서 온 다른 말
+scarce|라|ex- 밖으로+carpere 뜯다, 따다|골라 뜯고 남은 → 부족한
+scarcity=scarce
+scenario=scene
+scenery=scene|무대 배경 → 경치
+scene|그|skene 천막, 무대|무대 뒤 천막 → 장면
+schedule|그|skhide 쪼갠 조각|파피루스 조각 → 쪽지 → 일정표
+scholarship|그|skhole 여가|여가에 하던 공부 → 학문, 장학금
+scold|노|skáld 시인(추정)|남을 비꼬는 시를 짓던 사람 → 꾸짖다
+scope|그|skopein 보다|눈길이 닿는 데 → 범위
+scrap|노|skrap 부스러기|긁어낸 것 → 조각. scrape와 같은 뿌리
+scratch|영|scratten 긁다; crachen 긁다|긁다라는 두 말이 섞여 생김
+screen|네|scherm 가리개|가리개 → 화면
+sculpture|라|sculpere 새기다|새긴 것 → 조각
+seal|라|signum 표시|작은 표시(sigillum) → 도장 → 밀봉하다. 바다표범은 고대 영어 seolh에서
+season|라|serere 씨 뿌리다|씨 뿌리는 때 → 계절
+seat|노|sæti 자리|앉는 곳. sit과 같은 뿌리
+second-hand=second|두 번째 사람 손에 넘어간 → 중고의
+second|라|sequi 따르다|첫째를 뒤따르는 → 두 번째. 시간의 초는 ‘두 번째로 나눈 작은 조각’
+sector|라|secare 자르다|잘라 나눈 부분 → 부문
+security|라|se- 떨어져+cura 돌봄, 관심|걱정에서 떨어진 → 안전, 보안
+sediment|라|sedere 앉다|가라앉은 것 → 퇴적물
+seek|고|secan 찾다|찾다
+see|고|seon 보다|보다
+segment|라|secare 자르다|자른 조각 → 부분
+seize|프|seisir 차지하다|차지하다 → 붙잡다
+self-employed=employee|self-는 ‘자기’. 자기를 스스로 고용한 → 자영업의
+selfish|영|self 자기+-ish 성질의|자기만 아는 → 이기적인
+semester|라|sex 여섯+mensis 달|여섯 달 → 학기
+sensible|라|sentire 느끼다|느껴 알 수 있는 → 분별 있는
+sensitive|라|sentire 느끼다|잘 느끼는 → 민감한
+sentence|라|sentire 느끼다|느낀 생각 → 의견 → 판결, 문장
+separate|라|se- 따로+parare 준비하다|따로 갖추다 → 나누다
+sequence|라|sequi 따르다|잇따름 → 순서
+serves=serve
+serve|라|servus 하인, 노예|섬기다 → 봉사하다
+service=serve
+setback|영|set 놓다+back 뒤로|뒤로 물러 놓음 → 차질
+settlement=settle
+settle|고|setl 앉는 자리|자리에 앉다 → 정착하다, 해결하다
+severance|라|se- 따로+parare 준비하다|갈라놓음 → 단절. separate와 같은 뿌리
+severe|라|severus 엄한|엄한 → 심각한
+shade|고|sceadu 그늘|그늘. shadow와 같은 말
+shallow|영|schalowe 얕은|얕은. shoal(여울)과 이어진 말
+shareholder|영|share 몫+holder 가진 사람|몫을 가진 사람 → 주주
+share|고|scearu 자름, 나눔|나눈 몫 → 나누다. shear(자르다)와 같은 뿌리
+sharp|고|scearp 자르는|잘 베는 → 날카로운
+sheet|고|sciete 천|넓은 천 → 시트, 종이 한 장
+shelf|게|schelf 선반|선반. 쪼갠 널빤지와 이어진 말로 봐요
+shift|고|sciftan 나누다, 배치하다|나누어 배치함 → 교대 근무, 옮기다
+shipment|영|ship 배+-ment 결과|배에 실어 보낸 것 → 수송품
+shore|게|schore 물가|땅이 갈라지는(shear) 곳이라고 봐요 → 물가
+short-term|영|short 짧은+term 기간|기간이 짧은 → 단기의
+shortly|고|sceort 짧은|짧은 시간 안에 → 곧
+show|고|sceawian 보다|보다 → 보게 하다 → 보여 주다
+sick|고|seoc 아픈|아픈 → 질린
+side|고|side 옆구리|옆구리 → 쪽
+sightseeing|영|sight 볼거리+seeing 봄|볼거리를 봄 → 관광
+sigh|고|sican 한숨 쉬다|한숨 쉬다
+signature|라|signum 표시|자기 표시 → 서명
+significant|라|signum 표시+facere 만들다, 하다|표시를 만드는 → 의미 있는, 중요한
+simultaneously|라|simul 함께|함께 → 동시에
+sincerely=sincere
+sincere|라|sincerus 깨끗한, 섞이지 않은|섞인 것 없는 → 진심 어린
+single|라|singulus 하나씩의|하나씩의 → 하나의
+sink|고|sincan 가라앉다|가라앉다 → 물이 빠지는 곳 → 싱크대
+sip|영|sippen 홀짝이다|조금씩 마시다. sup과 이어진 말로 봐요
+skill|노|skil 분별|가려냄 → 솜씨
+skip|노|skopa 뛰다(추정)|껑충 뛰다 → 건너뛰다
+sleep|고|slæpan 자다|자다
+slide|고|slidan 미끄러지다|미끄러뜨려 끼우던 필름 → 슬라이드
+slip|게|slippen 미끄러지다|미끄러지다
+slogan|켈트어|sluagh 군대+gairm 외침|싸움터의 외침(스코틀랜드 게일어) → 구호
+snorkeling|독|Schnorchel 숨 쉬는 관|잠수함의 숨구멍 → 숨대롱으로 헤엄치기
+soak|고|socian 적시다|빨아들이다. suck과 같은 뿌리
+soar|라|ex- 밖으로+aura 공기|공중으로 오르다 → 치솟다
+social=society
+society|라|sequi 따르다|따르는 동료 → 사회
+sole|라|solus 혼자|혼자의 → 유일한
+solid|라|solidus 속이 꽉 찬|단단한
+sooner=soon
+soon|고|sona 곧바로|본래 ‘당장’이던 말이 느슨해져 → 곧
+sophisticated|그|sophos 지혜로운|지혜를 더한, 세상 물정을 아는 → 세련된
+sort|라|sors 제비, 몫|제비로 나눈 몫 → 종류
+sound|라|sonus 소리|‘튼튼한’이라는 뜻은 고대 영어 gesund(건강한)에서 온 다른 말
+sour|고|sur 신|신맛의
+souvenir|라|sub- 아래에서+venire 오다|마음속에 떠오르는 것 → 기념품
+space|라|spatium 공간|공간
+spacious|라|spatium 공간|공간이 넉넉한
+spare|고|sparian 아끼다|아껴 남겨 두다 → 여분의
+speak|고|specan 말하다|말하다
+spearhead|영|spear 창+head 머리|창끝 → 앞장서다
+specialty|라|specere 보다|특별한 것 → 전문, 특선 요리
+species|라|specere 보다|보이는 모습 → 종류 → 종
+specific|라|specere 보다+facere 만들다, 하다|눈에 보이는 종류(species)를 만드는 → 특정한
+speechless|영|speech 말+-less 없는|말이 없는 → 말문이 막힌
+speed|고|sped 잘됨|일이 잘됨 → 빠르기
+spend|라|ex- 밖으로+pendere 매달다, 무게를 달다|무게를 달아 치르다 → 쓰다
+spicy|라|species 종류, 상품|귀한 상품 → 향신료(spice) → 매운
+spill|고|spillan 죽이다, 피를 흘리다|피를 흘리다 → 엎지르다
+split|네|splitten 쪼개다|쪼개다
+spoil|라|spolium 벗긴 가죽, 전리품|빼앗다 → 망치다
+spokesperson|영|spoke 말하는+person 사람|대신 말하는 사람 → 대변인
+sponsored=sponsor
+sponsor|라|spondere 약속하다|약속하고 책임지는 사람 → 후원자
+spontaneous|라|sponte 스스로|스스로 우러난 → 자발적인
+spot|게|spotte 얼룩|얼룩 → 지점 → 발견하다
+sprain|영|sprain 삐다|어원은 확실하지 않아요
+spreadsheet|영|spread 펼친+sheet 종이|펼쳐 놓은 장부 → 표 계산 문서
+spread|고|sprædan 펴다|펴다 → 퍼지다
+spring|고|springan 솟아오르다|싹이 솟는 때 → 봄. 튀어 오르는 것 → 용수철, 샘
+square|라|ex- 밖으로+quattuor 넷|네모로 만들다 → 정사각형, 광장
+stable|라|stare 서다|흔들리지 않고 서 있는 → 안정된
+staff|고|stæf 지팡이|지휘봉을 든 사람들 → 직원
+stage|라|stare 서다|서는 자리 → 무대, 단계
+stairs|고|stæger 오르는 것|올라가다(stigan)에서 → 계단
+stakeholder|영|stake 건 돈+holder 가진 사람|내기 돈을 맡은 사람 → 이해관계자
+stake|고|staca 말뚝|말뚝. ‘건 돈’도 말뚝에 걸어 둔 데서 왔다고 하지만 확실하지 않아요
+stand|고|standan 서다|서 있다 → 견디다
+startup|영|start 시작+up 위로|시작해 올라섬 → 신생 기업
+starve|고|steorfan 죽다|죽다 → 굶어 죽다
+state-of-the-art|영|state 상태+of ~의+art 기술|기술이 지금 다다른 상태 → 최첨단의
+statement|라|stare 서다|서 있는 상태 → 밝혀 말함 → 진술, 보고서
+stationery|라|stare 서다|한자리에 가게를 둔 책방 상인(stationer) → 문구류
+station|라|stare 서다|서는 곳 → 역
+statistics|라|status 상태, 나라|나라의 형편을 적은 것 → 통계
+statue|라|statuere 세우다|세워 놓은 것 → 조각상
+stay|라|stare 서다|서 있다 → 머무르다
+steadily=steady
+steady|고|stede 자리|제자리에 있는 → 꾸준한
+steal|고|stelan 훔치다|몰래(stealth) 하다 → 훔치다
+steep|고|steap 높은|높은 → 가파른
+step|고|stæpe 걸음|걸음 → 단계
+sticky=stick
+stick|고|sticca 막대; stician 찌르다|찔러 박다 → 붙다
+still|고|stille 움직이지 않는|가만히 있는 → 아직도
+stimulus|라|stimulus 가축을 모는 뾰족한 막대|찔러 움직이게 하는 것 → 자극
+stock|고|stocc 나무줄기, 통나무|밑동 → 밑천 → 재고, 주식
+stole=steal
+stomachache|그|stomakhos 목구멍, 위+ache 아픔|배가 아픔
+store|라|staurare 세우다|갖추어 세우다 → 쌓아 두다 → 가게
+story|그|historia 알아낸 것, 이야기|history와 같은 말에서 갈라짐
+strategic=strategy
+strategy|그|stratos 군대+agein 이끌다|군대를 이끄는 법 → 전략
+streamline|영|stream 흐름+line 선|물 흐르는 선처럼 → 간소화하다
+street|라|sternere 깔다|돌을 깐 길 → 거리
+stretch|고|streccan 뻗다|뻗다 → 늘이다
+strike|고|strican 쓰다듬다, 나아가다|스치다 → 치다. 돛을 내려(strike) 배를 멈춘 데서 파업
+stroke|고|strac 치기; stracian 쓰다듬다|strike와 같은 뿌리 → 한 번 치기, 뇌졸중
+structure|라|struere 쌓다|쌓아 올린 것 → 구조
+struggle|영|struglen 맞붙어 싸우다|중세 영어에 나타난 말로, 어원은 확실하지 않아요
+stubborn|영|stub 그루터기(추정)|뽑히지 않는 그루터기처럼 버티는 → 고집 센. 어원은 확실하지 않아요
+study|라|studere 열중하다|열중함 → 공부, 연구
+subcontractor=contract|sub-는 ‘아래’
+subjective=subject|자기 안에 놓인 → 주관적인
+subject|라|sub- 아래에+jacere 던지다|아래에 놓인 것 → 지배받는, 다룰 주제
+submission=submit
+submit|라|sub- 아래에+mittere 보내다|아래로 내놓다 → 제출하다, 굴복하다
+subordinate|라|sub- 아래에+ordo 줄, 순서|순서가 아래인 → 부하
+subscribe=subscription
+subscription|라|sub- 아래에+scribere 쓰다|아래에 이름을 씀 → 구독
+subsequent|라|sub- 바로 아래+sequi 따르다|바로 뒤따르는 → 그다음의
+subsidiary|라|sub- 아래에+sedere 앉다|뒤에 앉아 대기하는 → 보조의, 자회사
+substantial|라|sub- 아래에+stare 서다|밑에서 받치고 선 → 실속 있는, 상당한
+subtle|라|sub- 아래에+tela 천|곱게 짠 천 → 미묘한
+suburb|라|sub- 아래에+urbs 도시|도시 바로 곁 → 교외
+subway|영|sub- 아래의+way 길|땅 아래의 길 → 지하철
+successor|라|sub- 바로 아래+cedere 가다|뒤따라가는 사람 → 후임자. succeed와 같은 뿌리
+such|고|swa 그렇게+lic 모양|그런 모양의 → 그런
+sudden|라|sub- 아래에서+ire 가다|밑에서 몰래 다가온 → 갑작스러운
+sue|라|sequi 따르다|뒤쫓다 → 고소하다
+suffer|라|sub- 아래에서+ferre 나르다|밑에서 짊어지다 → 고통받다
+sufficient|라|sub- 아래에서+facere 만들다, 하다|밑을 채워 만든 → 충분한
+suggest|라|sub- 아래에서+gerere 나르다|밑에서 슬며시 내밀다 → 제안하다
+suitable|라|sequi 따르다|잘 따라가 어울리는 → 적합한
+suitcase|영|suit 정장+case 상자|정장을 넣는 상자 → 여행 가방
+suit|라|sequi 따르다|함께 따라가는 한 벌 → 정장, 어울리다
+sullen|라|solus 혼자|혼자 있으려는 → 시무룩한
+summarize|라|summa 맨 위, 합계|합쳐서 말하다 → 요약하다
+sunburn|영|sun 해+burn 데다|햇볕에 뎀
+sunscreen|영|sun 해+screen 가리개|해를 가리는 것 → 자외선 차단제
+superficial|라|super- 위에+facies 얼굴, 겉|겉면의 → 피상적인
+supervisor|라|super- 위에서+videre 보다|위에서 지켜보는 사람 → 감독
+supplier|라|sub- 아래에서+plere 채우다|모자란 것을 채워 주는 사람 → 공급자
+supply=supplier
+supposed=suppose
+suppose|라|sub- 아래에+ponere 놓다|밑에 깔아 놓다 → 가정하다
+sure|라|se- 떨어져+cura 돌봄, 관심|걱정 없는 → 확실한. secure와 같은 말
+surface|라|super- 위에+facies 얼굴, 겉|맨 위의 겉 → 표면
+surgeon|그|kheir 손+ergon 일|손으로 일하는 사람 → 외과 의사
+surge|라|surgere 솟아오르다|솟아오르다 → 급증하다
+surround|라|super- 넘어서+unda 물결|물이 넘쳐 에워싸다 → 둘러싸다. round와는 다른 말
+survey|라|super- 위에서+videre 보다|위에서 내려다보다 → 조사하다
+survive|라|super- 넘어서+vivere 살다|넘어서 살다 → 살아남다
+suspect|라|sub- 아래에서+specere 보다|밑에서 올려다보다 → 의심하다
+suspicious|라|sub- 아래에서+specere 보다|밑에서 몰래 올려다보는 → 의심하는
+sustain=sustainable|밑에서 떠받치다 → 지속시키다
+sustainable|라|sub- 아래에서+tenere 잡다|밑에서 떠받칠 수 있는 → 지속 가능한
+swallow|고|swelgan 삼키다|제비(swallow)는 다른 말
+swamped|영|swamp 늪|늪에 빠진 → 일에 파묻힌
+sweep|고|swapan 쓸다|쓸다
+swimsuit|영|swim 헤엄치다+suit 옷|헤엄칠 때 입는 옷 → 수영복
+system|그|syn- 함께+histanai 세우다|함께 세운 것 → 체계
+table|라|tabula 널빤지|널빤지 → 탁자. tablet과 같은 뿌리
+tagline|영|tag 꼬리표+line 줄|끝에 붙는 한 줄 → 광고 문구
+takeaway|영|take 가져가다+away 떠나|가져갈 것 → 핵심, 포장 음식
+takeoff|영|take 떼다+off 떨어져|땅에서 떨어짐 → 이륙
+take|노|taka 잡다|잡다
+tank|포르투갈어|tanque 물 저장고|물통. 전차는 비밀을 지키려 ‘물탱크’라고 부른 데서
+tap|프|taper 가볍게 치다|수도꼭지(tap)는 고대 영어 tæppa(통마개)에서 온 다른 말
+target|프|targe 방패|작은 방패 → 과녁 → 목표
+tariff|아|ta'rif 알림|알림 → 요금표 → 관세
+taste|라|tangere 만지다(추정)|만져 보다 → 맛보다
+taxi|라|taxare 값을 매기다|요금 재는 기계(taximeter)를 단 차 → 택시
+tax|라|taxare 값을 매기다|값을 매기다 → 세금. task와 같은 뿌리
+teamwork|영|team 한 멍에에 묶인 짐승들+work 일|함께 끄는 일 → 협동
+tear|고|teran 찢다; tear 눈물|찢다와 눈물은 본래 다른 단어예요
+technician|그|techne 기술|기술을 가진 사람
+tedious|라|taedium 지겨움|지겨운
+telescope|그|tele- 멀리+skopein 보다|멀리 보는 것 → 망원경
+temper|라|temperare 알맞게 섞다|기질을 알맞게 섞은 상태 → 성질
+temple|라|templum 신성한 땅|신성하게 구분한 땅 → 신전
+temporary|라|tempus 시간|한때의 → 일시적인
+tempting=tempt
+tempt|라|temptare 시험해 보다|마음을 시험하다 → 유혹하다
+tenant|라|tenere 잡다|땅을 붙들고 쓰는 사람 → 세입자
+tend|라|tendere 뻗다, 당기다|한쪽으로 뻗다 → 경향이 있다. ‘돌보다’는 attend가 줄어든 말
+tent|라|tendere 뻗다, 당기다|천을 팽팽히 당긴 것 → 천막
+terminal=terminate|끝에 있는 곳 → 종점, 공항 건물
+terminate|라|terminus 끝, 경계|끝내다
+termination=terminate
+terms=term
+term|라|terminus 끝, 경계|끝이 정해진 기간 → 기간, 조건, 용어
+territory|라|terra 땅|땅 → 영토
+testimonial|라|testis 증인|증인의 말 → 추천의 글
+text|라|texere 짜다, 엮다|글로 엮은 것
+that|고|thæt 그것|그것
+theory|그|theoria 바라봄|바라보고 헤아림 → 이론. theater와 같은 뿌리
+thesis|그|thesis 놓음|내놓은 주장 → 논문
+thing|고|thing 모임, 일|모여 의논하는 일 → 일 → 것
+think|고|thencan 생각하다|생각하다. thank와 같은 뿌리
+thorough|고|thurh 통과하여|끝에서 끝까지 꿰뚫는 → 철저한. through와 같은 말
+threaten|고|threat 압박, 무리|밀어붙이다 → 위협하다
+thrilled=thrill
+thrill|고|thyrlian 구멍을 뚫다|몸을 꿰뚫다 → 짜릿하게 하다
+thrive|노|þrífa 움켜쥐다|제 힘으로 붙잡아 나가다 → 번창하다
+throughout|영|through 통과하여+out 끝까지|처음부터 끝까지 내내
+ticket|프|estiquette 붙이는 쪽지|쪽지 → 표. etiquette과 같은 말
+tide|고|tid 때, 시간|때맞춰 오는 것 → 조수
+tidy|고|tid 때, 시간|때에 맞는 → 단정한. tide와 같은 뿌리
+tie|고|tigan 묶다|묶다 → 동점
+tight|노|þéttr 빽빽한|빽빽한 → 꽉 조이는
+time-consuming|영|time 시간+consuming 써 버리는|시간을 많이 먹는
+timeline|영|time 시간+line 선|시간을 늘어놓은 선 → 일정
+timetable|영|time 시간+table 표|시간을 적은 표
+time|고|tima 때|때, 시간. tide와 먼 친척
+tip|게|tip 끝|뾰족한 끝. 봉사료의 뜻은 ‘살짝 건네다’라는 옛 은어에서
+tissue|라|texere 짜다, 엮다|짜인 것 → 조직, 휴지
+toast|라|torrere 말리다, 굽다|구운 빵. 구운 빵 조각을 술에 넣던 풍습에서 ‘건배’
+toilet=toiletries
+toiletries|프|toile 천|화장대에 깔던 작은 천(toilette) → 세면도구
+toll|그|telos 세금, 끝|세금 → 통행료
+tone|그|tonos 팽팽한 줄|줄을 당겨 내는 소리 → 어조
+toothbrush|영|tooth 이+brush 솔|이를 닦는 솔
+topic|그|topos 자리|말이 놓인 자리 → 주제
+torture|라|torquere 비틀다|몸을 비틂 → 고문
+touch|프|touchier 치다, 만지다|만지다. 라틴어 속어에서 왔다고 봐요
+tough|고|toh 질긴|질긴 → 강인한, 힘든
+tourist|그|tornos 돌림판|돌아다니는 사람 → 관광객. turn과 같은 뿌리
+tour|그|tornos 돌림판|한 바퀴 돎 → 여행
+towel|프|toaille 닦는 천|닦는 천 → 수건
+toxic|그|toxon 활|화살에 바르던 독 → 독성의
+to|고|to ~로|~ 쪽으로
+trace|라|trahere 끌다|끌고 간 자국 → 흔적
+track|프|trac 짐승이 지나간 자국|지나간 자국 → 길, 추적하다
+trade-off|영|trade 맞바꾸다+off 떼어|하나를 내주고 하나를 얻음 → 절충
+trademark|영|trade 거래+mark 표시|거래에 쓰는 표시 → 상표
+trade|게|trade 지나간 자국, 길|늘 다니는 길 → 늘 하는 일 → 장사
+traffic|이|trafficare 거래하다|물건이 오감 → 교통. 더 앞선 뿌리는 확실하지 않아요
+trail|라|trahere 끌다|끌고 간 자국 → 오솔길
+trainee|라|trahere 끌다|끌고 가며 길들이다(train) + -ee → 훈련받는 사람
+train|라|trahere 끌다|줄줄이 끌고 가는 것 → 기차. 끌고 가며 길들이다 → 훈련하다
+trait|라|trahere 끌다|끌어 그은 선 → 특징
+transaction|라|trans- 건너서+agere 움직이다, 하다|끝까지 해냄 → 거래
+transfer|라|trans- 건너서+ferre 나르다|건너편으로 나르다 → 옮기다
+transform|라|trans- 건너서+forma 모양|다른 모양으로 바꾸다
+translate|라|trans- 건너서+latus 옮겨진|건너편으로 옮기다 → 번역하다
+transmit|라|trans- 건너서+mittere 보내다|건너편으로 보내다 → 전송하다
+transparency=transparent
+transparent|라|trans- 건너서+parere 나타나다|꿰뚫어 보이는 → 투명한
+transportation|라|trans- 건너서+portare 나르다|건너편으로 나름 → 운송
+trap|고|træppe 덫|발을 디디면 걸리는 것 → 덫
+travel|라|tri- 셋+palus 말뚝|말뚝 셋으로 된 고문 기구 → 고생 → 여행. 옛 여행은 고생이었어요
+treat|라|trahere 끌다|이리저리 끌며 다루다 → 대하다, 치료하다
+tremendous|라|tremere 떨다|떨게 만드는 → 엄청난
+trend|고|trendan 구르다, 돌다|한쪽으로 돌다 → 추세
+trial|프|trier 가려내다|가려내기 → 시험, 재판. try와 같은 뿌리
+tribe|라|tribus 로마의 부족|로마 시민을 나눈 무리 → 부족
+tricky=trick
+trick|프|trichier 속이다|속이다 → 속임수
+trim|고|trymman 튼튼히 하다, 정돈하다|정돈하다 → 다듬다
+trip|게|trippen 가볍게 뛰다|가볍게 뛰며 가다 → 발을 헛디디다, 짧은 여행
+tropical|그|tropos 돌아섬|해가 돌아서는 선(회귀선)의 → 열대의
+troubleshoot|영|trouble 문제+shoot 쏘다|문제를 쏘아 없애다 → 고장을 찾아 고치다
+trunk|라|truncus 줄기, 몸통|나무줄기 → 몸통 → 큰 상자, 트렁크
+trustworthy|영|trust 믿음+worthy 가치 있는|믿을 가치가 있는
+try|프|trier 가려내다|가려내다 → 시험해 보다. trial과 같은 뿌리
+tuition|라|tueri 돌보다, 지키다|돌봐 줌 → 가르침 → 수업료
+turbulence|라|turba 소란, 무리|소란 → 난기류
+turnover|영|turn 돌다+over 넘어|한 바퀴 돌아감 → 매출액, 이직률
+turn|그|tornos 돌림판|돌림판으로 깎다 → 돌다
+twin|고|twinn 둘씩의|둘씩의 → 쌍둥이. two와 같은 뿌리
+twist|고|twi- 둘|두 가닥을 꼬다. two와 같은 뿌리
+type|그|typos 찍힌 자국|같은 틀로 찍은 것 → 유형
+typical|그|typos 찍힌 자국|틀에서 찍힌 듯한 → 전형적인
+ultimately=ultimate
+ultimate|라|ultimus 가장 끝의|마지막의 → 궁극적인
+umbrella|라|umbra 그늘|작은 그늘 → 양산 → 우산
+undergo|영|under 아래로+go 가다|아래를 지나가다 → 겪다
+undergraduate|라|under 아래의+gradus 걸음, 단계|아직 학위를 받기 전의 → 학부생
+underperform=performance|under는 ‘못 미쳐’. 기대보다 못하다
+under|고|under 아래|아래에
+union|라|unus 하나|하나 됨 → 조합
+unit|라|unus 하나|하나 → 단위
+unlike=like|un-은 ‘아닌’
+unpredictable=predict|un-은 ‘아닌’
+upfront|영|up 위로+front 앞|맨 앞에 → 선불의, 솔직한
+upgrade|라|up 위로+gradus 걸음, 단계|한 단계 위로 → 개선하다
+upsell|영|up 위로+sell 팔다|더 비싼 것을 팔다
+upset|영|up 위로+set 놓다|뒤집어 놓다 → 속상하게 하다
+upturn|영|up 위로+turn 돌다|위로 돌아섬 → 호전
+up|고|up 위로|위로
+urban|라|urbs 도시|도시의
+urgent|라|urgere 밀어붙이다|등을 떠미는 → 긴급한
+urge|라|urgere 밀어붙이다|밀어붙이다 → 촉구하다
+used=use
+user-friendly|영|user 쓰는 사람+friendly 친절한|쓰는 사람에게 친절한 → 쓰기 쉬운
+use|라|uti 쓰다|쓰다
+usher|라|ostium 문|문지기 → 안내원
+usual|라|uti 쓰다|늘 쓰는 → 평소의
+utilities|라|uti 쓰다|쓸모 있는 것 → 전기·수도 같은 설비
+vacancy|라|vacare 비다|비어 있음 → 공석, 빈방
+vacation|라|vacare 비다|일을 비워 둠 → 휴가
+vaccine|라|vacca 소|소의 병(우두)으로 만든 데서 → 백신
+vague|라|vagari 떠돌다|떠도는 → 흐릿한
+vain|라|vanus 텅 빈|속이 빈 → 헛된, 허영심 많은
+valid|라|valere 힘 있다, 값나가다|힘이 있는 → 유효한
+valuation|라|valere 힘 있다, 값나가다|값을 매김 → 가치 평가
+value|라|valere 힘 있다, 값나가다|값
+vanish|라|ex- 밖으로+vanus 텅 빈|텅 비게 되다 → 사라지다
+variable|라|varius 여러 가지의|여러 가지로 바뀌는
+vast|라|vastus 텅 빈|텅 비어 끝없는 → 광대한. waste와 같은 뿌리
+vegetarian=vegetation|채소만 먹는 사람 → 채식주의자
+vegetation|라|vegere 활기차다|생기 있게 자라는 것 → 초목
+vehicle|라|vehere 실어 나르다|실어 나르는 것 → 탈것
+velocity|라|velox 빠른|빠르기 → 속도
+vendor|라|vendere 팔다|파는 사람 → 판매업자
+venture=adventure
+venue|라|venire 오다|사람들이 오는 곳 → 행사 장소
+verbal|라|verbum 말|말의
+version|라|vertere 돌리다|돌려 바꾼 것 → 판
+viable|라|vita 생명|살 수 있는 → 실행 가능한
+view|라|videre 보다|본 것 → 시야, 견해
+violate|라|vis 힘, 폭력|힘으로 해치다 → 위반하다
+viral|라|virus 독|독 → 바이러스처럼 퍼지는
+visa|라|videre 보다|‘확인된 것’ → 비자
+visible|라|videre 보다|볼 수 있는
+vision|라|videre 보다|봄 → 시력, 앞날을 내다봄
+visit|라|videre 보다|보러 가다 → 방문하다
+vivid|라|vivere 살다|살아 있는 듯한 → 생생한
+voicemail|영|voice 목소리+mail 우편|목소리 우편 → 음성 사서함
+volatile|라|volare 날다|날아가 버리기 쉬운 → 변덕스러운
+volcano|라|Vulcanus 불의 신 불카누스|불의 신이 사는 산 → 화산
+volume|라|volvere 말다, 굴리다|둘둘 만 두루마리 → 책 → 부피, 음량
+volunteer|라|velle 바라다|스스로 바라서 하는 사람 → 자원봉사자
+voucher|라|vocare 부르다|증인으로 불러내다 → 증명하는 표 → 상품권
+vulnerable|라|vulnus 상처|상처 입기 쉬운 → 취약한
+wage|게|wadja- 담보, 약속|약속한 대가 → 임금. gage와 같은 뿌리
+waiter|게|wahten 지키다|지켜보며 기다리는 사람 → 종업원. watch와 같은 뿌리
+walk|고|wealcan 구르다|구르다 → 돌아다니다 → 걷다
+wallet|영|walet 자루|여행 자루 → 지갑. 더 앞선 뿌리는 확실하지 않아요
+wander|고|wandrian 돌아다니다|wind(굽이치다)와 이어진 말 → 헤매다
+want|노|vanta 모자라다|모자라다 → 원하다
+warehouse|영|ware 물건+house 집|물건을 두는 집 → 창고
+warn|고|warnian 조심하다|조심하게 하다 → 경고하다
+warranty|게|warjan 지키다, 보증하다|지켜 준다는 약속 → 보증. guarantee와 같은 말
+watch|고|wæccan 깨어 있다|깨어 지키다 → 지켜보다. wake와 같은 뿌리
+waterfall|영|water 물+fall 떨어지다|물이 떨어짐 → 폭포
+water|고|wæter 물|물
+way|고|weg 길|길 → 방법
+weather|고|weder 날씨|날씨
+weird|고|wyrd 운명|운명을 다스리는 → 기묘한
+well-done|영|well 잘+done 된|잘 익힌
+well|고|wel 잘|우물(well)은 ‘솟다’에서 온 다른 말
+whereas|영|where ~한 데서+as ~인데|~인 데 비해 → 반면에
+whether|고|hwæther 둘 중 어느 것|~인지 아닌지
+whisper|고|hwisprian 속삭이다|소리를 흉내 낸 말
+wholesale|영|whole 통째+sale 판매|통째로 팖 → 도매
+widespread|영|wide 넓게+spread 퍼진|널리 퍼진
+win-win|영|win 이기다+win 이기다|양쪽 다 이기는 → 서로 이로운
+window|노|vindr 바람+auga 눈|바람의 눈 → 창문
+wind|고|wind 바람; windan 감다|바람과 감다는 본래 다른 단어예요
+wipe|고|wipian 닦다|닦다
+withdraw|영|with 맞서, 떨어져+draw 끌다|떼어 끌어오다 → 인출하다, 물러나다
+with|고|with 맞서|본래 ‘맞서’ → ~와 함께. withdraw에 옛 뜻이 남아 있어요
+witness|고|wit 앎+-ness 상태|직접 아는 것 → 증인, 목격자
+wonder|고|wundor 놀라운 일|놀라운 일 → 궁금해하다
+word|고|word 말|말, 단어
+workaround|영|work 일하다+around 돌아서|돌아서 푸는 방법 → 임시 해결책
+workflow|영|work 일+flow 흐름|일의 흐름
+workload|영|work 일+load 짐|짊어진 일의 양
+workshop|영|work 일+shop 작업장|일하는 곳 → 함께 배우는 자리
+would|고|willan 바라다|will의 옛 과거형 → ~할 텐데
+wound|고|wund 상처|상처
+wrap|영|wrappen 감싸다|감싸다. 더 앞선 뿌리는 몰라요
+yard|고|geard 울타리 친 땅|마당. garden과 먼 친척
+yawn|고|ginian 입을 벌리다|입을 벌리다 → 하품하다
+year|고|gear 해|해, 년
+yell|고|gellan 소리치다|소리치다. nightingale의 gale과 같은 뿌리
+yet|고|giet 아직|아직, 그런데도
+yield|고|gieldan 값을 치르다|치르다 → 내주다 → 산출하다, 양보하다
+zone|그|zone 허리띠|허리띠 → 띠 모양의 지역
+*all along|길을 따라(along) 죽 → 처음부터 내내
+*all-hands meeting|배에서 ‘선원(hands) 모두 갑판으로!’ 하던 말 → 전체 회의
+*as for me|나(me)에 관해서는(as for) → 나로 말하자면
+*as if|as(~처럼) + if(만약) → 만약 ~이기라도 한 것처럼
+*as per|per는 라틴어로 ‘~을 통해, ~에 따라’ → ~에 따라
+*at a loss|길을 잃은(loss) 상태 → 어쩔 줄 모르는
+*at stake|내기에 건 돈(stake)이 되어 있는 → 위태로운, 걸려 있는
+*at the end of the day|하루가 끝나면 → 결국
+*back to the drawing board|설계도를 그리는 판으로 돌아가다 → 처음부터 다시
+*ballpark figure|야구장(ballpark) 안에는 드는 수 → 어림수
+*be cut out for|옷감을 몸에 맞게 재단하듯 → ~에 딱 맞는
+*be into|안으로(into) 들어가 있다 → 푹 빠져 있다
+*bear with me|나와 함께 참아(bear) 달라 → 잠시만 기다려 주세요
+*beside the point|찌를 점(point)의 옆 → 요점을 벗어난
+*beta version|그리스 글자 alpha 다음의 beta → 두 번째 시험판
+*big picture|그림 전체 → 큰 그림
+*bite the bullet|마취 없이 수술받을 때 총알을 물었다는 이야기에서 → 이를 악물고 하다
+*board of directors|회의 탁자(board)에 둘러앉은 이사들 → 이사회
+*bottom line|계산서 맨 아랫줄의 합계 → 핵심, 최종 결과
+*bounce rate|들어왔다 튕겨(bounce) 나간 비율 → 이탈률
+*bow out|허리 숙여 인사하고 나가다 → 물러나다
+*break down|부서져 주저앉다 → 고장 나다
+*break even|손해와 이익이 똑같아지다(even) → 본전치기하다
+*break the ice|배가 지나가게 얼음을 깨다 → 서먹함을 깨다
+*bump into|쿵 부딪치다 → 우연히 만나다
+*burst into tears|눈물로 터지다(burst) → 울음을 터뜨리다
+*by heart|마음(heart)에 새겨 → 외워서
+*call it a day|‘이만하면 하루 일이다’라고 하다 → 그만 마치다
+*call off|불러서 물리다 → 취소하다
+*chair a meeting|의장의 의자(chair)에 앉다 → 회의를 진행하다
+*chicken out|겁 많은 사람을 닭에 빗댄 말 → 겁먹고 그만두다
+*chime in|종소리(chime)가 끼어들듯 → 대화에 끼다
+*circle back|빙 돌아 되돌아오다 → 나중에 다시 이야기하다
+*come up with|생각을 끌어올려 들고 오다 → 떠올리다
+*cost an arm and a leg|팔다리를 내줄 만큼 비싸다. 정확한 유래는 몰라요
+*cover letter|이력서를 덮는(cover) 편지 → 자기소개서
+*cut corners|모퉁이를 돌지 않고 가로지르다 → 대충 하다
+*cut in line|줄을 자르고 들어오다 → 새치기하다
+*dawn on|날이 밝듯(dawn) 환해지다 → 문득 깨닫다
+*deal breaker|거래(deal)를 깨는 것 → 받아들일 수 없는 조건
+*do over|처음부터 되풀이해(over) 하다 → 다시 하다
+*do the trick|재주를 부려 해내다 → 효과가 있다
+*do without|~ 없이(without) 해 나가다(do) → 없이 지내다
+*drag on|질질 끌다 → 늘어지다
+*draw the line|넘지 말라고 선을 긋다 → 한계를 정하다
+*due diligence|마땅히(due) 기울일 정성 → 사전 실사
+*fall apart|떨어져 조각나다 → 무너지다
+*fall through|구멍으로 빠져 떨어지다 → 무산되다
+*fed up with|배가 차도록 먹어(fed) 더는 못 먹겠다 → 질린
+*fill in for|빈자리를 채우다 → 대신 일하다
+*fine print|잘게(fine) 인쇄한 글 → 깨알같이 적힌 조건
+*flagship store|함대에서 깃발을 단 대표 배(flagship)에 빗댄 말 → 대표 매장
+*flat tire|납작해진(flat) 바퀴 → 펑크 난 타이어
+*flea market|벼룩이 있을 만큼 낡은 물건을 파는 시장. 프랑스어를 옮긴 말 → 벼룩시장
+*from scratch|경주에서 땅에 그은(scratch) 출발선부터 → 맨 처음부터
+*game changer|경기 흐름을 바꾸는 것 → 판도를 바꾸는 것
+*get carried away|감정에 실려 가 버리다 → 흥분해 도를 넘다
+*get cold feet|발이 차가워지다 → 겁나서 물러서다. 정확한 유래는 몰라요
+*get out of hand|손을 벗어나다 → 걷잡을 수 없게 되다
+*get rid of|rid는 노르드어로 ‘치우다’. 치워 버리다 → 없애다
+*get the ball rolling|공을 굴리기 시작하다 → 일을 시작하다
+*get the hang of|도구가 매달려 놀리는(hang) 감을 잡다 → 요령을 익히다
+*go public|주식을 대중(public)에게 팔다 → 상장하다
+*go the extra mile|1마일을 더 가 주다. 성경 마태복음의 ‘오 리를 가자 하면 십 리를 가라’에서 → 한층 더 애쓰다
+*go viral|바이러스(virus)처럼 퍼지다 → 입소문을 타다
+*hang in there|거기 매달려 있어 → 조금만 버텨
+*hang up|전화기를 걸이에 걸다(hang) → 전화를 끊다
+*heads up|“머리를 들어!” 하는 외침 → 미리 알려 줌
+*hiring freeze|고용을 얼려 둠 → 채용 동결
+*hit it off|만나자마자 맞아떨어지다 → 금세 친해지다
+*hit the road|발로 길을 딛다 → 길을 나서다
+*hold a grudge|투덜거림(grudge)을 놓지 않다 → 원한을 품다
+*hold on|꼭 붙잡고 있다 → 기다리다
+*hold the line|전화선을 붙들고 있다 → 끊지 않고 기다리다
+*if it weren't for|사실과 반대로 가정하는 옛 꼴 were가 남은 말 → ~이 없다면
+*in a nutshell|호두 껍데기 안에 들어갈 만큼 짧게 → 간단히 말해
+*in a row|한 줄(row)로 늘어선 → 연달아
+*in charge of|짐(charge)을 맡아 지고 있다 → 책임지고 있는
+*in the black|장부에 흑자를 검은 잉크로 적던 데서 → 흑자인
+*in the long run|오래 달리고 나면 → 결국에는
+*in the loop|고리 안에 있는 → 소식을 공유받는
+*in the nick of time|막대에 새긴 눈금(nick)에 딱 맞게 → 아슬아슬하게 때맞춰
+*in the pipeline|관을 타고 오는 중인 → 준비 중인
+*in the red|장부에 적자를 붉은 잉크로 적던 데서 → 적자인
+*in vain|텅 빈(vain) 채로 → 헛되이
+*jet lag|제트기를 따라가지 못해 처짐(lag) → 시차 피로
+*kickoff meeting|공을 차서 경기를 시작하듯 → 첫 회의
+*lay off|일에서 떼어 놓다 → 해고하다
+*learning curve|배우는 속도를 그린 곡선 → 익히는 데 드는 과정
+*level off|수평(level)이 되다 → 안정되다
+*look down on|위에서 내려다보다 → 얕보다
+*look forward to|앞을 바라보며 기다리다 → 고대하다
+*loop in|고리(loop) 안에 넣다 → 연락 대상에 끼우다
+*lose one's temper|알맞게 섞인 기질(temper)을 잃다 → 화내다
+*lost and found|잃은 것과 찾은 것 → 분실물 보관소
+*low-hanging fruit|낮게 달려 따기 쉬운 열매 → 쉽게 얻는 성과
+*make do with|~으로 되게 하다 → 아쉬운 대로 때우다
+*make ends meet|수입과 지출의 양 끝을 맞닿게 하다 → 겨우 먹고살다. 정확한 유래는 몰라요
+*meet halfway|길 가운데서 만나다 → 서로 양보하다
+*mess up|뒤섞어(mess) 놓다 → 망치다
+*narrow down|좁혀(narrow) 가다 → 범위를 줄이다
+*not at all|아주 조금(at all)도 아닌 → 전혀 아니다
+*not that|It is not that …을 줄인 꼴 → ~인 것은 아니다
+*odds and ends|들쭉날쭉한 조각과 끄트머리 → 잡동사니
+*off the beaten path|많이 밟힌(beaten) 길을 벗어난 → 사람들이 잘 안 가는
+*off the top of my head|머리 꼭대기에서 바로 꺼내 → 지금 생각나는 대로
+*on a roll|구르기 시작해 멈추지 않는 → 잘나가는
+*on the same page|같은 쪽을 펴고 있는 → 생각이 같은
+*on the table|탁자에 올려 둔 → 논의 중인
+*on track|선로(track) 위에 있는 → 계획대로 가는
+*out of the blue|맑고 푸른 하늘에서 벼락이 치듯 → 난데없이
+*out of the loop|고리 밖에 있는 → 소식을 못 듣는
+*over and over|over(되풀이해)를 두 번 겹친 말 → 반복해서
+*pass away|저편으로 지나가다 → ‘죽다’의 부드러운 말
+*pay off|빚을 갚아 털어 내다 → 성과를 내다
+*petty cash|petty는 프랑스어 petit(작은) → 작은 돈
+*pick on|콕콕 쪼다(pick) → 괴롭히다
+*piece of cake|케이크 한 조각 먹기 → 아주 쉬운 일
+*pilot program|길을 먼저 안내하는 조종사(pilot)처럼 → 시범 사업
+*play it by ear|악보 없이 귀로 듣고 연주하다 → 그때그때 봐서 하다
+*pros and cons|라틴어 pro(찬성)와 contra(반대) → 장단점
+*pull an all-nighter|밤을 통째로 끌고 가다 → 밤새우다
+*pull over|차를 옆으로 끌어다 대다 → 길가에 세우다
+*put off|저만치 떼어 놓다 → 미루다
+*raise the bar|높이뛰기의 막대를 올리다 → 기준을 높이다
+*red tape|관청에서 서류를 묶던 붉은 끈 → 번거로운 절차
+*rip off|뜯어 가다(rip) → 바가지 씌우다
+*root for|응원하다. 땅을 파헤친다는 root에서 왔다고도 하지만 확실하지 않아요
+*root out|뿌리(root)째 뽑다 → 없애다
+*rough draft|거칠게 그은 밑그림 → 초안
+*rule of thumb|엄지로 어림해 재던 데서 왔다고 해요 → 경험으로 아는 법칙
+*rule out|줄을 그어(rule) 지우다 → 배제하다
+*see eye to eye|눈높이가 같아 마주 보다 → 의견이 같다
+*shelf life|선반(shelf) 위에서 버티는 기간 → 유통 기한
+*sleep on it|하룻밤 자며 생각하다 → 천천히 결정하다
+*speak of the devil|‘악마 얘기를 하면 악마가 나타난다’는 속담의 앞부분 → 호랑이도 제 말 하면 온다더니
+*spill the beans|콩을 쏟다 → 비밀을 누설하다. 정확한 유래는 몰라요
+*split the bill|계산서를 쪼개다 → 나눠 내다
+*step down|단에서 내려오다 → 물러나다
+*street food|길거리에서 파는 음식
+*supply chain|공급이 사슬(chain)처럼 이어진 것 → 공급망
+*take for granted|이미 허락된(granted) 것으로 여기다 → 당연하게 여기다
+*the one|the를 힘주어 하나(one)를 콕 집은 말 → 바로 그 사람, 그것
+*think outside the box|상자 밖으로 나가 생각하다. 아홉 점을 잇는 퍼즐에서 왔다고 해요
+*to the point|찌른 점(point)에 딱 맞는 → 핵심을 찌르는
+*touch base|야구에서 베이스를 밟듯 → 잠깐 연락하다
+*track record|경주로(track)에서 세운 기록 → 실적
+*trial and error|해 보고(trial) 틀리고(error) → 시행착오
+*turn down|아래로 돌려 버리다 → 거절하다, 줄이다
+*under the weather|날씨에 시달리는 뱃사람에게서 왔다고 해요 → 몸이 안 좋은
+*up in the air|던진 것이 아직 공중에 있는 → 정해지지 않은
+*upper hand|위에 놓인 손 → 우위
+*upside down|위쪽이 아래로 → 거꾸로
+*wear off|닳아 없어지다 → 약효가 사라지다
+*weigh in|경기 전에 몸무게를 재다 → 의견을 보태다
+*what if|What will happen if …(만약 ~하면 무슨 일이 생길까)를 줄인 꼴 → ~하면 어쩌지
+*why not?|안 될 까닭이 뭐야? → 좋아, 그러자
+*wind up|실을 끝까지 감다(wind) → 결국 ~하게 되다
+*word of mouth|입에서 나온 말 → 입소문
+*worn out|닳아서(worn) 다 떨어진 → 녹초가 된
+*wrap up|싸서 묶다 → 마무리하다
+*write off|장부에 적어 털어 내다 → 비용·손실로 처리하다

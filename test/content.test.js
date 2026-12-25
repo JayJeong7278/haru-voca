@@ -6,6 +6,7 @@ import { decode, parseCsv, importRows } from '../src/csv.js';
 import { newState } from '../src/srs.js';
 import { check } from '../src/answer.js';
 import * as D from '../src/dict.js';
+import * as Y from '../src/etym.js';
 import { version } from '../scripts/release.js';
 const decks = DECKS.map((d) => parseDeck(readFileSync(d.file, 'utf8'), d));
 const all = decks.flat();
@@ -50,4 +51,26 @@ test('사전: 모든 줄의 형식이 맞고 변화형과 한글로도 찾는다
   assert.deepEqual(['Went', 'studies', 'stopped', 'making', 'children', 'hesitant,', 'quickly', "dog's", 'meticulous'].map(one), ['go', 'study', 'stop', 'make', 'child', 'hesitant', 'quickly', 'dog', 'meticulous']);
   assert.equal(D.lookup(d, 'zzqx'), null); assert.equal(D.lookup(d, ' '), null);
   assert.equal(D.search(d, 'metic')[0].word, 'meticulous'); assert.ok(D.search(d, '꼼꼼한').some((e) => e.word === 'meticulous')); assert.deepEqual(D.search(d, 'a'), []);
+});
+
+test('어원: 단어장의 모든 단어와 숙어에 풀이가 있고, 파생어의 기준 단어가 있다', () => {
+  const text = readFileSync('words/etym.txt', 'utf8'), E = Y.parseEtym(text), all = decks.flat();
+  assert.equal(E.words.size + E.notes.size, text.split('\n').filter((l) => l && l[0] !== '#').length); // 겹친 줄이 없다
+  for (const e of E.words.values()) {
+    if (e.base) { assert.ok(E.words.get(e.base)?.parts, `${e.word}=${e.base}`); continue; }
+    assert.ok(e.from.length > 1 && e.why && e.parts.every((p) => p.root && p.means), e.word);
+  }
+  const names = new Set(all.map((w) => w.word.toLowerCase()));
+  for (const n of E.notes.keys()) assert.ok(names.has(n), n);
+  const none = all.filter((w) => { const x = Y.explain(E, w.word); return !x.note && !x.items.length; }).map((w) => w.word);
+  assert.deepEqual(none, []);
+});
+test('어원: 변화형과 파생어를 찾고, 뿌리가 같은 단어를 모으고, 모르는 단어는 지어내지 않는다', () => {
+  const E = Y.parseEtym('postpone|라|post- 뒤에+ponere 놓다|미루다\nexpose|라|ex- 밖으로+ponere 놓다|내놓다\nexposure=expose|-ure는 ‘상태’\nodds=odd|차이 → 가능성\nodd|노|oddi 끝|이상한\n*spill the beans|콩을 쏟다');
+  assert.equal(Y.etymOf(E, 'Postponed').base, 'postpone');
+  assert.deepEqual([Y.etymOf(E, 'exposure').why, Y.etymOf(E, 'exposure').more], ['내놓다', '-ure는 ‘상태’']);
+  assert.equal(Y.etymOf(E, 'odds').why, '차이 → 가능성');
+  assert.deepEqual(Y.kinOf(E, Y.etymOf(E, 'postpone'), new Map([['expose', 1]])), ['expose']);
+  assert.deepEqual(Y.explain(E, 'spill the beans'), { note: '콩을 쏟다', items: [] });
+  assert.equal(Y.etymOf(E, 'zzz'), null);
 });

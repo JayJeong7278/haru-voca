@@ -153,3 +153,9 @@ table{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px;font-va
 .ding{animation:ding .5s cubic-bezier(.3,1.5,.5,1)}@keyframes ding{0%{transform:scale(.9)}40%{transform:scale(1.08)}}
 .shake{animation:sh .42s cubic-bezier(.36,.07,.19,.97)}@keyframes sh{15%{transform:translateX(-9px)}35%{transform:translateX(8px)}55%{transform:translateX(-6px)}75%{transform:translateX(3px)}}
 .star:active svg{transform:scale(.8)}.star svg{transition:transform .4s cubic-bezier(.3,1.8,.5,1)}
+
+/* 어원 */
+.blank.ok.tap>span{text-decoration:underline dotted 2px color-mix(in srgb,var(--accent) 55%,transparent);text-underline-offset:5px}
+.etym{margin:18px 0}.etym h3{margin:0 0 10px;font-size:16px}.etym h3 small{color:var(--dim);font-weight:500;margin-left:4px}.etym p{margin:12px 0 0;line-height:1.6}
+.roots{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.roots div{background:var(--soft);border-radius:14px;padding:9px 14px}.roots b{display:block;color:var(--accent)}.roots span{font-size:14px;color:var(--dim)}.roots i{font-style:normal;color:var(--dim)}
+.kin{margin-top:20px}.kin button{display:flex;gap:12px;width:100%;min-height:46px;align-items:center;text-align:left;border:0;border-top:1px solid var(--card2);background:none;color:inherit;font:inherit;padding:6px 0}.kin b{flex:none}.kin span{color:var(--dim);font-size:14px}
