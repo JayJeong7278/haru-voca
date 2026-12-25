@@ -1,0 +1,242 @@
+# 토플 단어. 새 줄은 반드시 맨 아래에 추가할 것.
+hypothesis|가설|The data did not support the [hypothesis].|그 자료는 {가설}을 뒷받침하지 않았다.||4|3897
+theory|이론|His [theory] changed modern physics.|그의 {이론}은 현대 물리학을 바꾸었다.||2|922
+experiment|실험|The [experiment] lasted six weeks.|그 {실험}은 6주 동안 계속되었다.||3|2031
+observe|관찰하다|Scientists [observed] the birds for a year.|과학자들은 그 새들을 일 년간 {관찰했다}.||3|2016
+analyze|분석하다|We [analyzed] water from ten lakes.|우리는 호수 열 곳의 물을 {분석했다}.||4|859
+analysis|분석|Her [analysis] of the poem was original.|그 시에 대한 그녀의 {분석}은 독창적이었다.||2|859
+phenomenon|현상|Lightning is a natural [phenomenon].|번개는 자연 {현상}이다.||3|2855
+concept|개념|The [concept] of zero came from India.|0의 {개념}은 인도에서 왔다.||2|1106
+perspective|관점|The book looks at the war from a new [perspective].|그 책은 새로운 {관점}에서 전쟁을 바라본다.||2|1592
+factor|요인|Diet is an important [factor] in health.|식단은 건강의 중요한 {요인}이다.||2|1323
+aspect|측면|The article covers every [aspect] of city life.|그 글은 도시 생활의 모든 {측면}을 다룬다.||3|1723
+element|요소, 원소|Oxygen is a chemical [element].|산소는 화학 {원소}이다.||3|1262
+component|구성 요소|Trust is a key [component] of friendship.|신뢰는 우정의 핵심 {요소}이다.||3|1880
+structure|구조|The [structure] of the cell is complex.|세포의 {구조}는 복잡하다.||2|989
+function|기능|What is the [function] of the liver?|간의 {기능}은 무엇인가?||2|1094
+species|(생물의) 종|Hundreds of [species] live in this forest.|이 숲에는 수백 {종}이 산다.||2|684
+habitat|서식지|Building roads destroys animal [habitats].|도로 건설은 동물의 {서식지}를 파괴한다.||4|3427
+ecosystem|생태계|Bees are vital to the [ecosystem].|벌은 {생태계}에 꼭 필요하다.||4|4290
+evolve|진화하다|Whales [evolved] from land animals.|고래는 육지 동물에서 {진화했다}.||4|1954
+evolution|진화|The [evolution] of birds took millions of years.|새의 {진화}는 수백만 년이 걸렸다.||3|1954
+extinct|멸종한|Dinosaurs became [extinct] long ago.|공룡은 오래전에 {멸종했다}.||4|4905
+extinction|멸종|Many frogs are in danger of [extinction].|많은 개구리가 {멸종} 위기에 처해 있다.||4|4390
+predator|포식자|The rabbit hides from [predators].|토끼는 {포식자}를 피해 숨는다.||4|4491
+prey|먹이|The owl caught its [prey] in the dark.|올빼미는 어둠 속에서 {먹이}를 잡았다.||4|1561
+mammal|포유류|A bat is a [mammal], not a bird.|박쥐는 새가 아니라 {포유류}이다.||5|4713
+reptile|파충류|Snakes are [reptiles].|뱀은 {파충류}이다.||5|6834
+organism|유기체, 생물|Bacteria are tiny living [organisms].|박테리아는 아주 작은 {생물}이다.||4|1990
+migrate|이동하다, 이주하다|These birds [migrate] south every winter.|이 새들은 겨울마다 남쪽으로 {이동한다}.||4|2806
+migration|이동, 이주|The drought caused a mass [migration].|가뭄은 대규모 {이주}를 일으켰다.||3|2806
+reproduce|번식하다|Some plants [reproduce] without seeds.|어떤 식물은 씨앗 없이 {번식한다}.||4|2538
+offspring|새끼, 자손|Wolves protect their [offspring].|늑대는 {새끼}를 보호한다.||4|4356
+gene|유전자|This [gene] controls eye color.|이 {유전자}가 눈 색깔을 결정한다.||3|2093
+genetic|유전의|The disease has a [genetic] cause.|그 병은 {유전적} 원인이 있다.||3|2093
+trait|특성|Curiosity is a common [trait] in cats.|호기심은 고양이의 흔한 {특성}이다.||4|3519
+photosynthesis|광합성|Plants make food through [photosynthesis].|식물은 {광합성}으로 양분을 만든다.||5|9442
+nutrient|영양소|Rain washes [nutrients] out of the soil.|비는 흙의 {영양소}를 씻어 낸다.||4|2954
+fertile|비옥한|The river valley has [fertile] soil.|그 강 유역은 땅이 {비옥하다}.||4|4293
+agriculture|농업|[Agriculture] uses most of the region's water.|{농업}이 그 지역 물의 대부분을 쓴다.||3|2053
+irrigation|관개|[Irrigation] turned the desert into farmland.|{관개}는 사막을 농지로 바꾸었다.||4|4762
+drought|가뭄|The [drought] killed most of the corn.|{가뭄}으로 옥수수가 대부분 죽었다.||4|3758
+climate|기후|The island has a warm [climate].|그 섬은 {기후}가 따뜻하다.||2|1237
+atmosphere|대기|The Moon has almost no [atmosphere].|달에는 {대기}가 거의 없다.||3|1821
+moisture|수분|A cactus stores [moisture] in its stem.|선인장은 줄기에 {수분}을 저장한다.||4|3770
+evaporate|증발하다|The water [evaporated] in the sun.|물은 햇볕에 {증발했다}.||5|8961
+glacier|빙하|The [glacier] is melting fast.|그 {빙하}는 빠르게 녹고 있다.||4|5387
+volcano|화산|The [volcano] last erupted in 1902.|그 {화산}은 1902년에 마지막으로 폭발했다.||4|4417
+eruption|(화산의) 폭발, 분출|The [eruption] buried the whole town.|그 {폭발}로 마을 전체가 묻혔다.||4|5742
+earthquake|지진|The [earthquake] lasted only ten seconds.|그 {지진}은 10초밖에 지속되지 않았다.||3|2751
+erosion|침식|Trees protect the land from [erosion].|나무는 땅을 {침식}으로부터 보호한다.||4|5024
+sediment|퇴적물|The river carries [sediment] to the sea.|강은 {퇴적물}을 바다로 나른다.||4|6418
+mineral|광물, 무기질|Quartz is a common [mineral].|석영은 흔한 {광물}이다.||3|3230
+fossil|화석|They found a [fossil] of a giant fish.|그들은 거대한 물고기의 {화석}을 발견했다.||4|3383
+fuel|연료|Ships once used coal as [fuel].|배는 한때 석탄을 {연료}로 썼다.||2|1207
+emission|배출, 배출물|The city wants to cut carbon [emissions].|그 도시는 탄소 {배출}을 줄이려고 한다.||4|3052
+pollution|오염|Air [pollution] is worse in winter.|대기 {오염}은 겨울에 더 심하다.||3|2590
+contaminate|오염시키다|Oil [contaminated] the river.|기름이 강을 {오염시켰다}.||5|4693
+renewable|재생 가능한|Wind is a [renewable] source of energy.|바람은 {재생 가능한} 에너지원이다.||4|3733
+sustainable|지속 가능한|We need [sustainable] ways to fish.|우리에게는 {지속 가능한} 어업 방식이 필요하다.||3|2618
+conservation|보존, 보호|The park is important for wildlife [conservation].|그 공원은 야생 동물 {보호}에 중요하다.||3|2168
+gravity|중력|[Gravity] pulls everything toward the Earth.|{중력}은 모든 것을 지구 쪽으로 끌어당긴다.||3|2240
+orbit|궤도|The satellite is in [orbit] around Mars.|그 위성은 화성 {궤도}를 돌고 있다.||3|3235
+planet|행성|Jupiter is the largest [planet].|목성은 가장 큰 {행성}이다.||2|1310
+galaxy|은하|Our [galaxy] has billions of stars.|우리 {은하}에는 수십억 개의 별이 있다.||3|2337
+telescope|망원경|You can see the rings through a [telescope].|{망원경}으로 그 고리를 볼 수 있다.||4|4455
+microscope|현미경|She studied the cells under a [microscope].|그녀는 {현미경}으로 세포를 관찰했다.||4|5873
+particle|입자|Dust [particles] floated in the light.|먼지 {입자}가 빛 속에 떠다녔다.||4|3031
+molecule|분자|A water [molecule] has three atoms.|물 {분자}에는 원자가 세 개 있다.||4|2918
+friction|마찰|[Friction] between the stones made heat.|돌 사이의 {마찰}이 열을 냈다.||4|4641
+velocity|속도|The rocket reached a high [velocity].|로켓은 높은 {속도}에 도달했다.||4|3694
+density|밀도|Ice has a lower [density] than water.|얼음은 물보다 {밀도}가 낮다.||3|2169
+surface|표면|Leaves covered the [surface] of the pond.|나뭇잎이 연못 {표면}을 덮었다.||2|1009
+layer|층|The cake has a [layer] of cream.|그 케이크에는 크림 {층}이 있다.||3|983
+core|중심부, 핵|The Earth's [core] is extremely hot.|지구의 {핵}은 극도로 뜨겁다.||3|2161
+archaeologist|고고학자|[Archaeologists] found an old temple.|{고고학자들}은 오래된 사원을 발견했다.||5|4795
+artifact|유물|The museum displays Roman [artifacts].|그 박물관은 로마 {유물}을 전시한다.||4|4573
+excavate|발굴하다|They [excavated] the site for five years.|그들은 5년간 그 유적지를 {발굴했다}.||5|6114
+civilization|문명|The [civilization] grew along the river.|그 {문명}은 강을 따라 발달했다.||3|3298
+empire|제국|The [empire] lasted for six centuries.|그 {제국}은 6세기 동안 이어졌다.||3|1642
+colony|식민지|The island was once a British [colony].|그 섬은 한때 영국 {식민지}였다.||3|2670
+settlement|정착지|It was the first [settlement] on the coast.|그곳은 해안의 첫 {정착지}였다.||3|1768
+nomadic|유목의|The [nomadic] people moved with their animals.|그 {유목} 민족은 가축과 함께 이동했다.||5|8542
+indigenous|토착의|The museum honors [indigenous] culture.|그 박물관은 {토착} 문화를 기린다.||3|2716
+prehistoric|선사 시대의|The cave has [prehistoric] paintings.|그 동굴에는 {선사 시대의} 그림이 있다.||4|6414
+medieval|중세의|We visited a [medieval] castle.|우리는 {중세} 성을 방문했다.||3|3151
+era|시대|The railroad began a new [era].|철도는 새로운 {시대}를 열었다.||2|1322
+revolution|혁명|The [revolution] began in Paris.|그 {혁명}은 파리에서 시작되었다.||2|1596
+independence|독립|The country won [independence] in 1960.|그 나라는 1960년에 {독립}을 얻었다.||2|832
+monarchy|군주제|The [monarchy] ended after the war.|{군주제}는 전쟁이 끝난 뒤 무너졌다.||4|4768
+democracy|민주주의|Free elections are the heart of [democracy].|자유선거는 {민주주의}의 핵심이다.||3|1184
+constitution|헌법|The [constitution] protects free speech.|{헌법}은 표현의 자유를 보호한다.||2|1574
+legislation|법률, 입법|Parliament passed new [legislation].|의회는 새로운 {법률}을 통과시켰다.||3|2161
+citizen|시민|Every [citizen] has the right to vote.|모든 {시민}은 투표할 권리가 있다.||3|1200
+population|인구|The [population] doubled in twenty years.|{인구}가 20년 만에 두 배가 되었다.||2|716
+urban|도시의|[Urban] areas are often warmer.|{도시} 지역은 흔히 더 따뜻하다.||2|1384
+rural|시골의|She grew up in a [rural] village.|그녀는 {시골} 마을에서 자랐다.||2|1511
+immigrant|이민자|[Immigrants] built much of the city.|{이민자들}이 도시의 많은 부분을 건설했다.||3|1809
+poverty|빈곤|The program helps children in [poverty].|그 프로그램은 {빈곤}한 아이들을 돕는다.||3|1835
+inequality|불평등|Education can reduce [inequality].|교육은 {불평등}을 줄일 수 있다.||4|1371
+prosperity|번영|Trade brought [prosperity] to the port.|무역은 그 항구에 {번영}을 가져왔다.||4|3731
+psychology|심리학|She is studying child [psychology].|그녀는 아동 {심리학}을 공부하고 있다.||3|2249
+behavior|행동|The study looked at the [behavior] of crowds.|그 연구는 군중의 {행동}을 살펴보았다.||2|1278
+cognitive|인지의|Sleep improves [cognitive] skills.|수면은 {인지} 능력을 향상시킨다.||3|2903
+perception|인식, 지각|Color can change our [perception] of taste.|색깔은 맛에 대한 우리의 {인식}을 바꿀 수 있다.||3|2651
+instinct|본능|Birds build nests by [instinct].|새는 {본능}적으로 둥지를 짓는다.||4|3943
+stimulus|자극|The plant reacts to a light [stimulus].|그 식물은 빛 {자극}에 반응한다.||4|4137
+motivation|동기|Money was not his only [motivation].|돈만이 그의 {동기}는 아니었다.||3|2532
+bias|편견, 편향|Good surveys try to avoid [bias].|좋은 설문은 {편향}을 피하려고 한다.||3|2627
+infant|유아|An [infant] can recognize its mother's voice.|{유아}는 엄마의 목소리를 알아들을 수 있다.||4|3386
+adolescent|청소년|[Adolescents] need more sleep than adults.|{청소년}은 어른보다 잠이 더 필요하다.||4|5363
+philosophy|철학|He took a class in Greek [philosophy].|그는 그리스 {철학} 수업을 들었다.||3|1764
+ethics|윤리|The course covers medical [ethics].|그 강의는 의료 {윤리}를 다룬다.||3|2608
+literature|문학|She teaches Russian [literature].|그녀는 러시아 {문학}을 가르친다.||2|1441
+narrative|이야기, 서술|The [narrative] jumps between two cities.|그 {이야기}는 두 도시를 오간다.||3|2014
+metaphor|은유|The storm is a [metaphor] for anger.|폭풍은 분노의 {은유}이다.||4|4538
+genre|장르|Jazz is her favorite [genre].|재즈는 그녀가 가장 좋아하는 {장르}이다.||3|2678
+sculpture|조각|The [sculpture] is made of ice.|그 {조각}은 얼음으로 만들어졌다.||4|3688
+mural|벽화|Students painted a [mural] on the wall.|학생들이 벽에 {벽화}를 그렸다.||4|5941
+masterpiece|걸작|The painting is considered a [masterpiece].|그 그림은 {걸작}으로 여겨진다.||4|4170
+aesthetic|미적인|The bridge has great [aesthetic] value.|그 다리는 {미적} 가치가 크다.||3|3254
+composer|작곡가|The [composer] wrote it at age nine.|그 {작곡가}는 아홉 살에 그 곡을 썼다.||4|1880
+architecture|건축, 건축 양식|The city is famous for its [architecture].|그 도시는 {건축}으로 유명하다.||3|1921
+lecture|강의|The [lecture] was about ocean life.|그 {강의}는 해양 생물에 관한 것이었다.||3|2803
+professor|교수|The [professor] canceled today's class.|{교수님}이 오늘 수업을 취소했다.||2|891
+semester|학기|I'm taking five classes this [semester].|나는 이번 {학기}에 다섯 과목을 듣는다.||3|3243
+assignment|과제|The [assignment] is due tomorrow.|그 {과제}는 내일까지다.||3|2000
+tuition|등록금, 수업료|[Tuition] is lower for local students.|지역 학생은 {등록금}이 더 싸다.||4|3476
+scholarship|장학금|She won a full [scholarship].|그녀는 전액 {장학금}을 받았다.||3|2764
+dormitory|기숙사|First-year students live in the [dormitory].|1학년은 {기숙사}에 산다.||5|8591
+undergraduate|학부생|This class is open to [undergraduates].|이 수업은 {학부생}도 들을 수 있다.||4|4008
+thesis|논문, 논지|He wrote his [thesis] on bees.|그는 벌에 관한 {논문}을 썼다.||3|3172
+bibliography|참고 문헌 목록|List the book in your [bibliography].|{참고 문헌 목록}에 그 책을 넣으세요.||4|4094
+plagiarism|표절|The student was accused of [plagiarism].|그 학생은 {표절} 혐의를 받았다.||5|7774
+summarize|요약하다|Please [summarize] the passage in one sentence.|그 글을 한 문장으로 {요약하세요}.||5|2078
+paraphrase|바꾸어 말하다|Try to [paraphrase] the writer's idea.|글쓴이의 생각을 {바꾸어 말해} 보세요.||5|9090
+infer|추론하다|What can we [infer] from the passage?|이 글에서 무엇을 {추론할} 수 있는가?||5|7611
+conclude|결론을 내리다|The authors [conclude] that the plan failed.|저자들은 그 계획이 실패했다고 {결론짓는다}.||4|1972
+conclusion|결론|I came to the same [conclusion].|나도 같은 {결론}에 이르렀다.||3|1972
+assumption|가정, 추정|The plan is based on a false [assumption].|그 계획은 잘못된 {가정}에 근거한다.||3|1543
+argue|주장하다|Some experts [argue] that the law is unfair.|일부 전문가는 그 법이 불공평하다고 {주장한다}.||3|1389
+claim|주장하다|They [claim] the bridge is safe.|그들은 그 다리가 안전하다고 {주장한다}.||3|2161
+contradict|모순되다, 반박하다|The two reports [contradict] each other.|두 보고서는 서로 {모순된다}.||5|5987
+controversy|논란|The new law caused a lot of [controversy].|새 법은 많은 {논란}을 일으켰다.||3|2386
+controversial|논란이 많은|It was a [controversial] decision.|그것은 {논란이 많은} 결정이었다.||3|2386
+illustrate|설명하다, 보여 주다|This example [illustrates] the problem well.|이 예는 그 문제를 잘 {보여 준다}.||4|2681
+indicate|나타내다, 가리키다|The results [indicate] a clear change.|결과는 분명한 변화를 {나타낸다}.||3|2122
+emphasize|강조하다|The speaker [emphasized] the need for change.|연설자는 변화의 필요성을 {강조했다}.||4|2607
+describe|묘사하다|Can you [describe] the man you saw?|당신이 본 남자를 {묘사해} 주시겠어요?||2|728
+define|정의하다|How do you [define] success?|당신은 성공을 어떻게 {정의하나요}?||3|1523
+classify|분류하다|We [classify] rocks by how they form.|우리는 암석을 생성 방식에 따라 {분류한다}.||5|316
+category|범주, 부류|The books are sorted by [category].|그 책들은 {범주}별로 정리되어 있다.||2|1546
+attribute|~의 덕분으로 여기다|She [attributes] her success to luck.|그녀는 성공을 운 {덕분으로 여긴다}.||3|2161
+derive from|~에서 유래하다|Many English words [derive from] Latin.|많은 영어 단어가 라틴어에서 {유래한다}.||3|2161
+originate|비롯되다|The sport [originated] in Scotland.|그 스포츠는 스코틀랜드에서 {비롯되었다}.||5|1622
+influence|영향을 미치다|Weather can [influence] our mood.|날씨는 기분에 {영향을 미칠} 수 있다.||2|1096
+affect|영향을 주다|The strike [affected] thousands of people.|파업은 수천 명에게 {영향을 주었다}.||2|1385
+alter|바꾸다, 변경하다|The dam [altered] the flow of the river.|댐은 강의 흐름을 {바꾸었다}.||3|3131
+modify|수정하다|They [modified] the engine to save fuel.|그들은 연료를 아끼려고 엔진을 {개조했다}.||4|2460
+enhance|향상시키다|Music can [enhance] learning.|음악은 학습 효과를 {높일} 수 있다.||3|3010
+accelerate|가속하다|Heat [accelerates] the reaction.|열은 반응을 {가속한다}.||4|4418
+diminish|줄어들다|His influence [diminished] over time.|그의 영향력은 시간이 지나며 {줄어들었다}.||4|4844
+fluctuate|변동하다|Prices [fluctuate] from day to day.|가격은 매일 {변동한다}.||5|6055
+accumulate|쌓이다, 모으다|Snow [accumulated] on the roof.|지붕에 눈이 {쌓였다}.||4|4676
+distribute|분배하다, 나누어 주다|Volunteers [distributed] food after the flood.|자원봉사자들이 홍수 후 음식을 {나누어 주었다}.||4|1395
+distribution|분포, 분배|The map shows the [distribution] of rainfall.|그 지도는 강수량의 {분포}를 보여 준다.||2|1395
+transmit|전달하다, 전염시키다|Mosquitoes [transmit] the disease.|모기가 그 병을 {옮긴다}.||4|2192
+penetrate|관통하다, 스며들다|Sunlight cannot [penetrate] deep water.|햇빛은 깊은 물을 {뚫지} 못한다.||4|4657
+surround|둘러싸다|High mountains [surround] the town.|높은 산이 그 마을을 {둘러싸고 있다}.||4|1770
+inhabit|거주하다, 서식하다|Penguins [inhabit] the southern islands.|펭귄은 남쪽 섬에 {서식한다}.||5|3057
+inhabitant|주민|The village has only fifty [inhabitants].|그 마을은 {주민}이 오십 명뿐이다.||5|3057
+exploit|이용하다, 착취하다|The company [exploited] its workers.|그 회사는 노동자를 {착취했다}.||4|4020
+extract|추출하다|They [extract] oil from the seeds.|그들은 씨앗에서 기름을 {추출한다}.||3|3269
+construct|건설하다|The Romans [constructed] long roads.|로마인은 긴 도로를 {건설했다}.||4|767
+demolish|철거하다|They [demolished] the old theater.|그들은 낡은 극장을 {철거했다}.||5|5138
+restore|복원하다|Experts [restored] the damaged painting.|전문가들이 손상된 그림을 {복원했다}.||3|253
+retain|유지하다, 보유하다|Clay soil [retains] water well.|점토질 흙은 물을 잘 {머금는다}.||3|2729
+sustain|지탱하다, 유지하다|The land cannot [sustain] so many people.|그 땅은 그렇게 많은 사람을 {지탱할} 수 없다.||4|2618
+undergo|겪다|The city has [undergone] great change.|그 도시는 큰 변화를 {겪었다}.||4|4188
+emerge|나타나다, 생겨나다|New problems [emerged] during the test.|실험 중에 새로운 문제가 {나타났다}.||4|1204
+vanish|사라지다|The plane [vanished] from the radar.|비행기가 레이더에서 {사라졌다}.||5|4619
+persist|지속되다|The rain [persisted] for three days.|비가 사흘 동안 {계속되었다}.||4|3775
+precede|~에 앞서다|A loud noise [preceded] the explosion.|폭발에 {앞서} 큰 소리가 났다.||5|4309
+subsequent|그 다음의|[Subsequent] studies found the same result.|{이후의} 연구에서도 같은 결과가 나왔다.||3|2022
+simultaneously|동시에|Both lights went out [simultaneously].|두 불이 {동시에} 꺼졌다.||3|2695
+initially|처음에|[Initially], nobody believed her.|{처음에는} 아무도 그녀를 믿지 않았다.||3|1211
+primarily|주로|Pandas eat [primarily] bamboo.|판다는 {주로} 대나무를 먹는다.||3|916
+relatively|비교적|The test was [relatively] easy.|시험은 {비교적} 쉬웠다.||2|1357
+nevertheless|그럼에도 불구하고|It was raining; [nevertheless], we went out.|비가 왔지만, {그래도} 우리는 나갔다.||3|2428
+furthermore|게다가|The car is old. [Furthermore], it is unsafe.|그 차는 낡았다. {게다가} 안전하지도 않다.||3|2490
+whereas|~인 반면에|He likes the city, [whereas] I prefer the country.|그는 도시를 좋아하는 {반면} 나는 시골이 좋다.||3|2161
+hence|그러므로|It was dark, [hence] the need for a lamp.|어두웠고, {그래서} 등이 필요했다.||3|2034
+despite|~에도 불구하고|We went for a walk [despite] the cold.|추위에{도 불구하고} 우리는 산책을 갔다.||2|729
+apparent|분명한|It was [apparent] that she was tired.|그녀가 피곤한 것이 {분명했다}.||3|1052
+complex|복잡한|The brain is a [complex] organ.|뇌는 {복잡한} 기관이다.||2|944
+comprehensive|포괄적인, 종합적인|The guide gives a [comprehensive] list of hotels.|그 안내서에는 {종합적인} 호텔 목록이 있다.||3|2086
+fundamental|근본적인|There is a [fundamental] difference between them.|둘 사이에는 {근본적인} 차이가 있다.||3|2174
+prominent|저명한, 두드러진|He is a [prominent] scientist.|그는 {저명한} 과학자이다.||3|2184
+predominant|우세한, 주된|Green is the [predominant] color in the painting.|초록은 그 그림의 {주된} 색이다.||5|4218
+dominant|지배적인|The lion is the [dominant] animal here.|사자는 이곳에서 {지배적인} 동물이다.||3|2488
+crude|조잡한, 가공하지 않은|They used [crude] stone tools.|그들은 {조잡한} 돌 도구를 썼다.||3|3339
+primitive|원시적인|The camp had only [primitive] toilets.|그 야영지에는 {원시적인} 화장실뿐이었다.||4|4219
+barren|척박한|Nothing grows on this [barren] land.|이 {척박한} 땅에는 아무것도 자라지 않는다.||4|6491
+scarce|부족한|Clean water is [scarce] in the desert.|사막에는 깨끗한 물이 {부족하다}.||4|5239
+scarcity|부족|The [scarcity] of wood led to stone houses.|나무의 {부족}으로 돌집을 짓게 되었다.||5|5239
+adverse|불리한, 해로운|The drug has no [adverse] effects.|그 약은 {해로운} 영향이 없다.||4|3797
+toxic|독성이 있는|The factory released [toxic] gas.|그 공장은 {유독} 가스를 내보냈다.||3|2471
+inherent|내재된, 고유의|Every sport has [inherent] risks.|모든 스포츠에는 {내재된} 위험이 있다.||4|4062
+arbitrary|임의적인|The choice of names was [arbitrary].|이름은 {임의로} 정한 것이었다.||4|3970
+empirical|경험적인, 실증적인|There is no [empirical] evidence for this.|이에 대한 {실증적} 증거는 없다.||4|5143
+abstract|추상적인|Love is an [abstract] idea.|사랑은 {추상적인} 개념이다.||3|2781
+objective|객관적인|A judge must be [objective].|판사는 {객관적이어야} 한다.||3|2161
+subjective|주관적인|Beauty is [subjective].|아름다움은 {주관적이다}.||4|4268
+profound|심오한, 깊은|The book had a [profound] effect on me.|그 책은 내게 {깊은} 영향을 주었다.||4|3598
+rigid|엄격한, 뻣뻣한|The school has [rigid] rules.|그 학교는 규칙이 {엄격하다}.||4|4451
+feasible|실현 가능한|The plan is [feasible] but expensive.|그 계획은 {실현 가능하지만} 비싸다.||4|4587
+plausible|그럴듯한|That sounds like a [plausible] explanation.|그건 {그럴듯한} 설명 같다.||4|5041
+adjacent|인접한|Fire spread to the [adjacent] building.|불이 {인접한} 건물로 번졌다.||3|2865
+remote|외딴, 먼|They live in a [remote] mountain village.|그들은 {외딴} 산골 마을에 산다.||3|1960
+coastal|해안의|[Coastal] towns are at risk of flooding.|{해안} 마을은 침수 위험이 있다.||3|928
+tropical|열대의|[Tropical] storms are common in August.|{열대} 폭풍은 8월에 흔하다.||3|2659
+arctic|북극의|Polar bears live in the [Arctic] region.|북극곰은 {북극} 지방에 산다.||3|3212
+canal|운하|The [canal] connects two oceans.|그 {운하}는 두 바다를 잇는다.||3|2513
+harbor|항구|Fishing boats filled the [harbor].|고기잡이배가 {항구}를 가득 메웠다.||3|2755
+peninsula|반도|Korea is a [peninsula].|한국은 {반도}이다.||3|3238
+territory|영토, 영역|A tiger marks its [territory].|호랑이는 자기 {영역}을 표시한다.||2|1489
+boundary|경계|The river forms the [boundary] between the states.|그 강이 두 주의 {경계}를 이룬다.||3|1824
+vegetation|초목, 식물|There is little [vegetation] on the hill.|그 언덕에는 {초목}이 거의 없다.||4|4372
+bacteria|세균, 박테리아|Boiling water kills [bacteria].|물을 끓이면 {세균}이 죽는다.||3|2600
+immune system|면역 체계|Exercise helps your [immune system].|운동은 {면역 체계}에 도움이 된다.||3|2161
+infection|감염|The cut led to an [infection].|베인 상처가 {감염}으로 이어졌다.||3|2177
+epidemic|유행병|The [epidemic] spread across Europe.|그 {유행병}은 유럽 전역으로 퍼졌다.||4|4201
+vaccine|백신|The [vaccine] is safe for children.|그 {백신}은 아이들에게 안전하다.||3|3368
+tissue|(세포) 조직|Exercise builds muscle [tissue].|운동은 근육 {조직}을 만든다.||3|2161
+surgeon|외과 의사|The [surgeon] operated for six hours.|{외과 의사}는 여섯 시간 동안 수술했다.||3|2861
+statistics|통계|[Statistics] show that crime is falling.|{통계}에 따르면 범죄가 줄고 있다.||2|1487
+proportion|비율|A large [proportion] of students work.|학생 중 높은 {비율}이 일을 한다.||3|2926
+ratio|비율, 비|The [ratio] of boys to girls is two to one.|남학생과 여학생의 {비율}은 2 대 1이다.||3|2070
+probability|확률|The [probability] of rain is low.|비가 올 {확률}은 낮다.||3|313
+sequence|순서, 연속|Put the pictures in the right [sequence].|그림을 올바른 {순서}대로 놓으세요.||3|2135
+criteria|기준|What [criteria] did the judges use?|심사위원들은 어떤 {기준}을 썼나요?||3|2550
+innovation|혁신|Paper was a great [innovation].|종이는 위대한 {혁신}이었다.||3|2211
+breakthrough|획기적인 발전|It was a [breakthrough] in cancer research.|그것은 암 연구의 {획기적인 발전}이었다.||4|4050

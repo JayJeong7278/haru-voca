@@ -17,7 +17,7 @@ export function newState(today = dayStr()) {
     version: 1, created: today, lastBackup: null, streakBase: null,
     cards: {}, custom: [], extra: {}, memos: {}, wrongs: {}, history: {},
     today: freshDay(today), level: { v: 3, n: 0 }, firsts: {},
-    settings: { newPerDay: 10, reviewPerDay: 20, voice: '', rate: 1, autoSpeak: true, vibrate: true, keySound: 'normal', difficulty: 'normal', mode: 'light' },
+    settings: { newPerDay: 10, reviewPerDay: 20, voice: '', rate: 1, autoSpeak: true, vibrate: true, keySound: 'normal', difficulty: 'normal', mode: 'light', topics: ['basic', 'toeic', 'toefl', 'biz', 'trip'] },
   };
 }
 const freshDay = (date) => ({ date, reviewed: [], news: [], retry: [], retryAt: {}, missed: [] });
@@ -72,7 +72,7 @@ const limits = (state) => state.today.limit ?? { review: state.settings.reviewPe
 export function addExtra(state, words, n, today) {
   rollDay(state, today);
   const due = dueIds(state, words, today).length;
-  const fresh = words.filter((w) => !state.cards[w.id]).length;
+  const fresh = freshWords(state, words).length;
   let review = Math.min(due, Math.ceil(n * 0.7));
   const news = Math.min(fresh, n - review);
   review = Math.min(due, n - news);
@@ -85,7 +85,7 @@ export function progress(state, words, today) {
   const { reviewed, news, retry } = state.today;
   const lim = limits(state);
   const due = dueIds(state, words, today).length;
-  const fresh = words.filter((w) => !state.cards[w.id]).length;
+  const fresh = freshWords(state, words).length;
   const reviewLeft = Math.min(due, Math.max(0, lim.review - reviewed.length));
   const newLeft = Math.min(fresh, Math.max(0, lim.news - news.length));
   return {
@@ -107,12 +107,18 @@ export function adjustLevel(state, knew) {
   const v = state.level.v + (knew ? k * (1 - goal) : -k * goal);
   state.level = { v: Math.min(5, Math.max(1, Math.round(v * 1000) / 1000)), n: state.level.n + 1 };
 }
-/** 직접 추가한 단어가 먼저, 그다음 지금 난이도에 가장 가까운 단어 */
+/** 아직 배우지 않은 단어 중 고른 주제의 것. 직접 추가한 단어는 주제와 상관없이 나온다. */
+export const freshWords = (state, words) => words.filter((w) => !state.cards[w.id] && (w.id.startsWith('my:') || state.settings.topics.includes(w.topic ?? 'basic')));
+/** 직접 추가한 단어가 먼저, 그다음 주제를 번갈아 가며 지금 난이도에 가장 가까운 단어 */
 export function pickNew(state, words) {
-  const fresh = words.filter((w) => !state.cards[w.id]);
-  if (state.settings.difficulty === 'order') return fresh[0];
-  const gap = (w) => (w.id.startsWith('my:') ? -1 : Math.abs((w.level ?? 3) - state.level.v));
-  return fresh.reduce((a, b) => (gap(b) < gap(a) ? b : a), fresh[0]);
+  const fresh = freshWords(state, words), mine = fresh.find((w) => w.id.startsWith('my:'));
+  if (mine || !fresh.length) return mine;
+  const { topics, difficulty } = state.settings, turn = state.today.news.length;
+  const gap = (w) => (difficulty === 'order' ? 0 : Math.abs((w.level ?? 3) - state.level.v));
+  const best = topics.map((_, i) => topics[(turn + i) % topics.length])
+    .map((t) => fresh.filter((w) => (w.topic ?? 'basic') === t).reduce((a, b) => (a && gap(a) <= gap(b) ? a : b), null)).filter(Boolean);
+  // 차례인 주제에 난이도가 맞는 단어가 없으면 다음 주제로, 모두 없으면 가장 가까운 것
+  return best.find((w) => gap(w) <= 1) ?? best.reduce((a, b) => (gap(b) < gap(a) ? b : a));
 }
 
 /** 다음 문제: 복습 → 새 단어. 틀린 단어는 5분 뒤, 다른 문제가 없으면 바로 다시. */

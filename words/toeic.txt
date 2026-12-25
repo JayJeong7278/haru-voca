@@ -1,0 +1,250 @@
+# 토익 단어. 새 줄은 반드시 맨 아래에 추가할 것.
+invoice|송장, 청구서|Please send the [invoice] to our accounting team.|저희 회계팀으로 {송장}을 보내 주세요.||5|633
+shipment|배송, 배송품|The [shipment] will arrive on Tuesday.|{배송품}은 화요일에 도착할 예정입니다.||4|835
+warehouse|창고|The extra chairs are stored in the [warehouse].|여분의 의자는 {창고}에 보관되어 있습니다.||3|3040
+inventory|재고, 재고 목록|We check our [inventory] every month.|우리는 매달 {재고}를 확인합니다.||3|2682
+supplier|공급업체|We found a new paper [supplier].|우리는 새 종이 {공급업체}를 찾았습니다.||4|1048
+purchase|구매하다|You can [purchase] tickets online.|온라인에서 표를 {구매하실} 수 있습니다.||2|1248
+refund|환불|I'd like a [refund] for this jacket.|이 재킷을 {환불}받고 싶어요.||4|1020
+receipt|영수증|Keep your [receipt] in case you want to return it.|반품하실 수 있으니 {영수증}을 보관하세요.||4|3686
+warranty|품질 보증, 보증서|This printer comes with a two-year [warranty].|이 프린터는 2년 {보증}이 됩니다.||4|2475
+defective|결함이 있는|We will replace any [defective] parts.|{결함이 있는} 부품은 모두 교체해 드립니다.||4|5426
+replacement|교체품, 후임자|We are looking for a [replacement] for Mr. Han.|저희는 한 선생님의 {후임자}를 찾고 있습니다.||3|142
+delivery|배달, 배송|[Delivery] is free for orders over fifty dollars.|50달러 이상 주문하시면 {배송}이 무료입니다.||2|1436
+applicant|지원자|Each [applicant] must submit two references.|각 {지원자}는 추천서 두 통을 제출해야 합니다.||4|942
+application|지원서, 신청서|Your [application] has been received.|귀하의 {지원서}가 접수되었습니다.||2|942
+candidate|후보자, 지원자|She is the best [candidate] for the job.|그녀는 그 자리에 가장 알맞은 {후보자}예요.||2|1342
+qualification|자격, 자격 요건|What [qualifications] do you need for this job?|이 일을 하려면 어떤 {자격}이 필요한가요?||4|567
+qualified|자격을 갖춘|We need more [qualified] nurses.|우리는 {자격을 갖춘} 간호사가 더 필요합니다.||3|567
+resume|이력서|Please attach your [resume] to the email.|이메일에 {이력서}를 첨부해 주세요.||3|2161
+interviewer|면접관|The [interviewer] asked about my last job.|{면접관}은 내 이전 직장에 대해 물었다.||4|950
+employee|직원|Every [employee] must wear a name badge.|모든 {직원}은 이름표를 착용해야 합니다.||3|1037
+employer|고용주|My [employer] pays for my health insurance.|내 {고용주}가 건강 보험료를 내 준다.||3|1037
+supervisor|상사, 감독관|Ask your [supervisor] before you leave early.|일찍 나가기 전에 {상사}에게 물어보세요.||4|3568
+colleague|동료|I had lunch with a [colleague] from work.|나는 직장 {동료}와 점심을 먹었다.||4|2298
+personnel|직원들, 인사과|Only authorized [personnel] may enter this room.|허가된 {직원}만 이 방에 들어갈 수 있습니다.||2|1591
+department|부서|She works in the sales [department].|그녀는 영업{부}에서 일해요.||1|424
+headquarters|본사|The company moved its [headquarters] to Busan.|그 회사는 {본사}를 부산으로 옮겼다.||3|2095
+facility|시설|The new [facility] will open in May.|새 {시설}은 5월에 문을 엽니다.||3|2161
+maintenance|유지 보수, 정비|The elevator is closed for [maintenance].|엘리베이터는 {정비} 때문에 운행하지 않습니다.||2|1376
+renovation|보수 공사|The lobby is closed for [renovation].|로비는 {보수 공사}로 폐쇄되었습니다.||4|4493
+construction|공사, 건설|The road is under [construction].|그 도로는 {공사} 중이다.||2|767
+equipment|장비|Return all [equipment] by Friday.|모든 {장비}를 금요일까지 반납하세요.||2|911
+appliance|가전제품|The store sells kitchen [appliances].|그 가게는 주방 {가전제품}을 판다.||5|4627
+device|기기, 장치|Turn off all electronic [devices].|모든 전자 {기기}의 전원을 꺼 주세요.||2|1320
+manual|설명서|Read the [manual] before you use the machine.|기계를 사용하기 전에 {설명서}를 읽으세요.||3|2214
+instructions|지시, 설명|Follow the [instructions] on the box.|상자에 적힌 {설명}을 따르세요.||3|2064
+procedure|절차|Please follow the safety [procedures].|안전 {절차}를 따라 주세요.||3|1892
+regulation|규정|The new [regulations] take effect in June.|새 {규정}은 6월에 시행됩니다.||3|1740
+policy|정책, 방침|Our return [policy] has changed.|저희 반품 {방침}이 바뀌었습니다.||1|345
+comply with|~을 따르다, 준수하다|All drivers must [comply with] the rules.|모든 운전자는 규칙을 {준수해야} 합니다.||3|2161
+mandatory|의무적인|Attendance at the training is [mandatory].|그 교육은 참석이 {의무}입니다.||3|2850
+eligible|자격이 있는|You are [eligible] for a free upgrade.|고객님은 무료 업그레이드를 받을 {자격이 있습니다}.||3|2305
+authorize|허가하다, 승인하다|The manager must [authorize] this payment.|이 지급은 매니저가 {승인해야} 합니다.||5|2867
+approval|승인|We are waiting for [approval] from the city.|우리는 시의 {승인}을 기다리고 있습니다.||3|1387
+submit|제출하다|Please [submit] the form by noon.|정오까지 양식을 {제출해} 주세요.||3|2221
+submission|제출, 제출물|The deadline for [submission] is Monday.|{제출} 마감은 월요일입니다.||3|2221
+deadline|마감일, 기한|We can't miss this [deadline].|우리는 이 {마감일}을 놓치면 안 돼요.||3|2873
+extension|연장, 내선 번호|I asked for an [extension] on the report.|나는 보고서 기한 {연장}을 부탁했다.||3|2161
+expire|만료되다|My passport will [expire] next month.|내 여권은 다음 달에 {만료된다}.||4|4161
+renew|갱신하다|I need to [renew] my library card.|나는 도서관 카드를 {갱신해야} 해요.||4|3200
+subscription|구독|Your [subscription] ends in March.|고객님의 {구독}은 3월에 끝납니다.||3|3128
+subscribe to|~을 구독하다|I [subscribe to] two magazines.|나는 잡지 두 개를 {구독해요}.||3|2161
+enclose|동봉하다|I have [enclosed] a copy of the contract.|계약서 사본을 {동봉했습니다}.||5|4474
+attachment|첨부 파일|I can't open the [attachment].|{첨부 파일}이 안 열려요.||4|1679
+notify|알리다|Please [notify] us if your address changes.|주소가 바뀌면 저희에게 {알려} 주세요.||4|889
+inform|알리다, 통지하다|We regret to [inform] you that the event is canceled.|행사가 취소되었음을 {알려} 드리게 되어 유감입니다.||3|264
+inquire|문의하다|I'm calling to [inquire] about the room.|그 방에 대해 {문의하려고} 전화드렸어요.||5|2421
+inquiry|문의|Thank you for your [inquiry].|{문의}해 주셔서 감사합니다.||3|2421
+correspondence|서신, 편지 왕래|Please keep all [correspondence] in this file.|모든 {서신}은 이 파일에 보관해 주세요.||4|2840
+recipient|받는 사람|The [recipient] must sign for the package.|소포는 {받는 사람}이 서명해야 합니다.||4|3599
+signature|서명|We need your [signature] on the last page.|마지막 장에 {서명}해 주셔야 합니다.||3|615
+document|서류, 문서|Please print this [document] twice.|이 {서류}를 두 부 출력해 주세요.||3|1396
+photocopy|복사하다, 복사본|Could you make a [photocopy] of this page?|이 페이지를 {복사}해 주시겠어요?||5|12472
+stationery|문구류|The [stationery] is in the second drawer.|{문구류}는 두 번째 서랍에 있어요.||5|7345
+schedule|예정하다, 일정을 잡다|The repair is [scheduled] for Thursday.|수리는 목요일로 {예정되어 있습니다}.||2|1335
+reschedule|일정을 다시 잡다|Can we [reschedule] the interview?|면접 {일정을 다시 잡을} 수 있을까요?||5|1335
+appointment|약속, 예약|I have a dentist [appointment] at three.|나는 세 시에 치과 {예약}이 있어요.||3|2161
+reservation|예약|I'd like to make a [reservation] for four.|네 명 {예약}하고 싶어요.||4|970
+confirm|확인하다, 확정하다|I'm calling to [confirm] your order.|주문을 {확인하려고} 전화드렸습니다.||3|1319
+confirmation|확인, 확인서|You will receive a [confirmation] by email.|이메일로 {확인서}를 받게 됩니다.||3|1319
+cancel|취소하다|I had to [cancel] my gym membership.|나는 헬스장 회원권을 {취소해야} 했다.||3|2514
+registration|등록|[Registration] starts at nine.|{등록}은 아홉 시에 시작합니다.||3|1510
+enroll in|~에 등록하다|I want to [enroll in] a cooking class.|나는 요리 수업에 {등록하고} 싶어요.||3|2161
+attend|참석하다|Over two hundred people [attended] the seminar.|이백 명 넘는 사람이 세미나에 {참석했다}.||2|558
+attendee|참석자|Each [attendee] will get a free bag.|각 {참석자}는 무료 가방을 받습니다.||5|12226
+attendance|참석, 출석|[Attendance] was higher than last year.|{참석} 인원이 작년보다 많았다.||3|558
+conference|회의, 학회|She is speaking at a [conference] in Tokyo.|그녀는 도쿄에서 열리는 {학회}에서 발표해요.||2|710
+workshop|워크숍, 연수|The [workshop] is free for members.|{워크숍}은 회원에게 무료입니다.||3|2779
+venue|장소, 행사장|We need a bigger [venue] for the wedding.|결혼식을 하려면 더 큰 {장소}가 필요해요.||3|2442
+banquet|연회|The awards [banquet] begins at seven.|시상식 {연회}는 일곱 시에 시작합니다.||4|5304
+refreshments|다과|[Refreshments] will be served after the talk.|강연이 끝나면 {다과}가 제공됩니다.||5|999
+catering|출장 요리, 음식 공급|Who is doing the [catering] for the party?|파티 {출장 요리}는 누가 맡나요?||4|1088
+beverage|음료|[Beverages] are not allowed in the library.|도서관에는 {음료}를 가지고 들어갈 수 없습니다.||4|4744
+cuisine|요리, 요리법|The hotel serves local [cuisine].|그 호텔은 현지 {요리}를 제공한다.||4|4154
+keynote speaker|기조 연설자|The [keynote speaker] arrived late.|{기조 연설자}가 늦게 도착했다.||3|2161
+presentation|발표|My [presentation] lasted twenty minutes.|내 {발표}는 20분 걸렸다.||3|483
+handout|유인물|There is a [handout] on every seat.|좌석마다 {유인물}이 있습니다.||5|8602
+brochure|안내 책자|Take a [brochure] at the front desk.|안내 데스크에서 {안내 책자}를 가져가세요.||5|6707
+pamphlet|소책자|This [pamphlet] explains the tour.|이 {소책자}에 투어 설명이 있어요.||5|7131
+itinerary|여행 일정표|Your [itinerary] includes two nights in Rome.|{일정표}에는 로마에서의 이틀 밤이 포함되어 있습니다.||5|7761
+reimburse|(비용을) 돌려주다|The company will [reimburse] your travel costs.|회사가 출장 비용을 {돌려줄} 거예요.||5|6908
+reimbursement|비용 환급|Submit your receipts for [reimbursement].|{비용을 돌려받으려면} 영수증을 제출하세요.||5|6908
+expense|비용, 경비|Travel [expenses] went up this year.|올해 출장 {경비}가 늘었다.||3|2171
+allowance|수당, 허용량|You get a daily food [allowance].|하루 식비 {수당}이 나와요.||4|673
+salary|급여, 월급|The [salary] depends on your experience.|{급여}는 경력에 따라 다릅니다.||3|2105
+payroll|급여 업무, 급여 명단|She handles [payroll] for the whole company.|그녀는 회사 전체의 {급여 업무}를 맡고 있어요.||4|4399
+bonus|보너스, 상여금|Everyone got a year-end [bonus].|모두 연말 {보너스}를 받았다.||3|2161
+benefits|복리후생|The job has great [benefits].|그 일자리는 {복리후생}이 아주 좋아요.||3|2161
+promotion|승진|She got a [promotion] last week.|그녀는 지난주에 {승진}했다.||3|2161
+retire|은퇴하다|My father will [retire] next spring.|아버지는 내년 봄에 {은퇴하신다}.||3|1673
+retirement|은퇴|We threw a party for his [retirement].|우리는 그의 {은퇴} 파티를 열었다.||3|1673
+resignation|사직, 사직서|He handed in his [resignation] on Monday.|그는 월요일에 {사직서}를 냈다.||3|615
+recruit|채용하다|We plan to [recruit] ten new drivers.|우리는 새 기사 열 명을 {채용할} 계획입니다.||4|3362
+trainee|수습 직원, 교육생|The [trainees] start work on Monday.|{수습 직원들}은 월요일부터 일합니다.||4|485
+intern|인턴|Our [intern] speaks four languages.|우리 {인턴}은 4개 국어를 해요.||4|4856
+full-time|정규직의, 전일제의|She is looking for a [full-time] job.|그녀는 {전일제} 일자리를 찾고 있어요.||3|2161
+part-time|시간제의|He works [part-time] at a bakery.|그는 빵집에서 {시간제로} 일해요.||3|2161
+shift|교대 근무|I'm on the night [shift] this week.|나는 이번 주에 야간 {근무}예요.||3|2161
+overtime|초과 근무|I worked ten hours of [overtime] last week.|지난주에 {초과 근무}를 열 시간 했다.||4|3596
+workload|업무량|My [workload] is lighter in summer.|여름에는 내 {업무량}이 더 적다.||4|6233
+vacancy|공석, 빈방|We have a [vacancy] in the design team.|디자인팀에 {공석}이 하나 있습니다.||4|1998
+duty|의무, 업무|His [duties] include answering the phone.|그의 {업무}에는 전화 받기가 포함된다.||2|1239
+responsibility|책임, 책무|Closing the store is my [responsibility].|가게 문을 닫는 건 내 {책임}이에요.||2|918
+responsible for|~을 책임지는|Who is [responsible for] the budget?|누가 예산을 {책임지고} 있나요?||3|2161
+performance|실적, 성과|Your [performance] was excellent this year.|올해 당신의 {실적}은 훌륭했습니다.||1|507
+evaluation|평가|The yearly [evaluation] is next week.|연례 {평가}가 다음 주에 있어요.||3|2554
+evaluate|평가하다|We [evaluate] every product before we sell it.|우리는 판매하기 전에 모든 제품을 {평가합니다}.||3|2554
+survey|설문 조사|Please complete this short [survey].|이 짧은 {설문 조사}를 작성해 주세요.||2|1292
+questionnaire|설문지|The [questionnaire] has only five questions.|그 {설문지}에는 질문이 다섯 개뿐이다.||4|6279
+feedback|의견, 피드백|We welcome your [feedback].|여러분의 {의견}을 환영합니다.||3|2208
+complaint|불만, 항의|We received a [complaint] about the noise.|소음에 대한 {항의}를 받았습니다.||3|2201
+satisfied|만족한|Are you [satisfied] with our service?|저희 서비스에 {만족하셨나요}?||3|2348
+satisfaction|만족|Customer [satisfaction] is our first goal.|고객 {만족}이 저희의 첫 번째 목표입니다.||3|2348
+inconvenience|불편|We apologize for the [inconvenience].|{불편}을 드려 죄송합니다.||4|2748
+courteous|공손한, 정중한|The staff were [courteous] and helpful.|직원들은 {정중하고} 도움이 되었다.||5|7973
+prompt|신속한|Thank you for your [prompt] reply.|{신속한} 답변 감사합니다.||4|3872
+promptly|신속하게, 정각에|The meeting will start [promptly] at ten.|회의는 열 시 {정각에} 시작합니다.||4|3872
+immediately|즉시|Call me [immediately] if there is a problem.|문제가 있으면 {즉시} 전화하세요.||2|761
+currently|현재|The store is [currently] closed.|그 가게는 {현재} 문을 닫았습니다.||2|393
+previously|이전에|She [previously] worked for an airline.|그녀는 {이전에} 항공사에서 일했다.||2|740
+approximately|대략|The tour lasts [approximately] two hours.|투어는 {대략} 두 시간 걸립니다.||2|1388
+nearly|거의|The new office is [nearly] finished.|새 사무실은 {거의} 완성되었다.||2|374
+shortly|곧|The doctor will see you [shortly].|의사 선생님이 {곧} 진료하실 거예요.||3|346
+prior to|~ 전에|Arrive one hour [prior to] the flight.|비행 한 시간 {전에} 도착하세요.||3|2161
+in addition to|~ 외에도|[In addition to] cakes, we sell bread.|저희는 케이크 {외에도} 빵을 팝니다.||3|2161
+regarding|~에 관하여|I'm writing [regarding] your order.|귀하의 주문{에 관하여} 연락드립니다.||2|1333
+regardless of|~와 상관없이|Anyone can join, [regardless of] age.|나이{와 상관없이} 누구나 가입할 수 있습니다.||3|2161
+throughout|~ 내내, 곳곳에|The café is open [throughout] the year.|그 카페는 일 년 {내내} 문을 연다.||2|753
+discount|할인|Members get a ten percent [discount].|회원은 10퍼센트 {할인}을 받습니다.||3|232
+voucher|상품권, 할인권|I have a [voucher] for a free coffee.|나는 무료 커피 {쿠폰}이 있어요.||4|6032
+merchandise|상품|All [merchandise] is half price today.|오늘은 모든 {상품}이 반값입니다.||4|3636
+retail|소매|She has worked in [retail] for ten years.|그녀는 {소매}업에서 10년간 일했다.||2|1627
+wholesale|도매의|We buy fruit at [wholesale] prices.|우리는 과일을 {도매}가로 산다.||4|3478
+clearance sale|재고 정리 세일|The shoe store is having a [clearance sale].|그 신발 가게는 {재고 정리 세일} 중이다.||3|2161
+in stock|재고가 있는|Do you have this shirt [in stock]?|이 셔츠 {재고 있나요}?||3|2161
+out of stock|품절된|Sorry, that size is [out of stock].|죄송하지만 그 치수는 {품절이에요}.||3|2161
+catalog|카탈로그, 목록|Our new [catalog] comes out in April.|저희 새 {카탈로그}는 4월에 나옵니다.||4|3701
+item|품목, 물건|You can return any [item] within a week.|일주일 안에는 어떤 {물건}이든 반품할 수 있습니다.||2|1097
+quantity|수량|The price depends on the [quantity].|가격은 {수량}에 따라 다릅니다.||3|3073
+quality|품질|The [quality] is good for the price.|가격에 비해 {품질}이 좋아요.||1|567
+sample|견본, 샘플|Would you like to try a free [sample]?|무료 {샘플} 써 보시겠어요?||3|1674
+customer|고객|A [customer] left her umbrella here.|한 {고객}이 우산을 두고 갔어요.||2|1089
+client|의뢰인, 고객|I'm meeting a [client] at noon.|나는 정오에 {고객}을 만나요.||3|1639
+clerk|점원, 사무원|The [clerk] showed me a cheaper one.|{점원}이 더 싼 것을 보여 주었다.||3|3336
+cashier|계산원|Please pay the [cashier].|{계산원}에게 계산해 주세요.||4|5420
+receptionist|접수 담당자|The [receptionist] will call you a taxi.|{접수 담당자}가 택시를 불러 드릴 거예요.||5|2499
+technician|기술자|A [technician] will fix the copier today.|{기술자}가 오늘 복사기를 고칠 거예요.||4|1156
+plumber|배관공|The sink is leaking, so I called a [plumber].|싱크대가 새서 {배관공}을 불렀다.||5|5348
+electrician|전기 기사|The [electrician] checked all the lights.|{전기 기사}가 모든 조명을 점검했다.||5|7522
+carpenter|목수|A [carpenter] built these shelves.|{목수}가 이 선반을 만들었다.||4|4153
+architect|건축가|The [architect] changed the design twice.|{건축가}는 설계를 두 번 바꿨다.||3|2994
+accountant|회계사|My [accountant] does my taxes.|내 {회계사}가 세금 신고를 해 준다.||4|448
+tenant|세입자|The [tenant] pays the water bill.|수도 요금은 {세입자}가 낸다.||4|3877
+landlord|집주인|My [landlord] fixed the heater.|{집주인}이 난방기를 고쳐 주었다.||4|3819
+lease|임대차 계약|We signed a two-year [lease].|우리는 2년 {임대차 계약}에 서명했다.||3|2684
+rent|임대료, 집세|The [rent] is due on the first of the month.|{집세}는 매달 1일에 내야 한다.||2|1534
+property|부동산, 재산|He owns [property] near the beach.|그는 해변 근처에 {부동산}이 있다.||1|566
+real estate agent|부동산 중개인|The [real estate agent] showed us three houses.|{부동산 중개인}이 집 세 채를 보여 주었다.||3|2161
+spacious|널찍한|The new office is bright and [spacious].|새 사무실은 밝고 {널찍하다}.||4|434
+furnished|가구가 갖춰진|I'm looking for a [furnished] apartment.|나는 {가구가 갖춰진} 아파트를 찾고 있어요.||4|2310
+utilities|공과금|Are [utilities] included in the rent?|집세에 {공과금}이 포함되어 있나요?||4|2375
+electricity|전기|The storm cut off the [electricity].|폭풍으로 {전기}가 끊겼다.||3|1203
+located in|~에 위치한|Our store is [located in] the city center.|저희 가게는 도심에 {위치해 있습니다}.||3|2161
+adjacent to|~에 인접한|The parking lot is [adjacent to] the hotel.|주차장은 호텔에 {인접해 있습니다}.||3|2161
+opposite|맞은편에|The bank is [opposite] the post office.|은행은 우체국 {맞은편에} 있어요.||2|1444
+entrance|입구|Meet me at the main [entrance].|정문 {입구}에서 만나요.||3|1038
+hallway|복도|The restroom is at the end of the [hallway].|화장실은 {복도} 끝에 있습니다.||4|4589
+stairs|계단|Take the [stairs] to the second floor.|2층까지 {계단}으로 가세요.||3|2818
+aisle|통로|You can find rice in [aisle] four.|쌀은 4번 {통로}에 있습니다.||4|4568
+shelf|선반|She put the books back on the [shelf].|그녀는 책을 {선반}에 다시 꽂았다.||3|3288
+drawer|서랍|The keys are in the top [drawer].|열쇠는 맨 위 {서랍}에 있어요.||4|1035
+container|용기, 컨테이너|Put the soup in a plastic [container].|수프를 플라스틱 {용기}에 담으세요.||3|1299
+ladder|사다리|He is climbing a [ladder].|그는 {사다리}를 오르고 있다.||3|796
+cart|수레, 카트|She is pushing a shopping [cart].|그녀는 쇼핑 {카트}를 밀고 있다.||4|2113
+vehicle|차량|No [vehicles] are allowed in the park.|공원에는 {차량}이 들어갈 수 없습니다.||2|1136
+pedestrian|보행자|The driver stopped for a [pedestrian].|운전자는 {보행자}를 위해 멈췄다.||4|4656
+intersection|교차로|Turn left at the next [intersection].|다음 {교차로}에서 좌회전하세요.||4|3862
+detour|우회로|We took a [detour] because of the accident.|우리는 사고 때문에 {우회로}로 갔다.||5|7980
+traffic|교통, 교통량|[Traffic] is always bad on Fridays.|금요일에는 늘 {교통}이 막힌다.||2|972
+transportation|교통수단, 운송|Is there public [transportation] to the airport?|공항까지 가는 대중{교통}이 있나요?||2|1315
+fare|(교통) 요금|The bus [fare] went up again.|버스 {요금}이 또 올랐다.||4|3582
+fee|수수료, 요금|There is a small [fee] for parking.|주차에는 약간의 {요금}이 있습니다.||3|1324
+fine print|작은 글씨로 된 세부 조항|Always read the [fine print] before you sign.|서명하기 전에 항상 {세부 조항}을 읽으세요.||3|2161
+overdue|기한이 지난|This library book is [overdue].|이 도서관 책은 {기한이 지났어요}.||4|5878
+balance|잔액|You can check your [balance] online.|온라인에서 {잔액}을 확인할 수 있습니다.||3|2161
+account|계좌|I opened a savings [account].|나는 저축 {계좌}를 만들었다.||3|2161
+transaction|거래|Each [transaction] is recorded.|모든 {거래}는 기록됩니다.||3|2542
+withdraw|(돈을) 인출하다|I need to [withdraw] some cash.|나는 현금을 좀 {인출해야} 해요.||3|3175
+loan|대출|They took out a [loan] to buy a house.|그들은 집을 사려고 {대출}을 받았다.||2|1309
+insurance|보험|Does your [insurance] cover this?|당신 {보험}으로 이게 처리되나요?||2|817
+tax|세금|The price does not include [tax].|가격에는 {세금}이 포함되어 있지 않습니다.||1|532
+budget|예산|We finished the project under [budget].|우리는 {예산}보다 적게 들여 일을 끝냈다.||2|1014
+quarter|분기|Sales rose in the third [quarter].|3{분기}에 매출이 올랐다.||3|2161
+fiscal year|회계 연도|Our [fiscal year] ends in June.|우리 {회계 연도}는 6월에 끝난다.||3|2161
+merger|합병|The [merger] created five hundred jobs.|그 {합병}으로 일자리 오백 개가 생겼다.||4|3466
+expand|확장하다|The bakery plans to [expand] next year.|그 빵집은 내년에 {확장할} 계획이다.||3|1643
+expansion|확장|The airport [expansion] will take three years.|공항 {확장}은 3년이 걸릴 것이다.||3|1643
+launch|출시하다|They will [launch] a new phone in May.|그들은 5월에 새 휴대폰을 {출시할} 것이다.||2|1286
+advertise|광고하다|We [advertise] on local radio.|우리는 지역 라디오에 {광고해요}.||4|1632
+advertisement|광고|I saw your [advertisement] in the paper.|신문에서 {광고}를 봤어요.||4|1632
+publication|출판, 출판물|The magazine stopped [publication] last year.|그 잡지는 작년에 {출판}을 중단했다.||3|630
+edition|(출판물의) 판|This is the third [edition] of the book.|이것은 그 책의 제3{판}이다.||3|2161
+editor|편집자|The [editor] cut two pages.|{편집자}는 두 페이지를 잘라 냈다.||2|1437
+press release|보도 자료|We sent out a [press release] this morning.|우리는 오늘 아침 {보도 자료}를 냈습니다.||3|2161
+announce|발표하다|They will [announce] the winner tonight.|오늘 밤 수상자를 {발표할} 거예요.||3|776
+announcement|발표, 안내 방송|I have an important [announcement].|중요한 {발표}가 있습니다.||3|776
+award|상|He won an [award] for his design.|그는 디자인으로 {상}을 받았다.||2|906
+nominate|후보로 추천하다|She was [nominated] for best actress.|그녀는 여우주연상 {후보로 올랐다}.||4|2648
+recognition|인정, 표창|He received [recognition] for his hard work.|그는 노고를 {인정}받았다.||3|1695
+dedicated|헌신적인|We have a small but [dedicated] team.|우리에게는 작지만 {헌신적인} 팀이 있습니다.||2|1522
+experienced|경험이 많은|We need an [experienced] chef.|우리는 {경험이 많은} 요리사가 필요해요.||2|395
+knowledgeable|아는 것이 많은|Our guide was friendly and [knowledgeable].|우리 가이드는 친절하고 {아는 것이 많았다}.||4|5681
+reference|추천서, 참고|Can I use your name as a [reference]?|{추천인}으로 당신 이름을 써도 될까요?||3|2161
+recommend|추천하다|Can you [recommend] a good restaurant?|좋은 식당을 {추천해} 주시겠어요?||2|1468
+recommendation|추천|I bought it on her [recommendation].|나는 그녀의 {추천}으로 그것을 샀다.||3|1468
+complimentary|무료의|Breakfast is [complimentary] for guests.|투숙객에게 아침 식사는 {무료}입니다.||5|3703
+exclusive|독점적인, 전용의|Members get [exclusive] offers.|회원은 {전용} 혜택을 받습니다.||2|1580
+valid|유효한|This ticket is [valid] for one day.|이 표는 하루 동안 {유효합니다}.||3|2051
+additional|추가의|There is no [additional] charge.|{추가} 요금은 없습니다.||2|757
+specific|구체적인|Do you have a [specific] date in mind?|생각해 두신 {구체적인} 날짜가 있나요?||2|684
+durable|내구성이 있는|These boots are [durable] and warm.|이 부츠는 {튼튼하고} 따뜻해요.||4|4802
+fragrance|향기, 향수|This soap has a light [fragrance].|이 비누는 {향}이 은은하다.||4|5675
+fabric|직물, 천|This [fabric] is soft and light.|이 {천}은 부드럽고 가볍다.||3|3012
+manufacturer|제조업체|Contact the [manufacturer] for spare parts.|예비 부품은 {제조업체}에 문의하세요.||3|1588
+manufacture|제조하다|The factory [manufactures] car seats.|그 공장은 자동차 시트를 {제조한다}.||4|1588
+assembly line|조립 라인|He works on the [assembly line].|그는 {조립 라인}에서 일한다.||3|2161
+inspect|점검하다|Workers [inspect] the machines every day.|작업자들은 매일 기계를 {점검한다}.||4|2422
+inspection|점검|The building passed the safety [inspection].|그 건물은 안전 {점검}을 통과했다.||3|2422
+install|설치하다|They will [install] new windows tomorrow.|내일 새 창문을 {설치할} 거예요.||3|1987
+installation|설치|[Installation] takes about an hour.|{설치}는 한 시간쯤 걸립니다.||3|1987
+assemble|조립하다|The desk is easy to [assemble].|그 책상은 {조립하기} 쉬워요.||4|1456
+malfunction|오작동, 고장|The delay was caused by an engine [malfunction].|지연은 엔진 {고장} 때문이었다.||5|7320
+security|보안, 안전|Show your card at the [security] desk.|{보안} 데스크에서 카드를 보여 주세요.||1|466
+emergency exit|비상구|The [emergency exit] is behind you.|{비상구}는 뒤쪽에 있습니다.||3|2161
+environmentally friendly|친환경적인|We use [environmentally friendly] bags.|저희는 {친환경} 봉투를 씁니다.||3|2161
+recycle|재활용하다|Please [recycle] your bottles here.|병은 여기에 {재활용해} 주세요.||5|1476
+participate in|~에 참가하다|Over fifty people [participated in] the race.|오십 명이 넘는 사람이 경주에 {참가했다}.||3|2161
+participant|참가자|All [participants] will receive a T-shirt.|모든 {참가자}는 티셔츠를 받습니다.||4|1935
+sponsor|후원하다, 후원자|A local bank is [sponsoring] the festival.|지역 은행이 그 축제를 {후원하고} 있다.||3|2504
+donation|기부|Every [donation] helps the children.|모든 {기부}가 아이들에게 도움이 됩니다.||3|2945

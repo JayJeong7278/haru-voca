@@ -1,6 +1,6 @@
 // VERSION은 `npm run release`가 파일 내용으로 계산해 넣는다.
-const VERSION = '0c889603cf';
-const FILES = ['./', 'index.html', 'style.css', 'manifest.webmanifest', 'src/app.js', 'src/srs.js', 'src/stats.js', 'src/answer.js', 'src/level.js', 'src/words.js', 'src/csv.js', 'src/store.js', 'words/en.txt', 'words/en-review.txt', 'fonts/Pretendard-Medium.subset.woff2', 'fonts/Pretendard-Bold.subset.woff2', 'icons/icon-192.png', 'icons/icon-512.png'];
+const VERSION = '40d9a83d40';
+const FILES = ['./', 'index.html', 'style.css', 'manifest.webmanifest', 'src/app.js', 'src/srs.js', 'src/stats.js', 'src/answer.js', 'src/level.js', 'src/words.js', 'src/csv.js', 'src/store.js', 'words/en.txt', 'words/en-review.txt', 'words/toeic.txt', 'words/toefl.txt', 'words/biz.txt', 'words/trip.txt', 'fonts/Pretendard-Medium.subset.woff2', 'fonts/Pretendard-Bold.subset.woff2', 'icons/icon-192.png', 'icons/icon-512.png'];
 const CACHE = `haru-voca-r-${VERSION}`;
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting()));

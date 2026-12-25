@@ -1,17 +1,24 @@
 // 단어 파일 형식:  단어|뜻|빈칸은 [대괄호]인 문장|번역, 해당 뜻은 {중괄호}[|발음 표기|난이도 1~5|빈도 순위]
 // 대화문은 ' // '로 A와 B를 나눈다.
 // 바로 아래 줄이 + 로 시작하면 같은 단어의 추가 예문:  +문장|번역
+const deck = (prefix, file, topic, name, about) => ({ prefix, lang: 'en', speech: 'en-US', file: `./words/${file}.txt`, topic, name, about });
+/** topic이 같은 묶음은 설정에서 함께 켜고 끈다. */
 export const DECKS = [
-  { prefix: 'en', lang: 'en', speech: 'en-US', file: './words/en.txt' },
-  { prefix: 'enr', lang: 'en', speech: 'en-US', file: './words/en-review.txt' },
+  deck('en', 'en', 'basic', '일상', '자주 쓰는 단어와 표현'),
+  deck('enr', 'en-review', 'basic'),
+  deck('toeic', 'toeic', 'toeic', '토익', '사무실, 주문, 안내문'),
+  deck('toefl', 'toefl', 'toefl', '토플', '과학, 역사, 학술 글'),
+  deck('biz', 'biz', 'biz', '비즈니스', '회의, 계약, 이메일'),
+  deck('trip', 'trip', 'trip', '여행', '공항, 호텔, 식당, 길 찾기'),
 ];
+export const TOPICS = DECKS.filter((d) => d.name);
 
 export function parseSentence(s, ko = '') {
   const m = s.match(/^(.*?)\[([^\]]+)\](.*)$/s);
   return m ? { pre: m[1], answer: m[2], post: m[3], ko: ko.trim() } : null;
 }
 
-export function parseDeck(text, { prefix, lang }) {
+export function parseDeck(text, { prefix, lang, topic = 'basic' }) {
   const out = [], count = {};
   for (const line of text.split(/\r?\n/)) {
     if (!line.trim() || line.startsWith('#')) continue;
@@ -27,7 +34,7 @@ export function parseDeck(text, { prefix, lang }) {
     if (!word || !meaning || !ex) throw new Error(`단어 형식 오류: ${line}`);
     count[word] = (count[word] ?? 0) + 1;
     // 같은 단어의 다른 뜻은 ~2, ~3. 순서가 곧 id이므로 새 뜻은 뒤에만 추가할 것.
-    out.push({ id: `${prefix}:${word}${count[word] > 1 ? `~${count[word]}` : ''}`, lang, word, meaning, pron: pron ?? '', ...(level && { level: +level }), ...(rank && { rank: +rank }), examples: [ex] });
+    out.push({ id: `${prefix}:${word}${count[word] > 1 ? `~${count[word]}` : ''}`, lang, topic, word, meaning, pron: pron ?? '', ...(level && { level: +level }), ...(rank && { rank: +rank }), examples: [ex] });
   }
   return out;
 }

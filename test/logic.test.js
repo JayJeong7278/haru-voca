@@ -232,3 +232,12 @@ test('완료 화면의 말은 실제 기록과 맞는다', () => {
   st.history['2026-12-23'] = { n: 9 }; assert.match(cheer(st, T).sub, /최고 기록/);
   st.history['2026-12-23'].n = 10; assert.doesNotMatch(cheer(st, T).sub, /최고 기록/);
 });
+test('새 단어는 고른 주제에서 번갈아 나온다', () => {
+  const st = S.newState(T), mk = (t, level, n = 5) => Array.from({ length: n }, (_, i) => ({ id: `${t}:${i}`, topic: t, level }));
+  const words = [...mk('basic', 3), ...mk('toeic', 3), ...mk('trip', 1)], next = () => { const w = S.pickNew(st, words); S.answer(st, { id: w.id, kind: 'new' }, ok, T); st.level.v = 3; return w.id; };
+  st.settings.topics = ['basic', 'toeic', 'trip'];
+  assert.deepEqual([next(), next(), next()], ['basic:0', 'toeic:0', 'basic:1']); // 여행은 난이도가 멀어 건너뛴다
+  st.settings.topics = ['trip']; assert.equal(next(), 'trip:0');
+  assert.equal(S.freshWords(st, words).length, 4); assert.equal(S.pickNew(st, [...words, { id: 'my:1' }]).id, 'my:1');
+  st.settings.topics = ['toefl']; assert.equal(S.pickNew(st, words), undefined);
+});

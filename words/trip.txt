@@ -1,0 +1,233 @@
+# 여행 단어. 새 줄은 반드시 맨 아래에 추가할 것.
+boarding pass|탑승권|May I see your [boarding pass]?|{탑승권}을 보여 주시겠어요?||3|2161
+passport|여권|I left my [passport] at the hotel.|호텔에 {여권}을 두고 왔어요.||3|3154
+visa|비자, 사증|Do I need a [visa] to visit Vietnam?|베트남에 가려면 {비자}가 필요한가요?||3|2864
+departure|출발|The [departure] time has changed.|{출발} 시간이 바뀌었습니다.||3|2521
+arrival|도착|Our [arrival] was two hours late.|우리는 {도착}이 두 시간 늦었다.||3|1068
+gate|탑승구|Our flight leaves from [gate] seven.|우리 비행기는 7번 {탑승구}에서 떠나요.||3|1805
+terminal|터미널, 공항 청사|Which [terminal] is it?|몇 번 {터미널}인가요?||3|436
+boarding time|탑승 시간|The [boarding time] is 9:20.|{탑승 시간}은 9시 20분입니다.||3|2161
+layover|경유 대기 시간|We have a three-hour [layover] in Dubai.|우리는 두바이에서 세 시간 {경유}해요.||5|12766
+connecting flight|연결 항공편|I missed my [connecting flight].|{연결 항공편}을 놓쳤어요.||3|2161
+direct flight|직항편|Is there a [direct flight] to Rome?|로마로 가는 {직항편}이 있나요?||3|2161
+round trip|왕복 여행|How much is a [round trip] to Osaka?|오사카까지 {왕복}은 얼마예요?||3|2161
+one-way ticket|편도 표|I'd like a [one-way ticket] to London.|런던행 {편도 표} 한 장 주세요.||3|2161
+airline|항공사|Which [airline] are you flying with?|어느 {항공사}를 이용하세요?||3|2599
+baggage claim|수하물 찾는 곳|Where is the [baggage claim]?|{수하물 찾는 곳}이 어디예요?||3|2161
+baggage|수하물, 짐|My [baggage] didn't arrive.|제 {짐}이 안 왔어요.||4|4464
+luggage|여행 가방, 짐|Can I leave my [luggage] here?|여기에 {짐}을 맡겨도 될까요?||4|4210
+suitcase|여행 가방|My [suitcase] has a broken wheel.|내 {여행 가방}은 바퀴가 부서졌어요.||4|5584
+backpack|배낭|He traveled with only a [backpack].|그는 {배낭} 하나만 메고 여행했다.||4|4278
+carry-on|기내 휴대용 가방|I only have a [carry-on].|저는 {기내용 가방}만 있어요.||3|2161
+overweight|중량을 초과한|Your bag is two kilos [overweight].|가방이 2킬로 {초과됐습니다}.||4|4486
+customs|세관|It took an hour to get through [customs].|{세관}을 통과하는 데 한 시간 걸렸다.||3|1089
+declare|(세관에) 신고하다|Do you have anything to [declare]?|{신고하실} 물건이 있나요?||3|2161
+duty-free|면세의|I bought perfume at the [duty-free] shop.|{면세}점에서 향수를 샀어요.||3|2161
+immigration|출입국 심사|The line at [immigration] was long.|{출입국 심사} 줄이 길었다.||3|1809
+purpose of your visit|방문 목적|What is the [purpose of your visit]?|{방문 목적}이 무엇인가요?||3|2161
+sightseeing|관광|I'm here for [sightseeing].|{관광}하러 왔어요.||5|8485
+window seat|창가 자리|I'd like a [window seat], please.|{창가 자리}로 부탁해요.||3|2161
+aisle seat|통로 자리|Do you have an [aisle seat]?|{통로 자리} 있나요?||3|2161
+overhead bin|머리 위 짐칸|Put your bag in the [overhead bin].|가방을 {머리 위 짐칸}에 넣으세요.||3|2161
+seat belt|안전벨트|Please fasten your [seat belt].|{안전벨트}를 매 주세요.||3|2161
+flight attendant|승무원|The [flight attendant] brought me a blanket.|{승무원}이 담요를 가져다주었다.||3|2161
+pilot|조종사|The [pilot] said we would land early.|{조종사}는 일찍 착륙할 거라고 말했다.||3|1692
+land|착륙하다|We will [land] in twenty minutes.|20분 뒤에 {착륙합니다}.||3|2161
+takeoff|이륙|Turn off your phone before [takeoff].|{이륙} 전에 휴대폰을 꺼 주세요.||5|6915
+blanket|담요|Could I have another [blanket]?|{담요} 하나 더 주시겠어요?||3|3047
+pillow|베개|This [pillow] is too hard.|이 {베개}는 너무 딱딱해요.||4|3504
+jet lag|시차 피로|I still have [jet lag].|아직 {시차 적응}이 안 됐어요.||3|2161
+time difference|시차|What's the [time difference] with Seoul?|서울과 {시차}가 어떻게 되나요?||3|2161
+airsick|비행기 멀미가 나는|I feel a little [airsick].|{비행기 멀미가} 좀 나요.||5|7500
+carsick|차멀미가 나는|She gets [carsick] on mountain roads.|그녀는 산길에서 {차멀미를} 한다.||5|7500
+currency|통화, 화폐|What [currency] do they use in Turkey?|튀르키예에서는 어떤 {화폐}를 쓰나요?||3|393
+exchange rate|환율|What's the [exchange rate] today?|오늘 {환율}이 어떻게 되나요?||3|2161
+exchange money|환전하다|Where can I [exchange money]?|어디서 {환전할} 수 있나요?||3|2161
+cash|현금|Do you take [cash] only?|{현금}만 받나요?||2|843
+coin|동전|I need a [coin] for the locker.|사물함에 쓸 {동전}이 필요해요.||3|2384
+small bills|소액 지폐|Can I have it in [small bills]?|{소액 지폐}로 주시겠어요?||3|2161
+credit card|신용 카드|Can I pay by [credit card]?|{신용 카드}로 내도 되나요?||3|2161
+ATM|현금 인출기|Is there an [ATM] near here?|이 근처에 {현금 인출기}가 있나요?||3|2161
+front desk|(호텔) 안내 데스크|Call the [front desk] if you need help.|도움이 필요하면 {안내 데스크}로 전화하세요.||3|2161
+lobby|로비|Let's meet in the [lobby] at six.|여섯 시에 {로비}에서 만나요.||3|3228
+check out|(호텔에서) 퇴실하다|What time do we have to [check out]?|몇 시에 {퇴실해야} 하나요?||3|2161
+single room|1인실|I booked a [single room].|{1인실}을 예약했어요.||3|2161
+double room|2인실|How much is a [double room]?|{2인실}은 얼마인가요?||3|2161
+twin beds|1인용 침대 두 개|We'd like a room with [twin beds].|{침대 두 개} 있는 방으로 부탁해요.||3|2161
+ocean view|바다 전망|I'd like a room with an [ocean view].|{바다 전망} 방으로 부탁합니다.||3|2161
+room service|룸서비스|We ordered [room service] for breakfast.|우리는 아침으로 {룸서비스}를 시켰다.||3|2161
+wake-up call|모닝콜|I'd like a [wake-up call] at six.|여섯 시에 {모닝콜} 부탁드려요.||3|2161
+room key|방 열쇠|I locked my [room key] inside.|{방 열쇠}를 안에 두고 문을 잠갔어요.||3|2161
+towel|수건|Could we get some extra [towels]?|{수건}을 더 받을 수 있을까요?||4|3610
+toiletries|세면도구|The hotel gives free [toiletries].|그 호텔은 {세면도구}를 무료로 준다.||5|12210
+toothbrush|칫솔|I forgot my [toothbrush].|{칫솔}을 깜빡했어요.||5|6693
+toilet paper|화장지|There's no [toilet paper] in here.|여기 {화장지}가 없어요.||3|2161
+hair dryer|헤어드라이어|Is there a [hair dryer] in the room?|방에 {헤어드라이어} 있나요?||3|2161
+air conditioner|에어컨|The [air conditioner] is too loud.|{에어컨} 소리가 너무 커요.||3|2161
+heater|난방기|The [heater] doesn't work.|{난방기}가 안 돼요.||4|949
+hot water|뜨거운 물|There is no [hot water] in the shower.|샤워기에서 {뜨거운 물}이 안 나와요.||3|2161
+laundry|세탁물, 세탁|Where can I do my [laundry]?|{빨래}는 어디서 할 수 있나요?||3|3113
+adapter|어댑터, 변환 플러그|Do you sell plug [adapters]?|플러그 {어댑터} 파나요?||4|2663
+charger|충전기|Can I borrow your phone [charger]?|휴대폰 {충전기} 좀 빌려도 될까요?||4|688
+outlet|콘센트|Is there an [outlet] near the table?|탁자 근처에 {콘센트}가 있나요?||3|2161
+no vacancy|빈방 없음|The sign said "[No vacancy]."|표지판에 "{빈방 없음}"이라고 쓰여 있었다.||3|2161
+hostel|호스텔|We stayed at a cheap [hostel].|우리는 저렴한 {호스텔}에 묵었다.||4|6325
+inn|여관|The [inn] is two hundred years old.|그 {여관}은 이백 년 되었다.||3|1733
+accommodation|숙소|The price includes [accommodation].|가격에 {숙소}가 포함되어 있습니다.||3|3087
+stay|머무르다, 묵다|We will [stay] for three nights.|우리는 사흘 밤 {묵을} 거예요.||1|347
+late checkout|늦은 퇴실|Can I get a [late checkout]?|{늦게 퇴실}해도 될까요?||3|2161
+tourist|관광객|The square is full of [tourists].|광장은 {관광객}으로 가득하다.||3|754
+tourist information center|관광 안내소|Is there a [tourist information center]?|{관광 안내소}가 있나요?||3|2161
+guidebook|여행 안내서|The [guidebook] says it closes at five.|{여행 안내서}에는 다섯 시에 닫는다고 나와 있어요.||5|10113
+guided tour|가이드 투어|We took a [guided tour] of the palace.|우리는 궁전 {가이드 투어}를 했다.||3|2161
+tour guide|관광 가이드|Our [tour guide] spoke Korean.|우리 {관광 가이드}는 한국어를 했다.||3|2161
+landmark|명소, 랜드마크|The tower is a famous [landmark].|그 탑은 유명한 {명소}이다.||4|3820
+monument|기념비|The [monument] was built in 1890.|그 {기념비}는 1890년에 세워졌다.||4|3771
+statue|동상|Meet me by the [statue].|{동상} 옆에서 만나요.||3|2985
+palace|궁전|The [palace] is closed on Mondays.|그 {궁전}은 월요일에 닫습니다.||3|1868
+castle|성|We climbed up to the [castle].|우리는 {성}까지 올라갔다.||3|1851
+cathedral|대성당|The [cathedral] has beautiful windows.|그 {대성당}은 창문이 아름답다.||4|3373
+temple|사원, 절|Take off your shoes in the [temple].|{사원}에서는 신발을 벗으세요.||3|1873
+ruins|유적, 폐허|We walked around the ancient [ruins].|우리는 고대 {유적}을 둘러보았다.||3|2252
+souvenir|기념품|I bought a [souvenir] for my sister.|여동생에게 줄 {기념품}을 샀어요.||5|6838
+postcard|엽서|I sent a [postcard] from Paris.|나는 파리에서 {엽서}를 보냈다.||4|6274
+gift shop|기념품점|The [gift shop] is next to the exit.|{기념품점}은 출구 옆에 있어요.||3|2161
+flea market|벼룩시장|There's a [flea market] every Sunday.|일요일마다 {벼룩시장}이 열려요.||3|2161
+admission|입장, 입장료|[Admission] is free for children.|어린이는 {입장료}가 무료입니다.||3|1516
+ticket office|매표소|Where is the [ticket office]?|{매표소}가 어디예요?||3|2161
+opening hours|영업시간|What are the [opening hours]?|{영업시간}이 어떻게 되나요?||3|2161
+take a picture|사진을 찍다|Could you [take a picture] of us?|저희 {사진 좀 찍어} 주시겠어요?||3|2161
+scenery|경치|The [scenery] was amazing.|{경치}가 정말 놀라웠어요.||4|4821
+view|전망, 경치|The [view] from the top is great.|꼭대기에서 보는 {전망}이 멋져요.||3|2161
+waterfall|폭포|We hiked to a [waterfall].|우리는 {폭포}까지 걸어 올라갔다.||4|5651
+cliff|절벽|Don't stand near the [cliff].|{절벽} 가까이 서지 마세요.||3|2941
+cave|동굴|It was cold inside the [cave].|{동굴} 안은 추웠다.||3|2573
+island|섬|The [island] has no cars.|그 {섬}에는 차가 없다.||2|714
+beach|해변|The [beach] is a ten-minute walk away.|{해변}은 걸어서 10분 거리예요.||2|842
+shore|물가, 해안|We found shells on the [shore].|우리는 {해안}에서 조개껍데기를 주웠다.||3|2189
+tide|조수, 밀물과 썰물|The [tide] is coming in.|{밀물}이 들어오고 있다.||3|3173
+sunscreen|자외선 차단제|Don't forget to put on [sunscreen].|{자외선 차단제} 바르는 거 잊지 마세요.||5|7346
+sunburn|햇볕에 탐|I got a bad [sunburn].|{햇볕에 심하게 탔어요}.||5|10148
+swimsuit|수영복|I need to buy a [swimsuit].|{수영복}을 사야 해요.||5|7411
+lifeguard|안전 요원|There is no [lifeguard] today.|오늘은 {안전 요원}이 없습니다.||5|9077
+snorkeling|스노클링|We went [snorkeling] in Bali.|우리는 발리에서 {스노클링}을 했다.||5|12695
+life jacket|구명조끼|Everyone must wear a [life jacket].|모두 {구명조끼}를 입어야 합니다.||3|2161
+trail|산길, 등산로|The [trail] is five kilometers long.|그 {등산로}는 길이가 5킬로미터이다.||3|1874
+hike|도보 여행, 등산|We went on a [hike] in the mountains.|우리는 산으로 {등산}을 갔다.||4|3546
+campsite|야영장|The [campsite] is by the lake.|{야영장}은 호숫가에 있다.||5|8865
+tent|텐트|We put up the [tent] in the rain.|우리는 빗속에서 {텐트}를 쳤다.||3|3171
+flashlight|손전등|Bring a [flashlight] for the cave.|동굴에 가려면 {손전등}을 가져오세요.||4|6115
+bug spray|벌레 퇴치제|You'll need [bug spray] at night.|밤에는 {벌레 퇴치제}가 필요할 거예요.||3|2161
+weather forecast|일기 예보|The [weather forecast] says it will rain.|{일기 예보}에서 비가 온대요.||3|2161
+umbrella|우산|Take an [umbrella] just in case.|혹시 모르니 {우산}을 가져가세요.||4|3838
+subway|지하철|Is it faster by [subway]?|{지하철}이 더 빠른가요?||3|3168
+subway station|지하철역|Where is the nearest [subway station]?|가장 가까운 {지하철역}이 어디예요?||3|2161
+bus stop|버스 정류장|The [bus stop] is across the street.|{버스 정류장}은 길 건너에 있어요.||3|2161
+taxi stand|택시 승강장|There's a [taxi stand] outside.|밖에 {택시 승강장}이 있어요.||3|2161
+platform|승강장|The train leaves from [platform] three.|기차는 3번 {승강장}에서 떠납니다.||3|2161
+timetable|시간표|Do you have a train [timetable]?|기차 {시간표} 있나요?||4|6293
+get on|(탈것에) 타다|We [got on] the wrong bus.|우리는 버스를 잘못 {탔다}.||3|2161
+get off|(탈것에서) 내리다|Where should I [get off]?|어디서 {내려야} 하나요?||3|2161
+last train|막차|What time is the [last train]?|{막차}가 몇 시인가요?||3|2161
+express train|급행열차|The [express train] doesn't stop here.|{급행열차}는 여기 서지 않습니다.||3|2161
+ferry|여객선|We took a [ferry] to the island.|우리는 {여객선}을 타고 섬에 갔다.||3|3270
+cruise|유람선 여행|They went on a [cruise] to Alaska.|그들은 알래스카로 {유람선 여행}을 갔다.||3|2517
+shuttle bus|셔틀버스|The hotel has a free [shuttle bus].|그 호텔은 무료 {셔틀버스}가 있어요.||3|2161
+rental car|렌터카|We picked up the [rental car] at the airport.|우리는 공항에서 {렌터카}를 받았다.||3|2161
+driver's license|운전면허증|May I see your [driver's license]?|{운전면허증}을 보여 주시겠어요?||3|2161
+gas station|주유소|Is there a [gas station] nearby?|근처에 {주유소}가 있나요?||3|2161
+flat tire|펑크 난 타이어|We got a [flat tire] on the highway.|고속도로에서 {타이어가 펑크} 났다.||3|2161
+highway|고속도로|Take the [highway] to the coast.|해안까지 {고속도로}를 타세요.||3|1757
+toll|통행료|You have to pay a [toll] on this bridge.|이 다리는 {통행료}를 내야 해요.||3|3037
+speed limit|제한 속도|What's the [speed limit] here?|여기 {제한 속도}가 얼마예요?||3|2161
+parking lot|주차장|The [parking lot] is full.|{주차장}이 꽉 찼어요.||3|2161
+crosswalk|횡단보도|Cross at the [crosswalk].|{횡단보도}로 건너세요.||5|13155
+traffic light|신호등|Turn right at the [traffic light].|{신호등}에서 우회전하세요.||3|2161
+corner|모퉁이|The café is on the [corner].|카페는 {모퉁이}에 있어요.||2|1143
+block|(도시의) 구역, 블록|Walk two [blocks] and turn left.|두 {블록} 걸어가서 왼쪽으로 도세요.||3|2161
+go straight|직진하다|[Go straight] for five minutes.|5분 동안 {직진하세요}.||3|2161
+turn left|왼쪽으로 돌다|[Turn left] at the bank.|은행에서 {왼쪽으로 도세요}.||3|2161
+on foot|걸어서|Can we get there [on foot]?|거기 {걸어서} 갈 수 있나요?||3|2161
+within walking distance|걸어갈 수 있는 거리에 있는|The museum is [within walking distance].|박물관은 {걸어갈 수 있는 거리에} 있어요.||3|2161
+downtown|시내, 시내로|How do I get [downtown] from here?|여기서 {시내로} 어떻게 가나요?||3|1982
+suburb|교외|They live in a quiet [suburb].|그들은 조용한 {교외}에 산다.||4|3514
+destination|목적지|We finally reached our [destination].|우리는 마침내 {목적지}에 도착했다.||3|2451
+route|경로, 길|This is the fastest [route].|이게 가장 빠른 {길}이에요.||2|1334
+map|지도|Can you show me on the [map]?|{지도}에서 보여 주시겠어요?||2|1132
+compass|나침반|He used a [compass] to find north.|그는 {나침반}으로 북쪽을 찾았다.||4|4470
+foreign|외국의|I love trying [foreign] food.|나는 {외국} 음식 먹어 보는 걸 좋아해요.||2|608
+local|현지의|We want to eat [local] food.|우리는 {현지} 음식을 먹고 싶어요.||1|265
+native|토박이의, 원어민의|He is a [native] speaker of French.|그는 프랑스어 {원어민}이다.||3|2161
+off the beaten path|잘 알려지지 않은 곳에|The village is [off the beaten path].|그 마을은 {사람들이 잘 모르는 곳에} 있다.||3|2161
+must-see|꼭 봐야 할 것|The night market is a [must-see].|야시장은 {꼭 봐야 할 곳}이에요.||3|2161
+peak season|성수기|Hotels are expensive in [peak season].|{성수기}에는 호텔이 비싸요.||3|2161
+off-season|비수기|It's quiet here in the [off-season].|{비수기}에는 이곳이 조용해요.||3|2161
+travel light|짐을 가볍게 하고 여행하다|I like to [travel light].|나는 {짐을 가볍게 하고 다니는} 걸 좋아해요.||3|2161
+road trip|자동차 여행|We went on a [road trip] last summer.|우리는 지난여름에 {자동차 여행}을 했다.||3|2161
+honeymoon|신혼여행|They're on their [honeymoon].|그들은 {신혼여행} 중이에요.||4|4807
+vacation|휴가|We are here on [vacation].|우리는 {휴가}로 왔어요.||3|1998
+menu|메뉴판|Could I see the [menu]?|{메뉴판} 좀 볼 수 있을까요?||3|2396
+appetizer|전채 요리|Let's share an [appetizer].|{전채 요리} 하나를 나눠 먹어요.||5|10896
+main course|주요리|I'll have the fish for my [main course].|{주요리}는 생선으로 할게요.||3|2161
+dessert|디저트, 후식|Do you have room for [dessert]?|{디저트} 드실 배는 남았어요?||4|4056
+specialty|(식당의) 대표 요리|Seafood is our [specialty].|해산물이 저희 {대표 요리}예요.||4|3832
+vegetarian|채식의, 채식주의자|Do you have any [vegetarian] dishes?|{채식} 메뉴가 있나요?||4|4323
+allergic to|~에 알레르기가 있는|I'm [allergic to] peanuts.|저는 땅콩에 {알레르기가 있어요}.||3|2161
+spicy|매운|Can you make it less [spicy]?|덜 {맵게} 해 주실 수 있나요?||4|3605
+salty|짠|The soup is too [salty].|수프가 너무 {짜요}.||4|1485
+raw|날것의|I don't eat [raw] fish.|저는 {날}생선을 안 먹어요.||3|1671
+well-done|(고기를) 완전히 익힌|I'd like my steak [well-done].|스테이크는 {바싹 익혀} 주세요.||3|2161
+medium rare|(고기를) 살짝 덜 익힌|[Medium rare], please.|{살짝 덜 익혀} 주세요.||3|2161
+to go|포장해서|Two coffees [to go], please.|커피 두 잔 {포장}해 주세요.||3|2161
+for here|먹고 가는|Is that [for here] or to go?|{드시고 가세요}, 가져가세요?||3|2161
+leftovers|남은 음식|Could you wrap up the [leftovers]?|{남은 음식}을 싸 주시겠어요?||5|6521
+tap water|수돗물|Is it okay to drink the [tap water]?|{수돗물} 마셔도 되나요?||3|2161
+sparkling water|탄산수|I'll have [sparkling water].|저는 {탄산수}로 할게요.||3|2161
+bottle of water|물 한 병|Can I get a [bottle of water]?|{물 한 병} 주시겠어요?||3|2161
+napkin|냅킨|Could I have some [napkins]?|{냅킨} 좀 주시겠어요?||5|8299
+chopsticks|젓가락|Do you have [chopsticks]?|{젓가락} 있나요?||5|10245
+refill|리필, 다시 채운 것|Can I get a [refill]?|{리필} 되나요?||5|1265
+separate checks|따로 계산하는 계산서|Could we have [separate checks]?|{따로 계산}할 수 있을까요?||3|2161
+split the bill|나눠서 계산하다|Let's [split the bill].|{나눠서 계산해요}.||3|2161
+waiter|종업원|The [waiter] brought the wrong dish.|{종업원}이 다른 음식을 가져왔다.||4|331
+street food|길거리 음식|The [street food] here is great.|여기는 {길거리 음식}이 훌륭해요.||3|2161
+buffet|뷔페|The hotel has a breakfast [buffet].|그 호텔은 아침 {뷔페}가 있어요.||4|5598
+grocery store|식료품점|Is there a [grocery store] around here?|이 근처에 {식료품점}이 있나요?||3|2161
+department store|백화점|The [department store] opens at ten.|{백화점}은 열 시에 문을 연다.||3|2161
+fitting room|탈의실|Where is the [fitting room]?|{탈의실}이 어디예요?||3|2161
+try this on|이것을 입어 보다|Can I [try this on]?|{이거 입어 봐도} 되나요?||3|2161
+just looking|그냥 구경 중인|I'm [just looking], thanks.|{그냥 구경하는 중}이에요, 고맙습니다.||3|2161
+on sale|할인 중인|Is this bag [on sale]?|이 가방 {할인 중}인가요?||3|2161
+price tag|가격표|There's no [price tag] on this.|여기에 {가격표}가 없어요.||3|2161
+rip-off|바가지|Ten dollars for water? What a [rip-off]!|물 한 병에 10달러? 완전 {바가지}네!||3|2161
+tax refund|세금 환급|Where can I get a [tax refund]?|{세금 환급}은 어디서 받나요?||3|2161
+exchange|교환하다|Can I [exchange] this for a bigger size?|이거 더 큰 치수로 {교환할} 수 있나요?||3|2161
+gift-wrap|선물 포장하다|Could you [gift-wrap] this for me?|이거 {선물 포장해} 주시겠어요?||3|2161
+restroom|화장실|Is there a [restroom] on this floor?|이 층에 {화장실} 있나요?||5|6622
+occupied|사용 중인|The restroom is [occupied].|화장실이 {사용 중}이에요.||3|2215
+elevator|엘리베이터|The [elevator] is on your right.|{엘리베이터}는 오른쪽에 있습니다.||4|3220
+exit|출구|Which [exit] should I take?|몇 번 {출구}로 나가야 하나요?||3|2118
+lost and found|분실물 보관소|Try the [lost and found].|{분실물 보관소}에 가 보세요.||3|2161
+wallet|지갑|Someone stole my [wallet].|누가 제 {지갑}을 훔쳐 갔어요.||3|2777
+pickpocket|소매치기|Watch out for [pickpockets].|{소매치기}를 조심하세요.||5|14525
+police station|경찰서|Where is the [police station]?|{경찰서}가 어디인가요?||3|2161
+embassy|대사관|You should call the [embassy].|{대사관}에 전화해 보세요.||3|2843
+emergency|비상사태, 응급 상황|Call this number in an [emergency].|{응급 상황}에는 이 번호로 전화하세요.||2|1204
+ambulance|구급차|Please call an [ambulance]!|{구급차} 좀 불러 주세요!||3|3089
+hospital|병원|How far is the [hospital]?|{병원}이 얼마나 먼가요?||2|626
+pharmacy|약국|Is there a [pharmacy] open now?|지금 문 연 {약국} 있나요?||4|3777
+prescription|처방전|You need a [prescription] for this medicine.|이 약은 {처방전}이 필요합니다.||3|3360
+painkiller|진통제|Do you have any [painkillers]?|{진통제} 있나요?||5|8624
+fever|열|I have a [fever] and a sore throat.|{열}이 나고 목이 아파요.||3|2525
+stomachache|복통|My son has a [stomachache].|제 아들이 {배가 아파}요.||5|18411
+diarrhea|설사|I've had [diarrhea] since last night.|어젯밤부터 {설사}를 해요.||4|5546
+food poisoning|식중독|I think I have [food poisoning].|{식중독}에 걸린 것 같아요.||3|2161
+dizzy|어지러운|I feel [dizzy].|{어지러워요}.||4|6318
+sprain|삐다|I [sprained] my ankle.|발목을 {삐었어요}.||5|9452
+bandage|붕대, 반창고|I need a [bandage] for my finger.|손가락에 붙일 {반창고}가 필요해요.||5|7661
+travel insurance|여행자 보험|Do you have [travel insurance]?|{여행자 보험} 있으세요?||3|2161
+fully booked|예약이 꽉 찬|Sorry, we are [fully booked] tonight.|죄송하지만 오늘 밤은 {예약이 꽉 찼어요}.||3|2161
+stand in line|줄을 서다|Do we have to [stand in line]?|{줄을 서야} 하나요?||3|2161
+passenger|승객|All [passengers] must show a ticket.|모든 {승객}은 표를 보여 줘야 합니다.||3|2042
+SIM card|유심 카드|Where can I buy a [SIM card]?|{유심 카드}는 어디서 살 수 있나요?||3|2161
+hold the line|(전화를) 끊지 않고 기다리다|Please [hold the line].|{끊지 말고 기다려} 주세요.||3|2161

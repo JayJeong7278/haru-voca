@@ -1,6 +1,6 @@
 import * as S from './srs.js';
 import { check, editSlots, heard, keepCorrect, newSlots, normalize, slotOk, slotText } from './answer.js';
-import { DECKS, parseDeck, allWords, pickExample, userSentence } from './words.js';
+import { DECKS, TOPICS, parseDeck, allWords, pickExample, userSentence } from './words.js';
 import { decode, parseCsv, importRows, customId } from './csv.js';
 import * as T from './stats.js';
 import * as L from './level.js';
@@ -91,7 +91,7 @@ function page(cur, ...kids) {
 function home() {
   const t = now(), p = S.progress(state, words, t), acc = S.accuracy(state, t), vocab = L.vocabulary(state, byId);
   const finished = p.done >= p.goal && !p.retry;
-  const canExtra = finished && (p.backlog > 0 || words.some((w) => !state.cards[w.id]));
+  const canExtra = finished && (p.backlog > 0 || S.freshWords(state, words).length > 0);
   const first = !Object.keys(state.history).length && !Object.keys(state.cards).length;
   const days = Array.from({ length: 7 }, (_, i) => S.addDays(t, i - 6));
   page('#home',
@@ -113,7 +113,8 @@ function home() {
       p.backlog > 0 && h('div', { class: 'dim small', style: 'margin-top:10px' }, `밀린 복습 ${p.backlog}개는 다음 날로 넘어갑니다.`)),
     weekCard(days, t),
     h('section', { class: 'card list' },
-      h('a', { class: 'tile', href: '#level' }, h('span', { class: 'ic o' }, icon('trophy')), h('span', {}, '내 어휘력', h('small', {}, vocab.need ? `새 단어 ${vocab.need}개만 더 만나면 나와요` : `만난 새 단어 ${vocab.n}개로 추정`)), h('b', {}, vocab.need ? '–' : `상위 ${L.topPercent(vocab.size)}%`), chev()),
+      h('a', { class: 'tile', href: '#topics' }, h('span', { class: 'ic' }, icon('words')), h('span', {}, '학습 주제', h('small', {}, topicNames())), chev()),
+      h('a', { class: 'tile', href: '#level' }, h('span', { class: 'ic o' }, icon('trophy')), h('span', {}, '내 어휘력', h('small', {}, vocab.need ? `새 단어 ${vocab.need}개 더 풀면 나와요` : `만난 새 단어 ${vocab.n}개로 추정`)), h('b', {}, vocab.need ? '–' : `상위 ${L.topPercent(vocab.size)}%`), chev()),
       h('a', { class: 'tile', href: '#stats' }, h('span', { class: 'ic' }, icon('check')), h('span', {}, '복습 정답률', h('small', {}, '최근 7일')), h('b', {}, acc == null ? '–' : `${acc}%`), chev()),
       h('a', { class: 'tile', href: '#words' }, h('span', { class: 'ic g' }, icon('words')), h('span', {}, '외운 단어', h('small', {}, '복습 간격 35일 이상')), h('b', {}, `${S.learnedCount(state)}개`), chev())));
 }
@@ -192,7 +193,7 @@ function confetti() {
 }
 function doneScreen() {
   const t = now(), p = S.progress(state, words, t), day = state.history[t], c = T.cheer(state, t);
-  const canExtra = p.backlog > 0 || words.some((w) => !state.cards[w.id]);
+  const canExtra = p.backlog > 0 || S.freshWords(state, words).length > 0;
   const buttons = [
     canExtra && h('p', { class: 'more' }, p.done ? '이 기세로 조금만 더 해 볼까요?' : '새로 공부를 시작해 볼까요?'),
     canExtra && h('div', { class: 'row' }, stepper(), h('button', { class: 'btn block', style: 'margin:0', onclick: () => { startExtra(); study(); } }, '추가 학습')),
@@ -255,7 +256,7 @@ function drawStudy() {
   $app.replaceChildren(h('div', { class: 'study' },
     h('div', { class: 'top' }, h('button', { onclick: () => go('#home'), 'aria-label': '홈으로' }, svg('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true' }, svg('path', { d: 'M15 5l-7 7 7 7' }))), bar(p), h('span', { class: 'small dim' }, `${p.done}/${p.goal}`)),
     h('div', { class: 'q' }, h('div', { class: 'qcard' },
-      h('div', { class: 'tags' }, h('span', { class: 'tag' }, kind), q.kind === 'new' && word.level && h('span', {}, `난이도 ${word.level}`), when && h('span', {}, when), phase === 'ask' && h('button', { onclick: know }, '이미 알아요')),
+      h('div', { class: 'tags' }, h('span', { class: 'tag' }, kind), q.kind === 'new' && word.level && h('span', {}, `${TOPICS.find((d) => d.topic === word.topic)?.name ?? ''} · 난이도 ${word.level}`), when && h('span', {}, when), phase === 'ask' && h('button', { onclick: know }, '이미 알아요')),
       h('div', { class: 'ko' }, ex.ko ? dialog(ex.ko.split(' // ').map(koNodes)) : null, h('div', { class: ex.ko ? 'gloss' : '' }, word.meaning)),
       h('div', { class: 'en', lang: word.lang }, dialog(lines))),
     h('div', { class: `msg ${q.tone}`, role: 'status' }, q.msg),
@@ -561,6 +562,26 @@ function stats() {
   cal.scrollLeft = cal.scrollWidth;
 }
 
+// ── 학습 주제 ──
+const topicNames = () => { const on = TOPICS.filter((d) => state.settings.topics.includes(d.topic)); return on.length === TOPICS.length ? '전체' : on.map((d) => d.name).join(', '); };
+function topicsPage() {
+  const { topics } = state.settings;
+  const toggle = (id) => {
+    const next = TOPICS.map((d) => d.topic).filter((x) => (x === id ? !topics.includes(x) : topics.includes(x)));
+    if (!next.length) return toast('주제를 하나 이상 골라 주세요.');
+    state.settings.topics = next;
+    if (q?.phase === 'ask' && q.kind === 'new') q = null;
+    persist(); topicsPage();
+  };
+  page('#home', h('h1', {}, '학습 주제'), h('p', { class: 'dim', style: 'margin:-6px 4px 16px' }, '고른 주제에서 새 단어가 번갈아 나와요.'),
+    h('section', { class: 'card list topics' }, TOPICS.map((d) => {
+      const all = builtin.filter((w) => w.topic === d.topic), met = all.filter((w) => state.cards[w.id]).length, on = topics.includes(d.topic);
+      return h('button', { class: 'tile', role: 'switch', 'aria-checked': on, onclick: () => toggle(d.topic) },
+        h('span', {}, d.name, h('small', {}, d.about), h('small', {}, `${all.length.toLocaleString('ko')}개 중 ${met}개 만남`)), h('i', { class: 'sw' }));
+    })),
+    h('p', { class: 'dim small', style: 'margin:0 4px' }, '주제를 꺼도 이미 배운 단어의 복습은 계속 나와요.'));
+}
+
 // ── 어휘력 ──
 const about = (n) => (Math.round(n / 100) * 100).toLocaleString('ko');
 function levelPage() {
@@ -624,6 +645,7 @@ function settings() {
   const tick = (k) => h('input', { type: 'checkbox', checked: st[k], onchange: (e) => put(k, e.target.checked) });
   page('#settings', h('h1', {}, '설정'),
     h('section', { class: 'card' }, h('h2', {}, '하루 분량'), row('새 단어', num('newPerDay', 100)), row('복습', num('reviewPerDay', 200)),
+      row('학습 주제', h('button', { class: 'btn', onclick: () => go('#topics') }, topicNames())),
       row('새 단어 난이도', select([['easy', '쉽게'], ['normal', '적당히'], ['hard', '어렵게'], ['order', '정해진 순서']], st.difficulty, (v) => { put('difficulty', v); if (q?.phase === 'ask') q = null; }, '새 단어 난이도')),
       h('div', { class: 'set' }, h('span', {}, `이어받은 연속일 ${state.streakBase?.count ?? 0}일`), h('button', { class: 'btn', onclick: streakSheet }, '수정'))),
     h('section', { class: 'card' }, h('h2', {}, '소리와 화면'),
@@ -639,7 +661,7 @@ function settings() {
 }
 
 // ── 시작 ──
-const routes = { '#home': home, '#study': study, '#words': wordbook, '#wrong': wrongNote, '#stats': stats, '#level': levelPage, '#settings': settings };
+const routes = { '#home': home, '#study': study, '#words': wordbook, '#wrong': wrongNote, '#stats': stats, '#topics': topicsPage, '#level': levelPage, '#settings': settings };
 function route() { (routes[location.hash] ?? home)(); }
 function go(hash) { if (location.hash === hash) route(); else location.hash = hash; }
 addEventListener('hashchange', () => { stopListening(); window.speechSynthesis?.cancel(); if (q?.phase === 'done' || q?.phase === 'copy') q = null; if ($sheet.open) $sheet.close(); scrollTo(0, 0); if (!applyUpdate()) route(); });
