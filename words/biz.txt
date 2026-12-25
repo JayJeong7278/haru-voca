@@ -220,3 +220,274 @@ any questions|질문 있나요|Do you have [any questions] so far?|지금까지 
 bear with me|잠시만 기다려 주세요|Please [bear with me] for a moment.|{잠시만 기다려 주세요}.||3|2161
 look into it|알아보다, 조사하다|I'll [look into it] and call you back.|{알아보고} 다시 전화드릴게요.||3|2161
 best regards|(편지 맺음말) 안부를 전하며|Thank you for your help. [Best regards], Mina|도와주셔서 감사합니다. 미나 {드림}||3|2161
+get back to you|다시 연락드리다|I'll [get back to you] by tomorrow.|내일까지 {다시 연락드리겠습니다}.||3|2161
+reach out to|~에게 연락하다|Feel free to [reach out to] me anytime.|언제든 저에게 편하게 {연락 주세요}.||3|2161
+at your earliest convenience|가능한 한 빨리|Please reply [at your earliest convenience].|{가능한 한 빨리} 답장 부탁드립니다.||3|2161
+as soon as possible|최대한 빨리|I need the file [as soon as possible].|그 파일이 {최대한 빨리} 필요해요.||3|2161
+as discussed|논의한 대로|[As discussed], I'm sending the price list.|{논의한 대로} 가격표를 보내 드립니다.||3|2161
+as requested|요청하신 대로|[As requested], I changed the date.|{요청하신 대로} 날짜를 바꿨습니다.||3|2161
+please find attached|첨부 파일을 확인해 주세요|[Please find attached] our latest report.|최신 보고서를 {첨부하오니 확인 부탁드립니다}.||3|2161
+for your information|참고로 (알려 드립니다)|[For your information], the office is closed on Friday.|{참고로} 금요일에는 사무실이 문을 닫습니다.||3|2161
+for your reference|참고하시도록|I added last year's numbers [for your reference].|{참고하시도록} 작년 수치를 넣었습니다.||3|2161
+in response to|~에 대한 답으로|I'm writing [in response to] your email.|보내 주신 이메일{에 답하여} 씁니다.||3|2161
+thank you in advance|미리 감사드립니다|[Thank you in advance] for your help.|도와주실 것에 {미리 감사드립니다}.||3|2161
+I appreciate it|감사합니다|Thanks for the quick reply. [I appreciate it].|빠른 답변 고맙습니다. {감사해요}.||3|2161
+sorry for the delay|늦어서 죄송합니다|[Sorry for the delay] in my reply.|답장이 {늦어서 죄송합니다}.||3|2161
+subject line|(이메일) 제목|Keep the [subject line] short.|이메일 {제목}은 짧게 쓰세요.||3|2161
+forward|(이메일을) 전달하다|Could you [forward] me that email?|그 이메일을 저에게 {전달해} 주시겠어요?||3|2161
+reply all|전체 답장하다|Please don't [reply all].|{전체 답장하지} 말아 주세요.||3|2161
+inbox|받은 편지함|I have two hundred emails in my [inbox].|{받은 편지함}에 이메일이 이백 통 있어요.||4|3920
+voicemail|음성 메시지|I left you a [voicemail] this morning.|오늘 아침에 {음성 메시지}를 남겼어요.||5|7156
+out of the office|사무실에 없는, 부재중인|I'll be [out of the office] until Monday.|저는 월요일까지 {부재중입니다}.||3|2161
+available|시간이 되는|Are you [available] on Thursday afternoon?|목요일 오후에 {시간 되세요}?||3|2161
+availability|가능한 시간, 이용 가능 여부|Let me know your [availability] next week.|다음 주 {가능하신 시간}을 알려 주세요.||3|382
+time slot|시간대|Which [time slot] works for you?|어느 {시간대}가 괜찮으세요?||3|2161
+set up a meeting|회의를 잡다|Let's [set up a meeting] for next week.|다음 주에 {회의를 잡읍시다}.||3|2161
+kickoff meeting|착수 회의|The [kickoff meeting] is on Monday.|{착수 회의}는 월요일입니다.||3|2161
+all-hands meeting|전 직원 회의|The CEO spoke at the [all-hands meeting].|대표가 {전 직원 회의}에서 연설했다.||3|2161
+one-on-one|일대일 면담|I have a [one-on-one] with my boss today.|오늘 상사와 {일대일 면담}이 있어요.||3|2161
+chair a meeting|회의를 진행하다|Who will [chair the meeting] today?|오늘은 누가 {회의를 진행하나요}?||3|2161
+take notes|필기하다, 메모하다|Could someone [take notes]?|누가 {메모} 좀 해 주시겠어요?||3|2161
+action item|실행 항목, 할 일|Let's review the [action items].|{할 일 목록}을 검토합시다.||3|2161
+next steps|다음 단계, 다음 할 일|What are the [next steps]?|{다음에 할 일}은 무엇인가요?||3|2161
+takeaway|핵심 내용, 요점|What was your main [takeaway]?|가장 중요하게 얻은 {요점}이 뭐였나요?||5|7151
+recap|요약, 요약하다|Here is a quick [recap] of the meeting.|회의 내용을 간단히 {요약}해 드립니다.||4|6214
+walk through|차근차근 설명하다|Let me [walk you through] the plan.|계획을 {차근차근 설명해 드릴게요}.||3|2161
+elaborate on|~을 자세히 설명하다|Could you [elaborate on] that point?|그 점을 {자세히 설명해} 주시겠어요?||3|2161
+clarify|명확히 하다|Let me [clarify] what I meant.|제 말뜻을 {명확히 말씀드릴게요}.||4|3979
+clarification|(명확한) 설명|I need some [clarification] on this.|이 부분에 {설명}이 좀 필요해요.||4|3979
+chime in|(대화에) 끼어들어 말하다|Feel free to [chime in] at any time.|언제든 편하게 {의견을 말해} 주세요.||3|2161
+weigh in|의견을 내다|I'd like you to [weigh in] on this.|이 일에 {의견을 내} 주셨으면 해요.||3|2161
+input|의견, 조언|Thanks for your [input].|{의견} 주셔서 감사합니다.||3|2161
+second opinion|다른 사람의 의견|Let's get a [second opinion].|{다른 사람의 의견}도 들어 봅시다.||3|2161
+go off topic|주제에서 벗어나다|We're [going off topic].|우리 {주제에서 벗어나고} 있어요.||3|2161
+get to the point|요점을 말하다|Let me [get to the point].|{요점을 말씀드릴게요}.||3|2161
+run out of time|시간이 다 되다|I think we're [running out of time].|{시간이 거의 다 된} 것 같아요.||3|2161
+wrap things up|마무리하다|Let's [wrap things up] here.|여기서 {마무리합시다}.||3|2161
+table|(논의를) 보류하다|Let's [table] this until next week.|이건 다음 주까지 {보류합시다}.||3|2161
+put on hold|보류하다|The project was [put on hold].|그 프로젝트는 {보류되었다}.||3|2161
+on hold|통화 대기 중인|I've been [on hold] for ten minutes.|10분째 {통화 대기 중}이에요.||3|2161
+put through|(전화를) 연결해 주다|I'll [put you through] to sales.|영업부로 {연결해 드리겠습니다}.||3|2161
+mute|음소거하다|Please [mute] your microphone.|마이크를 {음소거해} 주세요.||4|4911
+share my screen|화면을 공유하다|Let me [share my screen].|제 {화면을 공유할게요}.||3|2161
+remote work|원격 근무|Our company allows [remote work].|우리 회사는 {원격 근무}가 가능해요.||3|2161
+hybrid|(출근과 재택을) 섞은, 혼합형의|We have a [hybrid] schedule.|우리는 {출근과 재택을 섞어} 일해요.||3|2914
+coworking space|공유 사무실|I rent a desk in a [coworking space].|나는 {공유 사무실}에 책상을 빌려 쓴다.||3|2161
+negotiation|협상|The [negotiation] took three months.|그 {협상}은 석 달이 걸렸다.||4|2562
+bargaining power|협상력|Big stores have more [bargaining power].|큰 매장은 {협상력}이 더 크다.||3|2161
+meet halfway|절충하다|Can we [meet halfway] on the price?|가격을 {절충할} 수 있을까요?||3|2161
+asking price|부르는 값, 제시 가격|The [asking price] is too high.|{부르는 값}이 너무 높아요.||3|2161
+upper hand|우위, 유리한 입장|The buyer has the [upper hand].|구매자가 {유리한 입장}이다.||3|2161
+concession|양보|Both sides made [concessions].|양쪽 모두 {양보}했다.||4|4948
+final offer|최종 제안|This is our [final offer].|이것이 저희 {최종 제안}입니다.||3|2161
+binding|구속력 있는|This is a legally [binding] document.|이것은 법적 {구속력이 있는} 문서입니다.||3|2161
+in writing|서면으로|Please send me that [in writing].|그 내용을 {서면으로} 보내 주세요.||3|2161
+verbal agreement|구두 합의|We only had a [verbal agreement].|우리는 {구두 합의}만 했다.||3|2161
+terminate|(계약을) 종료하다|Either side can [terminate] the contract.|어느 쪽이든 계약을 {종료할} 수 있습니다.||4|436
+termination|종료, 해지|The [termination] fee is two hundred dollars.|{해지} 수수료는 200달러입니다.||4|436
+renewal|갱신|The contract is up for [renewal] in May.|그 계약은 5월에 {갱신}할 때가 된다.||4|3200
+amendment|(문서의) 수정, 개정|We added an [amendment] to the contract.|우리는 계약서에 {수정 조항}을 추가했다.||3|2025
+penalty|위약금, 벌금|There is a [penalty] for late delivery.|납품이 늦으면 {위약금}이 있습니다.||3|1869
+dispute|분쟁|The [dispute] was settled out of court.|그 {분쟁}은 법정 밖에서 해결되었다.||3|2360
+settlement|합의, 합의금|They reached a [settlement] with the workers.|그들은 노동자들과 {합의}에 이르렀다.||3|2161
+down payment|계약금|We need a thirty percent [down payment].|{계약금} 30퍼센트가 필요합니다.||3|2161
+installment|할부금|You can pay in six [installments].|6회 {할부}로 내실 수 있습니다.||4|1987
+upfront|선불로|Do we have to pay [upfront]?|{선불로} 내야 하나요?||4|6031
+outstanding|미지불된|You have an [outstanding] balance of fifty dollars.|{미납} 금액이 50달러 있습니다.||3|2161
+payable|지불해야 하는|The invoice is [payable] within thirty days.|그 청구서는 30일 안에 {지불해야 합니다}.||4|5880
+wire transfer|계좌 이체, 전신 송금|We accept payment by [wire transfer].|저희는 {계좌 이체}로 결제받습니다.||3|2161
+billing address|청구지 주소|Is this your [billing address]?|이것이 {청구지 주소}인가요?||3|2161
+itemized|항목별로 적힌|I need an [itemized] bill.|{항목별로 적힌} 계산서가 필요해요.||5|1097
+petty cash|소액 현금|Use [petty cash] for the coffee.|커피는 {소액 현금}으로 사세요.||3|2161
+bookkeeping|장부 기록, 부기|My sister does the [bookkeeping].|언니가 {장부 정리}를 해요.||5|9747
+balance sheet|대차 대조표|The [balance sheet] looks healthy.|{대차 대조표}가 건전해 보인다.||3|2161
+financial statement|재무제표|We publish a [financial statement] every year.|저희는 매년 {재무제표}를 공개합니다.||3|2161
+net income|순이익|[Net income] fell by five percent.|{순이익}이 5퍼센트 줄었다.||3|2161
+gross profit|매출 총이익|Our [gross profit] doubled.|우리 {매출 총이익}이 두 배가 되었다.||3|2161
+operating costs|운영 비용|We need to lower our [operating costs].|우리는 {운영 비용}을 낮춰야 한다.||3|2161
+fixed cost|고정비|Rent is a [fixed cost].|임대료는 {고정비}이다.||3|2161
+variable cost|변동비|Packaging is a [variable cost].|포장비는 {변동비}이다.||3|2161
+expenditure|지출|We must control our [expenditure].|우리는 {지출}을 관리해야 한다.||4|1283
+funding|자금, 자금 지원|The startup is looking for [funding].|그 신생 기업은 {자금}을 구하고 있다.||2|1020
+grant|보조금|We received a government [grant].|우리는 정부 {보조금}을 받았다.||3|2161
+collateral|담보|He used his house as [collateral].|그는 집을 {담보}로 잡혔다.||4|4890
+mortgage|주택 담보 대출|They pay the [mortgage] every month.|그들은 매달 {주택 담보 대출금}을 낸다.||3|2013
+equity|지분, 자기 자본|She owns ten percent [equity] in the company.|그녀는 그 회사 {지분} 10퍼센트를 갖고 있다.||3|2161
+stake|지분|He sold his [stake] in the firm.|그는 그 회사의 {지분}을 팔았다.||3|2161
+venture capital|벤처 투자금|They raised two million in [venture capital].|그들은 {벤처 투자금} 200만 달러를 모았다.||3|2161
+go public|상장하다|The company will [go public] next year.|그 회사는 내년에 {상장할} 예정이다.||3|2161
+valuation|기업 가치 평가|The [valuation] seems too high.|{기업 가치 평가액}이 너무 높아 보인다.||4|523
+portfolio|포트폴리오, 상품 구성|We have a wide [portfolio] of products.|저희는 다양한 상품 {구성}을 갖추고 있습니다.||3|2761
+write off|손실로 처리하다|We had to [write off] the old stock.|우리는 오래된 재고를 {손실 처리해야} 했다.||3|2161
+depreciation|감가상각, 가치 하락|The report includes [depreciation].|그 보고서에는 {감가상각}이 포함되어 있다.||5|6718
+tax deductible|세금 공제가 되는|Is this lunch [tax deductible]?|이 점심값은 {세금 공제가 되나요}?||3|2161
+lucrative|수익성이 좋은|It is a [lucrative] business.|그것은 {수익성이 좋은} 사업이다.||4|5500
+profitable|이익이 나는|The shop is finally [profitable].|그 가게는 드디어 {이익이 난다}.||3|3240
+viable|실행 가능한, 성공할 만한|Is this a [viable] business idea?|이건 {성공할 만한} 사업 아이디어인가요?||4|3523
+marketing budget|마케팅 예산|Half of the [marketing budget] goes to video.|{마케팅 예산}의 절반이 영상에 쓰인다.||3|2161
+ad spend|광고비|We cut our [ad spend] in half.|우리는 {광고비}를 절반으로 줄였다.||3|2161
+return on ad spend|광고비 대비 매출|Our [return on ad spend] is up this month.|이번 달 {광고비 대비 매출}이 올랐다.||3|2161
+impression|(광고) 노출|The ad got a million [impressions].|그 광고는 {노출} 백만 회를 기록했다.||3|2161
+click-through rate|클릭률|A shorter title raised the [click-through rate].|제목을 줄이니 {클릭률}이 올랐다.||3|2161
+landing page|(광고를 누르면 나오는) 연결 페이지|The [landing page] loads too slowly.|{연결 페이지}가 너무 느리게 열린다.||3|2161
+call to action|행동 유도 문구|Every ad needs a clear [call to action].|모든 광고에는 분명한 {행동 유도 문구}가 필요하다.||3|2161
+engagement|(콘텐츠) 참여, 반응|Short videos get more [engagement].|짧은 영상이 {반응}을 더 많이 얻는다.||3|1687
+influencer|인플루언서|We sent samples to an [influencer].|우리는 {인플루언서}에게 샘플을 보냈다.||5|7500
+sponsored post|협찬 게시물|This is a [sponsored post].|이것은 {협찬 게시물}입니다.||3|2161
+go viral|입소문으로 빠르게 퍼지다|Their dog video [went viral].|그들의 강아지 영상이 {빠르게 퍼졌다}.||3|2161
+buzz|화제, 입소문|The launch created a lot of [buzz].|그 출시는 큰 {화제}를 모았다.||3|2161
+organic traffic|(광고 없이 들어온) 자연 유입|[Organic traffic] doubled after we started a blog.|블로그를 시작한 뒤 {자연 유입}이 두 배가 되었다.||3|2161
+bounce rate|이탈률|The page has a high [bounce rate].|그 페이지는 {이탈률}이 높다.||3|2161
+retargeting|재방문 유도 광고|[Retargeting] brings back lost shoppers.|{재방문 유도 광고}는 떠난 쇼핑객을 다시 데려온다.||5|7500
+segment|(시장·고객의) 구분, 층|We focus on one customer [segment].|우리는 한 고객{층}에 집중한다.||3|2161
+niche|틈새시장|They found a [niche] in pet food.|그들은 반려동물 사료에서 {틈새시장}을 찾았다.||4|3997
+positioning|(시장에서의) 자리매김|We changed our brand's [positioning].|우리는 브랜드의 {자리매김}을 바꿨다.||4|453
+slogan|구호, 슬로건|The [slogan] is easy to remember.|그 {슬로건}은 기억하기 쉽다.||4|4611
+tagline|홍보 문구|We need a better [tagline].|더 좋은 {홍보 문구}가 필요해요.||5|7500
+packaging|포장, 포장재|The new [packaging] is easier to open.|새 {포장}은 뜯기가 더 쉽다.||4|1356
+brand image|브랜드 이미지|The scandal hurt their [brand image].|그 스캔들은 {브랜드 이미지}에 타격을 주었다.||3|2161
+rebrand|브랜드를 새롭게 바꾸다|They decided to [rebrand] the company.|그들은 회사의 {브랜드를 새로 바꾸기로} 했다.||5|7500
+market research|시장 조사|We did [market research] in five cities.|우리는 다섯 도시에서 {시장 조사}를 했다.||3|2161
+focus group|표적 집단, 소비자 면접 집단|The [focus group] didn't like the color.|{소비자 면접 집단}은 그 색을 좋아하지 않았다.||3|2161
+trade show|(업계) 박람회|We met them at a [trade show] in Shanghai.|우리는 상하이 {박람회}에서 그들을 만났다.||3|2161
+exhibitor|전시 참가 업체|Over three hundred [exhibitors] came.|{참가 업체}가 삼백 곳 넘게 왔다.||5|2057
+booth|(전시회) 부스|Please visit our [booth].|저희 {부스}에 들러 주세요.||3|2936
+upsell|더 비싼 상품을 권하다|The staff are trained to [upsell].|직원들은 {더 비싼 상품을 권하도록} 교육받는다.||5|7500
+cross-sell|관련 상품을 함께 팔다|We [cross-sell] toys with pet food.|우리는 사료와 함께 장난감도 {같이 판다}.||3|2161
+bundle|묶음 상품|The [bundle] is cheaper than buying each one.|{묶음 상품}이 하나씩 사는 것보다 싸다.||4|3620
+bestseller|가장 잘 팔리는 상품|This toy is our [bestseller].|이 장난감이 저희 {가장 잘 나가는 상품}이에요.||5|6934
+product line|제품군|We added snacks to our [product line].|우리는 {제품군}에 간식을 추가했다.||3|2161
+private label|자체 상표|The supermarket sells its own [private label].|그 슈퍼마켓은 {자체 상표} 제품을 판다.||3|2161
+minimum order quantity|최소 주문 수량|What is your [minimum order quantity]?|{최소 주문 수량}이 어떻게 되나요?||3|2161
+purchase order|구매 주문서, 발주서|Please send us a [purchase order].|{발주서}를 보내 주세요.||3|2161
+restock|재고를 다시 채우다|We will [restock] this item on Monday.|이 상품은 월요일에 {다시 들어옵니다}.||5|836
+backorder|입고 대기 주문|The blue one is on [backorder].|파란색은 {입고 대기} 중입니다.||5|7500
+overstock|과잉 재고|We had a sale to clear the [overstock].|우리는 {과잉 재고}를 정리하려고 세일했다.||5|17627
+shelf life|유통 기한, 보관 수명|This snack has a [shelf life] of one year.|이 간식은 {유통 기한}이 1년이다.||3|2161
+expiration date|유효 기간, 유통 기한|Check the [expiration date] on the box.|상자의 {유통 기한}을 확인하세요.||3|2161
+barcode|바코드|The [barcode] won't scan.|{바코드}가 안 찍혀요.||5|7500
+fulfillment|주문 처리(포장·배송)|A partner handles our [fulfillment].|협력사가 저희 {주문 처리}를 맡고 있습니다.||4|3940
+freight|화물, 화물 운송|Air [freight] is faster but expensive.|항공 {화물}은 빠르지만 비싸다.||4|3384
+shipping cost|배송비|Who pays the [shipping cost]?|{배송비}는 누가 내나요?||3|2161
+tracking number|운송장 번호|Here is your [tracking number].|{운송장 번호}입니다.||3|2161
+customs clearance|통관|[Customs clearance] may take two days.|{통관}에 이틀이 걸릴 수 있습니다.||3|2161
+cargo|화물|The ship is carrying [cargo] from China.|그 배는 중국에서 온 {화물}을 싣고 있다.||3|2604
+subcontractor|하청업체|A [subcontractor] made the parts.|{하청업체}가 그 부품을 만들었다.||5|10600
+quality control|품질 관리|Every toy goes through [quality control].|모든 장난감은 {품질 관리}를 거친다.||3|2161
+defect rate|불량률|The [defect rate] is below one percent.|{불량률}은 1퍼센트 미만이다.||3|2161
+recall|(제품을) 회수하다, 리콜하다|The company [recalled] ten thousand toys.|그 회사는 장난감 만 개를 {회수했다}.||3|2161
+raw material|원자재|The price of [raw materials] went up.|{원자재} 가격이 올랐다.||3|2161
+output|생산량|The factory increased its [output].|그 공장은 {생산량}을 늘렸다.||3|2161
+capacity|수용력, 생산 능력|The plant is running at full [capacity].|그 공장은 최대 {생산 능력}으로 돌아가고 있다.||3|2161
+downtime|가동 중단 시간|The update caused an hour of [downtime].|그 업데이트로 한 시간 동안 {작동이 중단}되었다.||5|7982
+turnaround time|처리 소요 시간|What is the [turnaround time] for printing?|인쇄에는 {시간이 얼마나 걸리나요}?||3|2161
+hiring freeze|채용 동결|The company announced a [hiring freeze].|회사는 {채용 동결}을 발표했다.||3|2161
+job opening|일자리, 채용 공고|We have two [job openings] in marketing.|마케팅팀에 {채용 자리}가 두 개 있습니다.||3|2161
+job description|직무 설명|That's not in my [job description].|그건 제 {직무}에 없는 일이에요.||3|2161
+cover letter|자기소개서|Please write a short [cover letter].|짧은 {자기소개서}를 써 주세요.||3|2161
+probation|수습 기간|She is still on [probation].|그녀는 아직 {수습 기간}이다.||4|4259
+performance review|인사 평가|My [performance review] went well.|내 {인사 평가}는 잘 끝났다.||3|2161
+appraisal|평가|We do staff [appraisals] in December.|우리는 12월에 직원 {평가}를 한다.||4|6302
+career path|진로, 경력 경로|He helped me plan my [career path].|그는 내 {진로} 계획을 도와주었다.||3|2161
+track record|실적, 이력|She has a strong [track record] in sales.|그녀는 영업에서 뛰어난 {실적}이 있다.||3|2161
+skill set|보유 기술, 역량|Your [skill set] is perfect for this job.|당신의 {역량}은 이 일에 딱 맞아요.||3|2161
+hands-off|간섭하지 않는|My boss is very [hands-off].|내 상사는 일에 거의 {간섭하지 않는다}.||3|2161
+micromanage|사사건건 간섭하다|Please don't [micromanage] the team.|팀을 {사사건건 간섭하지} 마세요.||5|7500
+report to|~에게 보고하다, ~의 부하이다|I [report to] the sales director.|저는 영업 이사님께 {보고합니다}.||3|2161
+direct report|직속 부하 직원|She has six [direct reports].|그녀는 {직속 부하 직원}이 여섯 명이다.||3|2161
+coworker|직장 동료|My [coworker] brought cake today.|오늘 {직장 동료}가 케이크를 가져왔다.||5|7500
+human resources|인사부|Ask [human resources] about your vacation days.|휴가 일수는 {인사부}에 물어보세요.||3|2161
+labor union|노동조합|The [labor union] asked for higher pay.|{노동조합}은 임금 인상을 요구했다.||3|2161
+layoff|정리 해고|The [layoffs] affected fifty people.|{정리 해고}로 오십 명이 영향을 받았다.||5|9076
+severance pay|퇴직 위로금|He got three months of [severance pay].|그는 석 달 치 {퇴직 위로금}을 받았다.||3|2161
+minimum wage|최저 임금|The [minimum wage] will rise in January.|{최저 임금}이 1월에 오른다.||3|2161
+paycheck|급여, 급여 수표|I get my [paycheck] on the 25th.|나는 25일에 {급여}를 받는다.||4|5881
+pension|연금|He will receive a [pension] at sixty-five.|그는 예순다섯에 {연금}을 받는다.||3|2535
+perk|(직장에서 주는) 혜택|Free lunch is a nice [perk].|무료 점심은 좋은 {혜택}이다.||3|2161
+flexible hours|유연 근무 시간|The job offers [flexible hours].|그 일자리는 {유연 근무}가 가능하다.||3|2161
+nine-to-five|아홉 시 출근 다섯 시 퇴근의|I'm tired of my [nine-to-five] job.|나는 {아홉 시부터 다섯 시까지 하는} 일에 지쳤다.||3|2161
+side job|부업|He drives a taxi as a [side job].|그는 {부업}으로 택시를 운전한다.||3|2161
+freelancer|프리랜서|We hired a [freelancer] to edit the video.|우리는 영상 편집에 {프리랜서}를 썼다.||5|4805
+self-employed|자영업을 하는|She has been [self-employed] since 2020.|그녀는 2020년부터 {자영업을 한다}.||3|2161
+sole proprietor|개인 사업자|He runs the shop as a [sole proprietor].|그는 {개인 사업자}로 가게를 운영한다.||3|2161
+corporation|(대규모) 기업, 법인|She works for a large [corporation].|그녀는 {대기업}에서 일한다.||2|1392
+multinational|다국적의|It is a [multinational] company.|그곳은 {다국적} 기업이다.||4|5504
+small business|소기업|We help [small businesses] sell online.|저희는 {소기업}의 온라인 판매를 돕습니다.||3|2161
+family-owned|가족이 운영하는|It's a [family-owned] restaurant.|그곳은 {가족이 운영하는} 식당이에요.||3|2161
+branch office|지점, 지사|We opened a [branch office] in Daegu.|우리는 대구에 {지사}를 열었다.||3|2161
+industry|산업, 업계|The pet [industry] is growing fast.|반려동물 {산업}이 빠르게 성장하고 있다.||1|473
+manufacturing|제조업|Many jobs in [manufacturing] have moved overseas.|{제조업} 일자리가 많이 해외로 옮겨 갔다.||2|1588
+economy|경제|The local [economy] depends on tourism.|그 지역 {경제}는 관광에 의존한다.||2|576
+supply and demand|수요와 공급|Prices depend on [supply and demand].|가격은 {수요와 공급}에 달려 있다.||3|2161
+consumer spending|소비 지출|[Consumer spending] drops in January.|{소비 지출}은 1월에 줄어든다.||3|2161
+business model|사업 모델|Their [business model] is simple.|그들의 {사업 모델}은 단순하다.||3|2161
+business plan|사업 계획서|The bank asked for a [business plan].|은행이 {사업 계획서}를 요구했다.||3|2161
+mission statement|기업 사명 선언문|Our [mission statement] is on the wall.|우리 {사명 선언문}은 벽에 걸려 있다.||3|2161
+core value|핵심 가치|Honesty is one of our [core values].|정직은 우리의 {핵심 가치} 중 하나이다.||3|2161
+long-term|장기적인|We need a [long-term] plan.|우리는 {장기} 계획이 필요하다.||3|2161
+short-term|단기적인|This is only a [short-term] fix.|이건 {단기적인} 해결책일 뿐이다.||3|2161
+growth rate|성장률|The [growth rate] slowed last year.|작년에 {성장률}이 둔화되었다.||3|2161
+year over year|전년 대비|Sales are up five percent [year over year].|매출이 {전년 대비} 5퍼센트 올랐다.||3|2161
+quota|할당량|I met my sales [quota] early.|나는 판매 {할당량}을 일찍 채웠다.||4|5695
+target|목표, 목표치|We missed our sales [target].|우리는 매출 {목표}를 달성하지 못했다.||2|1031
+outperform|~보다 좋은 성과를 내다|This ad [outperformed] all the others.|이 광고는 다른 모든 광고{보다 성과가 좋았다}.||5|9600
+underperform|기대에 못 미치다|The new store is [underperforming].|새 매장은 {기대에 못 미치고} 있다.||5|15857
+exceed expectations|기대를 뛰어넘다|The results [exceeded expectations].|결과가 {기대를 뛰어넘었다}.||3|2161
+fall short of|~에 못 미치다|Sales [fell short of] our goal.|매출이 목표에 {못 미쳤다}.||3|2161
+setback|차질, 좌절|The fire was a major [setback].|그 화재는 큰 {차질}이었다.||5|6766
+turning point|전환점|That deal was a [turning point] for us.|그 거래는 우리에게 {전환점}이었다.||3|2161
+outlook|전망|The [outlook] for next year is good.|내년 {전망}은 좋다.||3|3070
+upturn|호전, 상승|We expect an [upturn] in the spring.|우리는 봄에 {호전}되리라 기대한다.||5|13007
+downturn|침체, 하락|Many firms failed in the [downturn].|{침체}기에 많은 회사가 망했다.||5|8057
+volatile|변동성이 큰|The oil market is very [volatile].|석유 시장은 {변동성이 매우 크다}.||4|4621
+risk assessment|위험 평가|We did a [risk assessment] first.|우리는 먼저 {위험 평가}를 했다.||3|2161
+contingency plan|비상 계획|Do we have a [contingency plan]?|{비상 계획}이 있나요?||3|2161
+worst-case scenario|최악의 경우|In the [worst-case scenario], we lose the client.|{최악의 경우} 우리는 그 고객을 잃는다.||3|2161
+damage control|피해 수습|The team is busy with [damage control].|그 팀은 {피해 수습}으로 바쁘다.||3|2161
+due diligence|(계약 전) 실사, 충분한 조사|Do your [due diligence] before you invest.|투자하기 전에 {충분히 조사}하세요.||3|2161
+case study|사례 연구|Let's look at a [case study].|{사례} 하나를 살펴봅시다.||3|2161
+proof of concept|개념 검증|We built a [proof of concept] in a week.|우리는 일주일 만에 {개념 검증용 견본}을 만들었다.||3|2161
+pilot program|시범 사업|The [pilot program] ran for two months.|{시범 사업}은 두 달간 진행되었다.||3|2161
+rollout|(신제품·제도의) 도입, 출시|The [rollout] was delayed by a week.|{도입}이 일주일 늦어졌다.||5|7500
+user-friendly|사용하기 쉬운|The new app is very [user-friendly].|새 앱은 {사용하기 아주 쉽다}.||3|2161
+state-of-the-art|최첨단의|They have a [state-of-the-art] factory.|그들은 {최첨단} 공장을 갖고 있다.||3|2161
+cutting-edge|최신식의, 첨단의|We use [cutting-edge] technology.|저희는 {첨단} 기술을 사용합니다.||3|2161
+cost-effective|비용 대비 효과가 좋은|Email is a [cost-effective] way to advertise.|이메일은 {비용 대비 효과가 좋은} 광고 방법이다.||3|2161
+time-consuming|시간이 많이 걸리는|Checking each order is [time-consuming].|주문을 하나하나 확인하는 건 {시간이 많이 걸린다}.||3|2161
+labor-intensive|손이 많이 가는, 노동 집약적인|Making these by hand is [labor-intensive].|이것을 손으로 만드는 건 {품이 많이 든다}.||3|2161
+automate|자동화하다|We want to [automate] our reports.|우리는 보고서 작성을 {자동화하고} 싶어요.||5|3699
+workflow|업무 흐름|The tool fits our [workflow].|그 도구는 우리 {업무 흐름}에 맞다.||5|8331
+database|데이터베이스|All customers are in the [database].|모든 고객이 {데이터베이스}에 있다.||3|2233
+troubleshoot|문제를 찾아 해결하다|He helped me [troubleshoot] the printer.|그는 프린터의 {문제를 찾아 고치는} 것을 도와주었다.||5|10071
+glitch|작은 결함, 오류|There was a [glitch] in the system.|시스템에 {작은 오류}가 있었다.||4|6187
+in-house|사내의, 사내에서|We design everything [in-house].|저희는 모든 것을 {사내에서} 디자인합니다.||3|2161
+third party|제삼자, 외부 업체|We never share your data with a [third party].|고객님의 정보를 {제삼자}와 절대 공유하지 않습니다.||3|2161
+business hours|영업시간|Please call during [business hours].|{영업시간} 중에 전화해 주세요.||3|2161
+business day|영업일|It takes three [business days].|{영업일} 기준 사흘 걸립니다.||3|2161
+point of contact|담당 연락처, 담당자|Who is our [point of contact]?|저희 {담당자}는 누구인가요?||3|2161
+networking|인맥 쌓기|The event is good for [networking].|그 행사는 {인맥 쌓기}에 좋다.||4|695
+word for word|한 마디 한 마디 그대로|He repeated the message [word for word].|그는 메시지를 {한 마디 한 마디 그대로} 되풀이했다.||3|2161
+hard copy|인쇄본|Do you need a [hard copy]?|{인쇄본}이 필요하세요?||3|2161
+rough draft|초안|This is just a [rough draft].|이건 {초안}일 뿐이에요.||3|2161
+proofread|교정보다|Could you [proofread] my email?|제 이메일을 {교정봐} 주시겠어요?||5|13615
+finalize|마무리 짓다, 확정하다|We need to [finalize] the design today.|오늘 디자인을 {확정해야} 해요.||5|7170
+oversee|감독하다|She [oversees] three teams.|그녀는 세 팀을 {감독한다}.||4|5809
+spearhead|앞장서서 이끌다|He [spearheaded] the new project.|그는 새 프로젝트를 {앞장서서 이끌었다}.||5|9191
+coordinate|조정하다, 조율하다|I [coordinate] with the overseas team.|저는 해외 팀과 업무를 {조율합니다}.||4|3705
+facilitate|원활하게 하다|The app [facilitates] payment.|그 앱은 결제를 {쉽게 해 준다}.||4|3381
+address the issue|문제를 다루다|We need to [address the issue] now.|지금 그 {문제를 다뤄야} 합니다.||3|2161
+resolve|해결하다|We [resolved] the problem quickly.|우리는 그 문제를 빨리 {해결했다}.||3|986
+expedite|신속히 처리하다|Can you [expedite] my order?|제 주문을 {더 빨리 처리해} 주실 수 있나요?||5|9244
+commit to|~을 약속하다, 전념하다|We can't [commit to] that date.|그 날짜는 {약속드릴} 수 없습니다.||3|2161
+take responsibility|책임을 지다|I [take responsibility] for the mistake.|그 실수는 제가 {책임지겠습니다}.||3|2161
+take the lead|주도하다|Who wants to [take the lead] on this?|이 일을 누가 {주도하시겠어요}?||3|2161
+hand over|넘겨주다, 인계하다|I'll [hand over] my work on Friday.|금요일에 제 업무를 {인계할게요}.||3|2161
+juggle|(여러 일을) 동시에 해내다|I'm [juggling] four projects.|나는 프로젝트 네 개를 {동시에 하고} 있다.||5|7762
+swamped|(일이) 너무 많아 정신없는|I'm [swamped] with work this week.|이번 주는 일이 {너무 많아 정신없어요}.||5|4036
+pull an all-nighter|밤을 새우다|We [pulled an all-nighter] before the launch.|우리는 출시 전날 {밤을 새웠다}.||3|2161
+get the ball rolling|일을 시작하다|Let's [get the ball rolling].|{일을 시작해} 봅시다.||3|2161
+back to the drawing board|처음부터 다시 하는|The test failed, so it's [back to the drawing board].|시험에 실패해서 {처음부터 다시 해야} 해요.||3|2161
+up in the air|아직 결정되지 않은|The launch date is still [up in the air].|출시일은 {아직 정해지지 않았다}.||3|2161
+in the pipeline|진행 중인, 준비 중인|We have two new products [in the pipeline].|신제품 두 개가 {준비 중}입니다.||3|2161
+raise the bar|기준을 높이다|This phone [raised the bar] for cameras.|이 휴대폰은 카메라의 {기준을 높였다}.||3|2161
+go the extra mile|기대 이상으로 애쓰다|She always [goes the extra mile] for clients.|그녀는 고객을 위해 늘 {기대 이상으로 애쓴다}.||3|2161
