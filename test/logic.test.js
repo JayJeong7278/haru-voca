@@ -207,3 +207,14 @@ test('측정 기록이 없는 예전 저장본도 열리고 잘못된 기록은 
   const st = JSON.parse(JSON.stringify(S.newState(T))); delete st.tests; assert.deepEqual(validate(st).tests, []);
   assert.throws(() => validate({ ...st, tests: [{ date: T }] }));
 });
+test('틀린 단어는 맞힐 때까지 진행 바에 들어가지 않는다', () => {
+  const st = S.newState(T), words = W(10), done = () => S.progress(st, words, T).done;
+  S.answer(st, S.nextQuestion(st, words, T, 0), ok, T, 0); assert.equal(done(), 1);
+  S.answer(st, S.nextQuestion(st, words, T, 0), no, T, 0); assert.equal(done(), 1);
+  let n = 0, q;
+  while ((q = S.nextQuestion(st, words, T, 0))) { // 새 단어는 모두 틀리고, 재도전도 처음 두 번은 틀린다
+    assert.ok(done() < S.progress(st, words, T).goal, '문제가 남았으면 바가 차지 않는다');
+    S.answer(st, q, q.kind === 'new' || n++ < 2 ? no : ok, T, 0);
+  }
+  const p = S.progress(st, words, T); assert.deepEqual([p.done, p.goal, p.retry], [10, 10, 0]);
+});

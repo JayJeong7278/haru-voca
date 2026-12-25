@@ -91,7 +91,8 @@ export function progress(state, words, today) {
   return {
     reviewDone: reviewed.length, reviewGoal: reviewed.length + reviewLeft,
     newDone: news.length, newGoal: news.length + newLeft,
-    done: reviewed.length + news.length,
+    // 틀려서 다시 풀어야 하는 단어는 맞힐 때까지 끝낸 것으로 세지 않는다
+    done: reviewed.length + news.length - retry.length, started: reviewed.length + news.length > 0,
     goal: reviewed.length + news.length + reviewLeft + newLeft,
     retry: retry.length, backlog: due - reviewLeft,
   };

@@ -104,10 +104,10 @@ function home() {
     streakCard(days, t),
     h('section', { class: 'card' },
       h('div', { class: 'row between' }, h('span', { class: 'dim' }, '오늘의 어휘'), h('div', { class: 'goal' }, p.done, h('small', {}, ` / ${p.goal}`))),
-      h('div', { class: 'lead' }, finished ? '오늘 학습을 모두 끝냈어요' : p.done ? `${p.goal - p.done + p.retry}문제 남았어요` : `오늘은 ${p.goal}문제예요`),
+      h('div', { class: 'lead' }, finished ? '오늘 학습을 모두 끝냈어요' : p.started ? `${p.goal - p.done}문제 남았어요` : `오늘은 ${p.goal}문제예요`),
       bar(p),
       h('div', { class: 'counts' }, h('span', {}, '새 단어', h('b', {}, p.newGoal - p.newDone)), h('span', {}, '복습', h('b', {}, p.reviewGoal - p.reviewDone)), h('span', {}, '재도전', h('b', {}, p.retry))),
-      !finished ? h('button', { class: 'btn primary block', onclick: () => go('#study') }, p.done ? '이어서 학습' : '학습 시작')
+      !finished ? h('button', { class: 'btn primary block', onclick: () => go('#study') }, p.started ? '이어서 학습' : '학습 시작')
         : canExtra ? h('div', { class: 'row' }, stepper(), h('button', { class: 'btn primary block', onclick: startExtra }, '추가 학습'))
           : h('div', { class: 'dim' }, '오늘 볼 단어를 모두 끝냈어요.'),
       p.backlog > 0 && h('div', { class: 'dim small', style: 'margin-top:10px' }, `밀린 복습 ${p.backlog}개는 다음 날로 넘어갑니다.`)),
@@ -622,9 +622,11 @@ const dark = matchMedia('(prefers-color-scheme: dark)');
 function theme() {
   const { mode } = state.settings, on = mode === 'dark' || (mode === 'auto' && dark.matches);
   document.documentElement.dataset.theme = on ? 'dark' : 'light';
-  document.querySelector('meta[name=theme-color]').content = on ? '#101013' : '#f2f4f6';
+  const full = !!document.querySelector('.study'); // 학습 화면은 바탕이 카드 색이라 상태 표시줄도 맞춘다
+  document.querySelector('meta[name=theme-color]').content = on ? (full ? '#1c1c21' : '#101013') : (full ? '#ffffff' : '#f2f4f6');
 }
 dark.addEventListener('change', theme);
+new MutationObserver(theme).observe($app, { childList: true });
 function settings() {
   const ver = h('span', { class: 'dim small' }, '버전 확인 중');
   const st = state.settings, put = (k, v) => { st[k] = v; persist(); };
