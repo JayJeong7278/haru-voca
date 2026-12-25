@@ -1,4 +1,4 @@
-// 단어 파일 형식:  단어|뜻|빈칸은 [대괄호]인 문장|번역, 해당 뜻은 {중괄호}[|발음 표기]
+// 단어 파일 형식:  단어|뜻|빈칸은 [대괄호]인 문장|번역, 해당 뜻은 {중괄호}[|발음 표기|난이도 1~5]
 // 대화문은 ' // '로 A와 B를 나눈다.
 // 바로 아래 줄이 + 로 시작하면 같은 단어의 추가 예문:  +문장|번역
 export const DECKS = [
@@ -22,12 +22,12 @@ export function parseDeck(text, { prefix, lang }) {
       out.at(-1).examples.push(ex);
       continue;
     }
-    const [word, meaning, s, ko, pron] = line.split('|').map((x) => x.trim());
+    const [word, meaning, s, ko, pron, level] = line.split('|').map((x) => x.trim());
     const ex = s && parseSentence(s, ko);
     if (!word || !meaning || !ex) throw new Error(`단어 형식 오류: ${line}`);
     count[word] = (count[word] ?? 0) + 1;
     // 같은 단어의 다른 뜻은 ~2, ~3. 순서가 곧 id이므로 새 뜻은 뒤에만 추가할 것.
-    out.push({ id: `${prefix}:${word}${count[word] > 1 ? `~${count[word]}` : ''}`, lang, word, meaning, pron: pron ?? '', examples: [ex] });
+    out.push({ id: `${prefix}:${word}${count[word] > 1 ? `~${count[word]}` : ''}`, lang, word, meaning, pron: pron ?? '', ...(level && { level: +level }), examples: [ex] });
   }
   return out;
 }

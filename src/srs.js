@@ -2,7 +2,7 @@
 export const LADDER = [1, 3, 7, 16, 35, 80, 180];
 export const KNOWN_FIRST_TRY_DAYS = 180;
 export const HARD_LAPSES = 8;
-const RETRY_GAP = 3;
+export const RETRY_MS = 5 * 60 * 1000;
 
 export const dayStr = (d = new Date()) =>
   `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -16,11 +16,11 @@ export function newState(today = dayStr()) {
   return {
     version: 1, created: today, lastBackup: null, streakBase: null,
     cards: {}, custom: [], extra: {}, memos: {}, wrongs: {}, history: {},
-    today: freshDay(today),
-    settings: { newPerDay: 10, reviewPerDay: 20, voice: '', rate: 1, autoSpeak: true, vibrate: true, keySound: 'normal', theme: 'dark' },
+    today: freshDay(today), level: { v: 3, n: 0 },
+    settings: { newPerDay: 10, reviewPerDay: 20, voice: '', rate: 1, autoSpeak: true, vibrate: true, keySound: 'normal', difficulty: 'normal', theme: 'dark' },
   };
 }
-const freshDay = (date) => ({ date, reviewed: [], news: [], retry: [] });
+const freshDay = (date) => ({ date, reviewed: [], news: [], retry: [], retryAt: {} });
 
 export function rollDay(state, today) {
   if (state.today.date !== today) state.today = freshDay(today);
@@ -97,38 +97,58 @@ export function progress(state, words, today) {
   };
 }
 
-/** 다음 문제: 복습 → 새 단어, 틀린 단어는 몇 문제 뒤에 다시. */
-export function nextQuestion(state, words, today) {
+/** 난이도 설정별로, 새 단어 중 이미 아는 단어가 이 비율이 되도록 맞춘다. */
+export const KNOWN_TARGET = { easy: 0.75, normal: 0.6, hard: 0.4 };
+export function adjustLevel(state, knew) {
+  const goal = KNOWN_TARGET[state.settings.difficulty];
+  if (goal == null) return;
+  const k = state.level.n < 20 ? 0.4 : 0.2; // 처음에는 빨리 맞춘다
+  const v = state.level.v + (knew ? k * (1 - goal) : -k * goal);
+  state.level = { v: Math.min(5, Math.max(1, Math.round(v * 1000) / 1000)), n: state.level.n + 1 };
+}
+/** 직접 추가한 단어가 먼저, 그다음 지금 난이도에 가장 가까운 단어 */
+export function pickNew(state, words) {
+  const fresh = words.filter((w) => !state.cards[w.id]);
+  if (state.settings.difficulty === 'order') return fresh[0];
+  const gap = (w) => (w.id.startsWith('my:') ? -1 : Math.abs((w.level ?? 3) - state.level.v));
+  return fresh.reduce((a, b) => (gap(b) < gap(a) ? b : a), fresh[0]);
+}
+
+/** 다음 문제: 복습 → 새 단어. 틀린 단어는 5분 뒤, 다른 문제가 없으면 바로 다시. */
+export function nextQuestion(state, words, today, ms = Date.now()) {
   rollDay(state, today);
   const t = state.today, lim = limits(state);
-  const first = t.retry[0];
-  if (first && (t.sinceRetry ?? 0) >= RETRY_GAP) return { id: first, kind: 'retry' };
+  const at = (id) => t.retryAt?.[id] ?? 0;
+  const first = [...t.retry].sort((a, b) => at(a) - at(b))[0];
+  if (first && ms >= at(first)) return { id: first, kind: 'retry' };
   if (t.reviewed.length < lim.review) {
     const [id] = dueIds(state, words, today);
     if (id) return { id, kind: 'review' };
   }
   if (t.news.length < lim.news) {
-    const w = words.find((x) => !state.cards[x.id]);
+    const w = pickNew(state, words);
     if (w) return { id: w.id, kind: 'new' };
   }
   return first ? { id: first, kind: 'retry' } : null;
 }
 
-export function answer(state, { id, kind }, result, today) {
+export function answer(state, { id, kind }, result, today, ms = Date.now()) {
   rollDay(state, today);
   const t = state.today;
   state.cards[id] = schedule(state.cards[id], result, today);
   t.retry = t.retry.filter((x) => x !== id);
-  if (!result.correct) t.retry.push(id);
-  t.sinceRetry = kind === 'retry' || (!result.correct && t.retry.length === 1) ? 0 : (t.sinceRetry ?? 0) + 1;
+  t.retryAt ??= {};
+  delete t.retryAt[id];
+  if (!result.correct) { t.retry.push(id); t.retryAt[id] = ms + RETRY_MS; }
   const h = (state.history[today] ??= { n: 0, review: 0, correct: 0 });
-  if (kind === 'new') t.news.push(id);
+  if (kind === 'new') { t.news.push(id); adjustLevel(state, result.correct && !result.hinted); }
   if (kind === 'review') {
     t.reviewed.push(id);
     h.review += 1;
     if (result.correct) h.correct += 1;
   }
   if (kind !== 'retry') h.n += 1;
+  h.learned = learnedCount(state);
   return state.cards[id];
 }
 

@@ -3,7 +3,7 @@ const KEY = 'vocab.v1', BROKEN = 'vocab.broken';
 
 const isObj = (x) => x && typeof x === 'object' && !Array.isArray(x);
 export function validate(s) {
-  if (!isObj(s) || s.version !== 1 || !isObj(s.cards) || !isObj(s.history) || !Array.isArray(s.custom)
+  if (!isObj(s) || s.version !== 1 || !isObj(s.cards) || (s.level && !Number.isFinite(s.level.v)) || !isObj(s.history) || !Array.isArray(s.custom)
     || !isObj(s.today) || !Array.isArray(s.today.retry) || !Array.isArray(s.today.reviewed) || !Array.isArray(s.today.news)
     || !Object.values(s.cards).every((c) => isObj(c) && typeof c.due === 'string' && Number.isFinite(c.interval))
     || !s.custom.every((w) => isObj(w) && typeof w.word === 'string' && Array.isArray(w.examples))) {

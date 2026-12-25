@@ -4,6 +4,7 @@ import * as S from '../src/srs.js';
 import { check, editTyped, heard } from '../src/answer.js';
 import { parseDeck, userSentence, pickExample } from '../src/words.js';
 import { decode, parseCsv, importRows } from '../src/csv.js';
+import { buckets, calendar, duration, learnedSeries, totals } from '../src/stats.js';
 import { load, validate } from '../src/store.js';
 
 const T = '2026-12-25', ok = { correct: true, hinted: false }, no = { correct: false, hinted: false };
@@ -44,11 +45,51 @@ test('복습은 많이 잊은 순으로 20개, 그다음 새 단어 10개', () =
   assert.deepEqual(kinds, [...Array(20).fill('review'), ...Array(10).fill('new')]);
   assert.equal(S.progress(st, words, T).done, 30);
 });
-test('틀리면 몇 문제 뒤 다시 나오고 맞힐 때까지 끝나지 않는다', () => {
-  const st = S.newState(T), words = W(6), seq = []; let first = true;
-  for (let q; (q = S.nextQuestion(st, words, T));) { seq.push(q.id); S.answer(st, q, first ? no : ok, T); first = false; }
-  assert.deepEqual(seq, ['w0', 'w1', 'w2', 'w3', 'w0', 'w4', 'w5']);
+test('틀리면 5분 뒤 다시 나오고, 남은 문제가 없으면 바로 나온다', () => {
+  const st = S.newState(T), words = W(4), M = 60000, ask = (ms) => S.nextQuestion(st, words, T, ms);
+  S.answer(st, ask(0), no, T, 0);
+  assert.equal(ask(1 * M).id, 'w1'); S.answer(st, ask(1 * M), no, T, 1 * M);
+  assert.equal(ask(4.9 * M).id, 'w2');
+  assert.deepEqual(ask(5 * M), { id: 'w0', kind: 'retry' });
+  S.answer(st, ask(5 * M), ok, T, 5 * M);
+  S.answer(st, ask(5.1 * M), ok, T, 5.1 * M); S.answer(st, ask(5.2 * M), ok, T, 5.2 * M);
+  assert.deepEqual(ask(5.3 * M), { id: 'w1', kind: 'retry' }); // 6분이 안 됐지만 이것만 남음
+  S.answer(st, ask(5.3 * M), ok, T, 5.3 * M);
+  assert.equal(ask(5.4 * M), null);
   assert.equal(st.cards.w0.due, S.addDays(T, 1));
+});
+test('이전 버전에서 저장된 재도전 목록도 이어진다', () => {
+  const st = S.newState(T); st.today = { date: T, reviewed: [], news: ['w0'], retry: ['w0'] }; delete st.level; delete st.settings.difficulty;
+  st.cards.w0 = { interval: 0, due: T, seen: 1, lapses: 0, known: false };
+  const v = validate(JSON.parse(JSON.stringify(st)));
+  assert.deepEqual(v.level, { v: 3, n: 0 }); assert.equal(v.settings.difficulty, 'normal');
+  const q = S.nextQuestion(v, W(2), T); assert.equal(q.id, 'w0'); S.answer(v, q, no, T); assert.deepEqual(v.today.retry, ['w0']);
+});
+test('난이도: 실력에 맞는 레벨로 수렴하고 직접 추가한 단어가 먼저다', () => {
+  const words = Array.from({ length: 500 }, (_, i) => ({ id: 'n' + i, word: 'n' + i, meaning: '', examples: [], level: (i % 5) + 1 }));
+  const settle = (knows, difficulty = 'normal') => {
+    const st = S.newState(T); st.settings.newPerDay = 80; st.settings.difficulty = difficulty; const lv = [];
+    for (let i = 0; i < 80; i++) { const w = S.pickNew(st, words); lv.push(w.level); S.answer(st, { id: w.id, kind: 'new' }, knows(w.level) ? ok : no, T); }
+    const tail = lv.slice(40); return tail.reduce((a, b) => a + b) / tail.length;
+  };
+  assert.ok(settle(() => true) === 5); assert.ok(settle(() => false) === 1);
+  const mid = settle((l) => l <= 3); assert.ok(mid > 3 && mid < 4, String(mid));
+  const st = S.newState(T);
+  assert.equal(S.pickNew(st, [...words, { id: 'my:1', examples: [] }]).id, 'my:1');
+  st.settings.difficulty = 'order'; assert.equal(S.pickNew(st, words).id, 'n0');
+  S.adjustLevel(st, true); assert.equal(st.level.v, 3);
+});
+test('기록 집계: 기간, 외운 단어, 달력, 시간', () => {
+  const st = S.newState(T);
+  st.history = { '2025-12-31': { n: 5, review: 0, correct: 0 }, '2026-01-02': { n: 10, review: 4, correct: 1, sec: 60, learned: 3 }, '2026-12-23': { n: 30, review: 20, correct: 17, sec: 480, learned: 9 }, [T]: { n: 40, review: 20, correct: 19, sec: 500, learned: 12 } };
+  const w = totals(buckets(st, T, 'week')); assert.equal(w.n, 70); assert.equal(w.accuracy, 90); assert.equal(w.days, 2);
+  const y = buckets(st, T, 'year'); assert.equal(y.length, 12); assert.equal(y[0].n, 10); assert.equal(y[11].n, 70);
+  assert.equal(buckets(st, T, 'month').at(-1).n, 40);
+  assert.deepEqual(learnedSeries(st, T, 'week').map((p) => p.v), [3, 3, 3, 3, 9, 9, 12]);
+  const c = calendar(st, T); assert.equal(c.length, 53);
+  const cell = (d) => c.flat().find((x) => x?.day === d);
+  assert.equal(cell('2026-12-23').lv, 3); assert.equal(cell(T).lv, 4); assert.equal(cell('2026-12-24').lv, 0); assert.equal(cell('2026-12-26'), undefined);
+  assert.deepEqual([duration(20), duration(480), duration(3600), duration(3900)], ['1분 미만', '8분', '1시간', '1시간 5분']);
 });
 test('자정이 지나면 새 날이 되고 못 푼 재출제는 복습으로 이어진다', () => {
   const st = S.newState(T), words = W(3), next = S.addDays(T, 1);

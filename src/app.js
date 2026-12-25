@@ -2,6 +2,7 @@ import * as S from './srs.js';
 import { check, editTyped, heard, normalize } from './answer.js';
 import { DECKS, parseDeck, allWords, pickExample, userSentence } from './words.js';
 import { decode, parseCsv, importRows, customId } from './csv.js';
+import * as T from './stats.js';
 import { load, save, validate } from './store.js';
 
 const $app = document.getElementById('app'), $sheet = document.getElementById('sheet'), $toast = document.getElementById('toast');
@@ -66,7 +67,7 @@ function dueText(c) {
 // ── 홈 ──
 function nav(cur) {
   const item = (hash, label) => h('a', { href: hash, 'aria-current': cur === hash ? 'page' : null }, label);
-  return h('nav', {}, h('div', {}, item('#home', '홈'), item('#words', '단어장'), item('#wrong', '오답노트'), item('#settings', '설정')));
+  return h('nav', {}, h('div', {}, item('#home', '홈'), item('#words', '단어장'), item('#wrong', '오답노트'), item('#stats', '기록'), item('#settings', '설정')));
 }
 const page = (cur, ...kids) => $app.replaceChildren(h('div', { class: 'page' }, ...kids), nav(cur));
 
@@ -100,7 +101,7 @@ function home() {
         : canExtra ? h('div', { class: 'row' }, stepper(), h('button', { class: 'btn primary block', onclick: startExtra }, '추가 학습'))
           : h('div', { class: 'dim' }, '오늘 볼 단어를 모두 끝냈어요.'),
       p.backlog > 0 && h('div', { class: 'dim small', style: 'margin-top:10px' }, `밀린 복습 ${p.backlog}개는 다음 날로 넘어갑니다.`)),
-    h('div', { class: 'stats' },
+    h('a', { class: 'stats', href: '#stats', 'aria-label': '기록 자세히 보기' },
       h('div', { class: 'card' }, h('b', {}, acc == null ? '–' : `${acc}%`), h('span', { class: 'dim small' }, '7일 복습 정답률')),
       h('div', { class: 'card' }, h('b', {}, S.learnedCount(state)), h('span', { class: 'dim small' }, '외운 단어 (35일 이상)'))));
 }
@@ -181,7 +182,7 @@ function drawStudy() {
   $app.replaceChildren(h('div', { class: 'study' },
     h('div', { class: 'top' }, h('button', { onclick: () => go('#home'), 'aria-label': '홈으로' }, '‹'), bar(p), h('span', { class: 'small dim' }, `${p.done}/${p.goal}`)),
     h('div', { class: 'q' }, h('div', { class: 'qcard' },
-      h('div', { class: 'tags' }, h('span', { class: 'tag' }, kind), when, phase === 'ask' && h('button', { onclick: know }, '이미 알아요')),
+      h('div', { class: 'tags' }, h('span', { class: 'tag' }, kind), q.kind === 'new' && word.level && h('span', {}, `난이도 ${word.level}`), when && h('span', {}, when), phase === 'ask' && h('button', { onclick: know }, '이미 알아요')),
       h('div', { class: 'ko' }, ex.ko ? dialog(ex.ko.split(' // ').map(koNodes)) : null, h('div', { class: ex.ko ? 'gloss' : '' }, word.meaning)),
       h('div', { class: 'en', lang: word.lang }, dialog(lines))),
     h('div', { class: `msg ${q.tone}`, role: 'status' }, q.msg),
@@ -254,7 +255,7 @@ function type(k) {
   drawInput();
 }
 function shake(msg) { q.msg = msg; q.tone = 'bad'; buzz(60); drawStudy(); $app.querySelector('.qcard')?.classList.add('shake'); }
-function grade(correct) { S.answer(state, q, { correct, hinted: q.hinted }, now()); persist(); }
+function grade(correct) { S.answer(state, q, { correct, hinted: q.hinted }, now()); flushTime(); persist(); }
 function submit() {
   if (q.phase === 'copy') return shake('주황색 글자를 따라 써 보세요.');
   if (!normalize(q.typed)) return shake('모르겠으면 힌트를 눌러 보세요.');
@@ -274,15 +275,17 @@ function hint() { q.hinted = true; q.typed = q.ex.answer[0]; q.msg = '힌트를 
 function reveal() { toCopy('정답을 한 번 따라 써 보세요.'); }
 function finish() {
   stopListening();
-  q.phase = 'done'; q.msg = q.failed ? '잠시 뒤에 다시 나와요.' : '정답이에요.'; q.tone = q.failed ? '' : 'good';
+  q.phase = 'done'; q.msg = q.failed ? '5분쯤 뒤에 다시 나와요.' : '정답이에요.'; q.tone = q.failed ? '' : 'good';
   buzz(20); drawStudy();
   if (state.settings.autoSpeak) speak(full(q.ex));
 }
-function next() { window.speechSynthesis?.cancel(); q = null; study(); }
+function next() { flushTime(); window.speechSynthesis?.cancel(); q = null; study(); }
 function know() {
-  const { id } = q;
-  S.setKnown(state, id, true, now()); persist(); q = null; study();
-  toast('이 단어는 더 이상 내지 않아요.', { label: '되돌리기', run: () => { S.setKnown(state, id, false, now()); persist(); q = null; route(); } });
+  const { id, kind } = q, before = state.level;
+  S.setKnown(state, id, true, now());
+  if (kind === 'new') S.adjustLevel(state, true);
+  persist(); q = null; study();
+  toast('이 단어는 더 이상 내지 않아요.', { label: '되돌리기', run: () => { S.setKnown(state, id, false, now()); state.level = before; persist(); q = null; route(); } });
 }
 function stopListening() { const r = listening; listening = null; r?.abort(); }
 function listen() {
@@ -380,6 +383,87 @@ function editSheet() {
     } }, '추가'));
 }
 
+// ── 기록 ──
+// 학습 화면에서 손을 댄 시간만 센다. 30초 넘게 멈추면 쉬는 것으로 본다.
+let lastTouch = 0, pendingMs = 0;
+function touchTime() {
+  if (location.hash !== '#study' || !q) { lastTouch = 0; return; }
+  const t = Date.now();
+  if (lastTouch) pendingMs += Math.min(t - lastTouch, 30000);
+  lastTouch = t;
+}
+function flushTime() {
+  const day = state.history[now()];
+  if (!day) return;
+  day.sec = (day.sec ?? 0) + Math.round(pendingMs / 1000); pendingMs = 0;
+}
+document.addEventListener('pointerdown', touchTime, true);
+document.addEventListener('keydown', touchTime, true);
+document.addEventListener('visibilitychange', () => { lastTouch = 0; });
+
+const NS = 'http://www.w3.org/2000/svg';
+function svg(tag, attrs, ...kids) {
+  const el = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+  el.append(...kids); return el;
+}
+/** 막대 또는 선 하나짜리 그래프. 누르거나 끌면 위쪽에 그 날의 값이 나온다. */
+function chart(title, pts, { line = false, fmt }) {
+  const W = 320, H = 132, L = 4, R = 4, top = 12, base = 108, n = pts.length;
+  const vals = pts.map((p) => p.v), hi = Math.max(1, ...vals), lo = line ? Math.min(...vals) : 0;
+  const floor = line ? Math.max(0, lo - Math.max(1, (hi - lo) * 0.15)) : 0;
+  const band = (W - L - R) / n, x = (i) => (line && n > 1 ? L + 5 + ((W - L - R - 10) * i) / (n - 1) : L + band * (i + 0.5));
+  const y = (v) => base - ((v - floor) / (hi - floor || 1)) * (base - top);
+  const read = h('div', { class: 'read' }), marks = svg('g', {}), cursor = svg('g', {});
+  const bw = Math.min(24, Math.max(3, band - 2));
+  const barPath = (i) => { const h2 = base - y(vals[i]), r = Math.min(4, bw / 2, h2), a = x(i) - bw / 2; return `M${a} ${base}v${-(h2 - r)}q0 ${-r} ${r} ${-r}h${bw - 2 * r}q${r} 0 ${r} ${r}v${h2 - r}z`; };
+  if (line) marks.append(svg('path', { d: pts.map((p, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)} ${y(p.v).toFixed(1)}`).join(''), class: 'ln' }));
+  const bars = line ? [] : vals.map((v, i) => { const b = svg('path', { d: v > 0 ? barPath(i) : 'M0 0', class: 'br' }); marks.append(b); return b; });
+  const step = Math.ceil(n / (n > 12 ? 5 : 12)), labels = pts.map((p, i) => ((n - 1 - i) % step ? null
+    : Object.assign(svg('text', { x: x(i), y: 126, class: 'tx', 'text-anchor': i === n - 1 && (line || n > 12) ? 'end' : i === 0 && (line || n > 12) ? 'start' : 'middle' }), { textContent: p.label ?? p.name }))).filter(Boolean);
+  const pick = (i, by) => {
+    read.replaceChildren(h('b', {}, fmt(pts[i].v)), ` ${pts[i].name}`);
+    bars.forEach((b, j) => b.classList.toggle('off', by && j !== i));
+    cursor.replaceChildren(...(line ? [svg('line', { x1: x(i), x2: x(i), y1: top, y2: base, class: 'gr' }), svg('circle', { cx: x(i), cy: y(vals[i]), r: 4.5, class: 'dt' })] : []));
+    cur = i;
+  };
+  let cur = n - 1;
+  const el = svg('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', tabindex: 0, 'aria-label': `${title}. 최근 ${fmt(vals[n - 1])}, 최대 ${fmt(Math.max(...vals))}` },
+    svg('line', { x1: 0, x2: W, y1: base, y2: base, class: 'gr' }), marks, cursor, ...labels);
+  const move = (e) => { const b = el.getBoundingClientRect(), px = ((e.clientX - b.left) / b.width) * W; let best = 0; pts.forEach((_, i) => { if (Math.abs(x(i) - px) < Math.abs(x(best) - px)) best = i; }); pick(best, true); };
+  el.addEventListener('pointerdown', move); el.addEventListener('pointermove', move);
+  el.addEventListener('keydown', (e) => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) { e.preventDefault(); pick(Math.min(n - 1, Math.max(0, cur + d)), true); } });
+  pick(n - 1, false);
+  return h('section', { class: 'card chart' }, h('div', { class: 'row between' }, h('h2', {}, title), read), el);
+}
+let range = 'week';
+function stats() {
+  const t = now(), list = T.buckets(state, t, range), sum = T.totals(list), grow = T.learnedSeries(state, t, range);
+  const stat = (v, label) => h('div', {}, h('b', {}, v), h('span', { class: 'dim small' }, label));
+  const info = h('p', { class: 'dim small', role: 'status' }, '칸을 누르면 그날 기록이 나와요.');
+  const weeks = T.calendar(state, t);
+  const cal = h('div', { class: 'cal' }, weeks.map((w, i) => {
+    const m = w[0].day.slice(5, 7), newMonth = i > 0 && m !== weeks[i - 1][0].day.slice(5, 7);
+    return h('div', {}, h('span', {}, newMonth ? `${+m}월` : ''), w.map((c) => (c ? h('i', { class: `lv${c.lv}`, 'data-day': c.day, 'data-n': c.n }) : h('i', { class: 'no' }))));
+  }));
+  cal.addEventListener('click', (e) => { const { day, n } = e.target.dataset; if (!day) return; info.textContent = `${day.replaceAll('-', '. ')} · ${+n ? `${n}문제` : '기록 없음'}`; cal.querySelector('.sel')?.classList.remove('sel'); e.target.classList.add('sel'); });
+  const v = state.level.v, auto = state.settings.difficulty !== 'order';
+  const table = h('table', {}, h('tr', {}, ['기간', '문제', '시간', '정답률'].map((x) => h('th', {}, x))),
+    list.filter((b) => b.n).reverse().map((b) => h('tr', {}, [b.name, b.n, b.sec ? T.duration(b.sec) : '–', b.review ? `${Math.round((b.correct / b.review) * 100)}%` : '–'].map((x) => h('td', {}, x)))));
+  page('#stats', h('h1', {}, '기록'),
+    h('div', { class: 'seg', role: 'group', 'aria-label': '기간' }, [['week', '7일'], ['month', '30일'], ['year', '12개월']].map(([k, l]) => h('button', { 'aria-pressed': String(k === range), onclick: () => { range = k; stats(); } }, l))),
+    h('section', { class: 'card nums' }, stat(sum.sec ? T.duration(sum.sec) : '–', '학습 시간'), stat(sum.n, '푼 문제'), stat(sum.accuracy == null ? '–' : `${sum.accuracy}%`, '복습 정답률'), stat(`${sum.days}일`, '공부한 날')),
+    chart('푼 문제', list.map((b) => ({ ...b, v: b.n })), { fmt: (x) => `${x}문제` }),
+    chart('학습 시간', list.map((b) => ({ ...b, v: b.sec })), { fmt: T.duration }),
+    grow.length > 1 ? chart('외운 단어', grow, { line: true, fmt: (x) => `${x}개` })
+      : h('section', { class: 'card' }, h('h2', {}, '외운 단어'), h('div', { class: 'goal' }, S.learnedCount(state), h('small', {}, '개')), h('p', { class: 'dim small' }, '이틀 이상 공부하면 변화가 그래프로 나와요.')),
+    h('section', { class: 'card' }, h('div', { class: 'row between' }, h('h2', {}, '새 단어 난이도'), h('div', { class: 'read' }, h('b', {}, auto ? v.toFixed(1) : '–'), ' / 5')),
+      h('p', { class: 'dim small', style: 'margin:0' }, !auto ? '정해진 순서로 나오고 있어요. 설정에서 자동 조절을 켤 수 있어요.' : state.level.n < 10 ? '새 단어를 몇 개 더 풀면 실력에 맞춰져요.' : '바로 맞히면 올라가고, 틀리거나 힌트를 쓰면 내려가요.')),
+    h('section', { class: 'card' }, h('h2', {}, '연간 학습'), cal, h('div', { class: 'row between wrap' }, info, h('div', { class: 'key dim small' }, '적음', [0, 1, 2, 3, 4].map((i) => h('i', { class: `lv${i}` })), '많음'))),
+    h('details', { class: 'card' }, h('summary', {}, '표로 보기'), sum.n ? table : h('p', { class: 'dim' }, '아직 기록이 없어요.')));
+  cal.scrollLeft = cal.scrollWidth;
+}
+
 // ── 설정 ──
 const select = (opts, value, on, label) => h('select', { 'aria-label': label, onchange: (e) => on(e.target.value) }, opts.map(([v, t]) => h('option', { value: v, selected: v === value }, t)));
 function fileButton(label, accept, on) {
@@ -411,6 +495,7 @@ function settings() {
   const tick = (k) => h('input', { type: 'checkbox', checked: st[k], onchange: (e) => put(k, e.target.checked) });
   page('#settings', h('h1', {}, '설정'),
     h('section', { class: 'card' }, h('h2', {}, '하루 분량'), row('새 단어', num('newPerDay', 100)), row('복습', num('reviewPerDay', 200)),
+      row('새 단어 난이도', select([['easy', '쉽게'], ['normal', '적당히'], ['hard', '어렵게'], ['order', '정해진 순서']], st.difficulty, (v) => { put('difficulty', v); if (q?.phase === 'ask') q = null; }, '새 단어 난이도')),
       h('div', { class: 'set' }, h('span', {}, `이어받은 연속일 ${state.streakBase?.count ?? 0}일`), h('button', { class: 'btn', onclick: streakSheet }, '수정'))),
     h('section', { class: 'card' }, h('h2', {}, '소리와 화면'),
       row('음성', select([['', '자동 (미국식)'], ...voicesFor('en').map((v) => [v.voiceURI, `${v.name} (${v.lang})`])], st.voice, (v) => { put('voice', v); speak('This is how I sound.'); }, '음성')),
@@ -423,7 +508,7 @@ function settings() {
 }
 
 // ── 시작 ──
-const routes = { '#home': home, '#study': study, '#words': wordbook, '#wrong': wrongNote, '#settings': settings };
+const routes = { '#home': home, '#study': study, '#words': wordbook, '#wrong': wrongNote, '#stats': stats, '#settings': settings };
 function route() { (routes[location.hash] ?? home)(); }
 function go(hash) { if (location.hash === hash) route(); else location.hash = hash; }
 addEventListener('hashchange', () => { stopListening(); window.speechSynthesis?.cancel(); if (q?.phase === 'done' || q?.phase === 'copy') q = null; if ($sheet.open) $sheet.close(); scrollTo(0, 0); route(); });
