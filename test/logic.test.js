@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as S from '../src/srs.js';
@@ -5,8 +6,10 @@ import { check, editSlots, heard, keepCorrect, newSlots, slotOk, slotText } from
 import { parseDeck, userSentence, pickExample } from '../src/words.js';
 import { decode, parseCsv, importRows } from '../src/csv.js';
 import { buckets, calendar, clock, duration, learnedSeries, totals } from '../src/stats.js';
+import * as L from '../src/level.js';
 import { load, validate } from '../src/store.js';
 
+const ITEMS = L.parseTest(readFileSync('words/test.txt', 'utf8'));
 const T = '2026-12-25', ok = { correct: true, hinted: false }, no = { correct: false, hinted: false };
 const W = (n, p = 'w') => Array.from({ length: n }, (_, i) => ({ id: p + i, word: p + i, meaning: 'm', examples: [] }));
 
@@ -182,4 +185,25 @@ test('여러 단어: 자동으로 다음 단어로 가고 띄어쓰기는 채점
   assert.equal(slotText(run([...'charge'], A, s)), A);
   assert.equal(check('incharge of', 'in charge of', 'in charge of'), 'correct');
   assert.equal(check('in charg of', 'in charge of', 'in charge of'), 'close');
+});
+
+test('어휘력: 기준 분포와 추정', () => {
+  assert.deepEqual([3200, 5500, 8600, 12300].map(L.topPercent), [75, 50, 25, 10]);
+  assert.equal(L.topPercent(400), 99); assert.equal(L.topPercent(18900) >= 1, true);
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const run = (limit) => { const a = []; for (let i = 0; i < L.TEST_LEN; i++) { const it = L.nextItem(ITEMS, a, [], rnd); a.push({ ...it, correct: it.rank <= limit, skipped: it.rank > limit }); } assert.equal(new Set(a.map((x) => x.word)).size, L.TEST_LEN); return L.estimate(a); };
+  const [a, b, c] = [1500, 5000, 11000].map(run);
+  assert.ok(a.size < b.size && b.size < c.size); assert.ok(b.size > 4000 && b.size < 7000, String(b.size)); assert.ok(b.lo < b.size && b.size < b.hi);
+  assert.ok(run(0).size < 1500); assert.ok(run(99999).size > 12300);
+});
+test('어휘력: 문제 파일', () => {
+  assert.ok(ITEMS.length >= 300); assert.equal(new Set(ITEMS.map((x) => x.word)).size, ITEMS.length);
+  assert.ok(ITEMS.every((x) => x.word && x.meaning && x.rank > 0 && ['n', 'v', 'a'].includes(x.pos)));
+  for (const it of ITEMS) { const c = L.choices(ITEMS, it); assert.equal(new Set(c).size, 4, it.word); assert.ok(c.includes(it.meaning)); }
+  const deck = new Set(['en', 'en-review'].flatMap((f) => parseDeck(readFileSync(`words/${f}.txt`, 'utf8'), { prefix: f, lang: 'en' }).map((w) => w.word)));
+  assert.deepEqual(ITEMS.filter((x) => deck.has(x.word)), []);
+});
+test('측정 기록이 없는 예전 저장본도 열리고 잘못된 기록은 거른다', () => {
+  const st = JSON.parse(JSON.stringify(S.newState(T))); delete st.tests; assert.deepEqual(validate(st).tests, []);
+  assert.throws(() => validate({ ...st, tests: [{ date: T }] }));
 });

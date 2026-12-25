@@ -16,7 +16,7 @@ export function newState(today = dayStr()) {
   return {
     version: 1, created: today, lastBackup: null, streakBase: null,
     cards: {}, custom: [], extra: {}, memos: {}, wrongs: {}, history: {},
-    today: freshDay(today), level: { v: 3, n: 0 },
+    today: freshDay(today), level: { v: 3, n: 0 }, tests: [],
     settings: { newPerDay: 10, reviewPerDay: 20, voice: '', rate: 1, autoSpeak: true, vibrate: true, keySound: 'normal', difficulty: 'normal', mode: 'light' },
   };
 }
