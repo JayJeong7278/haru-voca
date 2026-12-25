@@ -288,17 +288,20 @@ const koNodes = (s) => s.split(/(\{[^}]*\})/).map((x) => (x.startsWith('{') ? h(
 function blank() {
   const { answer } = q.ex, { slots, at } = q.input;
   let from = 0;
+  const caret = () => h('i', { class: 'caret', 'aria-hidden': 'true' });
   const cells = answer.split(' ').map((w, i, all) => {
-    const el = h('span', { class: `blank ${q.phase === 'done' ? 'ok' : ''}` });
-    if (q.phase === 'done') el.append(w);
+    // data-w는 보이지 않게 깔려 칸 폭을 단어 길이에 딱 맞춘다
+    const text = h('span'), el = h('span', { class: 'blank', 'data-w': w }, text);
+    if (q.phase === 'done') { text.append(w); el.classList.add('ok'); }
     else if (q.phase === 'copy') {
-      const n = Math.min(w.length, Math.max(0, q.typed.length - from));
-      el.append(h('span', { class: 't' }, w.slice(0, n)), h('u', {}, w.slice(n)));
+      const n = Math.min(w.length, Math.max(0, q.typed.length - from)), here = q.typed.length >= from && n < w.length;
+      text.append(h('span', { class: 't' }, w.slice(0, n)), here ? caret() : '', h('u', {}, w.slice(n)));
+      el.classList.add(n === w.length ? 'ok' : here ? 'now' : 'todo');
     } else {
-      el.append(slots[i] || '\u00a0');
-      if (all.length > 1) el.classList.add(slotOk(q.input, i, answer) ? 'ok' : i === at ? 'now' : 'todo');
+      const now = all.length === 1 || i === at;
+      text.append(slots[i] || '', now ? caret() : '');
+      if (all.length > 1) el.classList.add(slotOk(q.input, i, answer) ? 'ok' : now ? 'now' : 'todo');
     }
-    el.style.minWidth = `${Math.max(1.4, w.length * 0.62 + 0.7)}em`; // 맞힌 뒤에도 폭이 같아야 문장이 움직이지 않는다
     from += w.length + 1;
     return [i > 0 && ' ', el];
   });
@@ -430,7 +433,7 @@ function grade(correct) {
   flushTime(); persist();
 }
 function submit() {
-  if (q.phase === 'copy') return shake('주황색 글자를 따라 써 보세요.');
+  if (q.phase === 'copy') return shake('흐린 글자를 그대로 따라 써 보세요.');
   const typed = slotText(q.input);
   if (!normalize(typed)) return shake('모르겠으면 힌트를 눌러 보세요.');
   const r = check(typed, q.ex.answer, q.word.word);
