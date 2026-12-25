@@ -1,4 +1,4 @@
-import { tick, balloon } from '../src/feel.js';
+import { tick, balloon, vibration, vibeLevel, HAPTIC } from '../src/feel.js';
 import { findStar, toggleStar, starQueue } from '../src/stars.js';
 import { validate as validateState } from '../src/store.js';
 import test from 'node:test';
@@ -268,4 +268,11 @@ test('키 소리는 짧고 깨지지 않으며, 말풍선은 화면 밖으로 �
     const b = balloon({ l, r: l + 32, t: 10, b: 56 }, 360), xs = b.d.match(/[LHMV]?-?[\d.]+/g);
     assert.ok(b.x - 25.6 >= 0.9 && b.x + 25.6 <= 359.1); assert.ok(b.y < 10 && !b.d.includes('NaN') && xs.length > 20);
   }
+});
+
+test('진동: 예전 켬/끔 설정을 이어받고 세기에 따라 길이가 달라진다', () => {
+  assert.deepEqual([true, false, undefined, 'soft', 'off'].map(vibeLevel), ['normal', 'off', 'normal', 'soft', 'off']);
+  assert.equal(vibration(HAPTIC.tap, false), null);
+  const [a, b, c] = ['soft', true, 'strong'].map((v) => vibration(HAPTIC.tap, v)[0]); assert.ok(a >= 18 && a < b && b < c);
+  assert.equal(vibration(HAPTIC.bad, 'strong')[1], HAPTIC.bad[1]);
 });

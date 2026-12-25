@@ -1,7 +1,10 @@
 // 키감과 손맛: 키보드 소리, 진동 세기, 말풍선 모양, 창 끌어 내리기.
 
-/** 진동(ms). 탭은 짧고 또렷하게, 성공은 두 번, 실패는 세 번 울린다. */
-export const HAPTIC = { tap: 10, ok: [14, 80, 22], bad: [18, 55, 18, 55, 26] };
+/** 진동(ms, 울림과 쉼을 번갈아). 탭은 한 번, 성공은 두 번, 실패는 세 번 울린다. 20ms보다 짧으면 못 느끼는 폰이 많다. */
+export const HAPTIC = { tap: [30], ok: [30, 80, 45], bad: [35, 60, 35, 60, 50] };
+export const vibeLevel = (v) => (v === false ? 'off' : { off: 'off', soft: 'soft', strong: 'strong' }[v] ?? 'normal'); // 예전 설정은 켬/끔뿐이었다
+/** 설정한 세기에 맞춘 진동. 웹에서는 세기를 못 바꾸므로 울리는 길이로 조절한다. */
+export const vibration = (pattern, v) => { const k = { off: 0, soft: 0.65, normal: 1, strong: 1.7 }[vibeLevel(v)]; return k ? pattern.map((ms, i) => (i % 2 ? ms : Math.round(ms * k))) : null; };
 
 /** 소리는 직접 만든 짧은 울림이다. 글자, 지우기, 띄어쓰기·확인이 서로 조금씩 다르다. */
 const TONES = { key: [1750, 3100, 0.0065], back: [1300, 2350, 0.008], mod: [980, 1900, 0.0095] };

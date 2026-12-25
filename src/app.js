@@ -6,7 +6,7 @@ import * as T from './stats.js';
 import * as L from './level.js';
 import { load, save, validate } from './store.js';
 import * as D from './dict.js';
-import { HAPTIC, playKey, balloon, dragToClose } from './feel.js';
+import { HAPTIC, vibration, vibeLevel, playKey, balloon, dragToClose } from './feel.js';
 import { findStar, toggleStar, starQueue } from './stars.js';
 
 const $app = document.getElementById('app'), $sheet = document.getElementById('sheet'), $toast = document.getElementById('toast');
@@ -59,7 +59,7 @@ function speak(text, rate = 1, lang = 'en-US') {
   synth.speak(u);
 }
 const full = (ex) => (ex.pre + ex.answer + ex.post).replaceAll(' // ', ' ');
-const buzz = (p) => { if (state.settings.vibrate) navigator.vibrate?.(p); };
+const buzz = (p) => { const v = vibration(p, state.settings.vibrate); if (v) navigator.vibrate?.(v); };
 
 // ── 날짜 표현 ──
 const span = (n) => (n >= 60 ? `${Math.round(n / 30)}개월` : `${n}일`);
@@ -778,7 +778,8 @@ function settings() {
     h('section', { class: 'card' }, h('h2', {}, '소리와 화면'),
       row('음성', select([['', '자동 (미국식)'], ...voicesFor('en').map((v) => [v.voiceURI, `${v.name} (${v.lang})`])], st.voice, (v) => { put('voice', v); speak('This is how I sound.'); }, '음성')),
       row('말하는 속도', select([['0.8', '느리게'], ['1', '보통'], ['1.2', '빠르게']], String(st.rate), (v) => { put('rate', +v); speak('This is how I sound.'); }, '속도')),
-      row('답한 뒤 문장 읽어주기', tick('autoSpeak')), row('키보드 소리', select([['normal', '보통'], ['soft', '작게'], ['off', '끄기']], st.keySound, (v) => put('keySound', v), '키보드 소리')), row('진동', tick('vibrate')),
+      row('답한 뒤 문장 읽어주기', tick('autoSpeak')), row('키보드 소리', select([['normal', '보통'], ['soft', '작게'], ['off', '끄기']], st.keySound, (v) => put('keySound', v), '키보드 소리')), row('진동', select([['strong', '강하게'], ['normal', '보통'], ['soft', '약하게'], ['off', '끄기']], vibeLevel(st.vibrate), (v) => { put('vibrate', v); buzz(HAPTIC.tap); }, '진동')),
+      h('p', { class: 'dim small', style: 'margin:0 0 8px' }, '폰이 무음이면 진동도 울리지 않을 수 있어요. 소리나 진동 모드로 바꿔 보세요.'),
       row('화면', select([['light', '밝게'], ['dark', '어둡게'], ['auto', '휴대폰 설정 따라']], st.mode, (v) => { put('mode', v); theme(); }, '화면'))),
     h('section', { class: 'card' }, h('h2', {}, '데이터'), h('p', { class: 'dim small' }, `기록은 이 폰에만 저장됩니다. 마지막 백업: ${state.lastBackup ?? '없음'}`),
       h('div', { class: 'row', style: 'flex-wrap:wrap' }, h('button', { class: 'btn primary', onclick: backup }, '백업 저장'), fileButton('백업 복원', '.json,application/json', restore), fileButton('단어 파일 가져오기', '.csv,text/csv', importCsv)),
