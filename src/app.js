@@ -190,10 +190,12 @@ function drawStudy() {
     phase === 'done' ? afterPanel() : typing()));
 }
 // 키를 누르는 순간 화면이 바뀌면 같은 터치의 click이 새 버튼에 떨어진다. 키보드에서 시작한 터치는 키보드 밖을 누르지 못하게 한다.
-let fromKey = false;
+// 저절로 정답 처리된 직후 습관적으로 누른 '확인'이 '다음 문제'를 누르지 않게 잠깐 막는다.
+let fromKey = false, doneAt = 0;
+const justDone = () => q?.phase === 'done' && Date.now() - doneAt < 600;
 document.addEventListener('pointerdown', (e) => { fromKey = !!e.target.closest?.('.kb'); }, true);
 document.addEventListener('click', (e) => {
-  if (fromKey && e.detail > 0 && !e.target.closest?.('.kb')) { e.preventDefault(); e.stopPropagation(); }
+  if (e.detail > 0 && !e.target.closest?.('.kb') && (fromKey || justDone())) { e.preventDefault(); e.stopPropagation(); }
 }, true);
 const press = (key) => (e) => { e.preventDefault(); feel(key, e.currentTarget); type(key); };
 let audio;
@@ -243,7 +245,10 @@ function type(k) {
   if (!q || q.phase === 'done') return;
   if (k === 'enter') return submit();
   q.msg = ''; q.tone = '';
-  if (q.phase === 'ask') q.typed = editTyped(q.typed, k, q.ex.answer);
+  if (q.phase === 'ask') {
+    q.typed = editTyped(q.typed, k, q.ex.answer);
+    if (check(q.typed, q.ex.answer, q.word.word) === 'correct') return submit(); // 다 맞게 쓰면 확인을 누르지 않아도 된다
+  }
   else if (k === 'back') q.typed = q.typed.slice(0, -1);
   else if (k !== q.ex.answer[q.typed.length]?.toLowerCase()) return buzz(30); // 따라 쓰기는 맞는 글자만 받는다
   else q.typed += k;
@@ -275,6 +280,7 @@ function hint() { q.hinted = true; q.typed = q.ex.answer[0]; q.msg = '힌트를 
 function reveal() { toCopy('정답을 한 번 따라 써 보세요.'); }
 function finish() {
   stopListening();
+  doneAt = Date.now();
   q.phase = 'done'; q.msg = q.failed ? '5분쯤 뒤에 다시 나와요.' : '정답이에요.'; q.tone = q.failed ? '' : 'good';
   buzz(20); drawStudy();
   if (state.settings.autoSpeak) speak(full(q.ex));
@@ -309,7 +315,7 @@ function listen() {
 }
 addEventListener('keydown', (e) => {
   if (location.hash !== '#study' || !q || $sheet.open || e.ctrlKey || e.metaKey || e.altKey) return;
-  if (q.phase === 'done') { if (e.key === 'Enter' && e.target.tagName !== 'BUTTON' && e.target.tagName !== 'A') { e.preventDefault(); next(); } return; }
+  if (q.phase === 'done') { if (e.key === 'Enter' && e.target.tagName !== 'BUTTON' && e.target.tagName !== 'A') { e.preventDefault(); if (!justDone()) next(); } return; }
   const k = e.key === 'Backspace' ? 'back' : e.key === 'Enter' ? 'enter' : /^[a-z' -]$/i.test(e.key) ? e.key.toLowerCase() : null;
   if (k) { e.preventDefault(); type(k); }
 });
