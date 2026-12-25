@@ -75,10 +75,17 @@ const ICON = {
   wrong: 'M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18zM9.7 8.3a1 1 0 0 0-1.4 1.4l2.3 2.3-2.3 2.3a1 1 0 0 0 1.4 1.4l2.3-2.3 2.3 2.3a1 1 0 0 0 1.4-1.4L13.4 12l2.3-2.3a1 1 0 0 0-1.4-1.4L12 10.6z',
   stats: 'M5 12.5h2A1.5 1.5 0 0 1 8.5 14v5A1.5 1.5 0 0 1 7 20.5H5A1.5 1.5 0 0 1 3.5 19v-5A1.5 1.5 0 0 1 5 12.5zM11 3.5h2A1.5 1.5 0 0 1 14.5 5v14a1.5 1.5 0 0 1-1.5 1.5h-2A1.5 1.5 0 0 1 9.5 19V5A1.5 1.5 0 0 1 11 3.5zM17 8.5h2a1.5 1.5 0 0 1 1.5 1.5v9a1.5 1.5 0 0 1-1.5 1.5h-2a1.5 1.5 0 0 1-1.5-1.5v-9A1.5 1.5 0 0 1 17 8.5z',
   settings: 'M5 5.5h7.2a3 3 0 0 1 5.6 0H19a1.25 1.25 0 0 1 0 2.5h-1.2a3 3 0 0 1-5.6 0H5a1.25 1.25 0 0 1 0-2.5zM5 16h1.2a3 3 0 0 1 5.6 0H19a1.25 1.25 0 0 1 0 2.5h-7.2a3 3 0 0 1-5.6 0H5A1.25 1.25 0 0 1 5 16z',
-  trophy: 'M7 3.5h10a1 1 0 0 1 1 1V5h1.5A1.5 1.5 0 0 1 21 6.5V8a4.5 4.5 0 0 1-3.9 4.46A5.5 5.5 0 0 1 13 15.9V18h2.5a1.25 1.25 0 0 1 0 2.5h-7a1.25 1.25 0 0 1 0-2.5H11v-2.1a5.5 5.5 0 0 1-4.1-3.44A4.5 4.5 0 0 1 3 8V6.5A1.5 1.5 0 0 1 4.5 5H6v-.5a1 1 0 0 1 1-1zM6 7H5v1a2.5 2.5 0 0 0 1 2zm12 0v3a2.5 2.5 0 0 0 1-2V7z',
-  check: 'M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18zm4.2 6.2a1 1 0 0 0-1.4 0L10.9 13l-1.7-1.7a1 1 0 0 0-1.4 1.4l2.4 2.4a1 1 0 0 0 1.4 0l4.6-4.5a1 1 0 0 0 0-1.4z',
 };
 const icon = (name) => svg('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true' }, svg('path', { d: ICON[name], 'fill-rule': 'evenodd' }));
+/** 홈 메뉴 그림. [모양, 색] 순서로 겹쳐 그린다. 색은 style.css의 .ic에서 정한다. */
+const PIC = {
+  topics: [['M7.5 4.5h9A2.5 2.5 0 0 1 19 7v1H5V7a2.5 2.5 0 0 1 2.5-2.5z', 'lo'], ['M6 7.5h12A3 3 0 0 1 21 10.5v7a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3v-7a3 3 0 0 1 3-3z', 'hi'], ['M7.5 12h6M7.5 16h9', 'ln']],
+  star: [[ICON.star, 'hi']],
+  trophy: [['M7 5.5H4.2V7A4 4 0 0 0 8 11M17 5.5h2.8V7A4 4 0 0 1 16 11', 'arm'], ['M10.7 13h2.6v5h-2.6zM8.5 17.5h7a1.2 1.2 0 0 1 1.2 1.2v1.8H7.3v-1.8a1.2 1.2 0 0 1 1.2-1.2z', 'lo'], ['M7.8 3h8.4A1.3 1.3 0 0 1 17.5 4.3V9.5a5.5 5.5 0 0 1-11 0V4.3A1.3 1.3 0 0 1 7.8 3z', 'hi'], ['M9.5 6v3.2', 'ln']],
+  rate: [['M12 2.5a9.5 9.5 0 1 1 0 19 9.5 9.5 0 0 1 0-19z', 'lo'], ['M12 5.7a6.3 6.3 0 1 1 0 12.6 6.3 6.3 0 0 1 0-12.6z', 'hi'], ['M9.3 12.2l2 2 3.6-3.9', 'ln']],
+  book: [['M12 7C9.7 5.1 6.7 4.5 3.6 4.6A1.2 1.2 0 0 0 2.5 5.8v11.4a1.2 1.2 0 0 0 1.2 1.2c3-.1 6 .5 8.3 2.3z', 'hi'], ['M12 7c2.3-1.9 5.3-2.5 8.4-2.4a1.2 1.2 0 0 1 1.1 1.2v11.4a1.2 1.2 0 0 1-1.2 1.2c-3-.1-6 .5-8.3 2.3z', 'lo'], ['M5.5 9c1.3.1 2.5.4 3.6.9M5.5 12.5c1.3.1 2.5.4 3.6.9', 'ln']],
+};
+const pic = (name) => svg('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true' }, ...PIC[name].map(([d, c]) => svg('path', { d, class: c })));
 const chev = () => h('span', { class: 'chev', 'aria-hidden': 'true' }, '›');
 function nav(cur) {
   const item = (key, label) => h('a', { href: `#${key}`, 'aria-current': cur === `#${key}` ? 'page' : null }, icon(key), label);
@@ -116,11 +123,11 @@ function home() {
       p.backlog > 0 && h('div', { class: 'dim small', style: 'margin-top:10px' }, `밀린 복습 ${p.backlog}개는 다음 날로 넘어갑니다.`)),
     weekCard(days, t),
     h('section', { class: 'card list' },
-      h('a', { class: 'tile', href: '#topics' }, h('span', { class: 'ic' }, icon('words')), h('span', {}, '학습 주제', h('small', {}, topicNames())), chev()),
-      h('a', { class: 'tile', href: '#stars' }, h('span', { class: 'ic y' }, icon('star')), h('span', {}, '별표 문장', h('small', {}, '좋아하는 문장만 따로 공부')), h('b', {}, `${state.stars.length}개`), chev()),
-      h('a', { class: 'tile', href: '#level' }, h('span', { class: 'ic o' }, icon('trophy')), h('span', {}, '내 어휘력', h('small', {}, vocab.need ? `새 단어 ${vocab.need}개 더 풀면 나와요` : `만난 새 단어 ${vocab.n}개로 추정`)), h('b', {}, vocab.need ? '–' : `상위 ${L.topPercent(vocab.size)}%`), chev()),
-      h('a', { class: 'tile', href: '#stats' }, h('span', { class: 'ic' }, icon('check')), h('span', {}, '복습 정답률', h('small', {}, '최근 7일')), h('b', {}, acc == null ? '–' : `${acc}%`), chev()),
-      h('a', { class: 'tile', href: '#words' }, h('span', { class: 'ic g' }, icon('words')), h('span', {}, '외운 단어', h('small', {}, '복습 간격 35일 이상')), h('b', {}, `${S.learnedCount(state)}개`), chev())));
+      h('a', { class: 'tile', href: '#topics' }, h('span', { class: 'ic' }, pic('topics')), h('span', {}, '학습 주제', h('small', {}, topicNames())), chev()),
+      h('a', { class: 'tile', href: '#stars' }, h('span', { class: 'ic y' }, pic('star')), h('span', {}, '별표 문장', h('small', {}, '좋아하는 문장만 따로 공부')), h('b', {}, `${state.stars.length}개`), chev()),
+      h('a', { class: 'tile', href: '#level' }, h('span', { class: 'ic o' }, pic('trophy')), h('span', {}, '내 어휘력', h('small', {}, vocab.need ? `새 단어 ${vocab.need}개 더 풀면 나와요` : `만난 새 단어 ${vocab.n}개로 추정`)), h('b', {}, vocab.need ? '–' : `상위 ${L.topPercent(vocab.size)}%`), chev()),
+      h('a', { class: 'tile', href: '#stats' }, h('span', { class: 'ic g' }, pic('rate')), h('span', {}, '복습 정답률', h('small', {}, '최근 7일')), h('b', {}, acc == null ? '–' : `${acc}%`), chev()),
+      h('a', { class: 'tile', href: '#words' }, h('span', { class: 'ic p' }, pic('book')), h('span', {}, '외운 단어', h('small', {}, '복습 간격 35일 이상')), h('b', {}, `${S.learnedCount(state)}개`), chev())));
 }
 const FLAME = 'M17 2c1 6 11 10 11 20a12 12 0 0 1-24 0c0-5 3-8 5-11 1 2 2 3 3 4 3-4 5-8 5-13z';
 const flames = (days, t) => h('div', { class: 'flames' }, days.map((d, i) => {

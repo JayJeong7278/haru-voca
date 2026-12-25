@@ -127,6 +127,8 @@ table{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px;font-va
 .lost .btn{background:var(--card)}
 /* 별표 문장 */
 .star,.tags .star{flex:none;width:44px;height:44px;padding:9px;border-radius:50%;background:none;display:grid;place-items:center}.star svg{width:26px;height:26px;fill:none;stroke:var(--dim);stroke-width:1.8;overflow:visible}.star[aria-pressed=true] svg{fill:#ffb800;stroke:#ffb800}
-.tags{min-height:44px}.tags .star{margin:0 -8px 0 auto}.ex .star{float:right;margin:-8px -8px 0 4px}.ic.y{background:#fff5d6;color:#e09a00}[data-theme=dark] .ic.y{background:#3a3016;color:#ffc53d}
+.tags{min-height:44px}.tags .star{margin:0 -8px 0 auto}.ex .star{float:right;margin:-8px -8px 0 4px}
 .stars .row{align-items:flex-start;padding:12px 0}.stars .row+.row{border-top:1px solid var(--line)}.say{flex:1;min-width:0;text-align:left;font-size:17px;line-height:1.5;padding:4px 0}.say b{color:var(--accent);font-weight:700}.say small{display:block;font-size:14px;color:var(--dim);margin-top:2px}.stars .star{margin-right:-8px}
-.ic.y svg{fill:#f5a800}
+/* 홈 메뉴 그림 */
+.ic{--hi:#2f80ff;--lo:#a5cbff;width:44px;height:44px;border-radius:15px;background:color-mix(in srgb,var(--hi) 12%,var(--card))}.ic.y{--hi:#ffb800;--lo:#ffdf80}.ic.o{--hi:#ff8a34;--lo:#ffc093}.ic.g{--hi:#12b886;--lo:#9be3cb}.ic.p{--hi:#7c6cf2;--lo:#c3bbff}
+.ic svg{width:27px;height:27px;fill:none}.ic .hi{fill:var(--hi)}.ic .lo{fill:var(--lo)}.ic .ln{stroke:#fff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.ic .arm{stroke:var(--lo);stroke-width:1.8;stroke-linecap:round}
