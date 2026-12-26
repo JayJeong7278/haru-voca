@@ -15,8 +15,6 @@ export function village(state) {
   const n = points(state), have = GROW.filter(([at]) => n >= at), next = GROW[have.length];
   return { n, have: have.map(([, id]) => id), next: next && { id: next[1], name: next[2], left: next[0] - n } };
 }
-/** 마을에 나와 있는 공룡. 함께하는 공룡이 맨 앞이다. */
-export const people = (game) => [game.mate, ...Object.keys(game.mates).filter((id) => id !== game.mate)].slice(0, 7);
 /** 단어 나무의 그림. 같은 단어는 늘 같은 모양이고, 시들면 가을빛이 된다. */
 const LOOK = [['w-bud'], ['w-young'], ['w-big0', 'w-big1']];
 export function treeOf(id, size, dry) {

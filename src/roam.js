@@ -1,0 +1,93 @@
+// 마을 화면에서 공룡을 걷게 하고 일을 시킨다. 화면이 바뀌면(요소가 떨어지면) 저절로 멈춘다.
+import { FRUIT, SPOTS, chores, pick, route, sizeAt } from './walk.js';
+import { MOVES } from './pal.js';
+const pc = (x) => `${(x * 100).toFixed(2)}%`;
+let here = 'fire', last = '';
+/** 처음 놓을 자리와 크기 */
+export const place = () => { const [x, y] = SPOTS[here], k = sizeAt(y); return `left:${pc(x)};top:${pc(y)};width:${pc(k)};z-index:${Math.round(y * 1000)}`; };
+/** stage: 마을, el: 공룡, parts: { body(좌우), step(몸짓), pic(표정) }, art: 그림 폴더, h: 요소 만들기 */
+export function roam({ stage, el, parts: { body, step, pic }, art, h, have, fire }) {
+  const alive = () => el.isConnected, img = (name, cls = '') => h('img', { src: `${art}p-${name}.webp`, alt: '', class: `prop ${cls}` });
+  const wait = (ms) => new Promise((r) => { setTimeout(r, ms); });
+  const face = (side) => { body.style.transform = side > 0 ? 'scaleX(-1)' : ''; };
+  const mood = (m) => { pic.dataset.mood = m; };
+  const move = (name) => step.animate(MOVES[name][0], { duration: MOVES[name][1], easing: 'ease-in-out' }).finished.catch(() => {});
+  const seen = () => { const r = stage.getBoundingClientRect(); return !document.hidden && r.bottom > 0 && r.top < innerHeight; };
+  const hum = (text, ms = 1900) => { el.querySelector('.hum')?.remove(); const b = h('span', { class: 'hum' }, text); el.append(b); setTimeout(() => b.remove(), ms); };
+  /** 마을 위에 놓이는 물건. a에서 b로 포물선을 그리며 간다. 자리는 마을 크기에 대한 비율 */
+  const toss = async (thing, a, b, ms, { up = 0.05, w = 0.045, spin = 0, z = 950 } = {}) => {
+    const { width: W, height: H } = stage.getBoundingClientRect();
+    thing.style.cssText = `position:absolute;left:${pc(a[0])};top:${pc(a[1])};width:${pc(w)};z-index:${z}`; stage.append(thing);
+    const at = (k) => `translate(-50%,-50%) translate(${(b[0] - a[0]) * W * k}px,${((b[1] - a[1]) * k - up * 4 * k * (1 - k)) * H}px) rotate(${spin * k}deg)`;
+    await thing.animate([0, 0.2, 0.4, 0.6, 0.8, 1].map((k) => ({ transform: at(k) })), { duration: ms, fill: 'forwards' }).finished.catch(() => {});
+  };
+  const hands = (side, y) => { const [x, foot] = SPOTS[here], k = sizeAt(foot); return [x + side * k * 0.34, foot - k * y]; };
+  async function walk(to) {
+    const waddle = step.animate([{ transform: 'rotate(-5deg)' }, { transform: 'translateY(-5%) rotate(0)' }, { transform: 'rotate(5deg)' }, { transform: 'translateY(-5%) rotate(0)' }, { transform: 'rotate(-5deg)' }], { duration: 620, iterations: Infinity });
+    mood('calm');
+    for (const id of route(here, to)) {
+      if (!alive()) break;
+      const [x0, y0] = SPOTS[here], [x, y] = SPOTS[id], { width: W, height: H } = stage.getBoundingClientRect(), ms = Math.hypot((x - x0) * W, (y - y0) * H) / W / 0.13 * 1000;
+      if (Math.abs(x - x0) > 0.015) face(x > x0 ? 1 : -1);
+      here = id;
+      el.style.transition = `width ${ms}ms linear`; el.style.width = pc(sizeAt(y)); el.style.left = pc(x); el.style.top = pc(y); el.style.zIndex = Math.round(Math.max(y, y0) * 1000);
+      await el.animate([{ transform: `translate(${(x0 - x) * W}px,${(y0 - y) * H}px)` }, { transform: 'none' }], { duration: ms }).finished.catch(() => {});
+      el.style.zIndex = Math.round(y * 1000);
+    }
+    waddle.cancel();
+  }
+  const act = {
+    /** 장작을 던져 넣으면 불이 커진다 */
+    async fire() {
+      const flame = stage.querySelector('.flame'), log = img('log'); mood('happy');
+      await toss(log, hands(-1, 1.05), hands(-1, 0.55), 300, { up: 0, w: 0.07 }); await wait(350); move('lean');
+      await toss(log, hands(-1, 0.55), [0.512, 0.628], 620, { up: 0.07, w: 0.07, spin: -300 }); log.remove();
+      flame?.animate([{ scale: getComputedStyle(flame).scale }, { scale: 1.5, offset: 0.12 }, { scale: 1.3, offset: 0.4 }, { scale: 1.45, offset: 0.75 }, { scale: getComputedStyle(flame).scale }].map((k) => ({ ...k, scale: k.scale === 'none' ? 1 : k.scale })), { duration: 5200, easing: 'ease-in-out' });
+      for (let i = 0; i < 7; i++) { const s = h('i', { class: 'spark' }); toss(s, [0.512, 0.6], [0.512 + (i - 3) * 0.02, 0.5 - (i % 3) * 0.02], 700 + i * 90, { up: 0.02, w: 0.01 }).then(() => s.remove()); }
+      mood('wow'); await move('hop'); mood('happy'); hum('따뜻해요'); await wait(2600);
+    },
+    async cold() { mood('sad'); hum('불씨가 필요해요'); for (let i = 0; i < 4; i++) await step.animate([{ transform: 'none' }, { transform: 'translateX(-3%)' }, { transform: 'translateX(3%)' }, { transform: 'none' }], { duration: 180, iterations: 2 }).finished.catch(() => {}); await wait(1300); },
+    /** 나무를 흔들어 떨어진 열매를 먹는다 */
+    async eat({ at, side }) {
+      const [color] = FRUIT[at], tree = stage.querySelector(`[data-id=${at}]`), [x, y] = SPOTS[at], fruit = img(color);
+      mood('wow'); await move('hop');
+      tree?.animate([0, -3, 3, -2, 2, 0].map((d) => ({ transform: `rotate(${d}deg)` })), { duration: 520 });
+      await toss(fruit, [x + side * 0.075, y - 0.13], [x + side * 0.055, y - 0.01], 480, { up: 0 }); await wait(250); mood('happy');
+      const mouth = hands(side, 0.33); await toss(fruit, [x + side * 0.055, y - 0.01], mouth, 360, { up: 0.03 }); hum('냠냠');
+      for (const k of [0.72, 0.42, 0]) { if (!alive()) return; mood('blink'); move('nod'); await wait(280); fruit.style.scale = k; mood('happy'); await wait(380); }
+      fruit.remove(); await move('squish'); await wait(700);
+    },
+    /** 밭에 물을 준다 */
+    async water() {
+      const can = img('can', 'can'); const hold = hands(-1.7, 0.36); mood('happy'); await toss(can, hands(-1.7, 0.8), hold, 260, { up: 0, w: 0.095 }); hum('쑥쑥 자라라');
+      const [cx, cy] = hold; can.animate([{ rotate: '0deg' }, { rotate: '-24deg' }], { duration: 300, fill: 'forwards' });
+      for (let i = 0; i < 14; i++) { if (!alive()) return; const d = h('i', { class: 'drop' }); toss(d, [cx - 0.045, cy + 0.005], [cx - 0.06 - (i % 4) * 0.014, cy + 0.05], 480, { up: 0.004, w: 0.009 }).then(() => d.remove()); await wait(130); }
+      can.remove(); await move('nod'); await wait(600);
+    },
+    async fish() {
+      mood('wow'); await move('lean'); hum('물고기다!');
+      for (let i = 0; i < 3; i++) { const r = h('i', { class: 'ripple' }); r.style.cssText = `left:${pc(0.3 - i * 0.012)};top:${pc(0.625)}`; stage.append(r); setTimeout(() => r.remove(), 1500); await wait(420); }
+      mood('happy'); await move('leap'); await wait(1100);
+    },
+    async play() { mood('wow'); hum('신난다!'); await move('leap'); await move('spin'); mood('happy'); await wait(1000); },
+    async wind() { mood('blink'); hum('바람이 시원해요'); for (let i = 0; i < 2; i++) await step.animate([{ transform: 'none' }, { transform: 'rotate(-4deg)' }, { transform: 'rotate(4deg)' }, { transform: 'none' }], { duration: 1500, easing: 'ease-in-out' }).finished.catch(() => {}); mood('happy'); await wait(500); },
+    async nap() { mood('blink'); hum('쿨쿨…', 4800); await step.animate([{ transform: 'none' }, { transform: 'rotate(-8deg) scale(1.06,.9)', offset: 0.12 }, { transform: 'rotate(-8deg) scale(1.03,.95)', offset: 0.5 }, { transform: 'rotate(-8deg) scale(1.06,.9)', offset: 0.88 }, { transform: 'none' }], { duration: 5200, easing: 'ease-in-out' }).finished.catch(() => {}); mood('wow'); await move('hop'); mood('happy'); },
+  };
+  /** 이름표가 공룡을 가리면 잠깐 옅어진다 */
+  const clear = setInterval(() => {
+    if (!alive()) return clearInterval(clear);
+    const a = body.getBoundingClientRect();
+    for (const t of stage.querySelectorAll('.tagv')) { const b = t.getBoundingClientRect(); t.classList.toggle('thin', a.left + 6 < b.right && a.right - 6 > b.left && a.top + 6 < b.bottom && a.bottom - 4 > b.top); }
+  }, 200);
+  (async () => {
+    await wait(900);
+    while (alive()) {
+      if (!seen()) { await wait(700); continue; } // 안 보일 때는 쉰다
+      const list = chores({ have, fire, hour: new Date().getHours() }), job = (!last && list[0]) || pick(list, last);
+      last = job.do;
+      await walk(job.at); if (!alive()) break;
+      face(job.side); await wait(200);
+      await act[job.do](job); mood('calm'); await wait(500 + Math.random() * 900);
+    }
+  })();
+}

@@ -9,6 +9,7 @@ import * as D from './dict.js';
 import * as Y from './etym.js';
 import * as G from './game.js';
 import { MOODS, buddy, itemPic, layers, live } from './buddy.js';
+import { place, roam } from './roam.js';
 import { MOVES, line as palLine, petLine, reaction } from './pal.js';
 import * as F from './focus.js';
 import { isListen, listenQueue } from './listen.js';
@@ -164,26 +165,29 @@ function home() {
 function villageTop(t, p) {
   const v = V.village(state), n = S.streak(state, t), lit = S.studied(state, t), key = 'haru.village', before = localStorage.getItem(key), fresh = before === null ? [] : v.have.slice(+before);
   if (!broken) localStorage.setItem(key, v.have.length);
-  const pc = (x) => `${x * 100}%`, img = (id, cls = '') => { const [x, y, w, hh] = V.BOX[id]; return h('img', { src: `${V.VIL}${id}.webp`, alt: '', class: `${cls} ${fresh.includes(id) ? 'grown' : ''}`, style: `left:${pc(x)};top:${pc(y)};width:${pc(w)};height:${pc(hh)}` }); };
+  const pc = (x) => `${x * 100}%`, img = (id, cls = '') => { const [x, y, w, hh] = V.BOX[id]; return h('img', { 'data-id': id, src: `${V.VIL}${id}.webp`, alt: '', class: `${cls} ${fresh.includes(id) ? 'grown' : ''}`, style: `left:${pc(x)};top:${pc(y)};width:${pc(w)};height:${pc(hh)};z-index:${id === 'land' ? 0 : Math.round(V.AT[id === 'mill' ? 'tree1' : id][1] * 1000)}` }); };
   const at = (id, box) => { const [x, y] = V.AT[id], [bx, by, w, hh] = V.BOX[box]; return `left:${pc(x - w / 2)};top:${pc(y - hh * (box === 'sail' ? 0.5 : 0.75))};width:${pc(w)};height:${pc(hh)}`; };
   const things = [['house0', img('house0')], ...v.have.map((id) => [id, img(id)])];
   if (v.next) things.push([v.next.id, h('img', { src: `${V.VIL}bud.webp`, alt: '', class: 'bud', style: at(v.next.id, 'bud') })]);
   things.push(['fire', n > 0 && img('fire', lit ? 'flame' : 'flame low')]);
-  const wear = (id) => state.game.mates[id]?.wear;
-  if (playing()) V.people(state.game).forEach((id, i) => { const [x, y] = V.AT[`r${i}`], k = i ? 0.145 : 0.175;
-    things.push([`r${i}`, h('a', { class: 'folk', href: '#play', 'aria-label': `${G.nameOf(state, G.MATES.find((m) => m.id === id))} 보러 가기`, style: `left:${pc(x - k / 2)};top:${pc(y)};width:${pc(k)};--d:${-i * 0.7}s` }, buddy(svg, wear(id), i % 3 === 1 ? 'calm' : 'happy', id, G.stageOf(state, id)))]); });
+  let folk = null, parts;
+  if (playing()) { // 함께하는 공룡 하나만 나와서 마을을 돌아다닌다
+    const pic = live(svg, G.mateOf(state).wear, state.game.mate, G.stageOf(state, state.game.mate)), step = h('span', { class: 'step' }, pic), body = h('span', { class: 'side' }, step);
+    parts = { body, step, pic }; folk = h('a', { class: 'folk walk', href: '#play', 'aria-label': `${G.mateInfo(state).name} 보러 가기`, style: place() }, body);
+  }
   const egg = playing() && state.game.egg;
-  if (egg) things.push(['r3', h('button', { class: `eggv ${G.ripe(egg) ? 'ripe' : ''}`, 'aria-label': `${eggName(egg.kind)}. ${eggLeft(egg)}`, onclick: tapEgg, style: `left:${pc(0.4)};top:${pc(0.765)}` }, eggPic(egg.kind, G.crackOf(egg)))]);
-  things.sort((a, b) => V.AT[a[0]][1] - V.AT[b[0]][1]);
+  if (egg) things.push(['egg', h('button', { class: `eggv ${G.ripe(egg) ? 'ripe' : ''}`, 'aria-label': `${eggName(egg.kind)}. ${eggLeft(egg)}`, onclick: tapEgg, style: `left:${pc(0.465)};top:${pc(0.385)};z-index:385` }, eggPic(egg.kind, G.crackOf(egg)))]);
   const tag = (x, y, text, b, onclick) => h('button', { class: 'tagv', style: `left:${pc(x)};top:${pc(y)}`, onclick }, text, b && h('b', {}, b)), news = p.newGoal - p.newDone, water = p.reviewGoal - p.reviewDone;
   if (fresh.length) setTimeout(() => toast(`마을에 ${V.GROW.filter((g) => fresh.includes(g[1])).map((g) => g[2]).at(-1)}${fresh.length > 1 ? ` 말고도 ${fresh.length - 1}개가 더` : fresh[0].startsWith('house') ? '이' : '가'} 생겼어요.`), 600);
+  const stage = h('div', { class: 'stage' }, img('land'), ...things.map((x) => x[1]).filter(Boolean), folk,
+    v.have.includes('mill') && h('div', { class: 'sail', style: at('hub', 'sail') }, h('img', { src: `${V.VIL}sail.webp`, alt: '' })),
+    tag(0.715, 0.705, n > 0 ? '모닥불' : '불씨 피우기', n > 0 && `${n}일`, () => (n > 0 ? document.querySelector('.scard').scrollIntoView({ behavior: still() ? 'auto' : 'smooth', block: 'center' }) : go('#study'))),
+    news > 0 && tag(0.31, 0.845, '새 단어', news, () => go('#study')), water > 0 && tag(0.24, 0.535, '물 주기', water, () => go('#study')),
+    v.have.includes('mill') && !!window.speechSynthesis && tag(0.5448, 0.045, '듣기 풍차', '', () => startFocus('listen')));
+  if (folk && !still()) roam({ stage, el: folk, parts, art: V.VIL, h, have: v.have, fire: n > 0 });
   return h('section', { class: 'top-v' },
     h('div', { class: 'row between' }, h('div', {}, h('span', { class: 'small day' }, `${+t.slice(5, 7)}월 ${+t.slice(8)}일 ${'일월화수목금토'[T.weekday(t)]}요일`), h('h1', {}, '단어의숲')), h('a', { class: 'plate', href: '#words' }, '외운 단어 ', h('b', {}, S.learnedCount(state)))),
-    h('div', { class: 'stage' }, img('land'), ...things.map((x) => x[1]).filter(Boolean),
-      v.have.includes('mill') && h('div', { class: 'sail', style: at('hub', 'sail') }, h('img', { src: `${V.VIL}sail.webp`, alt: '' })),
-      tag(0.635, 0.7, n > 0 ? '모닥불' : '불씨 피우기', n > 0 && `${n}일`, () => (n > 0 ? document.querySelector('.scard').scrollIntoView({ behavior: still() ? 'auto' : 'smooth', block: 'center' }) : go('#study'))),
-      news > 0 && tag(0.31, 0.845, '새 단어', news, () => go('#study')), water > 0 && tag(0.24, 0.535, '물 주기', water, () => go('#study')),
-      v.have.includes('mill') && !!window.speechSynthesis && tag(0.5448, 0.045, '듣기 풍차', '', () => startFocus('listen'))),
+    stage,
     h('p', { class: 'grow' }, v.next ? `${v.have.length ? '' : '단어를 익히면 마을이 자라요. '}${v.next.name}까지 ${v.next.left}점` : '마을이 가득 찼어요'));
 }
 const FLAME = 'M17 2c1 6 11 10 11 20a12 12 0 0 1-24 0c0-5 3-8 5-11 1 2 2 3 3 4 3-4 5-8 5-13z';
