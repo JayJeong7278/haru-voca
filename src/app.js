@@ -11,6 +11,7 @@ import * as G from './game.js';
 import { MOODS, buddy, itemPic, layers, live } from './buddy.js';
 import { MOVES, line as palLine, petLine, reaction } from './pal.js';
 import * as F from './focus.js';
+import { isListen, listenQueue } from './listen.js';
 import { HAPTIC, NOTES, chime, comboNotes, vibration, vibeLevel, playKey, playFanfare, balloon, dragToClose } from './feel.js';
 import { findStar, toggleStar, starQueue } from './stars.js';
 
@@ -52,7 +53,7 @@ dragToClose($sheet);
 
 // ── 음성 ──
 const voicesFor = (lang) => (window.speechSynthesis?.getVoices() ?? []).filter((v) => v.lang.replace('_', '-').toLowerCase().startsWith(lang));
-function speak(text, rate = 1, lang = 'en-US') {
+function speak(text, rate = 1, lang = 'en-US', on = {}) {
   const synth = window.speechSynthesis;
   if (!synth) return toast('이 브라우저는 음성을 지원하지 않아요.');
   synth.cancel();
@@ -60,7 +61,7 @@ function speak(text, rate = 1, lang = 'en-US') {
   const all = voicesFor(lang.slice(0, 2)), us = all.filter((v) => /en[-_]US/i.test(v.lang));
   const v = all.find((x) => x.voiceURI === state.settings.voice) ?? us.find((x) => /\bmale\b|\bguy\b|\bdavid\b/i.test(x.name)) ?? us[0];
   u.lang = lang; if (v) u.voice = v;
-  u.rate = state.settings.rate * rate;
+  u.rate = state.settings.rate * rate; Object.assign(u, on);
   synth.speak(u);
 }
 const full = (ex) => (ex.pre + ex.answer + ex.post).replaceAll(' // ', ' ');
@@ -145,6 +146,7 @@ function home() {
     h('section', { class: 'card list' },
       h('a', { class: 'tile', href: '#topics' }, h('span', { class: 'ic' }, pic('topics')), h('span', {}, '학습 주제', h('small', {}, topicNames())), chev()),
       h('a', { class: 'tile', href: '#stars' }, h('span', { class: 'ic y' }, pic('star')), h('span', {}, '별표 문장', h('small', {}, '좋아하는 문장 모음')), h('b', {}, `${state.stars.length}개`), chev()),
+      Object.keys(state.cards).length > 0 && !!window.speechSynthesis && h('button', { class: 'tile', onclick: () => startFocus('listen') }, h('span', { class: 'ic g' }, line('word')), h('span', {}, '듣기 연습', h('small', {}, '배운 단어를 듣고 써 보기')), h('b', {}, '10문제'), chev()),
       h('a', { class: 'tile', href: '#level' }, h('span', { class: 'ic o' }, pic('trophy')), h('span', {}, '내 어휘력', h('small', {}, vocab.need ? `새 단어 ${vocab.need}개 더 풀면 나와요` : `만난 새 단어 ${vocab.n}개로 추정`)), h('b', {}, vocab.need ? '–' : `상위 ${L.topPercent(vocab.size)}%`), chev()),
       h('a', { class: 'tile', href: '#stats' }, h('span', { class: 'ic g' }, pic('rate')), h('span', {}, '복습 정답률', h('small', {}, '최근 7일')), h('b', {}, acc == null ? '–' : `${acc}%`), chev()),
       h('a', { class: 'tile', href: '#words' }, h('span', { class: 'ic p' }, pic('book')), h('span', {}, '외운 단어', h('small', {}, '복습 간격 35일 이상')), h('b', {}, `${S.learnedCount(state)}개`), chev())));
@@ -391,10 +393,11 @@ function startDrill() {
 async function startFocus(only) {
   try { await F.loadPairs(); } catch { if (only === 'pairs') return toast('인터넷에 연결한 뒤 다시 눌러 주세요.'); }
   let queue;
-  if (only === 'pairs') queue = F.pairQuiz(F.pairs);
+  if (only === 'listen') queue = listenQueue(state, words);
+  else if (only === 'pairs') queue = F.pairQuiz(F.pairs);
   else { const p = F.plan(state, words, F.pairs, now()); queue = [...p.picks, ...p.writes]; }
-  if (!queue.length) return toast('오늘 훈련할 단어를 모두 끝냈어요.');
-  drill = { queue: queue.map((x) => ({ ...x, ...x.ex, answer: x.answer ?? x.ex.answer })), goal: queue.length, done: 0, clean: 0, focus: only === 'pairs' ? 'pairs' : 'words', cured: [], again: [] };
+  if (!queue.length) return toast(only === 'listen' ? '먼저 단어를 몇 개 배워 주세요.' : '오늘 훈련할 단어를 모두 끝냈어요.');
+  drill = { queue: queue.map((x) => ({ ...x, ...x.ex, answer: x.answer ?? x.ex.answer })), goal: queue.length, done: 0, clean: 0, focus: only ?? 'words', cured: [], again: [] };
   q = null;
   if (location.hash === '#study') study(); else go('#study');
 }
@@ -448,14 +451,15 @@ function starsPage() {
 }
 function focusDone() {
   const { goal, clean, focus, cured, again } = drill, t = now(), won = focus === 'words' && playing() && G.focused(state, t), left = focus === 'words' ? F.plan(state, words, F.pairs, t).left : 1;
+  const text = { words: ['집중 훈련을 끝냈어요', '다른 단어도 훈련하기', '#wrong', '오답노트로'], pairs: ['짝 고르기를 끝냈어요', '한 번 더', '#pairs', '짝 모음 보기'], listen: ['듣기 연습을 끝냈어요', '10문제 더 듣기', '#home', '홈으로'] }[focus];
   const names = (ids) => h('div', { class: 'chips' }, [...new Set(ids)].map((id) => byId.get(id)?.word).filter(Boolean).map((w) => h('span', {}, w)));
   shownPage = ''; persist();
   $app.replaceChildren(h('div', { class: 'done' }, h('div', { class: 'mid' }, playing() && h('div', { class: 'big' }, me(clean === goal ? 'wow' : 'happy')),
-    h('p', { class: 'eyebrow' }, focus === 'words' ? '집중 훈련을 끝냈어요' : '짝 고르기를 끝냈어요'), h('h1', {}, clean === goal ? '모두 한 번에 맞혔어요' : `${goal}개 중 ${clean}개를 한 번에 맞혔어요`),
+    h('p', { class: 'eyebrow' }, text[0]), h('h1', {}, clean === goal ? '모두 한 번에 맞혔어요' : `${goal}개 중 ${clean}개를 한 번에 맞혔어요`),
     won && h('p', { class: 'row', style: 'justify-content:center' }, `+${G.FOCUS_XP}점`, gems(G.GEMS.focus, '+')),
     cured.length > 0 && h('div', { class: 'card' }, h('h2', {}, '이제 헷갈리지 않는 단어'), names(cured)),
-    again.length > 0 && h('div', { class: 'card' }, h('h2', {}, '한 번 더 볼 단어'), names(again), h('p', { class: 'dim small' }, '다음 훈련에 먼저 나와요.'))),
-    h('div', { class: 'foot' }, left > 0 && h('button', { class: 'btn primary block', onclick: () => startFocus(focus === 'pairs' ? 'pairs' : undefined) }, focus === 'pairs' ? '한 번 더' : '다른 단어도 훈련하기'), h('button', { class: `btn block ${left > 0 ? '' : 'primary'}`, onclick: () => go(focus === 'pairs' ? '#pairs' : '#wrong') }, focus === 'pairs' ? '짝 모음 보기' : '오답노트로'))));
+    again.length > 0 && h('div', { class: 'card' }, h('h2', {}, '한 번 더 볼 단어'), names(again), focus === 'words' && h('p', { class: 'dim small' }, '다음 훈련에 먼저 나와요.'))),
+    h('div', { class: 'foot' }, left > 0 && h('button', { class: 'btn primary block', onclick: () => startFocus(focus === 'words' ? undefined : focus) }, text[1]), h('button', { class: `btn block ${left > 0 ? '' : 'primary'}`, onclick: () => go(text[2]) }, text[3]))));
   if (won) ding(NOTES.coin);
 }
 /** 헷갈리는 짝 모음. 내가 배운 단어가 든 짝이 먼저 나온다. */
@@ -478,7 +482,7 @@ function loadQuestion() {
   if (drill) {
     let s; do s = drill.queue.shift(); while (s && s.type !== 'pick' && !byId.has(s.id));
     if (s?.type === 'pick') { q = { id: s.id, kind: 'pick', item: s, ex: s.ex, day: now(), phase: 'pick', input: newSlots(''), msg: '', tone: '' }; return; }
-    q = s ? { id: s.id, kind: drill.focus ? 'focus' : 'star', star: s, day: now(), word: byId.get(s.id), ex: s, input: newSlots(s.answer), typed: '', phase: 'ask', hinted: false, second: false, msg: '', tone: '' } : null;
+    q = s ? { id: s.id, kind: drill.focus ? 'focus' : 'star', star: s, listen: !!s.listen, day: now(), word: byId.get(s.id), ex: s, input: newSlots(s.answer), typed: '', phase: 'ask', hinted: false, second: false, msg: '', tone: '' } : null;
     return;
   }
   const nq = S.nextQuestion(state, words, now());
@@ -487,7 +491,8 @@ function loadQuestion() {
   const word = byId.get(nq.id), card = state.cards[nq.id];
   const ex = pickExample(word, card?.seen ?? 0);
   const golden = playing() && nq.kind !== 'retry' && G.isGolden(now(), nq.id);
-  q = { ...nq, golden, day: now(), word, ex, last: card?.last, input: newSlots(ex.answer), typed: '', phase: 'ask', hinted: false, second: false, msg: '', tone: '' };
+  const listen = !!window.speechSynthesis && isListen(state.settings, now(), { ...nq, golden });
+  q = { ...nq, golden, listen, day: now(), word, ex, last: card?.last, input: newSlots(ex.answer), typed: '', phase: 'ask', hinted: false, second: false, msg: '', tone: '' };
 }
 function study() {
   stopListening();
@@ -497,7 +502,22 @@ function study() {
   if (!q) return drill ? drillDone() : doneScreen();
   if (q.kind === 'pick') return drawPick();
   drawStudy();
+  if (q.listen && q.phase === 'ask' && !q.heard) { q.heard = true; sayIt(); }
 }
+/** 듣기 문제의 문장을 읽는다. 소리를 낼 수 없는 폰이면 뜻을 보고 푸는 문제로 바꾼다. */
+function sayIt(rate) {
+  const mine = q, wave = (on) => $app.querySelector('.hear')?.classList.toggle('on', on);
+  speak(full(q.ex), rate, undefined, { onstart: () => wave(true), onend: () => wave(false), onerror: (e) => {
+    wave(false);
+    if (q === mine && q.phase === 'ask' && q.listen && !['interrupted', 'canceled', 'not-allowed'].includes(e.error)) { q.listen = false; drawStudy(); toast('소리를 낼 수 없어 뜻을 보고 푸는 문제로 바꿨어요.'); }
+  } });
+}
+function readInstead() {
+  q.listen = false; window.speechSynthesis.cancel(); drawStudy();
+  if (drill) for (const x of drill.queue) x.listen = false;
+  else toast('뜻을 보고 풀어 보세요.', { label: '오늘은 듣기 끄기', run: () => { state.settings.listenOff = now(); persist(); } });
+}
+const hearBox = () => h('div', { class: 'hear' }, h('button', { class: 'play', onclick: () => sayIt() }, line('word'), '다시 듣기'), h('button', { onclick: () => sayIt(0.6) }, line('slow'), '느리게'));
 let cheered = ''; // 같은 결과를 다시 그릴 때는 축하 효과를 되풀이하지 않는다
 function confetti() {
   const colors = ['#2272eb', '#ff7a1a', '#ffc53d', '#12b886', '#f06595'], r = Math.random;
@@ -607,11 +627,11 @@ function waitIdle() {
   idle = setTimeout(() => { if (q !== mine || q.phase !== 'ask' || location.hash !== '#study' || q.msg) return; q.nudged = true; q.msg = '천천히 해도 돼요. 어려우면 힌트를 눌러 보세요.'; drawInput(); pal?.react(reaction('almost'), 1500); }, 25000);
 }
 function studyTop() {
-  const p = drill ?? S.progress(state, words, now()), back = !drill ? ['#home', '홈으로'] : drill.focus === 'pairs' ? ['#pairs', '짝 모음으로'] : drill.focus ? ['#wrong', '오답노트로'] : ['#stars', '별표 문장으로'];
+  const p = drill ?? S.progress(state, words, now()), back = !drill ? ['#home', '홈으로'] : drill.focus === 'pairs' ? ['#pairs', '짝 모음으로'] : drill.focus === 'listen' ? ['#home', '홈으로'] : drill.focus ? ['#wrong', '오답노트로'] : ['#stars', '별표 문장으로'];
   return h('div', { class: 'top' }, h('button', { onclick: () => go(back[0]), 'aria-label': back[1] }, svg('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true' }, svg('path', { d: 'M15 5l-7 7 7 7' }))), bar(p), h('span', { class: 'small dim' }, `${p.done}/${p.goal}`));
 }
 function drawStudy() {
-  const { ex, word, phase } = q;
+  const { ex, word, phase } = q, ears = q.listen && phase === 'ask'; // 듣기 문제는 답하기 전까지 뜻을 가린다
   const pre = ex.pre.split(' // '), post = ex.post.split(' // ');
   const t = phase === 'done' ? tapWords : (x) => x;
   const lines = [...pre.slice(0, -1).map((x) => [t(x)]), [t(pre.at(-1)), blank(), t(post[0])], ...post.slice(1).map((x) => [t(x)])];
@@ -622,8 +642,8 @@ function drawStudy() {
   $app.replaceChildren(h('div', { class: 'study' },
     studyTop(),
     h('div', { class: 'q' }, h('div', { class: 'qcard' },
-      h('div', { class: 'tags' }, h('span', { class: 'tag' }, kind), q.golden && h('span', { class: 'tag gold' }, '황금 문제 ×3'), q.kind === 'new' && word.level && h('span', {}, `${TOPICS.find((d) => d.topic === word.topic)?.name ?? ''} · 난이도 ${word.level}`), when && h('span', {}, when)),
-      h('div', { class: 'ko' }, ex.ko ? dialog(ex.ko.split(' // ').map(koNodes)) : null, h('div', { class: ex.ko ? 'gloss' : '' }, word.meaning)),
+      h('div', { class: 'tags' }, h('span', { class: 'tag' }, q.listen ? '듣기' : kind), q.golden && h('span', { class: 'tag gold' }, '황금 문제 ×3'), q.kind === 'new' && word.level && h('span', {}, `${TOPICS.find((d) => d.topic === word.topic)?.name ?? ''} · 난이도 ${word.level}`), when && h('span', {}, when)),
+      h('div', { class: `ko ${ears ? 'mask' : ''}` }, ears && hearBox(), ex.ko ? dialog(ex.ko.split(' // ').map(koNodes)) : null, h('div', { class: ex.ko ? 'gloss' : '' }, word.meaning)),
       h('div', { class: 'en', lang: word.lang }, dialog(lines))),
     phase === 'done' && state.memos[q.id] && h('div', { class: 'memo small' }, `메모: ${state.memos[q.id]}`),
     sitting() ? h('div', { class: 'talk' }, foot, pal.el) : foot),
@@ -673,7 +693,7 @@ function typing() {
   return h('div', {},
     h('div', { class: 'tools' }, q.phase === 'ask' && [
       q.hinted ? h('button', { onclick: reveal }, '정답 보기') : h('button', { onclick: hint }, '힌트 보기'),
-      mic && h('button', { class: listening ? 'on' : '', onclick: listen }, listening ? '듣는 중… 누르면 중지' : '말로 답하기')]),
+      q.listen ? h('button', { onclick: readInstead }, '뜻 보고 풀기') : mic && h('button', { class: listening ? 'on' : '', onclick: listen }, listening ? '듣는 중… 누르면 중지' : '말로 답하기')]),
     h('div', { class: 'kb', lang: 'en', onpointerdown: press, oncontextmenu: (e) => e.preventDefault() },
       h('div', {}, [...'qwertyuiop'].map((k) => key(k))), h('div', {}, [...'asdfghjkl'].map((k) => key(k))),
       h('div', {}, key("'", "'", 'fn l'), [...'zxcvbnm'].map((k) => key(k)), key('back', svg('svg', { viewBox: '0 0 26 20', 'aria-hidden': 'true' }, svg('path', { d: 'M8.5 2H22a2.5 2.5 0 0 1 2.5 2.5v11A2.5 2.5 0 0 1 22 18H8.5a2.5 2.5 0 0 1-1.9-.9L1.5 10l5.1-7.1A2.5 2.5 0 0 1 8.5 2zM12 7l6 6M18 7l-6 6' })), 'fn r')),
@@ -723,7 +743,7 @@ function type(k) {
 function shake(msg) { q.msg = msg; q.tone = 'bad'; buzz(HAPTIC.bad); drawStudy(); $app.querySelector('.qcard')?.classList.add('shake'); pal?.react(reaction(q.failed ? 'wrong' : 'almost'), q.failed ? 2600 : 1600); }
 function grade(correct) {
   if (drill) {
-    if (drill.focus && correct && !q.hinted && !drill.missed?.includes(q.star) && F.heal(state, q.id, now())) drill.cured.push(q.id);
+    if (drill.focus === 'words' && correct && !q.hinted && !drill.missed?.includes(q.star) && F.heal(state, q.id, now())) drill.cured.push(q.id);
     if (drill.focus && (!correct || q.hinted)) drill.again.push(q.id);
     if (!correct) drill.queue.push(q.star);
     else { drill.done++; if (!q.hinted && !drill.missed?.includes(q.star)) { drill.clean++; q.star.n = (q.star.n ?? 0) + 1; } }
@@ -1134,6 +1154,7 @@ function settings() {
     h('section', { class: 'card' }, h('h2', {}, '소리와 화면'),
       row('음성', select([['', '자동 (미국식)'], ...voicesFor('en').map((v) => [v.voiceURI, `${v.name} (${v.lang})`])], st.voice, (v) => { put('voice', v); speak('This is how I sound.'); }, '음성')),
       row('말하는 속도', select([['0.8', '느리게'], ['1', '보통'], ['1.2', '빠르게']], String(st.rate), (v) => { put('rate', +v); speak('This is how I sound.'); }, '속도')),
+      row('듣기 문제', select([['off', '끄기'], ['some', '가끔'], ['often', '자주']], st.listen, (v) => { put('listen', v); st.listenOff = ''; persist(); if (q?.phase === 'ask') q = null; }, '듣기 문제')),
       row('답한 뒤 문장 읽어주기', tick('autoSpeak')), row('게임 효과 (점수·콤보·보상)', tick('game')), row('콤보와 달성 효과음', tick('cheerSound')), row('키보드 소리', select([['normal', '보통'], ['soft', '작게'], ['off', '끄기']], st.keySound, (v) => put('keySound', v), '키보드 소리')), row('진동', select([['strong', '강하게'], ['normal', '보통'], ['soft', '약하게'], ['off', '끄기']], vibeLevel(st.vibrate), (v) => { put('vibrate', v); buzz(HAPTIC.tap); }, '진동')),
       row('진동이 안 느껴지나요?', h('button', { class: 'btn', onclick: vibeTest }, '시험하기')),
       row('화면', select([['light', '밝게'], ['dark', '어둡게'], ['auto', '휴대폰 설정 따라']], st.mode, (v) => { put('mode', v); theme(); }, '화면'))),

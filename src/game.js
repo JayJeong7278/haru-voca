@@ -70,7 +70,7 @@ export function levelOf(xp) {
   return { level, have: left, need: 200 + level * 100 };
 }
 
-const hash = (s) => { let x = 2166136261; for (const c of s) x = Math.imul(x ^ c.charCodeAt(0), 16777619); x ^= x >>> 13; x = Math.imul(x, 0x5bd1e995); return (x ^ (x >>> 15)) >>> 0; };
+export const hash = (s) => { let x = 2166136261; for (const c of s) x = Math.imul(x ^ c.charCodeAt(0), 16777619); x ^= x >>> 13; x = Math.imul(x, 0x5bd1e995); return (x ^ (x >>> 15)) >>> 0; };
 /** 여덟 문제에 하나쯤 나오는 황금 문제. 같은 날 같은 단어면 나갔다 와도 그대로다. */
 export const isGolden = (day, id) => hash(`${day}|${id}`) % 8 === 0;
 

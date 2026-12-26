@@ -18,7 +18,7 @@ export function newState(today = dayStr()) {
     version: 1, created: today, lastBackup: null, streakBase: null,
     cards: {}, custom: [], extra: {}, memos: {}, wrongs: {}, history: {},
     today: freshDay(today), level: { v: 3, n: 0 }, firsts: {}, wanted: [], stars: [], focus: {}, game: blankGame(),
-    settings: { newPerDay: 10, reviewPerDay: 20, voice: '', rate: 1, autoSpeak: true, cheerSound: true, vibrate: true, keySound: 'normal', difficulty: 'normal', mode: 'light', game: true, topics: ['basic', 'toeic', 'toefl', 'biz', 'trip'] },
+    settings: { newPerDay: 10, reviewPerDay: 20, voice: '', rate: 1, autoSpeak: true, cheerSound: true, vibrate: true, keySound: 'normal', difficulty: 'normal', mode: 'light', listen: 'some', game: true, topics: ['basic', 'toeic', 'toefl', 'biz', 'trip'] },
   };
 }
 const freshDay = (date) => ({ date, reviewed: [], news: [], retry: [], retryAt: {}, missed: [] });
