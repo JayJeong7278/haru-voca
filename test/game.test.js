@@ -1,0 +1,82 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import * as G from '../src/game.js';
+import * as S from '../src/srs.js';
+import { validate } from '../src/store.js';
+import { itemPic, buddy } from '../src/buddy.js';
+const T = '2026-12-25', ok = { correct: true, hinted: false }, no = { correct: false, hinted: false };
+
+test('콤보는 힌트 없이 맞히면 오르고, 힌트는 그대로, 틀리면 끊긴다', () => {
+  const s = S.newState(T);
+  assert.deepEqual([1, 2, 3].map(() => G.score(s, T, ok).combo), [1, 2, 3]);
+  assert.equal(G.score(s, T, { correct: true, hinted: true }).combo, 0); assert.equal(s.game.combo, 3);
+  assert.equal(G.score(s, T, no).xp, 2); assert.equal(s.game.combo, 0); assert.equal(s.game.best, 3);
+});
+test('틀렸다가 다시 맞히는 것이 한 번에 맞히는 것보다 점수가 적다', () => {
+  const s = S.newState(T);
+  assert.ok(G.score(s, T, no).xp + G.score(s, T, { ...ok, retry: true }).xp < G.score(S.newState(T), T, ok).xp);
+  assert.equal(s.game.today.first, 0);
+});
+test('황금 문제는 3배, 콤보 덤은 10점까지', () => {
+  const s = S.newState(T);
+  assert.equal(G.score(s, T, { ...ok, golden: true }).xp, 30);
+  for (let i = 0; i < 30; i++) G.score(s, T, ok);
+  assert.equal(G.score(s, T, ok).xp, 20);
+  assert.equal(G.score(s, T, { ...no, golden: true }).golden, false);
+  const n = Array.from({ length: 4000 }, (_, i) => G.isGolden(T, `en:w${i}`)).filter(Boolean).length;
+  assert.ok(n > 400 && n < 600, `황금 문제 ${n}/4000`);
+});
+test('점수 합계는 총점, 그날 점수와 늘 같고 도전 보상은 한 번만 준다', () => {
+  const s = S.newState(T);
+  for (let i = 0; i < 40; i++) G.score(s, T, ok);
+  for (let i = 0; i < 9; i++) for (const k of ['etym', 'star', 'listen']) G.did(s, T, k);
+  G.clear(s, T); G.clear(s, T);
+  assert.ok(G.quests(s, T).every((x) => x.done)); assert.equal(s.game.today.won.length, 3);
+  assert.equal(s.game.xp, 10 + 11 + 12 + 13 + 14 + 15 + 16 + 17 + 18 + 19 + 20 * 30 + 150 + 100);
+  assert.equal(s.game.days[T], s.game.xp);
+  assert.ok(G.quests(s, '2026-12-26').every((x) => !x.done && x.have === 0)); assert.equal(s.game.combo, 0);
+});
+test('오늘의 도전은 날마다 바뀌고 같은 날에는 그대로다', () => {
+  const s = S.newState(T), sets = new Set(Array.from({ length: 30 }, (_, i) => G.quests(s, S.addDays(T, i)).map((x) => x.name).join()));
+  assert.ok(sets.size > 8);
+  assert.deepEqual(G.quests(s, T), G.quests(s, T));
+});
+test('레벨은 300점에서 시작해 100점씩 더 든다', () => {
+  assert.deepEqual(G.levelOf(0), { level: 1, have: 0, need: 300 });
+  assert.deepEqual(G.levelOf(299), { level: 1, have: 299, need: 300 });
+  assert.deepEqual(G.levelOf(700), { level: 3, have: 0, need: 500 });
+});
+test('예전 기록은 점수로 바뀌고, 깨진 게임 기록은 학습 기록을 해치지 않는다', () => {
+  const s = S.newState(T); s.history = { '2026-12-23': { n: 30, review: 0, correct: 0 }, '2026-12-24': { n: 12, review: 0, correct: 0 } };
+  delete s.game;
+  const a = validate(structuredClone(s)); assert.equal(a.game.xp, 420); assert.equal(a.game.days['2026-12-24'], 120); assert.equal(G.clearCount(a), 2);
+  for (const bad of [null, 3, [], { xp: 'x' }, { xp: 1, days: [] }]) assert.equal(validate({ ...structuredClone(s), game: bad }).game.xp, 420);
+  G.score(a, T, ok); assert.deepEqual(validate(structuredClone(a)).game, JSON.parse(JSON.stringify(a.game)));
+});
+test('이어받은 연속일은 완료 횟수에 겹치지 않게 더한다', () => {
+  const s = S.newState(T); s.streakBase = { count: 414, through: '2026-12-24' };
+  s.history = { '2026-12-24': { n: 1 }, [T]: { n: 1 } }; s.game.clears = { '2026-12-24': 0, [T]: 1 };
+  assert.equal(G.clearCount(s), 415); assert.equal(G.monthDays(s, '2026-12'), 25);
+});
+test('리그는 월요일에 시작하고 쉰 주는 빼고 겨룬다', () => {
+  assert.equal(G.monday('2026-12-27'), '2026-12-21'); assert.equal(G.monday('2026-12-21'), '2026-12-21');
+  const s = S.newState(T); s.game.days = { '2026-12-22': 100, '2026-12-14': 80, '2026-12-19': 300, '2026-12-02': 50 };
+  const l = G.league(s, T);
+  assert.deepEqual(l.rows, [{ ago: 1, xp: 380 }, { ago: 0, xp: 100 }, { ago: 3, xp: 50 }]);
+  assert.equal(l.rank, 2); assert.equal(l.pace, 80); assert.equal(l.above.xp, 380);
+});
+test('보상은 점수, 트로피, 메달, 레벨 순서로 한 번씩만 나온다', () => {
+  const s = S.newState(T); s.streakBase = { count: 30, through: '2026-12-24' }; s.history[T] = { n: 30 };
+  for (let i = 0; i < 30; i++) G.score(s, T, ok);
+  G.clear(s, T);
+  const list = G.rewards(s, T, `${T}:30`);
+  assert.deepEqual(list.map((x) => x.type), ['points', 'trophy', 'medal', 'level']); assert.equal(list[2].medal.tier, 'gold');
+  assert.equal(list[3].items[0].id, 'scarf');
+  G.seenRewards(s, list, T, `${T}:30`);
+  assert.equal(s.game.wear.body, 'scarf'); assert.deepEqual(G.rewards(s, T, `${T}:30`), []);
+  assert.deepEqual(G.rewards(s, T, `${T}:40`).map((x) => x.type), ['points']);
+});
+test('옷 그림은 모두 그려지고 숫자가 깨지지 않는다', () => {
+  const svg = (tag, a, ...kids) => `<${tag} ${Object.entries(a).map(([k, v]) => `${k}="${v}"`).join(' ')}>${kids.flat().join('')}`;
+  for (const x of G.ITEMS) { const out = itemPic(svg, x.id); assert.ok(!/NaN|undefined/.test(out)); assert.notEqual(out.replace(/bd\d+/g, ''), buddy(svg).replace(/bd\d+/g, ''), x.id); }
+});

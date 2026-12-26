@@ -1,4 +1,5 @@
 // 복습 일정과 하루 학습 큐. 화면과 무관한 순수 로직.
+import { blankGame } from './game.js';
 export const LADDER = [1, 3, 7, 16, 35, 80, 180];
 export const KNOWN_FIRST_TRY_DAYS = 180;
 export const HARD_LAPSES = 8;
@@ -16,8 +17,8 @@ export function newState(today = dayStr()) {
   return {
     version: 1, created: today, lastBackup: null, streakBase: null,
     cards: {}, custom: [], extra: {}, memos: {}, wrongs: {}, history: {},
-    today: freshDay(today), level: { v: 3, n: 0 }, firsts: {}, wanted: [], stars: [],
-    settings: { newPerDay: 10, reviewPerDay: 20, voice: '', rate: 1, autoSpeak: true, cheerSound: true, vibrate: true, keySound: 'normal', difficulty: 'normal', mode: 'light', topics: ['basic', 'toeic', 'toefl', 'biz', 'trip'] },
+    today: freshDay(today), level: { v: 3, n: 0 }, firsts: {}, wanted: [], stars: [], game: blankGame(),
+    settings: { newPerDay: 10, reviewPerDay: 20, voice: '', rate: 1, autoSpeak: true, cheerSound: true, vibrate: true, keySound: 'normal', difficulty: 'normal', mode: 'light', game: true, topics: ['basic', 'toeic', 'toefl', 'biz', 'trip'] },
   };
 }
 const freshDay = (date) => ({ date, reviewed: [], news: [], retry: [], retryAt: {}, missed: [] });

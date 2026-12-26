@@ -93,3 +93,19 @@ export function dragToClose(el) {
   };
   el.addEventListener('touchend', end); el.addEventListener('touchcancel', end);
 }
+
+/** 짧은 종소리. 콤보가 이어질수록 음이 올라간다. */
+const SCALE = [523.25, 587.33, 659.25, 783.99, 880, 1046.5, 1174.66, 1318.51, 1567.98, 1760];
+export const comboNotes = (n) => { const i = Math.min(n - 1, SCALE.length - 1); return n % 5 === 0 ? [SCALE[Math.max(0, i - 4)], SCALE[Math.max(0, i - 2)], SCALE[i]] : [SCALE[i]]; };
+export const NOTES = { coin: [987.77, 1318.51], medal: [659.25, 783.99, 1046.5], level: [523.25, 659.25, 783.99, 1046.5, 1318.51] };
+export function chime(notes, volume = 0.1) {
+  try {
+    audio ??= new AudioContext({ latencyHint: 'interactive' });
+    if (audio.state === 'suspended') audio.resume();
+    notes.forEach((hz, i) => [[1, volume], [2, volume * 0.3]].forEach(([k, v]) => {
+      const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime + 0.01 + i * 0.085;
+      o.frequency.value = hz * k; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + 0.006); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.38 / k);
+      o.connect(g).connect(audio.destination); o.start(t); o.stop(t + 0.4);
+    }));
+  } catch { /* 소리를 못 내도 학습은 계속된다 */ }
+}

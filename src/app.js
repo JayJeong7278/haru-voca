@@ -7,7 +7,9 @@ import * as L from './level.js';
 import { load, save, validate } from './store.js';
 import * as D from './dict.js';
 import * as Y from './etym.js';
-import { HAPTIC, vibration, vibeLevel, playKey, playFanfare, balloon, dragToClose } from './feel.js';
+import * as G from './game.js';
+import { buddy, itemPic } from './buddy.js';
+import { HAPTIC, NOTES, chime, comboNotes, vibration, vibeLevel, playKey, playFanfare, balloon, dragToClose } from './feel.js';
 import { findStar, toggleStar, starQueue } from './stars.js';
 
 const $app = document.getElementById('app'), $sheet = document.getElementById('sheet'), $toast = document.getElementById('toast');
@@ -135,6 +137,7 @@ function home() {
         : canExtra ? h('div', { class: 'row' }, stepper(), h('button', { class: 'btn primary block', onclick: startExtra }, '추가 학습'))
           : h('div', { class: 'dim' }, '오늘 볼 단어를 모두 끝냈어요.'),
       p.backlog > 0 && h('div', { class: 'dim small', style: 'margin-top:10px' }, `밀린 복습 ${p.backlog}개는 다음 날로 넘어갑니다.`)),
+    playing() && buddyCard(t),
     weekCard(days, t),
     h('section', { class: 'card list' },
       h('a', { class: 'tile', href: '#topics' }, h('span', { class: 'ic' }, pic('topics')), h('span', {}, '학습 주제', h('small', {}, topicNames())), chev()),
@@ -157,6 +160,93 @@ function streakCard(days, t) {
     h('div', { class: 'row between' }, h('h2', { class: 'sline' }, '연속 학습 ', h('span', { class: 'streak' }, `${n}일`)), h('span', { class: 'dim small' }, `목표 ${goal}일`)),
     flames(days, t),
     !state.history[t] && n > 0 && h('p', { class: 'tip' }, '한 문제만 풀어도 연속일이 이어져요.'));
+}
+// ── 불꽃이: 점수, 레벨, 도전, 메달 ──
+const playing = () => state.settings.game !== false;
+const ding = (notes, volume) => { if (state.settings.cheerSound !== false) chime(notes, volume); };
+const num = (n) => n.toLocaleString('ko-KR');
+const levelBar = (lv) => h('div', { class: 'lvbar' }, h('b', {}, `Lv.${lv.level}`), bar({ done: lv.have, goal: lv.need }), h('span', {}, `${num(lv.have)} / ${num(lv.need)}`));
+/** 어원 보기, 별표, 다시 듣기로도 오늘의 도전이 채워진다 */
+function did(key) { const won = G.did(state, now(), key); persist(); announce(won); }
+function announce(won) {
+  if (!won.length || !playing()) return;
+  toast(`도전 성공! ${won.map((x) => x.name).join(', ')} +${G.QUEST_XP * won.length}점`); ding(NOTES.coin);
+}
+function buddyCard(t) {
+  const list = G.quests(state, t), left = list.filter((x) => !x.done).length;
+  return h('section', { class: 'card' },
+    h('a', { class: 'mate', href: '#play' }, buddy(svg, state.game.wear, left ? 'calm' : 'happy'), h('div', {}, h('div', { class: 'row between' }, h('h2', {}, '불꽃이'), chev()), levelBar(G.levelOf(state.game.xp)))),
+    h('div', { class: 'quests' }, h('div', { class: 'row between' }, h('b', {}, left ? '오늘의 도전' : '오늘의 도전을 모두 해냈어요'), h('span', { class: 'dim small' }, `하나에 ${G.QUEST_XP}점`)),
+      list.map((x) => h('div', { class: x.done ? 'won' : '' }, line(x.done ? 'good' : 'ring'), h('span', {}, x.name), h('span', { class: 'dim small' }, x.done ? '완료' : `${x.have}/${x.goal}`)))));
+}
+const medalPic = (tier) => svg('svg', { viewBox: '0 0 48 56', class: `medal ${tier}`, 'aria-hidden': 'true' },
+  svg('path', { d: 'M13 2h9l5 17-9 5zM35 2h-9l-5 17 9 5z', class: 'rib' }), svg('circle', { cx: 24, cy: 36, r: 17, class: 'rim' }), svg('circle', { cx: 24, cy: 36, r: 12.5, class: 'disc' }),
+  svg('path', { d: 'M24 27.5l2.6 5.3 5.9.9-4.2 4.1 1 5.8-5.3-2.8-5.3 2.8 1-5.8-4.2-4.1 5.9-.9z', class: 'st' }));
+const weekName = (ago) => (ago === 0 ? '이번 주의 나' : ago === 1 ? '지난주의 나' : `${ago}주 전의 나`);
+function playPage() {
+  const t = now(), g = state.game, lv = G.levelOf(g.xp), lg = G.league(state, t), month = t.slice(0, 7), days = G.monthDays(state, month), next = G.nextMedal(days);
+  const medals = Object.entries(g.medals).sort(([a], [b]) => (a < b ? 1 : -1)), coming = G.ITEMS.find((x) => x.level > lv.level);
+  const wear = (x) => {
+    if (x.level > lv.level) return toast(`레벨 ${x.level}부터 입을 수 있어요.`);
+    if (g.wear[x.slot] === x.id) delete g.wear[x.slot]; else g.wear[x.slot] = x.id;
+    persist(); buzz(HAPTIC.tap); playPage();
+  };
+  page('#play', h('h1', {}, '내 불꽃이'),
+    h('section', { class: 'card center' }, h('div', { class: 'big' }, buddy(svg, g.wear, 'happy')), levelBar(lv), h('p', { class: 'dim small' }, coming ? `레벨 ${coming.level}에 '${coming.name}' 선물이 기다려요.` : '모든 선물을 다 모았어요.')),
+    h('section', { class: 'card' }, h('div', { class: 'row between' }, h('h2', {}, '옷장'), h('span', { class: 'dim small' }, `${G.ITEMS.filter((x) => x.level <= lv.level).length} / ${G.ITEMS.length}`)),
+      h('div', { class: 'closet' }, G.ITEMS.map((x) => { const open = x.level <= lv.level; return h('button', { class: open ? '' : 'lock', 'aria-pressed': g.wear[x.slot] === x.id, onclick: () => wear(x) }, itemPic(svg, x.id), h('span', {}, open ? x.name : `레벨 ${x.level}`)); }))),
+    h('section', { class: 'card' }, h('div', { class: 'row between' }, h('h2', {}, '나와의 리그'), h('span', { class: 'dim small' }, '월요일마다 새로 시작')),
+      h('p', { class: 'dim small' }, lg.rows.length < 2 ? '다음 주부터 지난주의 나와 겨룰 수 있어요.' : lg.above ? `${num(lg.above.xp - lg.mine + 1)}점만 더 모으면 ${weekName(lg.above.ago)}를 앞질러요.` : '지금까지의 나 중에 가장 잘하고 있어요.'),
+      h('ol', { class: 'league' }, lg.rows.map((r, i) => h('li', { class: r.ago ? '' : 'me' }, h('b', {}, i + 1), h('span', {}, weekName(r.ago)), h('span', {}, `${num(r.xp)}점`))))),
+    h('section', { class: 'card' }, h('div', { class: 'row between' }, h('h2', {}, '이달의 메달'), h('span', { class: 'dim small' }, `${+month.slice(5)}월 ${days}일 공부`)),
+      h('p', { class: 'dim small' }, next ? `${next.days - days}일 더 공부하면 ${next.name}이에요.` : '금메달까지 다 채웠어요.'),
+      h('div', { class: 'medals' }, G.MEDALS.toReversed().map((m) => h('div', { class: days >= m.days ? '' : 'lock' }, medalPic(m.tier), h('span', {}, `${m.days}일`)))),
+      medals.length > 0 && h('div', { class: 'shelf' }, medals.map(([m, tier]) => h('span', {}, medalPic(tier), `${m.slice(2, 4)}년 ${+m.slice(5)}월`)))),
+    h('section', { class: 'card nums' }, h('div', {}, h('b', {}, num(g.xp)), h('span', { class: 'dim small' }, '모은 점수')), h('div', {}, h('b', {}, `${g.best}콤보`), h('span', { class: 'dim small' }, '최고 콤보'))));
+}
+/** 공부하는 중에 잠깐 나타났다 사라지는 응원. 누를 필요도, 기다릴 필요도 없다. */
+function pep(title, sub, mood) {
+  document.querySelector('.pep')?.remove();
+  const el = h('div', { class: 'pep', role: 'status' }, buddy(svg, state.game.wear, mood), h('div', {}, h('b', {}, title), h('span', {}, sub)));
+  document.body.append(el); setTimeout(() => el.remove(), 2600);
+}
+const hush = () => document.querySelector('.pep')?.remove();
+/** 답한 뒤의 점수, 콤보, 응원 */
+function celebrate() {
+  const g = q.got;
+  if (!g || !playing()) return;
+  const n = state.today.reviewed.length + state.today.news.length, p = S.progress(state, words, now()), left = p.goal - p.done;
+  if (g.combo > 1) ding(comboNotes(g.combo)); else if (g.golden) ding(NOTES.coin);
+  if (g.combo && g.combo % 5 === 0) { pep(`${g.combo}콤보!`, g.combo >= 15 ? '아무도 못 말려요' : g.combo >= 10 ? '완전히 불붙었어요' : '한 번도 안 틀리고 있어요', 'wow'); buzz([30, 60, 30, 60, 60]); }
+  else if (g.golden) pep('황금 문제 성공!', `점수 3배, +${g.xp}점`, 'wow');
+  else if (q.kind !== 'retry' && n % 10 === 0 && left > 0) pep(left <= 10 ? '거의 다 왔어요' : '좋아요, 이 흐름이에요', `벌써 ${n}문제를 풀었어요`, 'happy');
+  announce(g.won);
+}
+/** 학습을 끝낸 뒤 한 장씩 넘기는 보상 화면. 다 보면 done을 부른다. */
+function rewardSlides(list, done) {
+  const t = now(), lg = G.league(state, t);
+  const show = (i) => {
+    if (location.hash !== '#study') return;
+    if (i === list.length) return done();
+    const r = list[i], total = state.game.days[t] ?? 0, count = h('b', { class: 'count' }, num(total)), at = Date.now();
+    const next = () => { if (Date.now() - at > 350) show(i + 1); }; // 앞 장을 누른 손가락이 다음 장까지 넘기지 않게
+    const body = {
+      points: () => [h('div', { class: 'big' }, buddy(svg, state.game.wear, 'happy')), h('p', { class: 'eyebrow' }, '오늘 모은 점수'), count, levelBar(G.levelOf(state.game.xp)),
+        lg.pace != null && h('p', {}, lg.mine > lg.pace ? `지난주 이맘때보다 ${num(lg.mine - lg.pace)}점 앞서고 있어요.` : lg.mine === lg.pace ? '지난주 이맘때와 똑같아요.' : `지난주 이맘때의 나까지 ${num(lg.pace - lg.mine)}점 남았어요.`)],
+      trophy: () => [h('div', { class: 'big cup' }, pic('trophy')), h('h1', {}, `${num(r.n)}번째 학습 완료`), h('p', {}, '하루하루가 쌓여 여기까지 왔어요.')],
+      medal: () => [h('div', { class: 'big' }, medalPic(r.medal.tier)), h('h1', {}, `${r.month}월 ${r.medal.name}`), h('p', {}, `이번 달에 ${r.n}일이나 공부했어요.`)],
+      level: () => [h('div', { class: 'big' }, buddy(svg, { ...state.game.wear, ...Object.fromEntries(r.items.filter((x) => x.slot !== 'color' || r.items.length === 1).map((x) => [x.slot, x.id])) }, 'wow')), h('p', { class: 'eyebrow' }, '레벨 업!'), h('h1', {}, `레벨 ${r.level} 달성`),
+        r.items.length > 0 ? [h('p', {}, r.items.length > 1 ? `선물 ${r.items.length}개를 받았어요.` : '선물을 받았어요.'), h('div', { class: 'gifts' }, r.items.map((x) => h('div', {}, itemPic(svg, x.id), h('span', {}, x.name))))] : h('p', {}, '다음 레벨에는 어떤 선물이 있을까요?')],
+    }[r.type]();
+    shownPage = '';
+    $app.replaceChildren(h('div', { class: `done reward r-${r.type}`, onclick: next }, r.type !== 'points' && confetti(), h('div', { class: 'mid' }, body), h('div', { class: 'foot' }, h('button', { class: 'btn primary block' }, '계속'))));
+    ding(r.type === 'points' ? NOTES.coin : r.type === 'level' ? NOTES.level : NOTES.medal, 0.13); buzz([30, 50, 60]);
+    if (r.type === 'points' && !document.hidden && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const run = () => { const k = Math.min(1, (Date.now() - at) / 900); count.textContent = num(Math.round(total * (1 - (1 - k) ** 3))); if (k < 1 && count.isConnected) requestAnimationFrame(run); };
+      run();
+    }
+  };
+  show(0);
 }
 /** 최근 7일 막대와 그날의 시간·문제 수. 막대를 누르면 그날 값으로 바뀐다. */
 function weekCard(days, t) {
@@ -206,7 +296,7 @@ const starButton = (id, ex, after) => {
   return h('button', { class: 'star', 'aria-pressed': on, 'aria-label': on ? '별표 지우기' : '별표 문장에 보관', onclick: () => {
     const before = state.stars, added = toggleStar(state, id, ex, now());
     persist(); buzz(HAPTIC.tap); after(added);
-    if (added) toast('별표 문장에 보관했어요.');
+    if (added) { toast('별표 문장에 보관했어요.'); did('star'); }
     else toast('별표를 지웠어요.', { label: '되돌리기', run: () => { state.stars = before; persist(); after(); } });
   } }, icon('star'));
 };
@@ -237,7 +327,8 @@ function loadQuestion() {
   if (!nq) { q = null; return; }
   const word = byId.get(nq.id), card = state.cards[nq.id];
   const ex = pickExample(word, card?.seen ?? 0);
-  q = { ...nq, day: now(), word, ex, last: card?.last, input: newSlots(ex.answer), typed: '', phase: 'ask', hinted: false, second: false, msg: '', tone: '' };
+  const golden = playing() && nq.kind !== 'retry' && G.isGolden(now(), nq.id);
+  q = { ...nq, golden, day: now(), word, ex, last: card?.last, input: newSlots(ex.answer), typed: '', phase: 'ask', hinted: false, second: false, msg: '', tone: '' };
 }
 function study() {
   stopListening();
@@ -271,6 +362,11 @@ function doneScreen() {
   shownPage = '';
   if (!p.done) return $app.replaceChildren(h('div', { class: 'done' }, h('div', { class: 'mid' }, h('h1', {}, '지금 풀 문제가 없어요')), ...buttons.filter(Boolean)));
   const key = `${t}:${p.done}`, fresh = cheered !== key;
+  if (!state.game.clears[t]) { G.clear(state, t); persist(); }
+  if (playing()) {
+    const list = G.rewards(state, t, key);
+    if (list.length) { hush(); return rewardSlides(list, () => { G.seenRewards(state, list, t, key); persist(); doneScreen(); }); }
+  }
   cheered = key;
   const miss = state.today.missed, first = miss && Math.max(0, Math.round(((p.done - miss.length) / p.done) * 100));
   const fixed = (miss ?? []).map((id) => byId.get(id)?.word).filter(Boolean), tomorrow = S.dueTomorrow(state, words, t);
@@ -336,7 +432,7 @@ function drawStudy() {
   $app.replaceChildren(h('div', { class: 'study' },
     h('div', { class: 'top' }, h('button', { onclick: () => go(drill ? '#stars' : '#home'), 'aria-label': drill ? '별표 문장으로' : '홈으로' }, svg('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true' }, svg('path', { d: 'M15 5l-7 7 7 7' }))), bar(p), h('span', { class: 'small dim' }, `${p.done}/${p.goal}`)),
     h('div', { class: 'q' }, h('div', { class: 'qcard' },
-      h('div', { class: 'tags' }, h('span', { class: 'tag' }, kind), q.kind === 'new' && word.level && h('span', {}, `${TOPICS.find((d) => d.topic === word.topic)?.name ?? ''} · 난이도 ${word.level}`), when && h('span', {}, when)),
+      h('div', { class: 'tags' }, h('span', { class: 'tag' }, kind), q.golden && h('span', { class: 'tag gold' }, '황금 문제 ×3'), q.kind === 'new' && word.level && h('span', {}, `${TOPICS.find((d) => d.topic === word.topic)?.name ?? ''} · 난이도 ${word.level}`), when && h('span', {}, when)),
       h('div', { class: 'ko' }, ex.ko ? dialog(ex.ko.split(' // ').map(koNodes)) : null, h('div', { class: ex.ko ? 'gloss' : '' }, word.meaning)),
       h('div', { class: 'en', lang: word.lang }, dialog(lines))),
     phase === 'done' ? h('div', { class: 'peek' }, '파란 단어를 누르면 어원, 다른 단어를 누르면 뜻이 나와요') : h('div', { class: `msg ${q.tone}`, role: 'status' }, q.msg),
@@ -396,7 +492,7 @@ function typing() {
 const LINE = {
   again: 'M4 12a8 8 0 1 0 2.6-5.9M4 3.8v4.7h4.7', slow: 'M5.3 18a8.7 8.7 0 1 1 13.4 0M12 13.3L8.3 9.6', word: 'M4 9.5v5h3.3L12 18.5v-13L7.3 9.5zM15.3 9.2a4 4 0 0 1 0 5.6M18 6.5a7.8 7.8 0 0 1 0 11',
   info: 'M12 3.5a8.5 8.5 0 1 1 0 17 8.5 8.5 0 0 1 0-17zM12 11v5M12 7.7v.1', dict: 'M10.5 4a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13zM15.3 15.3L20 20',
-  good: 'M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18zM8 12.3l2.8 2.8L16 9.5',
+  ring: 'M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18z', good: 'M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18zM8 12.3l2.8 2.8L16 9.5',
 };
 const line = (name) => svg('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true' }, svg('path', { d: LINE[name] }));
 function afterPanel() {
@@ -405,10 +501,11 @@ function afterPanel() {
   const star = starButton(q.id, ex, () => { if (q?.phase === 'done' && location.hash === '#study') drawStudy(); });
   star.append('별표');
   return h('div', { class: `after ${Date.now() - doneAt < 300 ? 'appear' : ''}` },
-    h('div', { class: 'tools' }, h('div', { class: `msg ${q.tone}`, role: 'status' }, line(q.failed ? 'again' : 'good'), q.msg),
+    h('div', { class: 'tools' }, h('div', { class: `msg ${q.tone}`, role: 'status' }, line(q.failed ? 'again' : 'good'), q.msg, playing() && q.got && !q.failed && h('span', { class: 'pt' }, `+${q.got.xp}`)),
+      playing() && q.got?.combo > 1 && h('div', { class: `combo ${q.got.combo >= 10 ? 'hot' : ''}` }, h('b', {}, q.got.combo), '콤보'),
       wrongs.length > 0 && h('button', { class: 'mine', onclick: () => sheet(h('h2', {}, '내가 썼던 오답'), wrongs.map((w) => h('div', { class: 'item' }, h('b', {}, w))), h('p', {}, '정답: ', h('b', { class: 'good' }, ex.answer))) }, `오답 ${wrongs.length}`)),
     h('div', { class: 'tray' }, h('div', { class: 'tiles' },
-      tile('again', '다시 듣기', () => speak(full(ex))), tile('slow', '느리게', () => speak(full(ex), 0.6)), tile('word', '단어 듣기', () => speak(word.word.replaceAll('~', ''))),
+      tile('again', '다시 듣기', () => { speak(full(ex)); did('listen'); }), tile('slow', '느리게', () => { speak(full(ex), 0.6); did('listen'); }), tile('word', '단어 듣기', () => speak(word.word.replaceAll('~', ''))),
       star, tile('info', '단어 정보', () => wordSheet(q.id)), dict(word, '', [line('dict'), '사전'])),
     h('button', { class: 'next', onclick: next }, '다음 문제')));
 }
@@ -443,6 +540,7 @@ function grade(correct) {
   S.answer(state, q, { correct, hinted: q.hinted }, now());
   const { size } = q.kind === 'new' ? L.vocabulary(state, byId) : {};
   if (size) state.history[now()].vocab = size;
+  q.got = G.score(state, now(), { correct, hinted: q.hinted, golden: q.golden, retry: q.kind === 'retry' });
   flushTime(); persist();
 }
 function submit() {
@@ -483,9 +581,10 @@ function finish() {
   q.phase = 'done'; q.msg = q.failed ? (drill ? '마지막에 한 번 더 나와요.' : '5분쯤 뒤에 다시 나와요.') : '정답이에요.'; q.tone = q.failed ? '' : 'good';
   buzz(q.failed ? HAPTIC.tap : HAPTIC.ok); drawStudy();
   if (!q.failed) $app.querySelectorAll('.blank').forEach((el) => el.classList.add('ding'));
+  celebrate();
   if (state.settings.autoSpeak) speak(full(q.ex));
 }
-function next() { flushTime(); window.speechSynthesis?.cancel(); q = null; study(); $app.querySelector('.qcard')?.classList.add('in'); }
+function next() { flushTime(); hush(); window.speechSynthesis?.cancel(); q = null; study(); $app.querySelector('.qcard')?.classList.add('in'); }
 function stopListening() { const r = listening; listening = null; r?.abort(); }
 function listen() {
   if (listening) { stopListening(); return drawStudy(); }
@@ -602,6 +701,7 @@ async function etymSheet(w) {
     !note && !items.length && h('p', { class: 'dim' }, '아직 어원 설명이 없는 단어예요. '),
     h('div', { class: 'row' }, byId.has(w.id) && h('button', { class: 'btn', onclick: () => wordSheet(w.id) }, '단어 정보'), dict(w, 'btn', '네이버 사전')));
   $sheet.scrollTop = 0;
+  if (w.id === q?.id && q.phase === 'done') did('etym');
 }
 /** 단어 추가. 영어를 치면 사전에서 뜻을 찾아 주고, 뜻은 눌러서 고른다. */
 function addSheet(start = '') {
@@ -831,7 +931,7 @@ function settings() {
     h('section', { class: 'card' }, h('h2', {}, '소리와 화면'),
       row('음성', select([['', '자동 (미국식)'], ...voicesFor('en').map((v) => [v.voiceURI, `${v.name} (${v.lang})`])], st.voice, (v) => { put('voice', v); speak('This is how I sound.'); }, '음성')),
       row('말하는 속도', select([['0.8', '느리게'], ['1', '보통'], ['1.2', '빠르게']], String(st.rate), (v) => { put('rate', +v); speak('This is how I sound.'); }, '속도')),
-      row('답한 뒤 문장 읽어주기', tick('autoSpeak')), row('오늘 학습 달성 효과음', tick('cheerSound')), row('키보드 소리', select([['normal', '보통'], ['soft', '작게'], ['off', '끄기']], st.keySound, (v) => put('keySound', v), '키보드 소리')), row('진동', select([['strong', '강하게'], ['normal', '보통'], ['soft', '약하게'], ['off', '끄기']], vibeLevel(st.vibrate), (v) => { put('vibrate', v); buzz(HAPTIC.tap); }, '진동')),
+      row('답한 뒤 문장 읽어주기', tick('autoSpeak')), row('게임 효과 (점수·콤보·보상)', tick('game')), row('콤보와 달성 효과음', tick('cheerSound')), row('키보드 소리', select([['normal', '보통'], ['soft', '작게'], ['off', '끄기']], st.keySound, (v) => put('keySound', v), '키보드 소리')), row('진동', select([['strong', '강하게'], ['normal', '보통'], ['soft', '약하게'], ['off', '끄기']], vibeLevel(st.vibrate), (v) => { put('vibrate', v); buzz(HAPTIC.tap); }, '진동')),
       row('진동이 안 느껴지나요?', h('button', { class: 'btn', onclick: vibeTest }, '시험하기')),
       row('화면', select([['light', '밝게'], ['dark', '어둡게'], ['auto', '휴대폰 설정 따라']], st.mode, (v) => { put('mode', v); theme(); }, '화면'))),
     h('section', { class: 'card' }, h('h2', {}, '데이터'), h('p', { class: 'dim small' }, `기록은 이 폰에만 저장됩니다. 마지막 백업: ${state.lastBackup ?? '없음'}`),
@@ -842,11 +942,11 @@ function settings() {
 }
 
 // ── 시작 ──
-const routes = { '#home': home, '#study': study, '#words': wordbook, '#wrong': wrongNote, '#stats': stats, '#topics': topicsPage, '#level': levelPage, '#stars': starsPage, '#settings': settings };
+const routes = { '#home': home, '#study': study, '#words': wordbook, '#wrong': wrongNote, '#stats': stats, '#topics': topicsPage, '#level': levelPage, '#stars': starsPage, '#play': playPage, '#settings': settings };
 function route() { (routes[location.hash] ?? home)(); }
 function go(hash) { if (location.hash === hash) route(); else location.hash = hash; }
 /** 화면 넘김. 안쪽 화면은 오른쪽에서 밀려 들어오고, 돌아갈 때는 오른쪽으로 빠진다. */
-const depth = (hash) => ({ '#topics': 1, '#level': 1, '#stars': 1, '#study': 2 }[hash] ?? 0);
+const depth = (hash) => ({ '#topics': 1, '#level': 1, '#stars': 1, '#play': 1, '#study': 2 }[hash] ?? 0);
 let lastHash = location.hash;
 function slide(draw) {
   const d = depth(location.hash) - depth(lastHash);
@@ -858,6 +958,7 @@ function slide(draw) {
   v.ready.catch(() => {}); v.finished.catch(() => {});
 }
 addEventListener('hashchange', () => {
+  hush();
   stopListening(); window.speechSynthesis?.cancel();
   if (q?.phase === 'done' || q?.phase === 'copy') q = null;
   if (drill && location.hash !== '#study') drill = q = null;

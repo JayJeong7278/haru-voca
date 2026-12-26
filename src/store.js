@@ -1,7 +1,10 @@
 import { firstsFrom, newState } from './srs.js';
+import { blankGame, fromHistory } from './game.js';
 const KEY = 'vocab.v1', BROKEN = 'vocab.broken';
 
 const isObj = (x) => x && typeof x === 'object' && !Array.isArray(x);
+/** 게임 기록이 없거나 깨졌으면 학습 기록에서 다시 만든다. 학습 기록까지 버리지는 않는다. */
+const gameOf = (s) => (isObj(s.game) && Number.isFinite(s.game.xp) && ['days', 'clears', 'medals', 'wear'].every((k) => isObj(s.game[k])) && typeof s.game.shown === 'string' ? { ...blankGame(), ...s.game } : fromHistory(s.history));
 export function validate(s) {
   if (!isObj(s) || s.version !== 1 || !isObj(s.cards) || (s.level && !Number.isFinite(s.level.v)) || (s.firsts && !isObj(s.firsts)) || (s.wanted && !Array.isArray(s.wanted))
     || (s.stars && !(Array.isArray(s.stars) && s.stars.every((x) => isObj(x) && ['id', 'pre', 'answer', 'post', 'ko'].every((k) => typeof x[k] === 'string')))) || !isObj(s.history) || !Array.isArray(s.custom)
@@ -13,7 +16,7 @@ export function validate(s) {
   const base = newState(s.created);
   const { tests, ...rest } = s; // 없어진 시험 방식 측정의 기록
   if (s.settings?.topics && !(Array.isArray(s.settings.topics) && s.settings.topics.length)) delete s.settings.topics;
-  return { ...base, ...rest, firsts: s.firsts ?? firstsFrom(s.cards), settings: { ...base.settings, ...s.settings } };
+  return { ...base, ...rest, game: gameOf(s), firsts: s.firsts ?? firstsFrom(s.cards), settings: { ...base.settings, ...s.settings } };
 }
 export function load(storage = localStorage) {
   const raw = storage.getItem(KEY);
