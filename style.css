@@ -234,3 +234,7 @@ button.tile{width:100%;background:none;border:0;font:inherit;color:inherit;text-
 .league.pals span:nth-child(2){flex:none}
 .won.won svg{flex:none;width:22px;height:24px;margin:0}dialog .btn.danger{margin-top:18px}
 .people{display:grid;gap:18px}
+
+/* 매일 잇기: 보호권, 1분 공부, 돌아온 사람 */
+.guard{display:flex;align-items:center;gap:8px;width:100%;margin-top:14px;padding:12px 0 0;background:none;color:var(--sub);font-size:15px;font-weight:500;text-align:left;box-shadow:0 -1px 0 var(--card2)}.guard span:nth-of-type(1){flex:1}.guard b{color:var(--text)}.guard svg:first-child{width:22px;height:22px}.guard svg:first-child,.shield svg{fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.shield svg{width:72px;height:72px;fill:var(--soft);stroke-width:1.5}.kept{fill:var(--accent)}
+.back{text-align:center}.back .big{margin-bottom:4px}.back h2{font-size:22px}.back p{margin:8px 0 18px;word-break:keep-all}

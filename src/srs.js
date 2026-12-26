@@ -17,7 +17,7 @@ export function newState(today = dayStr()) {
   return {
     version: 1, created: today, lastBackup: null, streakBase: null,
     cards: {}, custom: [], extra: {}, memos: {}, wrongs: {}, history: {},
-    today: freshDay(today), level: { v: 3, n: 0 }, firsts: {}, wanted: [], stars: [], focus: {}, game: blankGame(),
+    today: freshDay(today), level: { v: 3, n: 0 }, firsts: {}, wanted: [], stars: [], focus: {}, game: blankGame(), guard: { n: 1, days: {}, checked: '', gift: '' },
     settings: { newPerDay: 10, reviewPerDay: 20, voice: '', rate: 1, autoSpeak: true, cheerSound: true, vibrate: true, keySound: 'normal', difficulty: 'normal', mode: 'light', listen: 'some', game: true, count: true, topics: ['basic', 'toeic', 'toefl', 'biz', 'trip'] },
   };
 }
@@ -62,6 +62,7 @@ export function dueIds(state, words, today) {
     return c && !c.known && c.due <= today && !done.has(w.id);
   }).sort((a, b) => {
     const x = state.cards[a.id], y = state.cards[b.id];
+    if (state.today.short) return x.lapses - y.lapses || y.interval - x.interval; // 짧은 공부는 쉬운 것부터
     return y.lapses - x.lapses || (x.due < y.due ? -1 : x.due > y.due ? 1 : 0);
   }).map((w) => w.id);
 }
@@ -190,8 +191,8 @@ export function streak(state, today) {
   let n = 0;
   while (true) {
     if (base && d <= base.through) return d === base.through ? n + base.count : n;
-    if (!state.history[d]) return n;
-    n += 1;
+    if (state.history[d]) n += 1;
+    else if (!state.guard?.days[d]) return n; // 보호권으로 지킨 날은 잇기만 하고 세지 않는다
     d = addDays(d, -1);
   }
 }
