@@ -111,3 +111,20 @@ test('캐릭터 그림은 모두 다르고 숫자가 깨지지 않는다', () =>
   const all = G.MATES.map((m) => buddy(svg, {}, 'calm', m.id).replace(/bd\d+/g, '')); assert.equal(new Set(all).size, G.MATES.length);
   assert.ok(all.every((x) => !/NaN|undefined/.test(x)));
 });
+
+test('첫 공룡은 무료이고, 레벨 5와 12에 한 번씩 진화해 도감이 찬다', () => {
+  const s = S.newState(T); s.game.gems = 299;
+  assert.equal(G.dexCount(s), 0); assert.equal(G.buy(s, 'lava'), true); assert.equal(s.game.gems, 299); assert.equal(G.buy(s, 'wind'), false);
+  assert.equal(G.dexCount(s), 1); assert.equal(G.mateInfo(s).name, '따끈킬로');
+  const m = G.mateOf(s), go = (xp, key) => { m.xp = xp; const l = G.rewards(s, T, key).filter((x) => x.type === 'evolve'); G.seenRewards(s, G.rewards(s, T, key), T, key); return l; };
+  assert.equal(go(1799, 'a').length, 0);
+  m.xp = 1800; assert.equal(G.stageOf(s, 'lava'), 0); assert.equal(go(1800, 'b')[0].name, '용암킬로'); assert.equal(G.dexCount(s), 2);
+  assert.equal(go(8799, 'c').length, 0); assert.equal(go(8800, 'd')[0].stage, 2); assert.equal(go(99999, 'e').length, 0); assert.equal(G.dexCount(s), 3);
+  const f = S.newState(T); f.game.mates.flame.xp = 99999; assert.ok(G.rewards(f, T, 'x').every((x) => x.type !== 'evolve')); assert.equal(G.stageOf(f, 'flame'), 0);
+});
+test('공룡 그림은 단계마다 다르고 숫자가 깨지지 않는다', () => {
+  const svg = (tag, a, ...kids) => `<${tag} ${Object.entries(a).map(([k, v]) => `${k}="${v}"`).join(' ')}>${kids.flat().join('')}`;
+  const all = G.DINOS.flatMap((m) => [0, 1, 2].map((n) => buddy(svg, {}, 'calm', m.id, n).replace(/bd\d+/g, '')));
+  assert.equal(new Set(all).size, 21); assert.ok(all.every((x) => !/NaN|undefined/.test(x)));
+  assert.equal(new Set(G.MATES.map((m) => m.id)).size, G.MATES.length);
+});

@@ -9,7 +9,27 @@ export const MATES = [
   { id: 'spark', name: '반짝', price: 550, about: '외운 단어만큼 빛나는 별' }, { id: 'rock', name: '돌이', price: 700, about: '한 번 외우면 안 잊는 돌멩이' },
   { id: 'ghost', name: '포포', price: 900, about: '틀린 단어 곁을 맴도는 꼬마 유령' }, { id: 'dragon', name: '용용', price: 1200, about: '단어를 보물처럼 모으는 아기 용' },
 ];
-export const GEMS = { clear: 20, quest: 5, golden: 2, level: 10, medal: { bronze: 30, silver: 50, gold: 100 } };
+/** 공룡. 레벨 5와 12에 진화해 세 가지 모습을 갖는다. 첫 공룡은 무료다. */
+export const EVOLVE = [5, 12];
+const dino = (id, el, species, names, abouts) => ({ id, el, species, names, abouts, dino: true, price: 300 });
+MATES.push(
+  dino('fire', '불', '스피노사우루스', ['불씨노', '활활노', '불꽃스피노'], ['등에 작은 불씨가 돋았어요', '신이 나면 등의 불이 커져요', '돛처럼 펼친 불로 밤을 밝혀요']),
+  dino('leaf', '풀', '스테고사우루스', ['잎새고', '덤불고', '숲스테고'], ['등에 새잎이 세 장 났어요', '햇볕을 쬐면 잎이 반짝여요', '지나간 자리에 꽃이 피어요']),
+  dino('water', '물', '파라사우롤로푸스', ['방울파라', '물결파라', '파도파라'], ['볏에서 물방울이 퐁퐁 나와요', '볏으로 뱃고동 소리를 내요', '노래하면 파도가 따라 춤춰요']),
+  dino('stone', '바위', '트리케라톱스', ['조약톱', '바위톱', '태산톱'], ['뿔이 조약돌만 해요', '웬만한 바람에는 끄떡없어요', '목둘레에 수정이 자라요']),
+  dino('lava', '용암', '안킬로사우루스', ['따끈킬로', '용암킬로', '화산킬로'], ['껴안으면 손난로 같아요', '등딱지 틈으로 용암이 비쳐요', '꼬리를 치면 땅이 울려요']),
+  dino('wind', '바람', '프테라노돈', ['산들돈', '바람돈', '태풍돈'], ['아직 나는 연습 중이에요', '바람길을 읽을 줄 알아요', '날갯짓 한 번에 구름이 걷혀요']),
+  dino('steel', '철', '티라노사우루스', ['나사렉스', '강철렉스', '무쇠렉스'], ['이마에 쇠 비늘이 돋았어요', '이빨로 못도 뽑아요', '온몸이 갑옷이라 겁이 없어요']),
+);
+export const DINOS = MATES.filter((m) => m.dino);
+export const stageAt = (level) => EVOLVE.filter((x) => level >= x).length;
+/** 지금 모습(0~2). 진화 화면을 본 뒤에 바뀌도록, 보여 준 레벨을 기준으로 한다. */
+export const stageOf = (state, id) => { const m = state.game.mates[id]; return m && MATES.find((x) => x.id === id).dino ? stageAt(m.seen) : 0; };
+export const nameOf = (state, m) => (m.dino ? m.names[stageOf(state, m.id)] : m.name);
+export const priceOf = (state, m) => (m.dino && !DINOS.some((x) => state.game.mates[x.id]) ? 0 : m.price);
+/** 도감에서 찾은 모습의 수 */
+export const dexCount = (state) => DINOS.reduce((n, m) => n + (state.game.mates[m.id] ? stageOf(state, m.id) + 1 : 0), 0);
+export const GEMS = { evolve: 30, clear: 20, quest: 5, golden: 2, level: 10, medal: { bronze: 30, silver: 50, gold: 100 } };
 /** 캐릭터의 옷. 그 레벨이 되면 얻는다. 자리(slot)가 다르면 함께 입을 수 있다. */
 export const ITEMS = [
   { id: 'scarf', slot: 'body', level: 2, name: '빨간 목도리' }, { id: 'glasses', slot: 'face', level: 3, name: '동그란 안경' }, { id: 'cap', slot: 'head', level: 5, name: '파란 모자' },
@@ -30,12 +50,12 @@ export function upgrade({ seen, wear, ...g }) {
 }
 const newMate = () => ({ xp: 0, seen: 1, wear: {} });
 export const mateOf = (state) => state.game.mates[state.game.mate];
-export const mateInfo = (state) => MATES.find((m) => m.id === state.game.mate);
+export const mateInfo = (state) => { const m = MATES.find((x) => x.id === state.game.mate); return { ...m, name: nameOf(state, m) }; };
 /** 다이아로 캐릭터를 데려온다. 모자라거나 이미 있으면 아무 일도 없다. */
 export function buy(state, id) {
   const g = state.game, m = MATES.find((x) => x.id === id);
-  if (!m || g.mates[id] || g.gems < m.price) return false;
-  g.gems -= m.price; g.mates[id] = newMate(); g.mate = id;
+  if (!m || g.mates[id] || g.gems < priceOf(state, m)) return false;
+  g.gems -= priceOf(state, m); g.mates[id] = newMate(); g.mate = id;
   return true;
 }
 export function choose(state, id) { if (state.game.mates[id]) state.game.mate = id; }
@@ -127,6 +147,8 @@ export function rewards(state, day, key) {
   if (first) out.push({ type: 'trophy', n: clearCount(state) });
   if (medal && g.medals[month] !== medal.tier) out.push({ type: 'medal', medal, n, gems: GEMS.medal[medal.tier], month: +day.slice(5, 7) });
   if (level > me.seen) out.push({ type: 'level', level, gems: GEMS.level * (level - me.seen), items: ITEMS.filter((x) => x.level > me.seen && x.level <= level) });
+  const info = MATES.find((m) => m.id === g.mate), stage = stageAt(level);
+  if (info.dino && stage > stageAt(me.seen)) out.push({ type: 'evolve', from: stageAt(me.seen), stage, name: info.names[stage], about: info.abouts[stage], gems: GEMS.evolve });
   return out;
 }
 export function seenRewards(state, list, day, key) {
