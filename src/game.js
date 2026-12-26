@@ -2,20 +2,44 @@
 import { addDays, studied } from './srs.js';
 
 export const MEDALS = [{ tier: 'gold', name: '금메달', days: 25 }, { tier: 'silver', name: '은메달', days: 15 }, { tier: 'bronze', name: '동메달', days: 5 }];
-/** 불꽃이의 옷. 그 레벨이 되면 얻는다. 자리(slot)가 다르면 함께 입을 수 있다. */
+/** 캐릭터와 다이아 값. 처음에는 불꽃이뿐이고, 레벨과 옷은 캐릭터마다 따로 쌓인다. */
+export const MATES = [
+  { id: 'flame', name: '불꽃이', price: 0, about: '연속 학습 불꽃에서 태어났어요' }, { id: 'bean', name: '콩이', price: 150, about: '물 대신 단어를 먹고 자라요' },
+  { id: 'drop', name: '퐁이', price: 250, about: '졸릴 때 톡 깨워 주는 물방울' }, { id: 'cloud', name: '몽실', price: 400, about: '저녁 하늘에서 내려온 구름' },
+  { id: 'spark', name: '반짝', price: 550, about: '외운 단어만큼 빛나는 별' }, { id: 'rock', name: '돌이', price: 700, about: '한 번 외우면 안 잊는 돌멩이' },
+  { id: 'ghost', name: '포포', price: 900, about: '틀린 단어 곁을 맴도는 꼬마 유령' }, { id: 'dragon', name: '용용', price: 1200, about: '단어를 보물처럼 모으는 아기 용' },
+];
+export const GEMS = { clear: 20, quest: 5, golden: 2, level: 10, medal: { bronze: 30, silver: 50, gold: 100 } };
+/** 캐릭터의 옷. 그 레벨이 되면 얻는다. 자리(slot)가 다르면 함께 입을 수 있다. */
 export const ITEMS = [
   { id: 'scarf', slot: 'body', level: 2, name: '빨간 목도리' }, { id: 'glasses', slot: 'face', level: 3, name: '동그란 안경' }, { id: 'cap', slot: 'head', level: 5, name: '파란 모자' },
-  { id: 'bow', slot: 'body', level: 7, name: '나비넥타이' }, { id: 'shades', slot: 'face', level: 9, name: '선글라스' }, { id: 'blue', slot: 'color', level: 11, name: '파란 불꽃' },
+  { id: 'bow', slot: 'body', level: 7, name: '나비넥타이' }, { id: 'shades', slot: 'face', level: 9, name: '선글라스' }, { id: 'blue', slot: 'color', level: 11, name: '파란 물감' },
   { id: 'phones', slot: 'head', level: 13, name: '헤드폰' }, { id: 'star', slot: 'body', level: 15, name: '별 목걸이' }, { id: 'grad', slot: 'head', level: 18, name: '학사모' },
-  { id: 'violet', slot: 'color', level: 21, name: '보라 불꽃' }, { id: 'cape', slot: 'body', level: 24, name: '망토' }, { id: 'starry', slot: 'face', level: 27, name: '별 안경' }, { id: 'crown', slot: 'head', level: 30, name: '왕관' },
+  { id: 'violet', slot: 'color', level: 21, name: '보라 물감' }, { id: 'cape', slot: 'body', level: 24, name: '망토' }, { id: 'starry', slot: 'face', level: 27, name: '별 안경' }, { id: 'crown', slot: 'head', level: 30, name: '왕관' },
 ];
 
 /** 게임 기록이 없던 때의 학습 기록을 점수로 바꿔 준다. */
 export function fromHistory(history) {
   const days = Object.fromEntries(Object.entries(history).map(([d, x]) => [d, (x.n ?? 0) * 10]));
-  return { ...blankGame(), xp: Object.values(days).reduce((a, b) => a + b, 0), days, clears: Object.fromEntries(Object.keys(history).map((d) => [d, 0])) };
+  return upgrade({ ...blankGame(), mates: null, xp: Object.values(days).reduce((a, b) => a + b, 0), days, clears: Object.fromEntries(Object.keys(history).map((d) => [d, 0])) });
 }
-export const blankGame = () => ({ xp: 0, seen: 1, combo: 0, best: 0, days: {}, clears: {}, medals: {}, wear: {}, today: null, shown: '' });
+/** 캐릭터가 불꽃이뿐이던 때의 기록을 옮긴다. 쌓은 레벨과 옷은 불꽃이 것이 되고, 공부한 날만큼 다이아를 준다. */
+export function upgrade({ seen, wear, ...g }) {
+  if (g.mates) return g;
+  return { ...g, mate: 'flame', mates: { flame: { xp: g.xp, seen: seen ?? 1, wear: wear ?? {} } }, gems: 100 + Math.min(200, Object.keys(g.days).length * 10) };
+}
+const newMate = () => ({ xp: 0, seen: 1, wear: {} });
+export const mateOf = (state) => state.game.mates[state.game.mate];
+export const mateInfo = (state) => MATES.find((m) => m.id === state.game.mate);
+/** 다이아로 캐릭터를 데려온다. 모자라거나 이미 있으면 아무 일도 없다. */
+export function buy(state, id) {
+  const g = state.game, m = MATES.find((x) => x.id === id);
+  if (!m || g.mates[id] || g.gems < m.price) return false;
+  g.gems -= m.price; g.mates[id] = newMate(); g.mate = id;
+  return true;
+}
+export function choose(state, id) { if (state.game.mates[id]) state.game.mate = id; }
+export const blankGame = () => ({ xp: 0, gems: 100, mate: 'flame', mates: { flame: newMate() }, combo: 0, best: 0, days: {}, clears: {}, medals: {}, today: null, shown: '' });
 
 /** 레벨. 한 단계 오르는 데 300점에서 시작해 100점씩 더 든다. */
 export function levelOf(xp) {
@@ -36,7 +60,7 @@ const QUESTS = [
 export const QUEST_XP = 50, CLEAR_XP = 100;
 function today(state, day) {
   const g = state.game;
-  if (g.today?.date !== day) { g.today = { date: day, etym: 0, star: 0, listen: 0, combo: 0, first: 0, xp: 0, won: [] }; g.combo = 0; }
+  if (g.today?.date !== day) { g.today = { date: day, etym: 0, star: 0, listen: 0, combo: 0, first: 0, xp: 0, gems: 0, won: [] }; g.combo = 0; }
   return g.today;
 }
 /** 오늘의 도전 세 가지. 쉬운 것, 콤보, 많이 풀기에서 하나씩 날마다 바뀐다. */
@@ -44,11 +68,12 @@ export function quests(state, day) {
   const t = today(state, day);
   return QUESTS.map((group, i) => { const x = group[hash(`${day}#${i}`) % group.length]; return { ...x, id: i, have: Math.min(x.goal, t[x.key]), done: t.won.includes(i) }; });
 }
-function add(state, day, xp) { state.game.xp += xp; state.game.days[day] = (state.game.days[day] ?? 0) + xp; today(state, day).xp += xp; }
+function gem(state, day, n) { state.game.gems += n; const t = today(state, day); t.gems = (t.gems ?? 0) + n; }
+function add(state, day, xp) { state.game.xp += xp; mateOf(state).xp += xp; state.game.days[day] = (state.game.days[day] ?? 0) + xp; today(state, day).xp += xp; }
 /** 막 이룬 도전에 점수를 주고 돌려준다. */
 function settle(state, day) {
   const now = quests(state, day).filter((x) => !x.done && x.have >= x.goal);
-  for (const x of now) { today(state, day).won.push(x.id); add(state, day, QUEST_XP); }
+  for (const x of now) { today(state, day).won.push(x.id); add(state, day, QUEST_XP); gem(state, day, GEMS.quest); }
   return now;
 }
 /** 어원 보기, 별표, 다시 듣기 */
@@ -62,12 +87,13 @@ export function score(state, day, { correct, hinted, golden, retry }) {
   else if (!hinted) { g.combo += 1; g.best = Math.max(g.best, g.combo); t.combo = Math.max(t.combo, g.combo); if (!retry) t.first += 1; }
   const xp = !correct ? 2 : retry ? 5 : (hinted ? 6 : 10 + Math.min(10, g.combo - 1)) * (golden ? 3 : 1);
   add(state, day, xp);
+  if (golden && correct) gem(state, day, GEMS.golden);
   return { xp, combo: correct && !hinted ? g.combo : 0, golden: !!(golden && correct), won: settle(state, day) };
 }
 /** 오늘 분량을 끝냈을 때. 보너스는 하루에 한 번이다. */
 export function clear(state, day) {
   if (state.game.clears[day]) return;
-  state.game.clears[day] = 1; add(state, day, CLEAR_XP);
+  state.game.clears[day] = 1; add(state, day, CLEAR_XP); gem(state, day, GEMS.clear);
 }
 
 /** 지금까지 공부를 마친 날 수. 이어받은 연속일도 센다. */
@@ -95,19 +121,20 @@ export function league(state, day) {
 
 /** 끝냈을 때 차례로 보여 줄 보상. 다 보면 seenRewards로 적어 둔다. */
 export function rewards(state, day, key) {
-  const g = state.game;
+  const g = state.game, me = mateOf(state);
   if (g.shown === key) return [];
-  const { level } = levelOf(g.xp), month = day.slice(0, 7), n = monthDays(state, month), medal = medalFor(n), first = !g.shown.startsWith(day), out = [{ type: 'points' }];
+  const { level } = levelOf(me.xp), month = day.slice(0, 7), n = monthDays(state, month), medal = medalFor(n), first = !g.shown.startsWith(day), out = [{ type: 'points' }];
   if (first) out.push({ type: 'trophy', n: clearCount(state) });
-  if (medal && g.medals[month] !== medal.tier) out.push({ type: 'medal', medal, n, month: +day.slice(5, 7) });
-  if (level > g.seen) out.push({ type: 'level', level, items: ITEMS.filter((x) => x.level > g.seen && x.level <= level) });
+  if (medal && g.medals[month] !== medal.tier) out.push({ type: 'medal', medal, n, gems: GEMS.medal[medal.tier], month: +day.slice(5, 7) });
+  if (level > me.seen) out.push({ type: 'level', level, gems: GEMS.level * (level - me.seen), items: ITEMS.filter((x) => x.level > me.seen && x.level <= level) });
   return out;
 }
 export function seenRewards(state, list, day, key) {
-  const g = state.game;
+  const g = state.game, me = mateOf(state);
   g.shown = key;
   for (const r of list) {
+    if (r.gems) gem(state, day, r.gems);
     if (r.type === 'medal') g.medals[day.slice(0, 7)] = r.medal.tier;
-    if (r.type === 'level') { g.seen = r.level; const mine = { ...g.wear }; for (const x of r.items) if (x.slot !== 'color' && !mine[x.slot]) g.wear[x.slot] = x.id; } // 비어 있던 자리에는 가장 새것을 입힌다
+    if (r.type === 'level') { me.seen = r.level; const mine = { ...me.wear }; for (const x of r.items) if (x.slot !== 'color' && !mine[x.slot]) me.wear[x.slot] = x.id; } // 비어 있던 자리에는 가장 새것을 입힌다
   }
 }

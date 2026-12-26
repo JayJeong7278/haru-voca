@@ -161,22 +161,24 @@ function streakCard(days, t) {
     flames(days, t),
     !state.history[t] && n > 0 && h('p', { class: 'tip' }, '한 문제만 풀어도 연속일이 이어져요.'));
 }
-// ── 불꽃이: 점수, 레벨, 도전, 메달 ──
+// ── 캐릭터: 다이아, 점수, 레벨, 도전, 메달 ──
 const playing = () => state.settings.game !== false;
 const ding = (notes, volume) => { if (state.settings.cheerSound !== false) chime(notes, volume); };
 const num = (n) => n.toLocaleString('ko-KR');
+const me = (mood, wear = G.mateOf(state).wear) => buddy(svg, wear, mood, state.game.mate);
+const gems = (n, sign = '') => h('span', { class: 'gem', 'aria-label': `다이아 ${n}개` }, svg('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true' }, svg('path', { d: 'M6.5 3.5h11L22.5 9.5 12 21.5 1.5 9.5z', class: 'g1' }), svg('path', { d: 'M8 9.5h8L12 21.5zM6.5 3.5L8 9.5H1.5zM17.5 3.5L16 9.5h6.5z', class: 'g2' })), `${sign}${num(n)}`);
 const levelBar = (lv) => h('div', { class: 'lvbar' }, h('b', {}, `Lv.${lv.level}`), bar({ done: lv.have, goal: lv.need }), h('span', {}, `${num(lv.have)} / ${num(lv.need)}`));
 /** 어원 보기, 별표, 다시 듣기로도 오늘의 도전이 채워진다 */
 function did(key) { const won = G.did(state, now(), key); persist(); announce(won); }
 function announce(won) {
   if (!won.length || !playing()) return;
-  toast(`도전 성공! ${won.map((x) => x.name).join(', ')} +${G.QUEST_XP * won.length}점`); ding(NOTES.coin);
+  toast(`도전 성공! ${won.map((x) => x.name).join(', ')} +${G.QUEST_XP * won.length}점, 다이아 ${G.GEMS.quest * won.length}개`); ding(NOTES.coin);
 }
 function buddyCard(t) {
   const list = G.quests(state, t), left = list.filter((x) => !x.done).length;
   return h('section', { class: 'card' },
-    h('a', { class: 'mate', href: '#play' }, buddy(svg, state.game.wear, left ? 'calm' : 'happy'), h('div', {}, h('div', { class: 'row between' }, h('h2', {}, '불꽃이'), chev()), levelBar(G.levelOf(state.game.xp)))),
-    h('div', { class: 'quests' }, h('div', { class: 'row between' }, h('b', {}, left ? '오늘의 도전' : '오늘의 도전을 모두 해냈어요'), h('span', { class: 'dim small' }, `하나에 ${G.QUEST_XP}점`)),
+    h('a', { class: 'mate', href: '#play' }, me(left ? 'calm' : 'happy'), h('div', {}, h('div', { class: 'row between' }, h('h2', {}, G.mateInfo(state).name), h('span', { class: 'row', style: 'gap:0' }, gems(state.game.gems), chev())), levelBar(G.levelOf(G.mateOf(state).xp)))),
+    h('div', { class: 'quests' }, h('div', { class: 'row between' }, h('b', {}, left ? '오늘의 도전' : '오늘의 도전을 모두 해냈어요'), h('span', { class: 'dim small' }, `하나에 ${G.QUEST_XP}점, 다이아 ${G.GEMS.quest}개`)),
       list.map((x) => h('div', { class: x.done ? 'won' : '' }, line(x.done ? 'good' : 'ring'), h('span', {}, x.name), h('span', { class: 'dim small' }, x.done ? '완료' : `${x.have}/${x.goal}`)))));
 }
 const medalPic = (tier) => svg('svg', { viewBox: '0 0 48 56', class: `medal ${tier}`, 'aria-hidden': 'true' },
@@ -184,17 +186,21 @@ const medalPic = (tier) => svg('svg', { viewBox: '0 0 48 56', class: `medal ${ti
   svg('path', { d: 'M24 27.5l2.6 5.3 5.9.9-4.2 4.1 1 5.8-5.3-2.8-5.3 2.8 1-5.8-4.2-4.1 5.9-.9z', class: 'st' }));
 const weekName = (ago) => (ago === 0 ? '이번 주의 나' : ago === 1 ? '지난주의 나' : `${ago}주 전의 나`);
 function playPage() {
-  const t = now(), g = state.game, lv = G.levelOf(g.xp), lg = G.league(state, t), month = t.slice(0, 7), days = G.monthDays(state, month), next = G.nextMedal(days);
+  const t = now(), g = state.game, mate = G.mateOf(state), info = G.mateInfo(state), lv = G.levelOf(mate.xp), lg = G.league(state, t), month = t.slice(0, 7), days = G.monthDays(state, month), next = G.nextMedal(days);
   const medals = Object.entries(g.medals).sort(([a], [b]) => (a < b ? 1 : -1)), coming = G.ITEMS.find((x) => x.level > lv.level);
   const wear = (x) => {
     if (x.level > lv.level) return toast(`레벨 ${x.level}부터 입을 수 있어요.`);
-    if (g.wear[x.slot] === x.id) delete g.wear[x.slot]; else g.wear[x.slot] = x.id;
+    if (mate.wear[x.slot] === x.id) delete mate.wear[x.slot]; else mate.wear[x.slot] = x.id;
     persist(); buzz(HAPTIC.tap); playPage();
   };
-  page('#play', h('h1', {}, '내 불꽃이'),
-    h('section', { class: 'card center' }, h('div', { class: 'big' }, buddy(svg, g.wear, 'happy')), levelBar(lv), h('p', { class: 'dim small' }, coming ? `레벨 ${coming.level}에 '${coming.name}' 선물이 기다려요.` : '모든 선물을 다 모았어요.')),
-    h('section', { class: 'card' }, h('div', { class: 'row between' }, h('h2', {}, '옷장'), h('span', { class: 'dim small' }, `${G.ITEMS.filter((x) => x.level <= lv.level).length} / ${G.ITEMS.length}`)),
-      h('div', { class: 'closet' }, G.ITEMS.map((x) => { const open = x.level <= lv.level; return h('button', { class: open ? '' : 'lock', 'aria-pressed': g.wear[x.slot] === x.id, onclick: () => wear(x) }, itemPic(svg, x.id), h('span', {}, open ? x.name : `레벨 ${x.level}`)); }))),
+  page('#play', h('div', { class: 'row between' }, h('h1', {}, `내 캐릭터 ${info.name}`), gems(g.gems)),
+    h('section', { class: 'card center' }, h('div', { class: 'big' }, me('happy')), levelBar(lv), h('p', { class: 'dim small' }, coming ? `레벨 ${coming.level}에 '${coming.name}' 선물이 기다려요.` : '모든 선물을 다 모았어요.')),
+    h('section', { class: 'card' }, h('div', { class: 'row between' }, h('h2', {}, '캐릭터'), h('span', { class: 'dim small' }, `${Object.keys(g.mates).length} / ${G.MATES.length}`)),
+      h('p', { class: 'dim small' }, '고른 캐릭터로 공부하면 그 캐릭터의 레벨이 올라요.'),
+      h('div', { class: 'closet mates' }, G.MATES.map((m) => { const own = g.mates[m.id]; return h('button', { 'aria-pressed': g.mate === m.id, onclick: () => (own ? pickMate(m) : shopSheet(m)) }, buddy(svg, own?.wear, 'calm', m.id), h('span', {}, m.name), own ? h('small', {}, `Lv.${G.levelOf(own.xp).level}`) : gems(m.price)); })),
+      h('p', { class: 'dim small' }, `다이아는 하루 분량을 끝내면 ${G.GEMS.clear}개, 도전 하나에 ${G.GEMS.quest}개, 황금 문제에 ${G.GEMS.golden}개를 받아요. 레벨 업과 메달에도 있어요.`)),
+    h('section', { class: 'card' }, h('div', { class: 'row between' }, h('h2', {}, `${info.name}의 옷장`), h('span', { class: 'dim small' }, `${G.ITEMS.filter((x) => x.level <= lv.level).length} / ${G.ITEMS.length}`)),
+      h('div', { class: 'closet' }, G.ITEMS.map((x) => { const open = x.level <= lv.level; return h('button', { class: open ? '' : 'lock', 'aria-pressed': mate.wear[x.slot] === x.id, onclick: () => wear(x) }, itemPic(svg, x.id, state.game.mate), h('span', {}, open ? x.name : `레벨 ${x.level}`)); }))),
     h('section', { class: 'card' }, h('div', { class: 'row between' }, h('h2', {}, '나와의 리그'), h('span', { class: 'dim small' }, '월요일마다 새로 시작')),
       h('p', { class: 'dim small' }, lg.rows.length < 2 ? '다음 주부터 지난주의 나와 겨룰 수 있어요.' : lg.above ? `${num(lg.above.xp - lg.mine + 1)}점만 더 모으면 ${weekName(lg.above.ago)}를 앞질러요.` : '지금까지의 나 중에 가장 잘하고 있어요.'),
       h('ol', { class: 'league' }, lg.rows.map((r, i) => h('li', { class: r.ago ? '' : 'me' }, h('b', {}, i + 1), h('span', {}, weekName(r.ago)), h('span', {}, `${num(r.xp)}점`))))),
@@ -204,10 +210,19 @@ function playPage() {
       medals.length > 0 && h('div', { class: 'shelf' }, medals.map(([m, tier]) => h('span', {}, medalPic(tier), `${m.slice(2, 4)}년 ${+m.slice(5)}월`)))),
     h('section', { class: 'card nums' }, h('div', {}, h('b', {}, num(g.xp)), h('span', { class: 'dim small' }, '모은 점수')), h('div', {}, h('b', {}, `${g.best}콤보`), h('span', { class: 'dim small' }, '최고 콤보'))));
 }
+function pickMate(m) { G.choose(state, m.id); persist(); buzz(HAPTIC.tap); playPage(); scrollTo(0, 0); }
+function shopSheet(m) {
+  const short = m.price - state.game.gems;
+  sheet(h('div', { class: 'center' }, h('div', { class: 'big' }, buddy(svg, {}, 'happy', m.id)), h('h2', { style: 'margin:0' }, m.name), h('p', { class: 'dim' }, m.about), h('p', {}, gems(m.price))),
+    h('button', { class: 'btn primary block', style: 'margin-top:18px', disabled: short > 0, onclick: () => {
+      if (!G.buy(state, m.id)) return;
+      persist(); $sheet.close(); ding(NOTES.level, 0.13); buzz(HAPTIC.ok); playPage(); scrollTo(0, 0); toast(`${m.name}, 이제 함께 공부해요!`);
+    } }, short > 0 ? `다이아 ${num(short)}개가 더 필요해요` : '다이아로 데려오기'));
+}
 /** 공부하는 중에 잠깐 나타났다 사라지는 응원. 누를 필요도, 기다릴 필요도 없다. */
 function pep(title, sub, mood) {
   document.querySelector('.pep')?.remove();
-  const el = h('div', { class: 'pep', role: 'status' }, buddy(svg, state.game.wear, mood), h('div', {}, h('b', {}, title), h('span', {}, sub)));
+  const el = h('div', { class: 'pep', role: 'status' }, me(mood), h('div', {}, h('b', {}, title), h('span', {}, sub)));
   document.body.append(el); setTimeout(() => el.remove(), 2600);
 }
 const hush = () => document.querySelector('.pep')?.remove();
@@ -218,7 +233,7 @@ function celebrate() {
   const n = state.today.reviewed.length + state.today.news.length, p = S.progress(state, words, now()), left = p.goal - p.done;
   if (g.combo > 1) ding(comboNotes(g.combo)); else if (g.golden) ding(NOTES.coin);
   if (g.combo && g.combo % 5 === 0) { pep(`${g.combo}콤보!`, g.combo >= 15 ? '아무도 못 말려요' : g.combo >= 10 ? '완전히 불붙었어요' : '한 번도 안 틀리고 있어요', 'wow'); buzz([30, 60, 30, 60, 60]); }
-  else if (g.golden) pep('황금 문제 성공!', `점수 3배, +${g.xp}점`, 'wow');
+  else if (g.golden) pep('황금 문제 성공!', `+${g.xp}점, 다이아 ${G.GEMS.golden}개`, 'wow');
   else if (q.kind !== 'retry' && n % 10 === 0 && left > 0) pep(left <= 10 ? '거의 다 왔어요' : '좋아요, 이 흐름이에요', `벌써 ${n}문제를 풀었어요`, 'happy');
   announce(g.won);
 }
@@ -231,12 +246,12 @@ function rewardSlides(list, done) {
     const r = list[i], total = state.game.days[t] ?? 0, count = h('b', { class: 'count' }, num(total)), at = Date.now();
     const next = () => { if (Date.now() - at > 350) show(i + 1); }; // 앞 장을 누른 손가락이 다음 장까지 넘기지 않게
     const body = {
-      points: () => [h('div', { class: 'big' }, buddy(svg, state.game.wear, 'happy')), h('p', { class: 'eyebrow' }, '오늘 모은 점수'), count, levelBar(G.levelOf(state.game.xp)),
+      points: () => [h('div', { class: 'big' }, me('happy')), h('p', { class: 'eyebrow' }, '오늘 모은 점수'), count, state.game.today?.date === t && state.game.today.gems > 0 && gems(state.game.today.gems, '+'), levelBar(G.levelOf(G.mateOf(state).xp)),
         lg.pace != null && h('p', {}, lg.mine > lg.pace ? `지난주 이맘때보다 ${num(lg.mine - lg.pace)}점 앞서고 있어요.` : lg.mine === lg.pace ? '지난주 이맘때와 똑같아요.' : `지난주 이맘때의 나까지 ${num(lg.pace - lg.mine)}점 남았어요.`)],
       trophy: () => [h('div', { class: 'big cup' }, pic('trophy')), h('h1', {}, `${num(r.n)}번째 학습 완료`), h('p', {}, '하루하루가 쌓여 여기까지 왔어요.')],
-      medal: () => [h('div', { class: 'big' }, medalPic(r.medal.tier)), h('h1', {}, `${r.month}월 ${r.medal.name}`), h('p', {}, `이번 달에 ${r.n}일이나 공부했어요.`)],
-      level: () => [h('div', { class: 'big' }, buddy(svg, { ...state.game.wear, ...Object.fromEntries(r.items.filter((x) => x.slot !== 'color' || r.items.length === 1).map((x) => [x.slot, x.id])) }, 'wow')), h('p', { class: 'eyebrow' }, '레벨 업!'), h('h1', {}, `레벨 ${r.level} 달성`),
-        r.items.length > 0 ? [h('p', {}, r.items.length > 1 ? `선물 ${r.items.length}개를 받았어요.` : '선물을 받았어요.'), h('div', { class: 'gifts' }, r.items.map((x) => h('div', {}, itemPic(svg, x.id), h('span', {}, x.name))))] : h('p', {}, '다음 레벨에는 어떤 선물이 있을까요?')],
+      medal: () => [h('div', { class: 'big' }, medalPic(r.medal.tier)), h('h1', {}, `${r.month}월 ${r.medal.name}`), h('p', {}, `이번 달에 ${r.n}일이나 공부했어요.`), gems(r.gems, '+')],
+      level: () => [h('div', { class: 'big' }, me('wow', { ...G.mateOf(state).wear, ...Object.fromEntries(r.items.filter((x) => x.slot !== 'color' || r.items.length === 1).map((x) => [x.slot, x.id])) })), h('p', { class: 'eyebrow' }, '레벨 업!'), h('h1', {}, `${G.mateInfo(state).name} 레벨 ${r.level} 달성`), gems(r.gems, '+'),
+        r.items.length > 0 ? [h('p', {}, r.items.length > 1 ? `선물 ${r.items.length}개를 받았어요.` : '선물을 받았어요.'), h('div', { class: 'gifts' }, r.items.map((x) => h('div', {}, itemPic(svg, x.id, state.game.mate), h('span', {}, x.name))))] : h('p', {}, '다음 레벨에는 어떤 선물이 있을까요?')],
     }[r.type]();
     shownPage = '';
     $app.replaceChildren(h('div', { class: `done reward r-${r.type}`, onclick: next }, r.type !== 'points' && confetti(), h('div', { class: 'mid' }, body), h('div', { class: 'foot' }, h('button', { class: 'btn primary block' }, '계속'))));

@@ -73,10 +73,41 @@ test('보상은 점수, 트로피, 메달, 레벨 순서로 한 번씩만 나온
   assert.deepEqual(list.map((x) => x.type), ['points', 'trophy', 'medal', 'level']); assert.equal(list[2].medal.tier, 'gold');
   assert.equal(list[3].items[0].id, 'scarf');
   G.seenRewards(s, list, T, `${T}:30`);
-  assert.equal(s.game.wear.body, 'scarf'); assert.deepEqual(G.rewards(s, T, `${T}:30`), []);
+  assert.equal(G.mateOf(s).wear.body, 'scarf'); assert.deepEqual(G.rewards(s, T, `${T}:30`), []);
   assert.deepEqual(G.rewards(s, T, `${T}:40`).map((x) => x.type), ['points']);
 });
 test('옷 그림은 모두 그려지고 숫자가 깨지지 않는다', () => {
   const svg = (tag, a, ...kids) => `<${tag} ${Object.entries(a).map(([k, v]) => `${k}="${v}"`).join(' ')}>${kids.flat().join('')}`;
   for (const x of G.ITEMS) { const out = itemPic(svg, x.id); assert.ok(!/NaN|undefined/.test(out)); assert.notEqual(out.replace(/bd\d+/g, ''), buddy(svg).replace(/bd\d+/g, ''), x.id); }
+});
+
+test('캐릭터는 다이아로 한 번만 사고, 레벨은 고른 캐릭터에만 쌓인다', () => {
+  const s = S.newState(T); s.game.gems = 160;
+  assert.equal(G.buy(s, 'dragon'), false); assert.equal(G.buy(s, 'flame'), false); assert.equal(G.buy(s, 'x'), false); assert.equal(s.game.gems, 160);
+  G.score(s, T, ok); assert.equal(G.buy(s, 'bean'), true); assert.equal(s.game.gems, 10); s.game.gems = 999; assert.equal(G.buy(s, 'bean'), false);
+  G.score(s, T, ok);
+  assert.deepEqual([s.game.mates.flame.xp, s.game.mates.bean.xp, s.game.xp], [10, 11, 21]);
+  G.choose(s, 'ghost'); assert.equal(s.game.mate, 'bean'); G.choose(s, 'flame'); assert.equal(s.game.mate, 'flame');
+});
+test('다이아는 완료, 도전, 메달, 레벨에 한 번씩만 준다', () => {
+  const s = S.newState(T); s.streakBase = { count: 30, through: '2026-12-24' }; s.history[T] = { n: 30 };
+  for (let i = 0; i < 30; i++) G.score(s, T, ok);
+  G.clear(s, T); G.clear(s, T);
+  const base = s.game.gems, list = G.rewards(s, T, 'k'), lv = G.levelOf(s.game.xp).level;
+  assert.equal(base, 100 + G.GEMS.clear + G.GEMS.quest * s.game.today.won.length);
+  G.seenRewards(s, list, T, 'k'); assert.equal(s.game.gems, base + 100 + 10 * (lv - 1)); assert.equal(s.game.today.gems, s.game.gems - 100);
+  G.seenRewards(s, G.rewards(s, T, 'k'), T, 'k'); assert.equal(s.game.gems, base + 100 + 10 * (lv - 1));
+});
+test('불꽃이뿐이던 기록은 레벨과 옷을 지키며 옮겨지고, 다시 옮기지 않는다', () => {
+  const s = S.newState(T); const { mates, mate, gems, ...old } = s.game;
+  s.game = { ...old, xp: 720, seen: 3, wear: { body: 'scarf' }, days: { [T]: 720 }, clears: { [T]: 1 } };
+  const a = validate(structuredClone(s)).game;
+  assert.deepEqual(a.mates, { flame: { xp: 720, seen: 3, wear: { body: 'scarf' } } }); assert.equal(a.gems, 110); assert.ok(!('wear' in a));
+  a.gems = 5; assert.equal(validate({ ...s, game: structuredClone(a) }).game.gems, 5);
+  for (const bad of [{ mates: {} }, { gems: 'x' }, { mate: 'zzz' }, { mates: { flame: 1 } }]) assert.ok(G.mateOf(validate({ ...s, game: { ...structuredClone(a), ...bad } })).xp >= 0);
+});
+test('캐릭터 그림은 모두 다르고 숫자가 깨지지 않는다', () => {
+  const svg = (tag, a, ...kids) => `<${tag} ${Object.entries(a).map(([k, v]) => `${k}="${v}"`).join(' ')}>${kids.flat().join('')}`;
+  const all = G.MATES.map((m) => buddy(svg, {}, 'calm', m.id).replace(/bd\d+/g, '')); assert.equal(new Set(all).size, G.MATES.length);
+  assert.ok(all.every((x) => !/NaN|undefined/.test(x)));
 });

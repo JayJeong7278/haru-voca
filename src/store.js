@@ -1,10 +1,11 @@
 import { firstsFrom, newState } from './srs.js';
-import { blankGame, fromHistory } from './game.js';
+import { MATES, blankGame, fromHistory, upgrade } from './game.js';
 const KEY = 'vocab.v1', BROKEN = 'vocab.broken';
 
 const isObj = (x) => x && typeof x === 'object' && !Array.isArray(x);
+const matesOk = (g) => !g.mates || (isObj(g.mates) && Number.isFinite(g.gems) && isObj(g.mates[g.mate]) && Object.entries(g.mates).every(([id, m]) => MATES.some((x) => x.id === id) && isObj(m) && Number.isFinite(m.xp) && isObj(m.wear)));
 /** 게임 기록이 없거나 깨졌으면 학습 기록에서 다시 만든다. 학습 기록까지 버리지는 않는다. */
-const gameOf = (s) => (isObj(s.game) && Number.isFinite(s.game.xp) && ['days', 'clears', 'medals', 'wear'].every((k) => isObj(s.game[k])) && typeof s.game.shown === 'string' ? { ...blankGame(), ...s.game } : fromHistory(s.history));
+const gameOf = (s) => (isObj(s.game) && Number.isFinite(s.game.xp) && ['days', 'clears', 'medals'].every((k) => isObj(s.game[k])) && matesOk(s.game) && typeof s.game.shown === 'string' ? { ...blankGame(), ...upgrade(s.game) } : fromHistory(s.history));
 export function validate(s) {
   if (!isObj(s) || s.version !== 1 || !isObj(s.cards) || (s.level && !Number.isFinite(s.level.v)) || (s.firsts && !isObj(s.firsts)) || (s.wanted && !Array.isArray(s.wanted))
     || (s.stars && !(Array.isArray(s.stars) && s.stars.every((x) => isObj(x) && ['id', 'pre', 'answer', 'post', 'ko'].every((k) => typeof x[k] === 'string')))) || !isObj(s.history) || !Array.isArray(s.custom)
