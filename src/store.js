@@ -17,6 +17,7 @@ export function validate(s) {
   const base = newState(s.created);
   const { tests, ...rest } = s; // 없어진 시험 방식 측정의 기록
   if (s.settings?.topics && !(Array.isArray(s.settings.topics) && s.settings.topics.length)) delete s.settings.topics;
+  if (rest.focus && !(isObj(rest.focus) && Object.values(rest.focus).every((f) => isObj(f) && Number.isFinite(f.ok) && typeof f.last === 'string'))) delete rest.focus;
   return { ...base, ...rest, game: gameOf(s), firsts: s.firsts ?? firstsFrom(s.cards), settings: { ...base.settings, ...s.settings } };
 }
 export function load(storage = localStorage) {

@@ -31,7 +31,7 @@ export const priceOf = (state, m) => (m.dino && !DINOS.some((x) => state.game.ma
 export const dexNo = (id, stage) => String(DINOS.findIndex((m) => m.id === id) * 3 + stage + 1).padStart(2, '0');
 /** 도감에서 찾은 모습의 수 */
 export const dexCount = (state) => DINOS.reduce((n, m) => n + (state.game.mates[m.id] ? stageOf(state, m.id) + 1 : 0), 0);
-export const GEMS = { evolve: 30, clear: 20, quest: 5, golden: 2, level: 10, medal: { bronze: 30, silver: 50, gold: 100 } };
+export const GEMS = { evolve: 30, clear: 20, quest: 5, golden: 2, level: 10, focus: 5, medal: { bronze: 30, silver: 50, gold: 100 } };
 /** 캐릭터의 옷. 그 레벨이 되면 얻는다. 자리(slot)가 다르면 함께 입을 수 있다. */
 export const ITEMS = [
   { id: 'scarf', slot: 'body', level: 2, name: '빨간 목도리' }, { id: 'glasses', slot: 'face', level: 3, name: '동그란 안경' }, { id: 'cap', slot: 'head', level: 5, name: '파란 모자' },
@@ -79,7 +79,7 @@ const QUESTS = [
   [{ key: 'combo', goal: 4, name: '4콤보 만들기' }, { key: 'combo', goal: 6, name: '6콤보 만들기' }, { key: 'combo', goal: 8, name: '8콤보 만들기' }],
   [{ key: 'first', goal: 10, name: '한 번에 10문제 맞히기' }, { key: 'first', goal: 15, name: '한 번에 15문제 맞히기' }, { key: 'xp', goal: 300, name: '300점 모으기' }],
 ];
-export const QUEST_XP = 50, CLEAR_XP = 100;
+export const QUEST_XP = 50, CLEAR_XP = 100, FOCUS_XP = 50;
 function today(state, day) {
   const g = state.game;
   if (g.today?.date !== day) { g.today = { date: day, etym: 0, star: 0, listen: 0, combo: 0, first: 0, xp: 0, gems: 0, won: [] }; g.combo = 0; }
@@ -97,6 +97,13 @@ function settle(state, day) {
   const now = quests(state, day).filter((x) => !x.done && x.have >= x.goal);
   for (const x of now) { today(state, day).won.push(x.id); add(state, day, QUEST_XP); gem(state, day, GEMS.quest); }
   return now;
+}
+/** 집중 훈련을 끝낸 보상. 하루 한 번이다. 받았으면 true */
+export function focused(state, day) {
+  const t = today(state, day);
+  if (t.focus) return false;
+  t.focus = 1; add(state, day, FOCUS_XP); gem(state, day, GEMS.focus);
+  return true;
 }
 /** 어원 보기, 별표, 다시 듣기 */
 export function did(state, day, key) { today(state, day)[key] += 1; return settle(state, day); }

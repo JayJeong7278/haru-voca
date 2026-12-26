@@ -1,0 +1,177 @@
+# 헷갈리는 짝. 묶음마다  = 차이 설명 , 그 아래 줄마다  단어|뜻|빈칸은 [대괄호]인 문장|번역
+= affect는 영향을 '주는' 동작, effect는 그 '결과'예요. a나 the 뒤에는 effect가 와요.
+affect|영향을 주다|The noise can [affect] your sleep.|소음은 잠에 {영향을 줄} 수 있어요.
+effect|효과, 영향|The medicine had no [effect] on me.|그 약은 저한테 {효과}가 없었어요.
+= accept는 받아들이는 것, except는 빼는 것이에요. ex-는 '밖으로'라는 뜻이에요.
+accept|받아들이다|I'm happy to [accept] your offer.|제안을 기꺼이 {받아들일게요}.
+except|~을 제외하고|We open every day [except] Monday.|월요일을 {제외하고} 매일 열어요.
+= advice는 명사(조언), advise는 동사(조언하다)예요. 끝소리도 '스'와 '즈'로 달라요.
+advice|조언|Can I ask you for some [advice]?|{조언} 좀 구해도 될까요?
+advise|조언하다|Doctors [advise] us to drink more water.|의사들은 물을 더 마시라고 {조언해요}.
+= borrow는 내가 빌려 오는 것, lend는 남에게 빌려주는 것이에요.
+borrow|빌리다|May I [borrow] your umbrella?|우산 좀 {빌려도} 될까요?
+lend|빌려주다|Could you [lend] me your umbrella?|우산 좀 {빌려줄래요}?
+= lose는 잃어버리다, loose는 느슨하다예요. o가 하나 빠지면 '잃어버린' 거예요.
+lose|잃어버리다|Don't [lose] your passport.|여권을 {잃어버리지} 마세요.
+loose|헐렁한, 느슨한|These pants are too [loose] on me.|이 바지는 저한테 너무 {헐렁해요}.
+= quiet은 조용한, quite는 꽤예요. quiet은 '콰이엇' 두 박자로 읽어요.
+quiet|조용한|Let's find a [quiet] place to talk.|이야기할 {조용한} 곳을 찾아봐요.
+quite|꽤, 상당히|The test was [quite] difficult.|시험이 {꽤} 어려웠어요.
+= than은 비교할 때, then은 그다음이나 그때를 말할 때 써요.
+than|~보다|This bag is cheaper [than] that one.|이 가방이 저것{보다} 싸요.
+then|그다음에|Wash the rice, [then] add water.|쌀을 씻고 {그다음에} 물을 부으세요.
+= complement는 잘 어울리게 채워 주는 것, compliment는 칭찬이에요. i가 들어간 쪽이 칭찬이에요.
+complement|보완하다, 잘 어울리다|The sauce will [complement] the fish.|그 소스는 생선과 {잘 어울릴} 거예요.
+compliment|칭찬|Thank you for the kind [compliment].|친절한 {칭찬} 고마워요.
+= principal은 주된 것이나 교장, principle은 원칙이에요.
+principal|교장|The [principal] spoke to the students.|{교장 선생님}이 학생들에게 말했어요.
+principle|원칙|It's against my [principle] to lie.|거짓말은 제 {원칙}에 어긋나요.
+= stationary는 멈춰 있는, stationery는 문구류예요. e는 envelope(봉투)의 e로 외워 보세요.
+stationary|정지해 있는|The bus hit a [stationary] car.|버스가 {서 있던} 차를 들이받았어요.
+stationery|문구류|We ordered pens and other [stationery].|펜과 다른 {문구류}를 주문했어요.
+= rise는 스스로 오르는 것, raise는 다른 것을 올리는 것이에요. raise 뒤에는 올릴 대상이 와요.
+rise|오르다|Prices will [rise] next month.|다음 달에 가격이 {오를} 거예요.
+raise|올리다|They decided to [raise] the price.|그들은 가격을 {올리기로} 했어요.
+= lie는 스스로 눕는 것, lay는 무언가를 내려놓는 것이에요. lie의 과거형이 lay라서 더 헷갈려요.
+lie|눕다|I need to [lie] down for a while.|잠깐 {누워야} 겠어요.
+lay|놓다, 깔다|Please [lay] the blanket on the bed.|담요를 침대 위에 {깔아} 주세요.
+= adapt는 맞춰 적응하는 것, adopt는 받아들여 채택하는 것이에요.
+adapt|적응하다|It takes time to [adapt] to a new job.|새 직장에 {적응하는} 데는 시간이 걸려요.
+adopt|채택하다, 입양하다|The company will [adopt] a new system.|회사는 새 시스템을 {도입할} 거예요.
+= economic은 '경제의', economical은 '돈이 덜 드는'이에요.
+economic|경제의|The country faced an [economic] crisis.|그 나라는 {경제} 위기를 맞았어요.
+economical|경제적인, 절약되는|A small car is more [economical].|작은 차가 더 {경제적이에요}.
+= historic은 역사에 남을 만큼 중요한, historical은 역사와 관련된이에요.
+historic|역사적으로 중요한|It was a [historic] victory for the team.|그 팀에게 {역사적인} 승리였어요.
+historical|역사와 관련된|She writes [historical] novels.|그 작가는 {역사} 소설을 써요.
+= sensible은 분별 있는, sensitive는 예민한이에요.
+sensible|합리적인, 분별 있는|Saving some money is a [sensible] idea.|돈을 조금 모아 두는 건 {현명한} 생각이에요.
+sensitive|민감한|My skin is [sensitive] to sunlight.|제 피부는 햇빛에 {민감해요}.
+= considerate는 배려하는, considerable은 상당한이에요.
+considerate|사려 깊은|It was [considerate] of you to call first.|먼저 전화해 주다니 {사려 깊네요}.
+considerable|상당한|The project took [considerable] time.|그 프로젝트는 {상당한} 시간이 걸렸어요.
+= respectful은 존중하는, respective는 각자의예요.
+respectful|공손한|Please be [respectful] to other guests.|다른 손님들에게 {공손하게} 대해 주세요.
+respective|각자의|They went back to their [respective] seats.|그들은 {각자의} 자리로 돌아갔어요.
+= successful은 성공한, successive는 잇따르는이에요.
+successful|성공한|The event was very [successful].|행사는 아주 {성공적이었어요}.
+successive|연속적인|They won three [successive] games.|그들은 세 경기를 {연속으로} 이겼어요.
+= personal은 개인의, personnel은 직원이나 인사 부서예요. n이 두 개면 사람이 여럿이에요.
+personal|개인적인|May I ask a [personal] question?|{개인적인} 질문을 해도 될까요?
+personnel|직원, 인사과|Only authorized [personnel] may enter.|허가받은 {직원}만 들어갈 수 있어요.
+= ensure는 확실히 하는 것, insure는 보험에 드는 것이에요.
+ensure|반드시 ~하게 하다|Please [ensure] that the door is locked.|문이 잠겼는지 {꼭 확인해} 주세요.
+insure|보험에 들다|You should [insure] your new car.|새 차를 {보험에 들어야} 해요.
+= assure는 사람을 안심시키는 것, ensure는 일을 확실히 해 두는 것이에요. assure 뒤에는 사람이 와요.
+assure|장담하다, 안심시키다|I [assure] you that it's safe.|안전하다고 제가 {장담할게요}.
+ensure|보장하다|These steps [ensure] good quality.|이 단계들이 좋은 품질을 {보장해요}.
+= desert는 사막, dessert는 후식이에요. 후식은 더 먹고 싶으니 s가 두 개예요.
+desert|사막|It rarely rains in the [desert].|{사막}에는 비가 거의 오지 않아요.
+dessert|후식|Would you like some [dessert]?|{후식} 드시겠어요?
+= breath는 숨(명사), breathe는 숨 쉬다(동사)예요.
+breath|숨|Take a deep [breath] and relax.|{숨}을 깊게 쉬고 긴장을 푸세요.
+breathe|숨 쉬다|I can't [breathe] through my nose.|코로 {숨을 쉴} 수가 없어요.
+= cloth는 천, clothes는 옷이에요.
+cloth|천|Wipe the table with a damp [cloth].|젖은 {천}으로 식탁을 닦으세요.
+clothes|옷|I packed enough [clothes] for a week.|일주일 입을 {옷}을 챙겼어요.
+= beside는 옆에, besides는 게다가예요.
+beside|~ 옆에|Come and sit [beside] me.|제 {옆에} 와서 앉으세요.
+besides|게다가|It's late. [Besides], I'm tired.|늦었어요. {게다가} 피곤해요.
+= late는 늦은, lately는 요즘이에요. '늦게'도 late라고 해요.
+late|늦게|The train arrived ten minutes [late].|기차가 10분 {늦게} 도착했어요.
+lately|최근에, 요즘|Have you seen any good movies [lately]?|{요즘} 재미있는 영화 봤어요?
+= hard는 열심히, hardly는 거의 ~않다예요. 뜻이 거의 반대라 조심해야 해요.
+hard|열심히|She works [hard] every day.|그분은 매일 {열심히} 일해요.
+hardly|거의 ~ 않다|I can [hardly] hear you.|말소리가 {거의} 안 들려요.
+= near는 가까운, nearly는 거의예요.
+near|~ 가까이에|Is there a bank [near] here?|이 {근처에} 은행이 있나요?
+nearly|거의|It's [nearly] midnight.|{거의} 자정이에요.
+= remember는 내가 기억하는 것, remind는 남에게 떠올려 주는 것이에요.
+remember|기억하다|I don't [remember] his name.|그분 이름이 {기억나지} 않아요.
+remind|상기시키다|Please [remind] me to call the bank.|은행에 전화하라고 {다시 알려} 주세요.
+= bring은 여기로 가져오는 것, take는 저기로 가져가는 것이에요.
+bring|가져오다|Can you [bring] me a cup of water?|물 한 잔 {가져다} 줄래요?
+take|가져가다|Don't forget to [take] your umbrella with you.|나갈 때 우산 {가져가는} 거 잊지 마세요.
+= hear는 저절로 들리는 것, listen은 귀 기울여 듣는 것이에요. listen은 뒤에 to가 따라와요.
+hear|들리다|Did you [hear] that loud noise?|저 큰 소리 {들었어요}?
+listen|귀 기울여 듣다|Please [listen] to the instructions.|안내를 잘 {들어} 주세요.
+= say는 하는 말이, tell은 듣는 사람이 바로 뒤에 와요.
+say|말하다|What did he [say] about the plan?|그 계획에 대해 뭐라고 {했어요}?
+tell|(누구에게) 말하다|Could you [tell] me the way to the station?|역으로 가는 길 좀 {알려} 주시겠어요?
+= until은 그때까지 계속, by는 늦어도 그때까지 끝내는 것이에요.
+until|~까지 (계속)|The store is open [until] nine.|가게는 9시{까지} 열어요.
+by|(늦어도) ~까지|Please send the report [by] Friday.|금요일{까지} 보고서를 보내 주세요.
+= for 뒤에는 기간의 길이가, during 뒤에는 어떤 때인지가 와요.
+for|~ 동안 (길이)|I lived in Busan [for] three years.|부산에 3년 {동안} 살았어요.
+during|~ 동안 (때)|My phone rang [during] the meeting.|회의 {중에} 전화가 울렸어요.
+= a few는 셀 수 있는 것에, a little은 셀 수 없는 것에 써요.
+few|(셀 수 있는 것) 몇|I have a [few] questions.|질문이 {몇 가지} 있어요.
+little|(셀 수 없는 것) 조금|There's a [little] milk left.|우유가 {조금} 남았어요.
+= fun은 재미있는, funny는 웃긴이에요.
+fun|재미있는, 즐거운|The trip was a lot of [fun].|여행은 정말 {즐거웠어요}.
+funny|웃긴|He told us a [funny] joke.|우리에게 {웃긴} 농담을 해 줬어요.
+= except와 달리 expect는 기대하는 것이에요. 글자 순서를 잘 보세요.
+expect|예상하다, 기대하다|We [expect] heavy rain tonight.|오늘 밤 큰비가 {예상돼요}.
+except|~을 제외하고|Everyone came [except] Tom.|톰을 {제외하고} 모두 왔어요.
+= through는 통과해서, though는 비록 ~지만, thorough는 철저한이에요.
+through|~을 통해서|We walked [through] the park.|공원을 {가로질러} 걸었어요.
+though|비록 ~지만|I enjoyed the trip, [though] it rained.|비가 왔{지만} 여행은 즐거웠어요.
+thorough|철저한|The police did a [thorough] search.|경찰은 {철저한} 수색을 했어요.
+= weather는 날씨, whether는 ~인지 아닌지예요.
+weather|날씨|The [weather] is lovely today.|오늘 {날씨}가 참 좋네요.
+whether|~인지 (아닌지)|I'm not sure [whether] he will come.|그분이 {올지} 잘 모르겠어요.
+= site는 장소, sight는 보이는 것이나 시력이에요.
+site|현장, 부지|Workers must wear helmets on [site].|작업자는 {현장}에서 안전모를 써야 해요.
+sight|시력, 광경|The sunset was a beautiful [sight].|노을은 아름다운 {광경}이었어요.
+= moral은 도덕적인, morale은 사기(의욕)예요.
+moral|도덕적인|It was a difficult [moral] decision.|어려운 {도덕적} 결정이었어요.
+morale|사기, 의욕|The bonus improved staff [morale].|보너스가 직원들의 {사기}를 높였어요.
+= device는 장치(명사), devise는 고안하다(동사)예요.
+device|기기, 장치|Turn off your [device] during takeoff.|이륙할 때는 {기기}를 꺼 주세요.
+devise|고안하다|We need to [devise] a better plan.|더 나은 계획을 {고안해야} 해요.
+= confident는 자신 있는, confidential은 기밀의예요.
+confident|자신 있는|I'm [confident] about the interview.|면접에 {자신 있어요}.
+confidential|기밀의|Please keep this information [confidential].|이 정보는 {비밀로} 해 주세요.
+= object는 반대할 때 뒤에 to가 오고, oppose는 바로 대상이 와요.
+object|반대하다|Many people [object] to the new rule.|많은 사람이 새 규칙에 {반대해요}.
+oppose|반대하다|Many people [oppose] the new rule.|많은 사람이 새 규칙을 {반대해요}.
+= appreciate는 고마워하거나 가치를 아는 것, appropriate는 알맞은이에요.
+appreciate|고마워하다|I really [appreciate] your help.|도와주셔서 정말 {고마워요}.
+appropriate|적절한|Wear [appropriate] clothes for the interview.|면접에 {알맞은} 옷을 입으세요.
+= attitude는 태도, altitude는 고도, aptitude는 적성이에요.
+attitude|태도|She has a positive [attitude].|그분은 긍정적인 {태도}를 가졌어요.
+altitude|고도|The plane is flying at a high [altitude].|비행기가 높은 {고도}에서 날고 있어요.
+aptitude|적성, 소질|He showed an [aptitude] for music.|그 학생은 음악에 {소질}을 보였어요.
+= contact는 바로 사람이 오고, connect는 with나 to로 이어요.
+contact|연락하다|Please [contact] us if you have questions.|질문이 있으면 {연락해} 주세요.
+connect|연결하다|I can't [connect] to the Wi-Fi.|와이파이에 {연결할} 수가 없어요.
+= imply는 말하는 쪽이 넌지시 비치는 것, infer는 듣는 쪽이 짐작하는 것이에요.
+imply|암시하다|Did you [imply] that I was wrong?|제가 틀렸다고 {돌려 말한} 건가요?
+infer|추론하다|We can [infer] the answer from the graph.|그래프에서 답을 {추론할} 수 있어요.
+= conscious는 의식하는, conscience는 양심이에요.
+conscious|의식하는|He is very [conscious] of his health.|그분은 건강에 신경을 많이 {써요}.
+conscience|양심|I told the truth with a clear [conscience].|{양심}에 거리낌 없이 사실을 말했어요.
+= extend는 늘리는 것, expand는 넓히는 것이에요.
+extend|연장하다|Can we [extend] the deadline?|마감을 {연장할} 수 있을까요?
+expand|확장하다|The company plans to [expand] into Asia.|회사는 아시아로 {확장할} 계획이에요.
+= refund는 돈을 돌려받는 것, exchange는 다른 물건으로 바꾸는 것이에요.
+refund|환불|I'd like a [refund] for this shirt.|이 셔츠 {환불}하고 싶어요.
+exchange|교환하다|Can I [exchange] this for a larger size?|더 큰 치수로 {바꿀} 수 있나요?
+= cancel은 아예 없애는 것, postpone은 뒤로 미루는 것이에요.
+cancel|취소하다|I had to [cancel] my reservation.|예약을 {취소해야} 했어요.
+postpone|연기하다|Let's [postpone] the meeting until Monday.|회의를 월요일로 {미뤄요}.
+= deny는 사실이 아니라고 하는 것, refuse는 하지 않겠다고 하는 것이에요.
+deny|부인하다|He didn't [deny] the rumor.|그분은 소문을 {부인하지} 않았어요.
+refuse|거절하다|She may [refuse] to sign the contract.|그쪽이 계약서에 서명하기를 {거부할} 수도 있어요.
+= farther는 거리가 더 먼, further는 정도가 더한 것에 주로 써요.
+farther|더 멀리|The station is [farther] than I thought.|역이 생각보다 더 {멀어요}.
+further|더 이상의, 추가의|For [further] information, visit our website.|{더 자세한} 정보는 홈페이지에서 확인하세요.
+= receipt는 영수증, recipe는 요리법이에요.
+receipt|영수증|Could I have a [receipt], please?|{영수증} 좀 주시겠어요?
+recipe|요리법|This is my mother's [recipe].|이건 우리 어머니의 {요리법}이에요.
+= staff는 직원 전체, stuff는 물건이에요.
+staff|직원|The hotel [staff] were very kind.|호텔 {직원}들이 아주 친절했어요.
+stuff|물건, 것|I left my [stuff] in the car.|차에 {물건}을 두고 왔어요.
+= wander는 돌아다니는 것, wonder는 궁금해하는 것이에요.
+wander|돌아다니다|I like to [wander] around old streets.|저는 오래된 거리를 {돌아다니는} 걸 좋아해요.
+wonder|궁금해하다|I [wonder] where they went.|그 사람들이 어디 갔는지 {궁금해요}.

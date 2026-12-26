@@ -10,6 +10,7 @@ import * as Y from './etym.js';
 import * as G from './game.js';
 import { MOODS, buddy, itemPic, layers, live } from './buddy.js';
 import { MOVES, line as palLine, petLine, reaction } from './pal.js';
+import * as F from './focus.js';
 import { HAPTIC, NOTES, chime, comboNotes, vibration, vibeLevel, playKey, playFanfare, balloon, dragToClose } from './feel.js';
 import { findStar, toggleStar, starQueue } from './stars.js';
 
@@ -137,6 +138,7 @@ function home() {
       !finished ? h('button', { class: 'btn primary block', onclick: () => go('#study') }, p.started ? '이어서 학습' : '학습 시작')
         : canExtra ? h('div', { class: 'row' }, stepper(), h('button', { class: 'btn primary block', onclick: startExtra }, '추가 학습'))
           : h('div', { class: 'dim' }, '오늘 볼 단어를 모두 끝냈어요.'),
+      finished && F.hardWords(state, words, t).length > 2 && h('a', { class: 'btn block', style: 'margin-top:10px', href: '#wrong' }, '헷갈리는 단어 집중 훈련'),
       p.backlog > 0 && h('div', { class: 'dim small', style: 'margin-top:10px' }, `밀린 복습 ${p.backlog}개는 다음 날로 넘어갑니다.`)),
     playing() && buddyCard(t),
     weekCard(days, t),
@@ -379,11 +381,50 @@ function streakSheet() {
 }
 
 // ── 학습 ──
-let drill = null; // 별표 문장만 푸는 연습. 복습 일정, 오답, 오늘 문제 수에는 반영하지 않는다.
+let drill = null; // 별표 문장이나 헷갈리는 단어만 푸는 연습. 복습 일정, 오답, 오늘 문제 수에는 반영하지 않는다.
 function startDrill() {
   const queue = starQueue(state, (id) => byId.has(id));
   if (!queue.length) return toast('별표한 문장이 아직 없어요.');
   drill = { queue, goal: queue.length, done: 0, clean: 0 }; q = null; go('#study');
+}
+/** 헷갈리는 단어 집중 훈련. only가 'pairs'면 짝 고르기만 한다. */
+async function startFocus(only) {
+  try { await F.loadPairs(); } catch { if (only === 'pairs') return toast('인터넷에 연결한 뒤 다시 눌러 주세요.'); }
+  let queue;
+  if (only === 'pairs') queue = F.pairQuiz(F.pairs);
+  else { const p = F.plan(state, words, F.pairs, now()); queue = [...p.picks, ...p.writes]; }
+  if (!queue.length) return toast('오늘 훈련할 단어를 모두 끝냈어요.');
+  drill = { queue: queue.map((x) => ({ ...x, ...x.ex, answer: x.answer ?? x.ex.answer })), goal: queue.length, done: 0, clean: 0, focus: only === 'pairs' ? 'pairs' : 'words', cured: [], again: [] };
+  q = null;
+  if (location.hash === '#study') study(); else go('#study');
+}
+/** 짝을 나란히 놓고 비교한다. mark는 이번 문제의 답 */
+const compare = (p, mark) => h('div', { class: 'cmp' }, p.tip && h('p', { class: 'tipline' }, p.tip),
+  h('div', { class: 'duo' }, p.items.map((x) => h('button', { class: x.word === mark ? 'on' : '', onclick: () => speak(x.ex ? full(x.ex) : x.word) }, h('b', { lang: 'en' }, x.word), h('span', {}, x.meaning), x.ex && h('small', { lang: 'en' }, x.ex.pre, h('i', {}, x.ex.answer), x.ex.post)))));
+function drawPick() {
+  const { ex, item } = q, over = q.phase === 'done', right = q.chosen === item.answer;
+  shownPage = '';
+  const choose = (o) => {
+    if (q.phase !== 'pick') return;
+    q.chosen = o.word; q.phase = 'done'; doneAt = Date.now(); q.failed = o.word !== item.answer;
+    if (q.failed) { item.options = [...item.options.slice(1), item.options[0]]; drill.queue.push(item); } else { drill.done++; if (!drill.missed?.includes(item)) drill.clean++; }
+    if (q.failed) (drill.missed ??= []).push(item);
+    flushTime(); persist(); buzz(q.failed ? HAPTIC.bad : HAPTIC.ok); drawPick();
+    pal?.react(reaction(q.failed ? 'wrong' : 'right'), q.failed ? 2600 : 0);
+    if (state.settings.autoSpeak) speak(full(ex));
+  };
+  const pair = item.pair ?? { tip: `전에 ‘${item.options.find((o) => o.word !== item.answer).word}’라고 쓴 적이 있어요. 뜻을 비교해 보세요.`, items: item.options };
+  const said = !over ? '어느 쪽이 맞을까요?' : right ? '맞아요!' : `여기서는 ‘${item.answer}’ 쪽이 맞아요`;
+  sitting();
+  $app.replaceChildren(h('div', { class: 'study' }, studyTop(),
+    h('div', { class: 'q' }, h('div', { class: 'qcard' }, h('div', { class: 'tags' }, h('span', { class: 'tag' }, '헷갈리는 짝')),
+      h('div', { class: 'ko' }, dialog(ex.ko.split(' // ').map(koNodes))),
+      h('div', { class: 'en', lang: 'en' }, dialog([[ex.pre.replaceAll(' // ', ' – '), h('span', { class: `gap ${over ? 'ok' : ''}` }, over ? ex.answer : ' '), ex.post.replaceAll(' // ', ' – ')]])),
+      over && compare(pair, item.answer)),
+    !over && (pal ? h('div', { class: 'talk' }, h('div', { class: 'msg' }, said), pal.el) : h('div', { class: 'msg' }, said))),
+    h('div', { class: 'picks' }, over ? [h('div', { class: `msg ${right ? 'good' : 'bad'}`, role: 'status' }, line(right ? 'good' : 'again'), said), h('button', { class: 'next', onclick: next }, '다음 문제')]
+      : item.options.map((o) => h('button', { onclick: () => choose(o), lang: 'en' }, o.word)))));
+  if (over) $app.querySelector('.qcard').classList.add(right ? 'fine' : 'shake'); else if (pal) fitPal();
 }
 /** 별표 단추. 켜고 끈 뒤 after를 부른다. */
 const starButton = (id, ex, after) => {
@@ -405,7 +446,29 @@ function starsPage() {
           h('button', { class: 'say', onclick: () => speak(full(s)) }, h('span', { lang: 'en' }, s.pre.replaceAll(' // ', ' – '), h('b', {}, s.answer), s.post.replaceAll(' // ', ' – ')),
             h('small', {}, s.ko.replace(/[{}]/g, '').replaceAll(' // ', ' – ') || byId.get(s.id).meaning)), starButton(s.id, s, draw))))]);
 }
+function focusDone() {
+  const { goal, clean, focus, cured, again } = drill, t = now(), won = focus === 'words' && playing() && G.focused(state, t), left = focus === 'words' ? F.plan(state, words, F.pairs, t).left : 1;
+  const names = (ids) => h('div', { class: 'chips' }, [...new Set(ids)].map((id) => byId.get(id)?.word).filter(Boolean).map((w) => h('span', {}, w)));
+  shownPage = ''; persist();
+  $app.replaceChildren(h('div', { class: 'done' }, h('div', { class: 'mid' }, playing() && h('div', { class: 'big' }, me(clean === goal ? 'wow' : 'happy')),
+    h('p', { class: 'eyebrow' }, focus === 'words' ? '집중 훈련을 끝냈어요' : '짝 고르기를 끝냈어요'), h('h1', {}, clean === goal ? '모두 한 번에 맞혔어요' : `${goal}개 중 ${clean}개를 한 번에 맞혔어요`),
+    won && h('p', { class: 'row', style: 'justify-content:center' }, `+${G.FOCUS_XP}점`, gems(G.GEMS.focus, '+')),
+    cured.length > 0 && h('div', { class: 'card' }, h('h2', {}, '이제 헷갈리지 않는 단어'), names(cured)),
+    again.length > 0 && h('div', { class: 'card' }, h('h2', {}, '한 번 더 볼 단어'), names(again), h('p', { class: 'dim small' }, '다음 훈련에 먼저 나와요.'))),
+    h('div', { class: 'foot' }, left > 0 && h('button', { class: 'btn primary block', onclick: () => startFocus(focus === 'pairs' ? 'pairs' : undefined) }, focus === 'pairs' ? '한 번 더' : '다른 단어도 훈련하기'), h('button', { class: `btn block ${left > 0 ? '' : 'primary'}`, onclick: () => go(focus === 'pairs' ? '#pairs' : '#wrong') }, focus === 'pairs' ? '짝 모음 보기' : '오답노트로'))));
+  if (won) ding(NOTES.coin);
+}
+/** 헷갈리는 짝 모음. 내가 배운 단어가 든 짝이 먼저 나온다. */
+async function pairsPage() {
+  try { await F.loadPairs(); } catch { return page('#pairs', h('h1', {}, '헷갈리는 짝'), h('div', { class: 'card' }, '인터넷에 연결한 뒤 다시 열어 주세요.')); }
+  if (location.hash !== '#pairs') return;
+  const seen = new Set(words.filter((w) => state.cards[w.id]).map((w) => w.word.replaceAll('~', '').trim().toLowerCase())), mine = (p) => p.items.some((x) => seen.has(x.word));
+  const block = (title, list) => list.length > 0 && h('section', { class: 'card' }, h('h2', {}, title), list.map((p) => h('button', { class: 'item', onclick: () => sheet(h('h2', {}, p.items.map((x) => x.word).join(' · ')), compare(p), h('p', { class: 'dim small' }, '단어를 누르면 예문을 읽어 줘요.')) }, h('b', { lang: 'en' }, p.items.map((x) => x.word).join(' · ')), h('span', { class: 'dim', style: 'display:block' }, p.items.map((x) => x.meaning).join(' / ')))));
+  page('#pairs', h('h1', {}, '헷갈리는 짝'), h('button', { class: 'btn primary block', onclick: () => startFocus('pairs') }, '10문제 풀어 보기'),
+    block('내가 배운 단어의 짝', F.pairs.filter(mine)), block('다른 짝', F.pairs.filter((p) => !mine(p))));
+}
 function drillDone() {
+  if (drill.focus) return focusDone();
   const { goal, clean } = drill;
   shownPage = '';
   $app.replaceChildren(h('div', { class: 'done' }, h('div', { class: 'mid' }, h('p', { class: 'eyebrow' }, `별표 문장 ${goal}개를 끝냈어요`), h('h1', {}, clean === goal ? '모두 한 번에 맞혔어요' : `${clean}개를 한 번에 맞혔어요`), h('p', {}, '자주 볼수록 입에 붙어요.')),
@@ -413,8 +476,9 @@ function drillDone() {
 }
 function loadQuestion() {
   if (drill) {
-    let s; do s = drill.queue.shift(); while (s && !byId.has(s.id));
-    q = s ? { id: s.id, kind: 'star', star: s, day: now(), word: byId.get(s.id), ex: s, input: newSlots(s.answer), typed: '', phase: 'ask', hinted: false, second: false, msg: '', tone: '' } : null;
+    let s; do s = drill.queue.shift(); while (s && s.type !== 'pick' && !byId.has(s.id));
+    if (s?.type === 'pick') { q = { id: s.id, kind: 'pick', item: s, ex: s.ex, day: now(), phase: 'pick', input: newSlots(''), msg: '', tone: '' }; return; }
+    q = s ? { id: s.id, kind: drill.focus ? 'focus' : 'star', star: s, day: now(), word: byId.get(s.id), ex: s, input: newSlots(s.answer), typed: '', phase: 'ask', hinted: false, second: false, msg: '', tone: '' } : null;
     return;
   }
   const nq = S.nextQuestion(state, words, now());
@@ -429,8 +493,9 @@ function study() {
   stopListening();
   if (!drill && q && q.phase === 'ask' && q.day !== now()) q = null; // 자정이 지나면 새 날의 문제로
   if (!q && applyUpdate()) return;
-  if (!q || !byId.has(q.id)) loadQuestion();
+  if (!q || (q.kind !== 'pick' && !byId.has(q.id))) loadQuestion();
   if (!q) return drill ? drillDone() : doneScreen();
+  if (q.kind === 'pick') return drawPick();
   drawStudy();
 }
 let cheered = ''; // 같은 결과를 다시 그릴 때는 축하 효과를 되풀이하지 않는다
@@ -541,17 +606,21 @@ function waitIdle() {
   const mine = q;
   idle = setTimeout(() => { if (q !== mine || q.phase !== 'ask' || location.hash !== '#study' || q.msg) return; q.nudged = true; q.msg = '천천히 해도 돼요. 어려우면 힌트를 눌러 보세요.'; drawInput(); pal?.react(reaction('almost'), 1500); }, 25000);
 }
+function studyTop() {
+  const p = drill ?? S.progress(state, words, now()), back = !drill ? ['#home', '홈으로'] : drill.focus === 'pairs' ? ['#pairs', '짝 모음으로'] : drill.focus ? ['#wrong', '오답노트로'] : ['#stars', '별표 문장으로'];
+  return h('div', { class: 'top' }, h('button', { onclick: () => go(back[0]), 'aria-label': back[1] }, svg('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true' }, svg('path', { d: 'M15 5l-7 7 7 7' }))), bar(p), h('span', { class: 'small dim' }, `${p.done}/${p.goal}`));
+}
 function drawStudy() {
-  const { ex, word, phase } = q, p = drill ?? S.progress(state, words, now());
+  const { ex, word, phase } = q;
   const pre = ex.pre.split(' // '), post = ex.post.split(' // ');
   const t = phase === 'done' ? tapWords : (x) => x;
   const lines = [...pre.slice(0, -1).map((x) => [t(x)]), [t(pre.at(-1)), blank(), t(post[0])], ...post.slice(1).map((x) => [t(x)])];
-  const kind = { new: '새 단어', review: '복습', retry: '재도전', star: '별표 문장' }[q.kind];
+  const kind = { new: '새 단어', review: '복습', retry: '재도전', star: '별표 문장', focus: '집중 훈련' }[q.kind];
   const when = drill ? '' : phase === 'ask' ? (q.last ? (S.daysBetween(q.last, now()) ? `${span(S.daysBetween(q.last, now()))} 전 학습` : '오늘 학습') : '') : dueText(state.cards[q.id]);
   const foot = phase !== 'done' ? h('div', { class: `msg ${q.tone}`, role: 'status' }, q.msg) : q.say && playing() && q.room ? sayBox(q.say) : h('div', { class: 'peek' }, '파란 단어를 누르면 어원, 다른 단어를 누르면 뜻이 나와요');
   shownPage = '';
   $app.replaceChildren(h('div', { class: 'study' },
-    h('div', { class: 'top' }, h('button', { onclick: () => go(drill ? '#stars' : '#home'), 'aria-label': drill ? '별표 문장으로' : '홈으로' }, svg('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true' }, svg('path', { d: 'M15 5l-7 7 7 7' }))), bar(p), h('span', { class: 'small dim' }, `${p.done}/${p.goal}`)),
+    studyTop(),
     h('div', { class: 'q' }, h('div', { class: 'qcard' },
       h('div', { class: 'tags' }, h('span', { class: 'tag' }, kind), q.golden && h('span', { class: 'tag gold' }, '황금 문제 ×3'), q.kind === 'new' && word.level && h('span', {}, `${TOPICS.find((d) => d.topic === word.topic)?.name ?? ''} · 난이도 ${word.level}`), when && h('span', {}, when)),
       h('div', { class: 'ko' }, ex.ko ? dialog(ex.ko.split(' // ').map(koNodes)) : null, h('div', { class: ex.ko ? 'gloss' : '' }, word.meaning)),
@@ -634,7 +703,7 @@ function afterPanel() {
 const dict = (w, cls = '', label = '사전') => h('a', { class: cls, href: `https://en.dict.naver.com/#/search?query=${encodeURIComponent(w.word.replaceAll('~', '').trim())}`, target: '_blank', rel: 'noopener' }, label);
 
 function type(k) {
-  if (!q || q.phase === 'done') return;
+  if (!q || q.phase === 'done' || q.phase === 'pick') return;
   if (k === 'enter') return submit();
   q.msg = ''; q.tone = '';
   if (q.phase === 'ask') {
@@ -654,6 +723,8 @@ function type(k) {
 function shake(msg) { q.msg = msg; q.tone = 'bad'; buzz(HAPTIC.bad); drawStudy(); $app.querySelector('.qcard')?.classList.add('shake'); pal?.react(reaction(q.failed ? 'wrong' : 'almost'), q.failed ? 2600 : 1600); }
 function grade(correct) {
   if (drill) {
+    if (drill.focus && correct && !q.hinted && !drill.missed?.includes(q.star) && F.heal(state, q.id, now())) drill.cured.push(q.id);
+    if (drill.focus && (!correct || q.hinted)) drill.again.push(q.id);
     if (!correct) drill.queue.push(q.star);
     else { drill.done++; if (!q.hinted && !drill.missed?.includes(q.star)) { drill.clean++; q.star.n = (q.star.n ?? 0) + 1; } }
     if (!correct) (drill.missed ??= []).push(q.star);
@@ -774,7 +845,12 @@ function wrongNote() {
   const ws = words.filter((w) => state.cards[w.id]);
   const recent = ws.filter((w) => state.cards[w.id].lastLapse).sort((a, b) => (state.cards[a.id].lastLapse < state.cards[b.id].lastLapse ? 1 : -1)).slice(0, 30);
   const most = ws.filter((w) => state.cards[w.id].lapses > 0).sort((a, b) => state.cards[b.id].lapses - state.cards[a.id].lapses).slice(0, 30);
+  const hard = F.hardWords(state, words, now()), left = hard.filter((w) => state.focus[w.id]?.last !== now());
   page('#wrong', h('h1', {}, '오답노트'),
+    h('section', { class: 'card' }, h('div', { class: 'row between' }, h('h2', {}, '집중 훈련'), hard.length > 0 && h('span', { class: 'dim small' }, `헷갈리는 단어 ${hard.length}개`)),
+      h('p', { class: 'dim small' }, !hard.length ? '자꾸 틀리는 단어가 생기면 여기서 모아 연습할 수 있어요.' : !left.length ? '오늘은 다 했어요. 내일 한 번 더 맞히면 목록에서 빠져요.' : `자주 틀린 단어부터 ${Math.min(F.SIZE, left.length)}개씩 풀어요. 서로 다른 날에 두 번 맞히면 목록에서 빠져요.`),
+      left.length > 0 && [h('div', { class: 'chips' }, left.slice(0, F.SIZE).map((w) => h('span', {}, w.word))), h('button', { class: 'btn primary block', style: 'margin-top:14px', onclick: () => startFocus() }, '훈련 시작')],
+      h('a', { class: 'btn block', style: 'margin-top:10px', href: '#pairs' }, '헷갈리는 짝 모음')),
     h('section', { class: 'card' }, h('h2', {}, '가장 많이 잊은 단어'), most.length ? most.map((w) => wordRow(w, `${state.cards[w.id].lapses}회`)) : h('p', { class: 'dim' }, '아직 잊은 단어가 없어요.')),
     h('section', { class: 'card' }, h('h2', {}, '최근에 잊은 단어'), recent.length ? recent.map((w) => wordRow(w, state.cards[w.id].lastLapse.slice(5).replace('-', '/'))) : h('p', { class: 'dim' }, '이 앱에서 잊은 단어가 여기에 모여요.')));
 }
@@ -785,6 +861,7 @@ function wordSheet(id) {
   sheet(h('div', { class: 'row between' }, h('h1', { style: 'margin:0' }, w.word), h('button', { class: 'btn', onclick: () => speak(w.word.replaceAll('~', '')) }, '듣기')),
     h('p', {}, w.meaning, w.pron && ` · ${w.pron}`),
     c && h('p', { class: 'dim small' }, `총 ${c.seen}회 학습 · ${c.lapses}회 잊음 · ${dueText(c)}`),
+    F.pairOf(F.pairs, w.word) && h('div', { class: 'field' }, h('b', {}, '헷갈리기 쉬운 짝'), compare(F.pairOf(F.pairs, w.word))),
     w.examples.map((ex) => h('div', { class: 'ex' }, starButton(id, ex, () => { if ($sheet.open) wordSheet(id); }), ex.pre.replaceAll(' // ', ' – '), h('span', { class: 'good' }, ex.answer), ex.post.replaceAll(' // ', ' – '), h('small', {}, ex.ko.replace(/[{}]/g, '').replaceAll(' // ', ' – ')))),
     h('label', { class: 'field', style: 'margin-top:16px' }, h('span', {}, '메모'), memo),
     h('details', { class: 'field' }, h('summary', {}, '예문 추가'), h('div', { style: 'display:grid;gap:8px;margin-top:8px' }, en, ko, h('button', { class: 'btn', onclick: () => {
@@ -1068,7 +1145,7 @@ function settings() {
 }
 
 // ── 시작 ──
-const routes = { '#home': home, '#study': study, '#words': wordbook, '#wrong': wrongNote, '#stats': stats, '#topics': topicsPage, '#level': levelPage, '#stars': starsPage, '#play': playPage, '#dex': dexPage, '#settings': settings };
+const routes = { '#home': home, '#study': study, '#words': wordbook, '#wrong': wrongNote, '#stats': stats, '#topics': topicsPage, '#level': levelPage, '#stars': starsPage, '#pairs': pairsPage, '#play': playPage, '#dex': dexPage, '#settings': settings };
 function route() { (routes[location.hash] ?? home)(); }
 function go(hash) { if (location.hash === hash) route(); else location.hash = hash; }
 /** 화면 넘김. 안쪽 화면은 오른쪽에서 밀려 들어오고, 돌아갈 때는 오른쪽으로 빠진다. */
@@ -1119,7 +1196,7 @@ try {
   const texts = await Promise.all(DECKS.map(async (d) => { const r = await fetch(d.file); if (!r.ok) throw new Error(d.file); return r.text(); }));
   builtin = DECKS.flatMap((d, i) => parseDeck(texts[i], d));
   reindex(); route();
-  setTimeout(fetchMates, 1500);
+  setTimeout(() => { fetchMates(); F.loadPairs().catch(() => {}); }, 1500);
 } catch (e) {
   $app.replaceChildren(h('div', { class: 'page' }, h('p', {}, '단어 파일을 불러오지 못했어요. 인터넷 연결을 확인하고 다시 열어 주세요.'), h('p', { class: 'dim small' }, e.message)));
 }
