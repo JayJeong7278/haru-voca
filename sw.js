@@ -1,6 +1,6 @@
 // VERSION은 `npm run release`가 파일 내용으로 계산해 넣는다.
-const VERSION = '30545106bf';
-const FILES = ['./', 'index.html', 'style.css', 'manifest.webmanifest', 'src/app.js', 'src/srs.js', 'src/stats.js', 'src/answer.js', 'src/level.js', 'src/words.js', 'src/dict.js', 'src/etym.js', 'src/stars.js', 'src/feel.js', 'src/game.js', 'src/buddy.js', 'src/pal.js', 'src/focus.js', 'src/listen.js', 'src/csv.js', 'src/store.js', 'words/en.txt', 'words/en-review.txt', 'words/toeic.txt', 'words/toefl.txt', 'words/biz.txt', 'words/trip.txt', 'words/etym.txt', 'words/pairs.txt', 'fonts/Pretendard-Medium.subset.woff2', 'fonts/Pretendard-Bold.subset.woff2', 'icons/dict-192.png', 'icons/dict-512.png'];
+const VERSION = '25d0a155b0';
+const FILES = ['./', 'index.html', 'style.css', 'manifest.webmanifest', 'src/app.js', 'src/srs.js', 'src/stats.js', 'src/answer.js', 'src/level.js', 'src/words.js', 'src/dict.js', 'src/etym.js', 'src/stars.js', 'src/feel.js', 'src/game.js', 'src/buddy.js', 'src/pal.js', 'src/focus.js', 'src/listen.js', 'src/start.js', 'src/csv.js', 'src/store.js', 'words/en.txt', 'words/en-review.txt', 'words/toeic.txt', 'words/toefl.txt', 'words/biz.txt', 'words/trip.txt', 'words/etym.txt', 'words/pairs.txt', 'fonts/Pretendard-Medium.subset.woff2', 'fonts/Pretendard-Bold.subset.woff2', 'icons/dict-192.png', 'icons/dict-512.png'];
 const CACHE = `haru-voca-r-${VERSION}`, MON = 'haru-mon-1'; // 캐릭터 그림은 처음 볼 때 받아 따로 보관한다
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting()));
