@@ -11,7 +11,8 @@ export const MATES = [
 ];
 /** 공룡. 레벨 5와 12에 진화해 세 가지 모습을 갖는다. 첫 공룡은 무료다. */
 export const EVOLVE = [5, 12];
-const dino = (id, el, species, names, abouts) => ({ id, el, species, names, abouts, dino: true, price: 300 });
+const SIZE = { fire: { m: [0.6, 1.7, 4.2], kg: [9, 68, 510] }, leaf: { m: [0.5, 1.4, 3.1], kg: [12, 95, 720] }, water: { m: [0.6, 1.6, 3.8], kg: [8, 60, 430] }, stone: { m: [0.5, 1.5, 3], kg: [18, 140, 980] }, lava: { m: [0.4, 1.1, 2.3], kg: [15, 130, 890] }, wind: { m: [0.4, 1.3, 2.9], kg: [3, 17, 46] }, steel: { m: [0.7, 2, 4.8], kg: [25, 190, 1300] } };
+const dino = (id, el, species, names, abouts) => ({ id, el, species, names, abouts, dino: true, price: 300, ...SIZE[id] });
 MATES.push(
   dino('fire', '불', '스피노사우루스', ['불씨노', '활활노', '불꽃스피노'], ['등에 작은 불씨가 돋았어요', '신이 나면 등의 불이 커져요', '돛처럼 펼친 불로 밤을 밝혀요']),
   dino('leaf', '풀', '스테고사우루스', ['잎새고', '덤불고', '숲스테고'], ['등에 새잎이 세 장 났어요', '햇볕을 쬐면 잎이 반짝여요', '지나간 자리에 꽃이 피어요']),
@@ -27,6 +28,7 @@ export const stageAt = (level) => EVOLVE.filter((x) => level >= x).length;
 export const stageOf = (state, id) => { const m = state.game.mates[id]; return m && MATES.find((x) => x.id === id).dino ? stageAt(m.seen) : 0; };
 export const nameOf = (state, m) => (m.dino ? m.names[stageOf(state, m.id)] : m.name);
 export const priceOf = (state, m) => (m.dino && !DINOS.some((x) => state.game.mates[x.id]) ? 0 : m.price);
+export const dexNo = (id, stage) => String(DINOS.findIndex((m) => m.id === id) * 3 + stage + 1).padStart(2, '0');
 /** 도감에서 찾은 모습의 수 */
 export const dexCount = (state) => DINOS.reduce((n, m) => n + (state.game.mates[m.id] ? stageOf(state, m.id) + 1 : 0), 0);
 export const GEMS = { evolve: 30, clear: 20, quest: 5, golden: 2, level: 10, medal: { bronze: 30, silver: 50, gold: 100 } };

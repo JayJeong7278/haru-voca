@@ -27,68 +27,97 @@ const BODY = {
   ghost: { colors: ['#e9fff7', '#b4ebd6', '#ffffff'], body: 'M16.2 6C23.5 6 27.5 11.5 27.5 19v14.5c0 1.5-1.7 1.8-2.7.8l-1.9-2-2.3 2.2c-.7.7-1.6.7-2.3 0l-2.1-2.1-2.1 2.1c-.7.7-1.6.7-2.3 0l-2.3-2.2-1.9 2c-1 1-2.7.7-2.7-.8V19C4.9 11.5 8.9 6 16.2 6z', belly: 'M16.2 24c4 0 6.5 1.3 6.5 3.2s-2.5 3-6.5 3-6.5-1.1-6.5-3 2.5-3.2 6.5-3.2z', edge: '#62bd9d' },
   dragon: { colors: ['#ff7f8f', '#e2405f', '#ffe3b0'], body: ROUND, belly: BELLY, back: [['M6 21C1 14-2 14-4 15.5c1.5 1 1.5 2.5 1 4 2 0 2.5 1.2 2.5 3 2-.5 3.5.5 4.5 2.5zM26.4 21c5-7 8-7 10-5.5-1.5 1-1.5 2.5-1 4-2 0-2.5 1.2-2.5 3-2-.5-3.5.5-4.5 2.5z', '#8a2f6b'], ['M9.5 14C6.5 11 6 7 7.5 3.5c1.5 3.5 4 5 6 8zM22.9 14c3-3 3.5-7 2-10.5-1.5 3.5-4 5-6 8z', '#ffd98a', '#e0a94a', 0.7]], deco: [['M14.2 12l2-3.5 2 3.5z', '#8a2f6b']] },
 };
-// ── 공룡 ── 모양을 한 번 그려 두고, 단계마다 크기를 키우고 장식을 더한다. 넷째 다음 값은 변형(transform)이다.
+// ── 공룡 ── 머리는 다른 캐릭터와 같은 자리에 두어 옷이 맞고, 그 아래에 몸통과 팔다리, 꼬리를 그린다.
+// 단계(0, 1, 2)가 오를수록 몸이 커지고 머리 비율은 작아지며 눈매가 또렷해진다. 다섯째 값은 변형(transform)이다.
 const at = (k, x = 16.2, y = 16) => `translate(${x} ${y}) scale(${k}) translate(${-x} ${-y})`;
-const flip = 'translate(32.4 0) scale(-1 1)';
-const both = ([d, fill, stroke, w, t = '']) => [[d, fill, stroke, w, t], [d, fill, stroke, w, `${flip} ${t}`]];
+const r1 = (n) => Math.round(n * 10) / 10;
+const oval = (x, y, rx, ry) => `M${r1(x - rx)} ${r1(y)}a${r1(rx)} ${r1(ry)} 0 1 0 ${r1(rx * 2)} 0a${r1(rx)} ${r1(ry)} 0 1 0 ${r1(-rx * 2)} 0z`;
+const both = ([d, fill, stroke, w, t = '']) => [[d, fill, stroke, w, t], [d, fill, stroke, w, `translate(32.4 0) scale(-1 1) ${t}`]];
 const grow = (k, list, x, y) => list.map(([d, fill, stroke, w, t = '']) => [d, fill, stroke, w, `${at(k, x, y)} ${t}`]);
-const turn = (deg, list) => list.map(([d, fill, stroke, w]) => [d, fill, stroke, w, `rotate(${deg} 16.2 21)`]);
-const SHELL = [['M3.6 28.4l3.6 2.8 3-2.4 3 2.4 3-2.4 3 2.4 3-2.4 3 2.4 3.6-2.8c.6 5.4-4.6 9-12.6 9s-13.2-3.6-12.6-9z', '#fff7e6', '#e3cfa6', 0.8], ['M9 33.6v.1M15 35v.1M22 33.2v.1', 'none', '#e9cf97', 1.8]];
-const feet = (c, big) => [...both([big ? 'M5 36.5c0-3 2.5-5 5.5-5s4.5 2 4.5 5z' : 'M7 36c0-2.5 1.8-4 4-4s3.5 1.5 3.5 4z', c]), ...(big ? both(['M7.5 36v-1M10 36v-1.2M12.5 36v-1', 'none', '#fff', 1]) : [])];
-const arms = (c) => both(['M5.5 25.5c-3 .5-4.5 2.5-4 4.8 2 .8 4.5 0 5.8-1.8z', c]);
-const tail = (c) => ['M22 32c6 .8 10.5-1.2 13-6.5 1.8 6-1.5 11-9 11-3 0-5-1.5-6-3z', c];
-const LEAF = [['M16.2 12C10.5 7.5 11.5 1 16.2-4.5c4.7 5.5 5.7 12 0 16.5z', '#57b944', '#3a8f33', 0.8], ['M16.2 10V1', 'none', '#a8e08a', 0.9]];
-const SAIL = [['M2 21C-2 13 3 8 2.5 0c3.5 1.5 5 3.5 6 6 0-4 1.5-7.5 4-10 2 2.5 3.2 4.8 3.9 7.5C17.5.5 19.5-2 22-3.5c1.5 3 2 6 2 8.5 1.5-2 3.5-3.5 6-4.5-.5 8 4.5 12.5.4 20.5z', '#ff6a1f', '#d9430b', 0.7], ['M7 19c-2-5 0-8 .5-11 2 1.5 3 3 3.5 5 .5-3.5 1.5-6 3-8 1.5 2.5 2.4 4.5 2.8 7 1-2.5 2.2-4.5 4-6 1 2.5 1.2 4.5 1.2 6.5 1-1 2-1.8 3.5-2.5 0 3.5 2 6 0 9z', '#ffc23d']];
-const CREST = [['M10.5 15C10 4 19-5 33.5-4c-3.5 1.8-4.5 4-3.8 6.5-5-.8-8 4-8.2 12.5z', '#1f8fd6', '#146aa8', 0.7], ['M14 13.5C14.5 6 20-.5 27.5-1.8', 'none', '#a6e4ff', 1.5]];
-const FIN = both(['M6 19.5C1.5 18-2 17-4.5 13c-1 7 2.5 13 9.5 13.5z', '#2fa8e0', '#146aa8', 0.7]);
-const FRILL = [['M-.5 25L-3.5 15 .5 6 8-1l8.2-2 8.2 2 7.5 7 4 9-3 10z', '#a98a68', '#7d6247', 0.9], ['M3 23L1.5 15.5 4.5 8.5 10 3.5l6.2-1.5 6.2 1.5 5.5 5 3 7-1.5 7.5z', '#d3b58f']];
-const HORNS = [...both(['M6.8 16L4.5 3.5 12.3 12.5z', '#fff3da', '#c9ae82', 0.7]), ['M14.3 22.3l1.9-4.5 1.9 4.5z', '#fff3da', '#c9ae82', 0.6]];
-const GEM = [['M12.5 2L10.5-3l3 .5L16.2-7l2.7 4.5 3-.5-2 5z', '#7be0d2', '#3aa796', 0.7]];
-const SPIKES = [...both(['M6 17L-2.5 12.5 4 23zM5 24L-4 24.5 6 29.5z', '#6b4a52', '#40272f', 0.7]), ['M7.5 14L6.5 5l6 5.5L16.2 2l3.7 8.5 6-5.5-1 9z', '#6b4a52', '#40272f', 0.7]];
-const CRACK = [['M9 13.5l2.5 1.5-.5 2M23.5 13l-2 2 1.2 1.8M16 12l.6 2.5', 'none', '#ff8a1f', 1.3], ['M6 28.5l2.5 1.5M26.5 28l-2.5 2', 'none', '#ff8a1f', 1.3]];
-const CLUB = [['M30 24.5a4 4 0 1 1 8 0 4 4 0 0 1-8 0z', '#6b4a52', '#40272f', 0.7], ['M32.5 24l1.5 1.5 1.8-1.8', 'none', '#ff8a1f', 1.2]];
-const WING = both(['M7 25C2 17-1 9-5.5 3.5-7 13-6.5 23-3 32.5c1.5-2.5 3.5-3 5-1.5 1-2.5 3-3.3 5.5-2z', '#8fc7ea', '#5b97c4', 0.8]).concat(both(['M3.5 24.5C.5 18.5-1.5 13-4 9.5M3 27C0 24.5-2 22.5-4 20', 'none', '#d8f0ff', 0.9]));
-const PLUME = [['M10.5 15C9.5 8 5.5 1.5-1-3c11-1.5 20.5 3.5 22.5 16z', '#f2a65a', '#c9782f', 0.7]];
-const GUST = [['M-5 34c4 2.5 9 2.5 12 .5M37 33c-3 3-8 3.5-12 2M29 3c3-2 6-1 6 1.5s-3 2.5-3.5.8', 'none', '#9fd4f2', 1.3]];
-const PLATE = [['M5.2 18.5C6.5 9 25.9 9 27.2 18.5c-3-1.5-6-2-7.5-1.8l-3.5 3-3.5-3c-1.5-.2-4.5.3-7.5 1.8z', '#6d7f96', '#4b5a6e', 0.7], ['M9 14.8v.1M23.4 14.8v.1M16.2 13.2v.1', 'none', '#e6edf5', 1.6]];
-const FANGS = [['M12.5 28.3l1 1.9 1-1.9zM17.9 28.3l1 1.9 1-1.9z', '#fff', '#b9c3d0', 0.3]];
-const BLADES = [['M12.5 13L16.2-4 19.9 13zM6 16L6.5 3l6.5 9.5zM26.4 16L25.9 3l-6.5 9.5z', '#8c9db3', '#4b5a6e', 0.8]];
-const GUARD = [...both(['M6.5 24C1 21.5-3.5 23.5-5 28.5c4.5 2.5 9 2 12-.5z', '#ffcf5a', '#c48a16', 0.8]), ...both(['M-1 26.5v.1', 'none', '#fff6d6', 1.5])];
-const FLOWER = (x, y) => [0, 72, 144, 216, 288].map((a) => ['M0 0C-2.5-1.5-2-4.5 0-4.5S2.5-1.5 0 0z', '#ff9ec4', '#e0709c', 0.3, `translate(${x} ${y}) rotate(${a})`]).concat([['M0 0v.1', 'none', '#ffd84d', 2.2, `translate(${x} ${y})`]]);
-const DROPS = [['M-1 6c1.5 2 2.2 3 2.2 4.2a2.2 2.2 0 0 1-4.4 0C-3.2 9-2.5 8-1 6zM5 .5c1 1.5 1.5 2.2 1.5 3a1.5 1.5 0 0 1-3 0c0-.8.5-1.5 1.5-3z', '#6fd0ff']];
-const K = [0.5, 0.78, 1];
-// 단계(0, 1, 2)를 받아 몸 뒤(back)와 앞(deco)에 붙일 것을 돌려준다
+const put = (x, y, deg, k, list) => list.map(([d, fill, stroke, w]) => [d, fill, stroke, w / k, `translate(${r1(x)} ${r1(y)}) rotate(${r1(deg)}) scale(${k})`]);
+const HEAD = 'M16.2 10.5c7.4 0 11.4 5 11.4 10.5 0 1.6.6 2.8.6 4.6 0 5.6-5.4 8.4-12 8.4s-12-2.8-12-8.4c0-1.8.6-3 .6-4.6 0-5.5 4-10.5 11.4-10.5z';
+const claws = (x, y, k) => [[`M${r1(x - 3 * k)} ${y}l${k}-2.2 ${k} 2.2zM${r1(x - k)} ${y}l${k}-2.4 ${k} 2.4zM${r1(x + k)} ${y}l${k}-2.2 ${k} 2.2z`, '#fffaf0']];
+/** 두 발로 선 몸. slim은 날씬한 정도, arms가 거짓이면 팔이 없다(날개). */
+function stand(n, c, slim = 1, arms = true) {
+  const g = [43, 50, 57][n], w = [7.5, 9.5, 12][n] * slim, L = 16.2 - w, R = 16.2 + w, x = w - 0.5, tall = [4, 5.5, 7.5][n];
+  const shape = (k, top, up) => `M${r1(16.2 - 6 * k)} ${top}C${r1(16.2 - w * k)} ${top + 4} ${r1(16.2 - w * k - 1)} ${g - 7} ${r1(16.2 - w * k + 2)} ${g - 2 - up}Q16.2 ${g + 1 - up} ${r1(16.2 + w * k - 2)} ${g - 2 - up}C${r1(16.2 + w * k + 1)} ${g - 7} ${r1(16.2 + w * k)} ${top + 4} ${r1(16.2 + 6 * k)} ${top}z`;
+  const tail = [`M${r1(R - 4)} ${g - 4 - tall}C${r1(R + 3)} ${g - 5} ${r1(R + 5 + n)} ${g - 8} ${r1(R + 6 + 2 * n)} ${g - 13 - 3 * n}C${r1(R + 11 + 2.5 * n)} ${g - 6 - n} ${r1(R + 6 + n)} ${g} ${r1(R - 4)} ${g - 1}z`, c.lo, c.line, 0.9];
+  const legs = [-1, 1].flatMap((s) => [[oval(16.2 + s * x, g - tall * 0.8, 3.4 + n * 0.8, tall * 0.9), c.lo, c.line, 0.8], [`M${r1(16.2 + s * (x + 0.8) - 4.2 - n * 0.6)} ${g}c0-2.8 1.6-4 ${r1(4.2 + n * 0.6)}-4s${r1(4.2 + n * 0.6)} 1.2 ${r1(4.2 + n * 0.6)} 4z`, c.lo, c.line, 0.8], ...claws(16.2 + s * (x + 0.8), g, 0.7 + n * 0.2)]);
+  const lines = n ? [[Array.from({ length: n + 1 }, (_, i) => `M${r1(16.2 - w * 0.4)} ${37 + i * 5}q${r1(w * 0.4)} 1.5 ${r1(w * 0.8)} 0`).join(''), 'none', c.line, 0.5]] : [];
+  const arm = (s) => put(16.2 + s * (w * 0.72), 34.5, s * -28, [0.75, 1, 1.3][n], [['M-2.3-1.5C-2.8 2-2.5 5-1.5 6.8c1 1 2.5 1 3.3 0C2.8 5 2.8 2 2.3-1.5z', c.hi, c.line, 0.8], ['M-1.5 6.5l.3 2 1-1.6zM.4 6.8l.6 1.9.8-2.1z', '#fffaf0']]);
+  return { g, w, L, R, tail, back: [tail], body: [[shape(1, 29, 0), c.skin, c.line, 0.9], [shape(0.6, 30, 1.5), c.belly], ...lines, ...legs, ...(arms ? [...arm(-1), ...arm(1)] : [])] };
+}
+/** 네 발로 선 몸. 머리 뒤에서 오른쪽으로 길게 뻗는다. */
+function walk(n, c) {
+  const g = [42, 47, 52][n], rx = [10, 13, 16][n], ry = [7, 9, 11.5][n], cx = [21, 24, 27][n], cy = g - 4 - ry, lw = [2.6, 3.4, 4.3][n];
+  const leg = (x, far) => [[`M${r1(x - lw - 0.3)} ${g - 1.5}V${r1(cy + ry * 0.55)}a${r1(lw + 0.3)} ${r1(lw + 1)} 0 0 1 ${r1(lw * 2 + 0.6)} 0V${g - 1.5}q0 1.5-1.5 1.5h${r1(-lw * 2 + 2.4)}q-1.5 0-1.5-1.5z`, far ? c.lo : c.hi, c.line, 0.8], ...claws(x + 0.2, g, 0.5 + n * 0.2)];
+  const e = cx + rx;
+  return { g, cx, cy, rx, ry, e, tail: [e + 5 + n * 1.5, cy - 4 - n * 2],
+    back: [[`M${r1(e - 4)} ${r1(cy - 4)}C${r1(e + 1)} ${r1(cy - 1)} ${r1(e + 3)} ${r1(cy - 3)} ${r1(e + 5 + n * 1.5)} ${r1(cy - 7 - n * 2)}C${r1(e + 8 + n * 1.5)} ${r1(cy)} ${r1(e + 3)} ${r1(cy + 6)} ${r1(e - 5)} ${r1(cy + 5)}z`, c.lo, c.line, 0.9], ...leg(cx - rx + lw + 7 + n, true), ...leg(cx + rx - lw - 6 - n, true)],
+    body: [[oval(cx, cy, rx, ry), c.skin, c.line, 0.9], [`M${r1(cx - rx * 0.85)} ${r1(cy + ry * 0.52)}Q${cx} ${r1(cy + ry * 0.75)} ${r1(cx + rx * 0.85)} ${r1(cy + ry * 0.52)}Q${r1(cx + rx * 0.5)} ${r1(cy + ry * 0.97)} ${cx} ${r1(cy + ry * 0.95)}Q${r1(cx - rx * 0.5)} ${r1(cy + ry * 0.97)} ${r1(cx - rx * 0.85)} ${r1(cy + ry * 0.52)}z`, c.belly], ...leg(cx - rx + lw + 1), ...leg(cx + rx - lw - 0.5)] };
+}
+/** 등을 따라 deg 각도에 물건을 세운다. 0이 꼭대기다. */
+const along = (b, deg, k, list, sink = 1) => { const t = (deg * Math.PI) / 180; return put(b.cx + Math.sin(t) * (b.rx - sink), b.cy - Math.cos(t) * (b.ry - sink), deg * 0.8, k, list); };
+const LEAF = [['M0 1C-5-2.5-5-9 0-15 5-9 5-2.5 0 1z', '#4fb04a', '#25692f', 0.9], ['M0 0V-10M0-3l2.2-2.5M0-5l-2.2-2.5', 'none', '#b4e48c', 0.8]];
+const ROCK = [['M-4 1L-5-6-1-12 3-9 4.5 1z', '#5cc9c0', '#23726f', 0.9], ['M-1-12L-.5 1M-5-6l4.5 1.5L3-9', 'none', '#c5f5ee', 0.7]];
+const THORN = [['M-3.5 1L0-9 3.5 1z', '#4a3a46', '#251a26', 0.9]];
+const SAIL = [['M2 24C-2 15 1.5 9 1 1c3.8 1.5 5.7 4 6.7 7C8 3.5 9.7 0 12.5-3c2 2.8 3.2 5.5 3.8 8.5C17.2 1.5 19.5-1.5 22.5-3.5c1.2 3.5 1.5 6.5 1.3 9.5C25.5 3.5 28 2 31 1.5c-1 8 3.5 13.5.4 22.5z', '#ff7a1f', '#8f1d1d', 0.9], ['M6.5 22c-2-5-.3-8.5.2-12 2.3 1.7 3.3 3.5 3.8 5.7.5-4 1.3-6.7 2.8-9.2 1.5 2.7 2.3 5.2 2.7 8 1-3 2.3-5.2 4.2-7 .9 3 1 5.3.9 7.7 1.2-1.5 2.5-2.5 4.4-3.2-.5 4 1.5 6.5 0 10z', '#ffd04a']];
+const CREST = [['M9.5 15.5C9.5 4 19-6 34.5-5c-3.5 2-4.5 4.3-3.6 7-5.2-.8-8.4 4.3-8.6 13.5z', '#8f86f0', '#3a2f86', 0.9], ['M13.5 13C14 5.5 20-1 28-2.3M18.5 13C19 7.5 22.5 3 28 2', 'none', '#d9d5ff', 1.2]];
+const EARS = both(['M6 19.5C1.5 18.5-2 17-4.5 12.5c-1 7.5 2.5 13 9.5 14z', '#8f86f0', '#3a2f86', 0.8]);
+const FRILL = [['M-.5 27L-5 21l1.5-6L-2 8.5 3 5 6-.5 12 .5 16.2-3.5l4.2 4 6-1L29.4 5l5 3.5 1.5 6.5 1.5 6-4.5 6z', '#c98f52', '#5b3d25', 0.9], ['M3 25L1 16.5 5 9l5.5-4 5.7-1 5.7 1 5.5 4 4 7.5-2 8.5z', '#f0c98a'], ['M4.5 14l2 1.2M27.9 14l-2 1.2M10 7.5l1.2 2M22.4 7.5l-1.2 2', 'none', '#c1603a', 1.6]];
+const HORNS = both(['M7 16.5C4.5 12 3.5 7 4.5 1.5 8 5 11 8.5 12.3 12.5z', '#fff6df', '#5b3d25', 0.8]);
+const NOSE = ['M14 22.8l2.2-5.3 2.2 5.3z', '#fff6df', '#5b3d25', 0.7];
+const WING = both(['M8 33C1 27-1 18-9 9c-3.5 9-4.5 20-1.5 32 2.2-3.2 4.7-4 7-2.7 1-3 3.5-4 5.7-2.5C3.5 33.5 5.5 33 8 34.5z', '#f6f1ff', '#4a5a9c', 0.9]).concat(both(['M-8 14c-1 7-1.3 14-1 21M-6.5 14c1.5 7 3 13 5 20M-5 14.5c2.5 6 5 11 8.5 16', 'none', '#9fb0e6', 0.8]));
+const PLUME = [['M10 16C9 8.5 4.5 1.5-3-4 9-3 21 2.5 23 16z', '#ffc845', '#4a5a9c', 0.9], ['M13.5 13.5C12 8 8 3 3-.5', 'none', '#fff0b8', 1.2]];
+const HELM = [['M4.8 19.5C4.8 6.5 27.6 6.5 27.6 19.5c-3-2-5.5-2.6-7.6-2.2l-3.8 3.9-3.8-3.9c-2.1-.4-4.6.2-7.6 2.2z', '#e8b64c', '#2a3550', 0.9], ['M8.5 14.5v.1M23.9 14.5v.1', 'none', '#fff3cf', 1.7]];
+const BLADE = [['M12.5 13.5C12 6 13.5 0 20-6c-.5 6.5-.3 13 0 19.5z', '#e6edf6', '#2a3550', 0.9], ['M15 12C15 6.5 16 2 18.5-2', 'none', '#fff', 1]];
+const fangs = [['M11.8 28.5l1 2.2 1-2.2zM18.6 28.5l1 2.2 1-2.2z', '#fff', '#8b8f9c', 0.3]];
+const size = [0.55, 0.8, 1];
+/** 아기가 들어앉은 알껍데기 */
+const SHELL = (cx, g, w) => { const step = w / 3; return [[`M${r1(cx - w)} ${g - 9.5}${Array.from({ length: 6 }, (_, i) => `l${r1(step / 2)} 2.6 ${r1(step / 2)}-2.6`).join('')}C${r1(cx + w + 0.8)} ${g - 3} ${r1(cx + w * 0.6)} ${g + 0.5} ${cx} ${g + 0.5}S${r1(cx - w - 0.8)} ${g - 3} ${r1(cx - w)} ${g - 9.5}z`, '#fff7e6', '#c9ac77', 0.8], [`M${r1(cx - w * 0.5)} ${g - 3.5}v.1M${r1(cx + w * 0.15)} ${g - 2.6}v.1M${r1(cx + w * 0.6)} ${g - 4.8}v.1`, 'none', '#e9cf97', 1.8]]; };
+// skin: 위·아래 색, belly: 배와 주둥이, line: 테두리, eye: 눈동자. draw(n, c)는 몸 뒤, 몸, 머리 뒤, 머리 앞을 돌려준다.
 const DINO = {
-  fire: { colors: ['#f0655a', '#cf3b4a', '#ffd9a8'], back: (n) => [...(n ? [tail('#cf3b4a')] : []), ...grow(K[n], SAIL)], deco: (n) => (n === 2 ? both(['M7 17.5l2.5-1.5M6.2 20l2-.8', 'none', '#ffc23d', 1.3]) : []) },
-  leaf: { colors: ['#a5d68a', '#6fb368', '#f1f7cf'], back: (n) => [...(n ? [tail('#6fb368')] : []), ...grow([0.62, 0.82, 1][n], (n ? [-72, 72, -36, 36, 0] : [-36, 36, 0]).flatMap((a) => turn(a, LEAF)), 16.2, 20)], deco: (n) => (n === 2 ? [...FLOWER(6.5, 14.5), ...FLOWER(26.5, 15.5)] : []) },
-  water: { colors: ['#7fd0f5', '#3d9fe0', '#e8f8ff'], back: (n) => [...(n ? [tail('#3d9fe0')] : []), ...grow(K[n], CREST), ...(n ? grow([0, 0.75, 1][n], FIN, 16.2, 22) : []), ...(n === 2 ? DROPS : [])], deco: () => [] },
-  stone: { colors: ['#c9a98a', '#9b7a5c', '#f0dfc6'], back: (n) => [...(n === 2 ? GEM : []), ...(n ? [tail('#9b7a5c')] : []), ...grow([0.78, 0.9, 1][n], FRILL, 16.2, 20)], deco: (n) => grow([0.5, 0.75, 1][n], HORNS.slice(0, 2), 16.2, 17).concat(HORNS.slice(2)) },
-  lava: { colors: ['#8d5a5c', '#5d3640', '#ffb56b'], mask: true, back: (n) => [...(n ? [tail('#5d3640'), ...grow([0, 0.7, 1][n], CLUB, 34, 26)] : []), ...grow([0.8, 0.9, 1][n], SPIKES, 16.2, 20)], deco: (n) => (n === 0 ? CRACK.slice(0, 1) : CRACK) },
-  wind: { colors: ['#d9f0fb', '#a3d3ee', '#ffe9b8'], edge: '#76b1d6', back: (n) => [...(n === 2 ? GUST : []), ...grow([0.62, 0.85, 1][n], WING, 16.2, 25), ...grow(K[n], PLUME)], deco: () => [] },
-  steel: { colors: ['#b9c6d6', '#8493a8', '#eef3f9'], back: (n) => [...(n ? [tail('#8493a8')] : []), ...(n ? grow([0, 0.72, 1][n], BLADES, 16.2, 14) : [])], deco: (n) => [...PLATE, ...(n ? FANGS : []), ...(n === 2 ? GUARD : [])] },
+  fire: { skin: ['#e9504d', '#b92c3f'], belly: '#ffdca6', line: '#6d1626', eye: '#e08a00', draw: (n, c) => { const b = stand(n, c); return { back: [...grow([0.6, 0.85, 1.12][n], SAIL, 16.2, 24), ...b.back], body: b.body, front: n ? [...fangs, ...(n === 2 ? both(['M5.5 20l3-1M5.3 23l2.5-.3', 'none', '#ffd04a', 1.3]) : [])] : [] }; } },
+  leaf: { skin: ['#b7dc7a', '#7cb053'], belly: '#f6f3c4', line: '#33582a', eye: '#b5562a', wide: true, draw: (n, c) => { const b = walk(n, c); return { back: [...[[-38, -8, 26], [-50, -24, 4, 32, 58], [-52, -30, -6, 20, 46, 70]][n].flatMap((d, i) => along(b, d, [0.55, 0.75, 1.02][n] * (i % 2 ? 1 : 0.85), LEAF)), ...b.back], body: b.body, front: [...put(12.5, 11.8, -28, [0.4, 0.5, 0.6][n], LEAF), ...put(19.9, 11.8, 28, [0.4, 0.5, 0.6][n], LEAF), ...(n === 2 ? [0, 72, 144, 216, 288].flatMap((d) => put(6.5, 13.5, d, 0.9, [['M0 0C-2.5-1.5-2-4.5 0-4.5S2.5-1.5 0 0z', '#ff8fb5', '#a8436b', 0.4]])).concat([['M6.5 13.5v.1', 'none', '#ffe27a', 2]]) : [])] }; } },
+  water: { skin: ['#5fd6c4', '#269aa3'], belly: '#fff3e0', line: '#0f4d57', eye: '#7a4fd0', draw: (n, c) => { const b = stand(n, c, 0.92); return { back: [...b.back, ...grow([0, 0.8, 1.05][n], n ? put(b.R + 6 + 2 * n, b.g - 12 - 3 * n, 10, 0.8, [['M0 0C-6-3-7-8-6-12c3 1 5 2.5 6 5 1-2.5 3-4 6-5 1 4 0 9-6 12z', '#8f86f0', '#3a2f86', 0.9]]) : [], b.R + 6, b.g - 12)], body: b.body, neck: [...grow(size[n], CREST), ...(n ? grow([0, 0.75, 1][n], EARS, 16.2, 22) : [])], front: n === 2 ? both(['M5.5 23.5l2.5.5M6 26l2.2-.2', 'none', '#e6f7ff', 1.2]) : [] }; } },
+  stone: { skin: ['#dcb183', '#a87a50'], belly: '#fbecd0', line: '#5b3d25', eye: '#1f8f86', wide: true, draw: (n, c) => { const b = walk(n, c); return { back: [...[[24], [8, 34, 58], [2, 24, 46, 68]][n].flatMap((d, i) => along(b, d, [0.45, 0.7, 1][n] * (i % 2 ? 1 : 0.78), ROCK)), ...b.back], body: b.body, neck: grow([0.72, 0.86, 1][n], FRILL, 16.2, 24), front: [...grow([0.45, 0.75, 1.05][n], HORNS, 16.2, 17), ...grow([0.7, 0.9, 1.1][n], [NOSE], 16.2, 23)] }; } },
+  lava: { skin: ['#8c5560', '#5c3344'], belly: '#ffbd73', line: '#2b1622', eye: '#e2501c', wide: true, draw: (n, c) => { const b = walk(n, c), [tx, ty] = b.tail, k = [0.5, 0.8, 1.1][n];
+    const dome = `M${r1(b.cx - b.rx * 0.98)} ${r1(b.cy + b.ry * 0.25)}C${r1(b.cx - b.rx)} ${r1(b.cy - b.ry * 1.5)} ${r1(b.cx + b.rx)} ${r1(b.cy - b.ry * 1.5)} ${r1(b.cx + b.rx * 0.98)} ${r1(b.cy + b.ry * 0.25)}Q${b.cx} ${r1(b.cy + b.ry * 0.55)} ${r1(b.cx - b.rx * 0.98)} ${r1(b.cy + b.ry * 0.25)}z`;
+    const glow = [0.15, 0.45, 0.75].map((x) => `M${r1(b.cx + b.rx * (x - 0.05))} ${r1(b.cy - b.ry * 0.95)}l${r1(-2 * k)} ${r1(3 * k)} ${r1(3 * k)} ${r1(2.5 * k)} ${r1(-1.5 * k)} ${r1(3 * k)}`).slice(0, n + 1).join('');
+    return { back: [...[[0, 34], [0, 26, 52], [-6, 16, 38, 60]][n].flatMap((d) => along(b, d, [0.6, 0.8, 1.05][n], THORN, -0.5)), ...b.back, ...(n ? [[oval(tx + 1, ty - 3, 3 + n * 1.3, 2.8 + n * 1.2), '#4a3a46', '#251a26', 0.9], [`M${r1(tx - 1)} ${r1(ty - 4)}l2 2 2-2.5`, 'none', '#ff9a2e', 1.3]] : [])], body: [b.body[0], [dome, '#4a3a46', '#251a26', 0.9], [glow, 'none', '#ff8a1f', 0.9 + n * 0.35], ...b.body.slice(1)], neck: both([`M7 ${15 - n}L${1.5 - n * 1.5} ${10 - n * 2} 4.5 21z`, '#4a3a46', '#251a26', 0.8]).concat(n === 2 ? both(['M5 22.5L-3 22l7 5.5z', '#4a3a46', '#251a26', 0.8]) : []), front: [['M8.5 14.5l3 1.8-.5 2.2M23.9 14.5l-3 1.8.5 2.2M16.2 11.5v3.5', 'none', '#ff9a2e', 1.2]] }; } },
+  wind: { skin: ['#a9c3ff', '#6f8fe0'], belly: '#fff6d8', line: '#34437f', eye: '#d78a00', draw: (n, c) => { const b = stand(n, c, 0.78, false); return { back: [...grow([0.5, 0.82, 1.12][n], WING, 16.2, 33), b.tail], body: b.body, neck: grow(size[n], PLUME), front: n === 2 ? both(['M5.3 23l3 .5M5.5 25.8l2.5 0', 'none', '#ffc845', 1.2]) : [] }; } },
+  steel: { skin: ['#6f86ab', '#465a80'], belly: '#dfe6f0', line: '#1f2943', eye: '#c93a3a', draw: (n, c) => { const b = stand(n, c, 1.06); const plate = both([`M${r1(16.2 - b.w * 0.55)} 31C${r1(b.L - 3 - n)} 29.5 ${r1(b.L - 5 - n * 1.5)} 34 ${r1(b.L - 4 - n)} 38c3-1 5.5-1.5 ${r1(4 + n)}-1z`, '#e8b64c', '#2a3550', 0.9]); return { back: b.back, body: [...b.body, ...(n ? plate : [])], neck: n ? grow([0, 0.8, 1.1][n], BLADE, 16.2, 14) : [], front: [...HELM, ...(n ? fangs : [])] }; } },
 };
-const dinoBody = (kind, n) => {
-  const m = DINO[kind], low = m.colors[1];
-  return { colors: m.colors, edge: m.edge, body: ROUND, belly: m.mask ? 'M16.2 17c5.5 0 10 2.8 10 7s-4.5 7-10 7-10-2.8-10-7 4.5-7 10-7z' : 'M16.2 23c4 0 6.8 1.6 6.8 4s-2.8 4-6.8 4-6.8-1.6-6.8-4 2.8-4 6.8-4z', solid: 0.92,
-    back: [...m.back(n), ...(n ? feet(low, n === 2) : [])], deco: [['M14.7 24.2v.1M17.7 24.2v.1', 'none', '#3b1d0e', 0.8], ...m.deco(n), ...(n ? arms(low) : SHELL)] };
+const PAINTED = { blue: '#173a96', violet: '#43208c' };
+const dinoBody = (kind, n, paint, id) => {
+  const m = DINO[kind], tone = PAINT[paint], [hi, lo] = tone ?? m.skin, c = { hi, lo, skin: `url(#${id})`, belly: tone?.[2] ?? m.belly, line: PAINTED[paint] ?? m.line };
+  const x = m.draw(n, c), shell = n ? [] : m.wide ? SHELL(19.5, 42.5, 12.5) : SHELL(16.2, 43.5, 11);
+  return { colors: [hi, lo, c.belly], edge: c.line, eye: m.eye, wide: m.wide, body: HEAD, belly: oval(16.2, 27, 7.6, 5), solid: 1, back: [...x.back, ...x.body, ...shell, ...(x.neck ?? [])],
+    deco: [['M14.5 24v.1M17.9 24v.1', 'none', c.line, 0.9], ...x.front] };
 };
 let made = 0;
 /** svg는 요소를 만드는 함수. mood: calm(기본), happy(활짝), wow(놀람). kind: 캐릭터 */
 export function buddy(svg, wear = {}, mood = 'calm', kind = 'flame', stage = 0) {
-  const me = DINO[kind] ? dinoBody(kind, stage) : BODY[kind] ?? BODY.flame, id = `bd${(made += 1)}`, [a, b, c] = PAINT[wear.color] ?? me.colors, on = ['body', 'face', 'head'].map((s) => WEAR[wear[s]]).filter(Boolean);
+  const id = `bd${(made += 1)}`, me = DINO[kind] ? dinoBody(kind, stage, wear.color, id) : BODY[kind] ?? BODY.flame, [a, b, c] = PAINT[wear.color] ?? me.colors, on = ['body', 'face', 'head'].map((s) => WEAR[wear[s]]).filter(Boolean);
   const draw = (list = []) => list.map(([d, fill, stroke, w, transform]) => svg('path', { d, fill, ...(stroke && { stroke, 'stroke-width': w, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }), ...(transform && { transform }) }));
+  // 공룡의 눈: 눈동자 색이 있고, 자랄수록 눈꺼풀이 비스듬해져 야무져 보인다
+  const wild = (x) => { const k = x < 16 ? 1 : -1, ry = mood === 'wow' ? 3 : 2.7; return mood === 'happy' ? [svg('path', { d: `M${x - 2.3} 23q2.3-3.6 4.6 0`, fill: 'none', stroke: me.edge, 'stroke-width': 1.4, 'stroke-linecap': 'round' })]
+    : [svg('ellipse', { cx: x, cy: 21.6, rx: 2.2, ry, fill: '#fff', stroke: me.edge, 'stroke-width': 0.7 }), svg('ellipse', { cx: x + 0.3 * k, cy: 21.9, rx: 1.55, ry: ry - 0.6, fill: me.eye }), svg('ellipse', { cx: x + 0.3 * k, cy: 21.8, rx: 0.85, ry: ry - 1.1, fill: '#1b1220' }), svg('circle', { cx: x + 0.7, cy: 20.6, r: 0.65, fill: '#fff' }),
+      ...(stage && mood === 'calm' ? [svg('path', { d: `M${x - 2.8 * k} ${18.9 - stage * 0.2}L${x + 2.5 * k} ${18.9 + stage * 0.6}`, stroke: me.edge, 'stroke-width': 0.8 + stage * 0.2, 'stroke-linecap': 'round' })] : [])]; };
   const eye = (x) => (mood === 'happy' ? [svg('path', { d: `M${x - 2} 23.4q2-3 4 0`, fill: 'none', stroke: '#3b1d0e', 'stroke-width': 1.3, 'stroke-linecap': 'round' })]
     : [svg('ellipse', { cx: x, cy: 22.5, rx: 1.55, ry: mood === 'wow' ? 2.3 : 1.95, fill: '#3b1d0e' }), svg('circle', { cx: x + 0.55, cy: 21.7, r: 0.6, fill: '#fff' })]);
   const parts = [
     svg('linearGradient', { id, x1: 0, y1: 0, x2: 0, y2: 1 }, svg('stop', { offset: 0, 'stop-color': a }), svg('stop', { offset: 1, 'stop-color': b })),
     ...on.flatMap((x) => draw(x.back)), ...draw(me.back), svg('path', { d: me.body, fill: `url(#${id})`, ...(me.edge && { stroke: me.edge, 'stroke-width': 0.8 }) }),
     svg('path', { d: me.belly, fill: c, opacity: me.solid ?? 0.55 }), ...draw(me.deco),
-    svg('ellipse', { cx: 8.6, cy: 26, rx: 1.7, ry: 1.1, fill: '#ff4f5e', opacity: 0.5 }), svg('ellipse', { cx: 23.8, cy: 26, rx: 1.7, ry: 1.1, fill: '#ff4f5e', opacity: 0.5 }),
-    ...eye(12), ...eye(20.4),
+    ...(DINO[kind] && stage ? [] : [8.6, 23.8].map((x) => svg('ellipse', { cx: DINO[kind] ? x + (x < 16 ? -1.4 : 1.4) : x, cy: 26, rx: 1.7, ry: 1.1, fill: '#ff4f5e', opacity: 0.5 }))),
+    ...(DINO[kind] ? [...wild(11.6), ...wild(20.8)] : [...eye(12), ...eye(20.4)]),
     mood === 'calm' ? svg('path', { d: 'M14.2 25.6q2 2 4 0', fill: 'none', stroke: '#3b1d0e', 'stroke-width': 1.1, 'stroke-linecap': 'round' })
       : svg('path', { d: mood === 'happy' ? 'M13.6 25.2h5.2a2.6 2.9 0 0 1-5.2 0z' : 'M16.2 25a1.3 1.6 0 1 1 0 3.2 1.3 1.6 0 0 1 0-3.2z', fill: '#8c1f1f' }),
     ...on.flatMap((x) => draw(x.front))];
-  const big = DINO[kind] && svg('g', { transform: at([0.98, 1.05, 1.12][stage], 16.2, 37) }, ...parts); // 공룡은 자랄수록 커진다
-  return svg('svg', { viewBox: big ? '-10 -11 52.5 50' : '-5 -3 42 44', 'aria-hidden': 'true', class: `buddy ${mood}` }, ...(big ? [big] : parts));
+  if (!DINO[kind]) return svg('svg', { viewBox: '-5 -3 42 44', 'aria-hidden': 'true', class: `buddy ${mood}` }, ...parts);
+  // 공룡은 발을 같은 바닥에 맞추고, 자랄수록 크게 그린다
+  const k = (me.wide ? [1.05, 1.02, 0.98] : [1.12, 1.06, 1])[stage], g = (me.wide ? [42, 47, 52] : [43, 50, 57])[stage], x = me.wide ? [21, 23, 25][stage] : [17, 18, 18.5][stage];
+  return svg('svg', { viewBox: '0 0 64 68', 'aria-hidden': 'true', class: `buddy ${mood}` }, svg('g', { transform: `translate(32 66) scale(${k}) translate(${-x} ${-g})` }, ...parts));
 }
 export function itemPic(svg, id, kind, stage) { return buddy(svg, id === 'blue' || id === 'violet' ? { color: id } : { [['scarf', 'bow', 'star', 'cape'].includes(id) ? 'body' : ['glasses', 'shades', 'starry'].includes(id) ? 'face' : 'head']: id }, 'calm', kind, stage); }

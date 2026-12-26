@@ -190,7 +190,9 @@ table{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px;font-va
 
 /* 공룡, 진화, 도감 */
 .el{display:inline-block;color:#fff;font-size:13px;font-weight:700;line-height:22px;padding:0 9px;border-radius:11px}.free{display:block;font-size:13px;color:var(--accent)}.starter{margin-top:14px;background:var(--soft);color:var(--accent);min-height:48px;font-size:16px}
-.mates+.btn{font-size:16px;min-height:50px}.dex{grid-template-columns:repeat(3,1fr)!important}.dex .buddy{width:78px;height:74px}.dex>*{font-size:13px;font-weight:600}.grow .buddy{width:70px;height:66px;margin:0 auto 2px}.grow{color:var(--sub)}
+.mates+.btn{font-size:16px;min-height:50px}.dex{grid-template-columns:repeat(3,1fr)!important}.dex .buddy{width:88px;height:94px;max-width:100%;margin:0 auto 2px}.dex small{display:block;font-size:11px;font-weight:500;color:var(--dim)}.dex>*{font-size:13px;font-weight:600}.grow .buddy{width:76px;height:80px;margin:0 auto 2px}.grow{color:var(--sub)}
 .morph{position:relative}.morph .buddy{margin:0 auto 10px}.morph .buddy:first-child{position:absolute;inset:0;margin:0 auto;opacity:0;animation:leave 1.5s ease-in}.morph .buddy:last-child{animation:arrive .9s 1.3s cubic-bezier(.3,1.5,.5,1) backwards,sway 2.4s 2.2s ease-in-out infinite}
 @keyframes leave{0%{opacity:1}25%{filter:none}40%,60%,80%{filter:brightness(1.6) saturate(.4)}50%,70%{filter:none}99%{opacity:1;filter:brightness(3) saturate(0);transform:scale(1.1)}100%{opacity:0}}@keyframes arrive{0%{opacity:0;transform:scale(.6);filter:brightness(3) saturate(0)}35%{opacity:1}}
-.mates .buddy{width:72px;height:69px;max-width:100%;margin:-4px auto 2px}
+.mates .buddy{width:74px;height:78px;max-width:100%;margin:-4px auto 2px}
+.spec{margin:14px 0 0;background:var(--card2)}.spec b{font-size:18px}
+.rays{position:absolute;left:50%;top:38%;width:1100px;height:1100px;margin:-550px 0 0 -550px;border-radius:50%;background:repeating-conic-gradient(color-mix(in srgb,#ffc53d 34%,transparent) 0 9deg,transparent 9deg 20deg);-webkit-mask:radial-gradient(closest-side,#000 10%,transparent 62%);mask:radial-gradient(closest-side,#000 10%,transparent 62%);animation:turn 24s linear infinite,vfade .6s;pointer-events:none}@keyframes turn{to{transform:rotate(1turn)}}.r-evolve .mid,.r-evolve .foot{position:relative}.r-evolve .foot{background:var(--bg)}

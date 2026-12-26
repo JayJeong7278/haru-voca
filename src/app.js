@@ -205,10 +205,11 @@ function dexPage() {
     G.DINOS.map((m) => {
       const have = state.game.mates[m.id] ? G.stageOf(state, m.id) : -1;
       return h('section', { class: 'card' }, h('div', { class: 'row' }, el(m), h('h2', { style: 'margin:0' }, m.species)),
-        h('div', { class: 'closet dex' }, m.names.map((name, i) => h('button', { class: i > have ? 'lock' : '', onclick: () => (i > have ? toast(have < 0 ? '아직 만나지 못한 공룡이에요.' : `레벨 ${G.EVOLVE[i - 1]}에 진화하면 볼 수 있어요.`) : dexSheet(m, i)) }, buddy(svg, {}, 'calm', m.id, i), h('span', {}, i > have ? '???' : name)))));
+        h('div', { class: 'closet dex' }, m.names.map((name, i) => h('button', { class: i > have ? 'lock' : '', onclick: () => (i > have ? toast(have < 0 ? '아직 만나지 못한 공룡이에요.' : `레벨 ${G.EVOLVE[i - 1]}에 진화하면 볼 수 있어요.`) : dexSheet(m, i)) }, buddy(svg, {}, 'calm', m.id, i), h('span', {}, h('small', {}, `No.${G.dexNo(m.id, i)}`), i > have ? '???' : name)))));
     }));
 }
-const dexSheet = (m, i) => sheet(h('div', { class: 'center' }, h('div', { class: 'big' }, buddy(svg, {}, 'happy', m.id, i)), h('h2', { style: 'margin:0 0 6px' }, m.names[i]), h('div', {}, el(m), h('span', { class: 'dim small' }, ` ${m.species} · ${i + 1}단계`)), h('p', {}, `${m.abouts[i]}.`)));
+const dexSheet = (m, i) => sheet(h('div', { class: 'center' }, h('div', { class: 'big' }, buddy(svg, {}, 'happy', m.id, i)), h('h2', { style: 'margin:0 0 6px' }, m.names[i]), h('div', {}, el(m), h('span', { class: 'dim small' }, ` ${m.species}`)), h('p', {}, `${m.abouts[i]}.`),
+  h('div', { class: 'trio spec' }, h('div', {}, h('b', {}, `No.${G.dexNo(m.id, i)}`), h('span', {}, '도감 번호')), h('div', {}, h('b', {}, `${m.m[i]}m`), h('span', {}, '키')), h('div', {}, h('b', {}, `${num(m.kg[i])}kg`), h('span', {}, '몸무게')))));
 const weekName = (ago) => (ago === 0 ? '이번 주의 나' : ago === 1 ? '지난주의 나' : `${ago}주 전의 나`);
 function playPage() {
   const t = now(), g = state.game, mate = G.mateOf(state), info = G.mateInfo(state), lv = G.levelOf(mate.xp), lg = G.league(state, t), month = t.slice(0, 7), days = G.monthDays(state, month), next = G.nextMedal(days);
@@ -282,7 +283,7 @@ function rewardSlides(list, done) {
       evolve: () => [h('div', { class: 'big morph' }, buddy(svg, G.mateOf(state).wear, 'wow', state.game.mate, r.from), buddy(svg, G.mateOf(state).wear, 'happy', state.game.mate, r.stage)), h('p', { class: 'eyebrow' }, '진화했어요!'), h('h1', {}, r.name), h('p', {}, `${r.about}.`), gems(r.gems, '+')],
     }[r.type]();
     shownPage = '';
-    $app.replaceChildren(h('div', { class: `done reward r-${r.type}`, onclick: next }, r.type !== 'points' && confetti(), h('div', { class: 'mid' }, body), h('div', { class: 'foot' }, h('button', { class: 'btn primary block' }, '계속'))));
+    $app.replaceChildren(h('div', { class: `done reward r-${r.type}`, onclick: next }, r.type === 'evolve' ? h('div', { class: 'rays', 'aria-hidden': 'true' }) : r.type !== 'points' && confetti(), h('div', { class: 'mid' }, body), h('div', { class: 'foot' }, h('button', { class: 'btn primary block' }, '계속'))));
     ding(r.type === 'points' ? NOTES.coin : r.type === 'level' || r.type === 'evolve' ? NOTES.level : NOTES.medal, 0.13); buzz([30, 50, 60]);
     if (r.type === 'points' && !document.hidden && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
       const run = () => { const k = Math.min(1, (Date.now() - at) / 900); count.textContent = num(Math.round(total * (1 - (1 - k) ** 3))); if (k < 1 && count.isConnected) requestAnimationFrame(run); };
