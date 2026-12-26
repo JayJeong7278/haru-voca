@@ -15,6 +15,7 @@ import { isListen, listenQueue } from './listen.js';
 import * as P from './friends.js';
 import * as C from './count.js';
 import * as Day from './daily.js';
+import * as V from './village.js';
 import { AMOUNTS, LEVELS, outside, steps, where } from './start.js';
 import { HAPTIC, NOTES, chime, comboNotes, vibration, vibeLevel, playKey, playFanfare, balloon, dragToClose } from './feel.js';
 import { findStar, toggleStar, starQueue } from './stars.js';
@@ -117,7 +118,7 @@ function nav(cur) {
 let shownPage = '';
 /** 다른 탭으로 옮길 때만 떠오르는 움직임을 준다 */
 function page(cur, ...kids) {
-  $app.replaceChildren(h('div', { class: 'page' }, ...kids), nav(cur));
+  $app.replaceChildren(h('div', { class: cur === '#home' ? 'page vil' : 'page' }, ...kids), nav(cur));
   shownPage = cur;
 }
 
@@ -132,20 +133,20 @@ function home() {
     broken && h('div', { class: 'card' }, '저장된 기록을 읽지 못해 새로 시작했어요. 백업 파일이 있으면 설정에서 복원해 주세요. ',
       h('button', { class: 'btn', onclick: () => download(localStorage.getItem('vocab.broken'), 'broken.json') }, '손상된 원본 저장')),
     S.backupDue(state, t) && h('div', { class: 'card row between' }, h('span', {}, '백업한 지 7일이 지났어요.'), h('button', { class: 'btn', onclick: backup }, '백업')),
-    back && backCard(back, p),
-    streakCard(days, t),
-    !back && h('section', { class: 'card' },
-      h('div', { class: 'row between' }, h('span', { class: 'dim' }, '오늘의 어휘'), h('div', { class: 'goal' }, p.done, h('small', {}, ` / ${p.goal}`))),
-      h('div', { class: 'lead' }, finished ? '오늘 학습을 모두 끝냈어요' : short ? `짧은 공부, ${p.goal - p.done}문제 남았어요` : p.started ? `${p.goal - p.done}문제 남았어요` : `오늘은 ${p.goal}문제예요`),
-      bar(p),
-      h('div', { class: 'counts' }, h('span', {}, '새 단어', h('b', {}, p.newGoal - p.newDone)), h('span', {}, '복습', h('b', {}, p.reviewGoal - p.reviewDone)), h('span', {}, '재도전', h('b', {}, p.retry))),
-      !finished ? h('button', { class: 'btn primary block', onclick: () => go('#study') }, p.started ? '이어서 학습' : '학습 시작')
+    villageTop(t, p),
+    back ? backCard(back, p) : h('section', { class: 'card wood' },
+      h('div', { class: 'ask' }, playing() && h('div', {}, me('happy')), h('div', {}, playing() && h('span', { class: 'dim small' }, `${G.mateInfo(state).name}의 부탁`),
+        h('div', { class: 'lead' }, finished ? '오늘 학습을 모두 끝냈어요' : short ? `짧은 공부, ${p.goal - p.done}문제 남았어요` : p.started ? `${p.goal - p.done}문제 남았어요` : `오늘은 ${p.goal}문제예요`))),
+      !finished ? h('button', { class: 'btn primary block', onclick: () => go('#study') }, p.started ? '이어서 돌보기' : '마을 돌보기')
         : canExtra ? h('div', { class: 'row' }, stepper(), h('button', { class: 'btn primary block', onclick: startExtra }, '추가 학습'))
           : h('div', { class: 'dim' }, '오늘 볼 단어를 모두 끝냈어요.'),
       !p.started && !short && p.goal > Day.QUICK && h('button', { class: 'plain', onclick: () => startShort(Day.QUICK) }, `바쁜 날엔 1분 공부, ${Day.QUICK}문제만`),
       short && !finished && h('button', { class: 'plain', onclick: () => { fullDay(); home(); } }, '원래 분량으로 하기'),
       finished && F.hardWords(state, words, t).length > 2 && h('a', { class: 'btn block', style: 'margin-top:10px', href: '#wrong' }, '헷갈리는 단어 집중 훈련'),
+      h('div', { class: 'row prog' }, bar(p), h('div', { class: 'goal' }, p.done, h('small', {}, ` / ${p.goal}`))),
+      h('div', { class: 'counts' }, h('span', {}, '새 단어 심기', h('b', {}, p.newGoal - p.newDone)), h('span', {}, '복습 물 주기', h('b', {}, p.reviewGoal - p.reviewDone)), h('span', {}, '재도전', h('b', {}, p.retry))),
       p.backlog > 0 && !short && h('div', { class: 'dim small', style: 'margin-top:10px' }, `밀린 복습 ${p.backlog}개는 다음 날로 넘어갑니다.`)),
+    streakCard(days, t),
     playing() && buddyCard(t),
     weekCard(days, t),
     h('section', { class: 'card list' },
@@ -156,7 +157,31 @@ function home() {
       h('a', { class: 'tile', href: '#level' }, h('span', { class: 'ic o' }, pic('trophy')), h('span', {}, '내 어휘력', h('small', {}, vocab.need ? `새 단어 ${vocab.need}개 더 풀면 나와요` : `만난 새 단어 ${vocab.n}개로 추정`)), h('b', {}, vocab.need ? '–' : `상위 ${L.topPercent(vocab.size)}%`), chev()),
       h('a', { class: 'tile', href: '#stats' }, h('span', { class: 'ic g' }, pic('rate')), h('span', {}, '복습 정답률', h('small', {}, '최근 7일')), h('b', {}, acc == null ? '–' : `${acc}%`), chev()),
       h('a', { class: 'tile', href: '#words' }, h('span', { class: 'ic p' }, pic('book')), h('span', {}, '외운 단어', h('small', {}, '복습 간격 35일 이상')), h('b', {}, `${S.learnedCount(state)}개`), chev()),
-      h('button', { class: 'tile', onclick: share }, h('span', { class: 'ic o' }, line('share')), h('span', {}, '친구에게 알리기', h('small', {}, '하루보카 주소 보내기')), chev())));
+      h('button', { class: 'tile', onclick: share }, h('span', { class: 'ic o' }, line('share')), h('span', {}, '친구에게 알리기', h('small', {}, '단어의숲 주소 보내기')), chev())));
+}
+/** 마을 그림. 조각을 뒤에서 앞으로 겹치고, 이름표를 누르면 그 일을 한다. */
+function villageTop(t, p) {
+  const v = V.village(state), n = S.streak(state, t), lit = S.studied(state, t), key = 'haru.village', before = localStorage.getItem(key), fresh = before === null ? [] : v.have.slice(+before);
+  if (!broken) localStorage.setItem(key, v.have.length);
+  const pc = (x) => `${x * 100}%`, img = (id, cls = '') => { const [x, y, w, hh] = V.BOX[id]; return h('img', { src: `${V.VIL}${id}.webp`, alt: '', class: `${cls} ${fresh.includes(id) ? 'grown' : ''}`, style: `left:${pc(x)};top:${pc(y)};width:${pc(w)};height:${pc(hh)}` }); };
+  const at = (id, box) => { const [x, y] = V.AT[id], [bx, by, w, hh] = V.BOX[box]; return `left:${pc(x - w / 2)};top:${pc(y - hh * (box === 'sail' ? 0.5 : 0.75))};width:${pc(w)};height:${pc(hh)}`; };
+  const things = [['house0', img('house0')], ...v.have.map((id) => [id, img(id)])];
+  if (v.next) things.push([v.next.id, h('img', { src: `${V.VIL}bud.webp`, alt: '', class: 'bud', style: at(v.next.id, 'bud') })]);
+  things.push(['fire', n > 0 && img('fire', lit ? 'flame' : 'flame low')]);
+  const wear = (id) => state.game.mates[id]?.wear;
+  if (playing()) V.people(state.game).forEach((id, i) => { const [x, y] = V.AT[`r${i}`], k = i ? 0.145 : 0.175;
+    things.push([`r${i}`, h('a', { class: 'folk', href: '#play', 'aria-label': `${G.nameOf(state, G.MATES.find((m) => m.id === id))} 보러 가기`, style: `left:${pc(x - k / 2)};top:${pc(y)};width:${pc(k)};--d:${-i * 0.7}s` }, buddy(svg, wear(id), i % 3 === 1 ? 'calm' : 'happy', id, G.stageOf(state, id)))]); });
+  things.sort((a, b) => V.AT[a[0]][1] - V.AT[b[0]][1]);
+  const tag = (x, y, text, b, onclick) => h('button', { class: 'tagv', style: `left:${pc(x)};top:${pc(y)}`, onclick }, text, b && h('b', {}, b)), news = p.newGoal - p.newDone, water = p.reviewGoal - p.reviewDone;
+  if (fresh.length) setTimeout(() => toast(`마을에 ${V.GROW.filter((g) => fresh.includes(g[1])).map((g) => g[2]).at(-1)}${fresh.length > 1 ? ` 말고도 ${fresh.length - 1}개가 더` : ''} 생겼어요.`), 600);
+  return h('section', { class: 'top-v' },
+    h('div', { class: 'row between' }, h('div', {}, h('span', { class: 'small day' }, `${+t.slice(5, 7)}월 ${+t.slice(8)}일 ${'일월화수목금토'[T.weekday(t)]}요일`), h('h1', {}, '단어의숲')), h('a', { class: 'plate', href: '#words' }, '외운 단어 ', h('b', {}, S.learnedCount(state)))),
+    h('div', { class: 'stage' }, img('land'), ...things.map((x) => x[1]).filter(Boolean),
+      v.have.includes('mill') && h('div', { class: 'sail', style: at('hub', 'sail') }, h('img', { src: `${V.VIL}sail.webp`, alt: '' })),
+      tag(0.635, 0.7, n > 0 ? '모닥불' : '불씨 피우기', n > 0 && `${n}일`, () => (n > 0 ? document.querySelector('.scard').scrollIntoView({ behavior: still() ? 'auto' : 'smooth', block: 'center' }) : go('#study'))),
+      news > 0 && tag(0.31, 0.845, '새 단어', news, () => go('#study')), water > 0 && tag(0.24, 0.535, '물 주기', water, () => go('#study')),
+      v.have.includes('mill') && !!window.speechSynthesis && tag(0.5448, 0.045, '듣기 풍차', '', () => startFocus('listen'))),
+    h('p', { class: 'grow' }, v.next ? `${v.have.length ? '' : '단어를 익히면 마을이 자라요. '}${v.next.name}까지 ${v.next.left}점` : '마을이 가득 찼어요'));
 }
 const FLAME = 'M17 2c1 6 11 10 11 20a12 12 0 0 1-24 0c0-5 3-8 5-11 1 2 2 3 3 4 3-4 5-8 5-13z';
 const flames = (days, t) => h('div', { class: 'flames' }, days.map((d, i) => {
@@ -168,7 +193,7 @@ const flames = (days, t) => h('div', { class: 'flames' }, days.map((d, i) => {
 /** 연속 학습일과 최근 7일 불꽃. 오늘에 가까울수록 진하고, 쉰 날은 빈 불꽃이다. */
 function streakCard(days, t) {
   const n = S.streak(state, t), goal = S.streakGoal(n);
-  return h('section', { class: 'card' },
+  return h('section', { class: 'card scard' },
     h('div', { class: 'row between' }, h('h2', { class: 'sline' }, '연속 학습 ', h('span', { class: 'streak' }, `${n}일`)), h('span', { class: 'dim small' }, `목표 ${goal}일`)),
     flames(days, t),
     !state.history[t] && n > 0 && h('p', { class: 'tip' }, state.guard.days[S.addDays(t, -1)] ? `보호권이 ${n}일 연속 기록을 지켰어요. 오늘 한 문제만 풀면 이어져요.` : '한 문제만 풀어도 연속일이 이어져요.'),
@@ -194,7 +219,7 @@ const startShort = (n) => { Day.startShort(state, words, n, now()); persist(); q
 const fullDay = () => { Day.endShort(state); persist(); q = null; };
 /** 며칠 쉬었다 온 사람에게는 쌓인 양 대신 쉬운 문제부터 */
 function backCard(c, p) {
-  return h('section', { class: 'card back' }, playing() && h('div', { class: 'big' }, me('wow')), h('h2', {}, `${c.days}일 만이에요, 반가워요!`),
+  return h('section', { class: 'card wood back' }, playing() && h('div', { class: 'big' }, me('wow')), h('h2', {}, `${c.days}일 만이에요, 반가워요!`),
     h('p', { class: 'dim' }, c.kept ? `${c.kept}일 연속 기록은 그대로예요.` : c.before > 1 ? `지난번에는 ${c.before}일 연속으로 공부했어요. 오늘이 새로운 첫날이에요.` : '오늘이 새로운 첫날이에요.', ' 쌓인 복습은 천천히 해도 괜찮아요.'),
     h('button', { class: 'btn primary block', onclick: () => startShort(Day.EASY) }, `쉬운 ${Math.min(Day.EASY, p.goal)}문제로 시작`), h('button', { class: 'plain', onclick: () => go('#study') }, `오늘 분량 ${p.goal}문제 모두 하기`));
 }
@@ -1161,7 +1186,7 @@ function download(text, name) {
   h('a', { href: url, download: name }).click();
   setTimeout(() => URL.revokeObjectURL(url), 10000);
 }
-function backup() { state.lastBackup = now(); persist(); download(JSON.stringify(state), `haru-voca-${now()}.json`); route(); }
+function backup() { state.lastBackup = now(); persist(); download(JSON.stringify(state), `단어의숲-${now()}.json`); route(); }
 async function restore(file) {
   let s;
   try { s = validate(JSON.parse(await file.text())); } catch { return toast('이 앱의 백업 파일이 아니에요. 지금 기록은 그대로예요.'); }
@@ -1172,8 +1197,8 @@ const dark = matchMedia('(prefers-color-scheme: dark)');
 function theme() {
   const { mode } = state.settings, on = mode === 'dark' || (mode === 'auto' && dark.matches);
   document.documentElement.dataset.theme = on ? 'dark' : 'light';
-  const full = !!document.querySelector('.study'); // 학습 화면은 바탕이 카드 색이라 상태 표시줄도 맞춘다
-  document.querySelector('meta[name=theme-color]').content = on ? (full ? '#1c1c21' : '#101013') : (full ? '#ffffff' : '#f2f4f6');
+  const full = !!document.querySelector('.study'), vil = !!document.querySelector('.vil'); // 학습 화면은 바탕이 카드 색이라 상태 표시줄도 맞춘다
+  document.querySelector('meta[name=theme-color]').content = on ? (vil ? '#111b3a' : full ? '#1c1c21' : '#101013') : (vil ? '#bfe6ff' : full ? '#ffffff' : '#f2f4f6');
 }
 dark.addEventListener('change', theme);
 new MutationObserver(theme).observe($app, { childList: true });
@@ -1280,7 +1305,7 @@ function enterLeague(code = '') {
       await P.join(c, myCard(n)); entered(`'${P.mine().name}' 리그에 들어왔어요!`);
     }) }, '들어가기'));
 }
-const inviteFriends = () => { const m = P.mine(); return share({ title: '하루보카 친구 리그', text: `하루보카 '${m.name}' 리그에서 같이 영어 단어 공부해요! 초대 코드: ${P.showCode(m.code)}`, url: `${HOME_URL}?join=${m.code}` }); };
+const inviteFriends = () => { const m = P.mine(); return share({ title: '단어의숲 친구 리그', text: `단어의숲 '${m.name}' 리그에서 같이 영어 단어 공부해요! 초대 코드: ${P.showCode(m.code)}`, url: `${HOME_URL}?join=${m.code}` }); };
 function editNick() {
   const nick = nickField();
   sheet(h('h2', {}, '별명 바꾸기'), h('label', { class: 'field' }, h('span', {}, '내 별명 (8자까지)'), nick), h('button', { class: 'btn primary block', onclick: working(async () => { const n = nickOf(nick); if (!n) return; await P.send(myCard(n)); $sheet.close(); friendsPage(); }) }, '저장'));
@@ -1347,7 +1372,7 @@ let installer = null, step = 0, greeted = '';
 addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); installer = e; if (location.hash === '#settings') route(); });
 addEventListener('appinstalled', () => { installer = null; });
 const newcomer = () => !broken && !localStorage.getItem('vocab.welcomed') && !Object.keys(state.history).length && !Object.keys(state.cards).length;
-const INTRO = () => ({ title: '하루보카', text: '문장으로 익히는 무료 영어 단어 앱이에요. 공룡도 키울 수 있어요!', url: HOME_URL });
+const INTRO = () => ({ title: '단어의숲', text: '문장으로 익히는 무료 영어 단어 앱이에요. 공룡도 키울 수 있어요!', url: HOME_URL });
 async function share(x) {
   const data = x?.url ? x : INTRO();
   if (navigator.share) { try { return await navigator.share(data); } catch (e) { if (e.name === 'AbortError') return; } }
@@ -1358,9 +1383,9 @@ async function share(x) {
 function howInstall() {
   const li = (...x) => h('li', {}, ...x), b = (x) => h('b', {}, x);
   if (HERE.inapp) return outsideBox();
-  if (HERE.os === 'ios') return h('ol', { class: 'how' }, li(b('공유 버튼'), '을 눌러요. 네모에서 화살표가 위로 나온 모양이에요. 안 보이면 ', b('···'), ' 메뉴 안에 있어요.'), li(b('홈 화면에 추가'), '를 눌러요.'), li('홈 화면에 생긴 ', b('하루보카'), '를 열어요.'), invite && li('친구 리그에서 초대 코드 ', b(P.showCode(invite)), '를 넣어요.'));
-  if (installer) return h('button', { class: 'btn primary block', onclick: async () => { const x = installer; installer = null; x.prompt(); const r = await x.userChoice; if (r.outcome === 'accepted') toast('홈 화면에 하루보카가 생겨요.'); } }, '앱으로 설치하기');
-  return h('ol', { class: 'how' }, li('크롬 오른쪽 위의 ', b('⋮'), ' 메뉴를 눌러요.'), li(b('홈 화면에 추가'), '나 ', b('앱 설치'), '를 눌러요.'), li('홈 화면에 생긴 ', b('하루보카'), '를 열어요.'));
+  if (HERE.os === 'ios') return h('ol', { class: 'how' }, li(b('공유 버튼'), '을 눌러요. 네모에서 화살표가 위로 나온 모양이에요. 안 보이면 ', b('···'), ' 메뉴 안에 있어요.'), li(b('홈 화면에 추가'), '를 눌러요.'), li('홈 화면에 생긴 ', b('단어의숲'), '을 열어요.'), invite && li('친구 리그에서 초대 코드 ', b(P.showCode(invite)), '를 넣어요.'));
+  if (installer) return h('button', { class: 'btn primary block', onclick: async () => { const x = installer; installer = null; x.prompt(); const r = await x.userChoice; if (r.outcome === 'accepted') toast('홈 화면에 단어의숲이 생겨요.'); } }, '앱으로 설치하기');
+  return h('ol', { class: 'how' }, li('크롬 오른쪽 위의 ', b('⋮'), ' 메뉴를 눌러요.'), li(b('홈 화면에 추가'), '나 ', b('앱 설치'), '를 눌러요.'), li('홈 화면에 생긴 ', b('단어의숲'), '을 열어요.'));
 }
 function outsideBox() {
   const here = HOME_URL + (invite && `?join=${invite}`), to = outside(HERE, here), name = HERE.os === 'ios' ? '사파리' : '크롬';
@@ -1377,7 +1402,7 @@ function welcome() {
   const choice = (on, title, about, onclick) => h('button', { class: 'opt', 'aria-pressed': on, onclick: () => { onclick(); buzz(HAPTIC.tap); persist(); welcome(); } }, h('b', {}, title), h('span', {}, about));
   const dinos = state.game.mates, picked = G.DINOS.find((m) => dinos[m.id]);
   const body = {
-    hello: () => [h('div', { class: 'trio3' }, ['leaf', 'fire', 'water'].map((x, i) => buddy(svg, {}, i === 1 ? 'happy' : 'calm', x, i === 1 ? 1 : 0))), h('h1', {}, '하루보카'), h('p', { class: 'lead2' }, invite ? '친구가 리그에 초대했어요' : '문장으로 익히는 영어 단어'),
+    hello: () => [h('div', { class: 'trio3' }, ['leaf', 'fire', 'water'].map((x, i) => buddy(svg, {}, i === 1 ? 'happy' : 'calm', x, i === 1 ? 1 : 0))), h('h1', {}, '단어의숲'), h('p', { class: 'lead2' }, invite ? '친구가 리그에 초대했어요' : '문장으로 익히는 영어 단어'),
       HERE.inapp ? outsideBox() : h('ul', { class: 'why' }, [['pen', '문장 속 빈칸을 채우며 배워요'], ['again', '잊을 때쯤 다시 물어봐요'], ['good', '공부하면 캐릭터가 자라요']].map(([ic, x]) => h('li', {}, line(ic), x))),
       h('p', { class: 'dim small' }, '가입 없이 무료로 써요. 기록은 이 기기에만 저장돼요.', C.counting() && ' 몇 명이 쓰는지만 익명으로 세고, 설정에서 끌 수 있어요.')],
     install: () => [h('h1', {}, '홈 화면에 두면 편해요'), h('p', { class: 'dim' }, HERE.os === 'ios' ? '아이폰은 홈 화면에 추가한 앱에 기록이 따로 저장돼요. 그래서 시작하기 전에 먼저 추가하는 게 좋아요.' : '앱처럼 바로 열 수 있고, 인터넷이 없어도 공부할 수 있어요.'), howInstall()],
