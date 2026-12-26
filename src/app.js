@@ -12,6 +12,7 @@ import { MOODS, buddy, itemPic, layers, live } from './buddy.js';
 import { MOVES, line as palLine, petLine, reaction } from './pal.js';
 import * as F from './focus.js';
 import { isListen, listenQueue } from './listen.js';
+import * as P from './friends.js';
 import { AMOUNTS, LEVELS, outside, steps, where } from './start.js';
 import { HAPTIC, NOTES, chime, comboNotes, vibration, vibeLevel, playKey, playFanfare, balloon, dragToClose } from './feel.js';
 import { findStar, toggleStar, starQueue } from './stars.js';
@@ -141,6 +142,7 @@ function home() {
     playing() && buddyCard(t),
     weekCard(days, t),
     h('section', { class: 'card list' },
+      leagueOn() && leagueTile(),
       h('a', { class: 'tile', href: '#topics' }, h('span', { class: 'ic' }, pic('topics')), h('span', {}, '학습 주제', h('small', {}, topicNames())), chev()),
       h('a', { class: 'tile', href: '#stars' }, h('span', { class: 'ic y' }, pic('star')), h('span', {}, '별표 문장', h('small', {}, '좋아하는 문장 모음')), h('b', {}, `${state.stars.length}개`), chev()),
       Object.keys(state.cards).length > 0 && !!window.speechSynthesis && h('button', { class: 'tile', onclick: () => startFocus('listen') }, h('span', { class: 'ic g' }, line('word')), h('span', {}, '듣기 연습', h('small', {}, '배운 단어를 듣고 써 보기')), h('b', {}, '10문제'), chev()),
@@ -1167,6 +1169,100 @@ function settings() {
   globalThis.caches?.keys().then((ks) => { const k = ks.filter((x) => x.startsWith('haru-voca-')).at(-1); if (k) ver.textContent = `버전 ${k.slice(-6)}`; });
 }
 
+// ── 친구 리그 ──
+const WHY = { offline: '인터넷 연결을 확인하고 다시 시도해 주세요.', missing: '그 코드의 리그를 찾지 못했어요. 코드를 다시 확인해 주세요.', out: '이 리그에서 나왔어요. 다시 들어가려면 초대 코드가 필요해요.', full: '오늘은 접속이 많아요. 내일 다시 시도해 주세요.', lost: '접속 정보가 만료됐어요. 초대 코드로 다시 들어와 주세요.' };
+const why = (e) => WHY[e.kind] ?? '지금은 연결할 수 없어요. 잠시 뒤에 다시 시도해 주세요.';
+let invite = '';
+try {
+  const code = P.ready() && P.codeIn(new URLSearchParams(location.search).get('join'));
+  if (code) localStorage.setItem('haru.invite', code);
+  if (location.search) history.replaceState(null, '', location.pathname + location.hash);
+  invite = (P.ready() && P.codeIn(localStorage.getItem('haru.invite'))) || '';
+} catch { /* 초대 없이 연다 */ }
+const setInvite = (code) => { invite = code; if (code) localStorage.setItem('haru.invite', code); else localStorage.removeItem('haru.invite'); };
+const leagueOn = () => P.ready() && playing();
+const myCard = (nick = P.mine()?.nick) => P.card(state, now(), nick);
+const leagueNow = () => { const m = P.mine(); return P.board(m.rows ?? [], m.uid, myCard(), now()); };
+/** 내 점수를 올리고 순위를 받는다. 자주 열어도 서버에는 가끔만 묻는다. */
+let sending = null, triedAt = 0;
+function syncLeague(force) {
+  if (!leagueOn() || !P.mine() || broken) return Promise.resolve();
+  if (sending) return sending;
+  if (!force && Date.now() - Math.max(P.mine().seen || 0, triedAt) < 3 * 60000) return Promise.resolve();
+  triedAt = Date.now();
+  return sending = P.send(myCard()).then(P.load).finally(() => { sending = null; });
+}
+const leagueText = () => { const m = P.mine(); if (!m) return ['친구와 주간 점수 겨루기', '']; const b = leagueNow(); return [b.list.length < 2 ? '친구를 초대해 보세요' : b.above ? `${num(b.gap)}점 더 모으면 ${b.above.nick} 추월` : b.list[0].xp ? '지금 1등이에요' : '이번 주 첫 점수를 내 보세요', b.list.length < 2 ? '' : `${b.rank}위`]; };
+function leagueTile() {
+  const draw = () => { const [a, b] = leagueText(); return h('a', { class: 'tile', href: '#friends' }, h('span', { class: 'ic y' }, pic('trophy')), h('span', {}, '친구 리그', h('small', {}, a)), b && h('b', {}, b), chev()); };
+  let el = draw();
+  syncLeague().then(() => { if (el.isConnected) { const x = draw(); el.replaceWith(x); el = x; } }, () => {});
+  return el;
+}
+const nickField = () => h('input', { type: 'text', maxLength: 10, value: P.mine()?.nick ?? localStorage.getItem('haru.nick') ?? '', placeholder: '예: 지호', autocomplete: 'off' });
+/** 버튼을 누르는 동안 두 번 눌리지 않게 막고, 실패하면 까닭을 알린다. */
+const working = (run) => async (e) => {
+  const b = e.currentTarget; if (b.disabled) return;
+  b.disabled = true;
+  try { await run(); } catch (x) { if (!x.kind) console.error(x); toast(why(x)); if (['out', 'lost'].includes(x.kind)) { $sheet.close(); if (location.hash === '#friends') friendsPage(); } } finally { b.disabled = false; }
+};
+const nickOf = (input) => { const n = P.cleanNick(input.value); if (!n) { toast('별명을 적어 주세요.'); input.focus(); return ''; } localStorage.setItem('haru.nick', n); return n; };
+const SHARED = '별명, 주간 점수, 연속 학습일, 캐릭터만 같은 리그 친구에게 보여요. 공부한 단어와 기록은 올리지 않아요.';
+function entered(text) { setInvite(''); $sheet.close(); ding(NOTES.level, 0.13); buzz(HAPTIC.ok); toast(text); go('#friends'); syncLeague(true).then(() => location.hash === '#friends' && friendsPage(), () => {}); }
+function makeLeague() {
+  const nick = nickField(), name = h('input', { type: 'text', maxLength: 12, placeholder: '예: 영어 모임', autocomplete: 'off' });
+  sheet(h('h2', {}, '새 리그 만들기'), h('label', { class: 'field' }, h('span', {}, '내 별명 (8자까지)'), nick), h('label', { class: 'field' }, h('span', {}, '리그 이름'), name), h('p', { class: 'dim small' }, SHARED),
+    h('button', { class: 'btn primary block', onclick: working(async () => { const n = nickOf(nick); if (!n) return; await P.create(P.cleanNick(name.value) || '우리 리그', myCard(n)); entered('리그를 만들었어요. 친구를 초대해 보세요!'); }) }, '만들기'));
+}
+function enterLeague(code = '') {
+  const nick = nickField(), input = h('input', { type: 'text', value: code && P.showCode(code), placeholder: '예: ABCD-EFGH', autocomplete: 'off', autocapitalize: 'characters', spellcheck: false }), old = P.mine();
+  const title = h('h2', {}, code ? '친구 리그 초대' : '초대 코드로 들어가기');
+  if (code) P.peek(code).then((n) => { title.textContent = `'${n}' 리그에 초대받았어요`; }, (e) => { if (e.kind === 'missing') toast(why(e)); });
+  sheet(title, h('label', { class: 'field' }, h('span', {}, '내 별명 (8자까지)'), nick), h('label', { class: 'field' }, h('span', {}, '초대 코드'), input),
+    old && h('p', { class: 'small' }, `지금 있는 '${old.name}' 리그에서는 나가게 돼요.`), h('p', { class: 'dim small' }, SHARED),
+    h('button', { class: 'btn primary block', onclick: working(async () => {
+      const n = nickOf(nick), c = P.codeIn(input.value);
+      if (!n) return;
+      if (!c) return toast('초대 코드는 글자와 숫자 8자리예요.');
+      if (c === old?.code) { setInvite(''); $sheet.close(); return toast('이미 들어와 있는 리그예요.'); }
+      await P.join(c, myCard(n)); entered(`'${P.mine().name}' 리그에 들어왔어요!`);
+    }) }, '들어가기'));
+}
+const inviteFriends = () => { const m = P.mine(); return share({ title: '하루보카 친구 리그', text: `하루보카 '${m.name}' 리그에서 같이 영어 단어 공부해요! 초대 코드: ${P.showCode(m.code)}`, url: `${HOME_URL}?join=${m.code}` }); };
+function editNick() {
+  const nick = nickField();
+  sheet(h('h2', {}, '별명 바꾸기'), h('label', { class: 'field' }, h('span', {}, '내 별명 (8자까지)'), nick), h('button', { class: 'btn primary block', onclick: working(async () => { const n = nickOf(nick); if (!n) return; await P.send(myCard(n)); $sheet.close(); friendsPage(); }) }, '저장'));
+}
+const leaveLeague = () => sheet(h('h2', {}, '리그에서 나갈까요?'), h('p', { class: 'dim' }, '서버에 있는 내 별명과 점수를 지워요. 이 폰의 학습 기록은 그대로예요.'), h('button', { class: 'btn danger block', onclick: working(async () => { await P.leave(); $sheet.close(); toast('리그에서 나왔어요.'); friendsPage(); }) }, '나가기'));
+const memberSheet = (r) => sheet(h('div', { class: 'center' }, h('div', { class: 'big' }, buddy(svg, r.look.wear, 'happy', r.look.kind, r.look.stage)), h('h2', {}, r.nick), h('p', { class: 'dim' }, `이번 주 ${num(r.xp)}점 · 지난주 ${num(r.before)}점 · 연속 ${num(r.streak)}일`)),
+  P.mine().owner && r.uid !== P.mine().uid && h('button', { class: 'btn danger block', onclick: working(async () => { await P.kick(r.uid); $sheet.close(); toast(`${r.nick} 님을 내보냈어요.`); friendsPage(); }) }, '리그에서 내보내기'));
+function friendsPage(fresh) {
+  if (!P.ready()) return go('#home');
+  const m = P.mine();
+  if (!playing()) return page('#home', h('h1', {}, '친구 리그'), h('section', { class: 'card' }, h('p', {}, '점수로 겨루는 곳이라 게임 효과가 켜져 있어야 해요.'), h('button', { class: 'btn primary block', onclick: () => { state.settings.game = true; persist(); friendsPage(true); } }, '게임 효과 켜기')));
+  if (!m) {
+    page('#home', h('h1', {}, '친구 리그'),
+      h('section', { class: 'card center' }, h('div', { class: 'trio3' }, me('happy')), h('h2', {}, '친구와 주간 점수를 겨뤄요'), h('p', { class: 'dim', style: 'margin-bottom:18px;word-break:keep-all' }, '공부해서 모은 점수로 순위가 정해지고, 월요일마다 새로 시작해요.'),
+        h('button', { class: 'btn primary block', onclick: makeLeague }, '새 리그 만들기'), h('button', { class: 'btn block', style: 'margin-top:10px', onclick: () => enterLeague(invite) }, '초대 코드로 들어가기')),
+      h('p', { class: 'dim small', style: 'margin:0 4px' }, SHARED));
+    if (fresh && invite) enterLeague(invite);
+    return;
+  }
+  const b = leagueNow(), alone = b.list.length < 2;
+  page('#home', h('h1', {}, m.name),
+    h('section', { class: 'card' }, h('div', { class: 'row between' }, h('h2', {}, alone ? '아직 혼자예요' : b.above ? `${num(b.gap)}점 더 모으면 추월해요` : b.list[0].xp ? '지금 1등이에요' : '새로운 한 주예요'), h('span', { class: 'dim small' }, b.left === 1 ? '오늘까지' : `${b.left}일 남음`)),
+      b.winner && h('p', { class: 'small won' }, medalPic('gold'), `지난주 1등 ${b.winner.nick}, ${num(b.winner.before)}점`),
+      h('ol', { class: 'league pals' }, b.list.map((r) => { const x = { ...r, look: P.look(r) }; return h('li', { class: r.uid === m.uid ? 'me' : '' }, h('button', { onclick: () => memberSheet(x) }, h('b', {}, r.xp ? r.rank : '–'), buddy(svg, x.look.wear, 'calm', x.look.kind, x.look.stage), h('span', {}, r.nick, h('small', {}, `연속 ${num(r.streak)}일`)), h('span', {}, `${num(r.xp)}점`))); })),
+      h('button', { class: `btn block ${alone ? 'primary' : ''}`, style: 'margin-top:14px', onclick: inviteFriends }, '친구 초대하기'), h('p', { class: 'dim small center' }, `초대 코드 ${P.showCode(m.code)}`)),
+    h('section', { class: 'card' }, h('div', { class: 'set' }, h('span', {}, `내 별명 ${m.nick}`), h('button', { class: 'btn', onclick: editNick }, '바꾸기')), h('div', { class: 'set' }, h('span', {}, '다른 리그로 옮기기'), h('button', { class: 'btn', onclick: () => enterLeague() }, '코드 입력')), h('div', { class: 'set' }, h('span', {}, '이 리그에서'), h('button', { class: 'btn', onclick: leaveLeague }, '나가기'))),
+    h('p', { class: 'dim small', style: 'margin:0 4px' }, `${SHARED} 4주 넘게 쉰 친구는 순위에서 빠져요.`));
+  if (fresh) {
+    syncLeague(true).then(() => { if (location.hash === '#friends' && !$sheet.open) { const y = scrollY; friendsPage(); scrollTo(0, y); } }, (e) => { if (location.hash === '#friends') { toast(why(e)); if (['out', 'lost'].includes(e.kind)) friendsPage(); } });
+    if (invite) { if (invite === m.code) setInvite(''); else enterLeague(invite); }
+  }
+}
+document.addEventListener('visibilitychange', () => { if (document.hidden && leagueOn() && P.mine() && !broken) P.send(myCard()).catch(() => {}); });
+
 // ── 처음 온 사람, 설치, 알리기 ──
 const HERE = where(navigator.userAgent, { standalone: matchMedia('(display-mode: standalone)').matches || navigator.standalone === true, touch: navigator.maxTouchPoints });
 const HOME_URL = new URL('./', location.href).href.split(/[?#]/)[0];
@@ -1174,8 +1270,9 @@ let installer = null, step = 0, greeted = '';
 addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); installer = e; if (location.hash === '#settings') route(); });
 addEventListener('appinstalled', () => { installer = null; });
 const newcomer = () => !broken && !localStorage.getItem('vocab.welcomed') && !Object.keys(state.history).length && !Object.keys(state.cards).length;
-async function share() {
-  const data = { title: '하루보카', text: '문장으로 익히는 무료 영어 단어 앱이에요. 공룡도 키울 수 있어요!', url: HOME_URL };
+const INTRO = () => ({ title: '하루보카', text: '문장으로 익히는 무료 영어 단어 앱이에요. 공룡도 키울 수 있어요!', url: HOME_URL });
+async function share(x) {
+  const data = x?.url ? x : INTRO();
   if (navigator.share) { try { return await navigator.share(data); } catch (e) { if (e.name === 'AbortError') return; } }
   try { await navigator.clipboard.writeText(`${data.text}\n${data.url}`); toast('주소를 복사했어요. 대화창에 붙여 넣어 보내 주세요.'); }
   catch { sheet(h('h2', {}, '이 주소를 보내 주세요'), h('p', { style: 'user-select:all;-webkit-user-select:all;word-break:break-all' }, data.url)); }
@@ -1184,26 +1281,26 @@ async function share() {
 function howInstall() {
   const li = (...x) => h('li', {}, ...x), b = (x) => h('b', {}, x);
   if (HERE.inapp) return outsideBox();
-  if (HERE.os === 'ios') return h('ol', { class: 'how' }, li(b('공유 버튼'), '을 눌러요. 네모에서 화살표가 위로 나온 모양이에요. 안 보이면 ', b('···'), ' 메뉴 안에 있어요.'), li(b('홈 화면에 추가'), '를 눌러요.'), li('홈 화면에 생긴 ', b('하루보카'), '를 열어요.'));
+  if (HERE.os === 'ios') return h('ol', { class: 'how' }, li(b('공유 버튼'), '을 눌러요. 네모에서 화살표가 위로 나온 모양이에요. 안 보이면 ', b('···'), ' 메뉴 안에 있어요.'), li(b('홈 화면에 추가'), '를 눌러요.'), li('홈 화면에 생긴 ', b('하루보카'), '를 열어요.'), invite && li('친구 리그에서 초대 코드 ', b(P.showCode(invite)), '를 넣어요.'));
   if (installer) return h('button', { class: 'btn primary block', onclick: async () => { const x = installer; installer = null; x.prompt(); const r = await x.userChoice; if (r.outcome === 'accepted') toast('홈 화면에 하루보카가 생겨요.'); } }, '앱으로 설치하기');
   return h('ol', { class: 'how' }, li('크롬 오른쪽 위의 ', b('⋮'), ' 메뉴를 눌러요.'), li(b('홈 화면에 추가'), '나 ', b('앱 설치'), '를 눌러요.'), li('홈 화면에 생긴 ', b('하루보카'), '를 열어요.'));
 }
 function outsideBox() {
-  const to = outside(HERE, HOME_URL), name = HERE.os === 'ios' ? '사파리' : '크롬';
+  const here = HOME_URL + (invite && `?join=${invite}`), to = outside(HERE, here), name = HERE.os === 'ios' ? '사파리' : '크롬';
   return h('div', { class: 'note' }, h('b', {}, `${HERE.inapp} 안에서 열려 있어요`), h('p', {}, `여기서는 앱으로 설치할 수 없고 기록이 사라질 수 있어요. ${to ? '폰의 브라우저에서 열어 주세요.' : `메뉴에서 '${name}로 열기'나 '브라우저로 열기'를 눌러 주세요.`}`),
-    to ? h('a', { class: 'btn primary block', href: to }, '브라우저에서 열기') : h('button', { class: 'btn primary block', onclick: async () => { try { await navigator.clipboard.writeText(HOME_URL); toast(`주소를 복사했어요. ${name}에 붙여 넣어 주세요.`); } catch { toast(HOME_URL); } } }, '주소 복사하기'));
+    to ? h('a', { class: 'btn primary block', href: to }, '브라우저에서 열기') : h('button', { class: 'btn primary block', onclick: async () => { try { await navigator.clipboard.writeText(here); toast(`주소를 복사했어요. ${name}에 붙여 넣어 주세요.`); } catch { toast(here); } } }, '주소 복사하기'));
 }
 const haveSheet = () => sheet(h('h2', {}, '쓰던 기록 이어 가기'), h('p', { class: 'dim small' }, '백업 파일을 복원하면 학습 기록과 캐릭터가 모두 돌아와요.'),
   h('div', { class: 'row', style: 'flex-wrap:wrap' }, fileButton('백업 복원', '.json,application/json', (f) => { $sheet.close(); return restore(f); }), fileButton('단어 파일 가져오기', '.csv,text/csv', (f) => { $sheet.close(); return importCsv(f); })));
 /** 처음 온 사람에게 한 번만 보이는 안내 */
 function welcome() {
   const list = steps(HERE, !!installer), name = list[step = Math.min(step, list.length - 1)], end = step === list.length - 1, st = state.settings;
-  const finish = () => { localStorage.setItem('vocab.welcomed', '1'); step = 0; persist(); setTimeout(fetchMates, 500); go('#study'); };
+  const finish = () => { localStorage.setItem('vocab.welcomed', '1'); step = 0; persist(); setTimeout(fetchMates, 500); go(invite ? '#friends' : '#study'); };
   const move = () => { persist(); if (end) finish(); else { step++; welcome(); } };
   const choice = (on, title, about, onclick) => h('button', { class: 'opt', 'aria-pressed': on, onclick: () => { onclick(); buzz(HAPTIC.tap); persist(); welcome(); } }, h('b', {}, title), h('span', {}, about));
   const dinos = state.game.mates, picked = G.DINOS.find((m) => dinos[m.id]);
   const body = {
-    hello: () => [h('div', { class: 'trio3' }, ['leaf', 'fire', 'water'].map((x, i) => buddy(svg, {}, i === 1 ? 'happy' : 'calm', x, i === 1 ? 1 : 0))), h('h1', {}, '하루보카'), h('p', { class: 'lead2' }, '문장으로 익히는 영어 단어'),
+    hello: () => [h('div', { class: 'trio3' }, ['leaf', 'fire', 'water'].map((x, i) => buddy(svg, {}, i === 1 ? 'happy' : 'calm', x, i === 1 ? 1 : 0))), h('h1', {}, '하루보카'), h('p', { class: 'lead2' }, invite ? '친구가 리그에 초대했어요' : '문장으로 익히는 영어 단어'),
       HERE.inapp ? outsideBox() : h('ul', { class: 'why' }, [['pen', '문장 속 빈칸을 채우며 배워요'], ['again', '잊을 때쯤 다시 물어봐요'], ['good', '공부하면 캐릭터가 자라요']].map(([ic, x]) => h('li', {}, line(ic), x))),
       h('p', { class: 'dim small' }, '가입 없이 무료로 써요. 기록은 이 기기에만 저장돼요.')],
     install: () => [h('h1', {}, '홈 화면에 두면 편해요'), h('p', { class: 'dim' }, HERE.os === 'ios' ? '아이폰은 홈 화면에 추가한 앱에 기록이 따로 저장돼요. 그래서 시작하기 전에 먼저 추가하는 게 좋아요.' : '앱처럼 바로 열 수 있고, 인터넷이 없어도 공부할 수 있어요.'), howInstall()],
@@ -1224,17 +1321,17 @@ function welcome() {
   $app.replaceChildren(h('div', { class: `greet h-${name} ${greeted === name ? '' : 'in'}` },
     h('div', { class: 'top' }, step > 0 ? h('button', { onclick: () => { step--; welcome(); }, 'aria-label': '뒤로' }, svg('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true' }, svg('path', { d: 'M15 5l-7 7 7 7' }))) : h('i'), step > 0 ? bar({ done: step, goal: list.length - 1 }) : h('i')),
     h('div', { class: 'mid' }, body),
-    h('div', { class: 'foot' }, h('button', { class: `btn block ${later && !end ? '' : 'primary'}`, disabled: stuck, onclick: move }, stuck ? '공룡을 하나 골라 주세요' : end ? '첫 단어 배우기' : name === 'hello' ? (HERE.inapp ? '여기서 그냥 써 볼게요' : '시작하기') : later ? '설치하지 않고 써 볼게요' : '다음'),
+    h('div', { class: 'foot' }, h('button', { class: `btn block ${later && !end ? '' : 'primary'}`, disabled: stuck, onclick: move }, stuck ? '공룡을 하나 골라 주세요' : end ? (invite ? '친구 리그로 가기' : '첫 단어 배우기') : name === 'hello' ? (HERE.inapp ? '여기서 그냥 써 볼게요' : '시작하기') : later ? '설치하지 않고 써 볼게요' : '다음'),
       name === 'hello' && h('button', { class: 'plain', onclick: haveSheet }, '쓰던 기록이 있어요'))));
   greeted = name;
 }
 
 // ── 시작 ──
-const routes = { '#home': home, '#study': study, '#words': wordbook, '#wrong': wrongNote, '#stats': stats, '#topics': topicsPage, '#level': levelPage, '#stars': starsPage, '#pairs': pairsPage, '#play': playPage, '#dex': dexPage, '#settings': settings };
+const routes = { '#home': home, '#study': study, '#words': wordbook, '#wrong': wrongNote, '#stats': stats, '#topics': topicsPage, '#level': levelPage, '#stars': starsPage, '#pairs': pairsPage, '#play': playPage, '#friends': () => friendsPage(true), '#dex': dexPage, '#settings': settings };
 function route() { if (newcomer()) return welcome(); (routes[location.hash] ?? home)(); }
 function go(hash) { if (location.hash === hash) route(); else location.hash = hash; }
 /** 화면 넘김. 안쪽 화면은 오른쪽에서 밀려 들어오고, 돌아갈 때는 오른쪽으로 빠진다. */
-const depth = (hash) => ({ '#topics': 1, '#level': 1, '#stars': 1, '#play': 1, '#dex': 2, '#study': 2 }[hash] ?? 0);
+const depth = (hash) => ({ '#topics': 1, '#level': 1, '#stars': 1, '#play': 1, '#friends': 1, '#dex': 2, '#study': 2 }[hash] ?? 0);
 let lastHash = location.hash;
 function slide(draw) {
   const d = depth(location.hash) - depth(lastHash);
@@ -1280,7 +1377,8 @@ navigator.storage?.persist?.();
 try {
   const texts = await Promise.all(DECKS.map(async (d) => { const r = await fetch(d.file); if (!r.ok) throw new Error(d.file); return r.text(); }));
   builtin = DECKS.flatMap((d, i) => parseDeck(texts[i], d));
-  reindex(); route();
+  reindex(); if (invite && !newcomer()) history.replaceState(null, '', '#friends');
+  route();
   setTimeout(() => { fetchMates(); F.loadPairs().catch(() => {}); }, 1500);
 } catch (e) {
   $app.replaceChildren(h('div', { class: 'page' }, h('p', {}, '단어 파일을 불러오지 못했어요. 인터넷 연결을 확인하고 다시 열어 주세요.'), h('p', { class: 'dim small' }, e.message)));

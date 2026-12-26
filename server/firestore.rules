@@ -1,0 +1,30 @@
+rules_version = '2';
+// 친구 리그. 초대 코드를 아는 사람만 들어오고, 들어온 사람만 순위를 본다.
+service cloud.firestore {
+  match /databases/{db}/documents {
+    match /leagues/{code} {
+      function signed() { return request.auth != null; }
+      function league() { return /databases/$(db)/documents/leagues/$(code); }
+      function joined() { return exists(/databases/$(db)/documents/leagues/$(code)/members/$(request.auth.uid)); }
+      function num(x, max) { return x is int && x >= 0 && x <= max; }
+      function text(x, min, max) { return x is string && x.size() >= min && x.size() <= max; }
+
+      allow get: if signed();
+      allow create: if signed() && code.matches('^[A-HJ-NP-Z2-9]{8}$')
+        && request.resource.data.keys().hasOnly(['name', 'owner', 'at']) && text(request.resource.data.name, 1, 12)
+        && request.resource.data.owner == request.auth.uid && request.resource.data.at == request.time;
+
+      match /members/{uid} {
+        function ok(d) {
+          return d.keys().hasOnly(['nick', 'kind', 'stage', 'wear', 'week', 'xp', 'prev', 'streak', 'at'])
+            && text(d.nick, 1, 10) && text(d.kind, 1, 10) && num(d.stage, 2) && text(d.wear, 0, 60)
+            && d.week.matches('^20[0-9]{2}-[0-9]{2}-[0-9]{2}$') && num(d.xp, 50000) && num(d.prev, 50000) && num(d.streak, 20000)
+            && d.at == request.time;
+        }
+        allow read: if signed() && (request.auth.uid == uid || joined());
+        allow create, update: if signed() && request.auth.uid == uid && existsAfter(league()) && ok(request.resource.data);
+        allow delete: if signed() && (request.auth.uid == uid || get(league()).data.owner == request.auth.uid);
+      }
+    }
+  }
+}
