@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
-import { AT, BOX, GROW, VIL, people, points, village } from '../src/village.js';
+import { AT, BOX, GROW, VIL, people, plantOf, points, village } from '../src/village.js';
 const cards = (n, x = {}) => Object.fromEntries(Array.from({ length: n }, (_, i) => [`w${i}`, { interval: 1, ...x }]));
 test('오래 기억한 단어일수록 마을이 더 자란다', () => {
   assert.equal(points({ cards: cards(5) }), 5);
@@ -22,3 +22,4 @@ test('그림과 자리가 모두 있다', () => {
   for (const id of GROW.map((x) => x[1])) assert.ok(AT[id], id);
 });
 test('함께하는 공룡이 맨 앞에 선다', () => assert.deepEqual(people({ mate: 'b', mates: { a: {}, b: {}, c: {} } }), ['b', 'a', 'c']));
+test('단어 나무는 기억한 기간만큼 크다', () => assert.deepEqual([undefined, { interval: 3 }, { interval: 7 }, { interval: 35 }, { known: true, interval: 0 }].map(plantOf), [0, 0, 1, 2, 2]));

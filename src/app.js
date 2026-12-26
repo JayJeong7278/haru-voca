@@ -173,7 +173,7 @@ function villageTop(t, p) {
     things.push([`r${i}`, h('a', { class: 'folk', href: '#play', 'aria-label': `${G.nameOf(state, G.MATES.find((m) => m.id === id))} 보러 가기`, style: `left:${pc(x - k / 2)};top:${pc(y)};width:${pc(k)};--d:${-i * 0.7}s` }, buddy(svg, wear(id), i % 3 === 1 ? 'calm' : 'happy', id, G.stageOf(state, id)))]); });
   things.sort((a, b) => V.AT[a[0]][1] - V.AT[b[0]][1]);
   const tag = (x, y, text, b, onclick) => h('button', { class: 'tagv', style: `left:${pc(x)};top:${pc(y)}`, onclick }, text, b && h('b', {}, b)), news = p.newGoal - p.newDone, water = p.reviewGoal - p.reviewDone;
-  if (fresh.length) setTimeout(() => toast(`마을에 ${V.GROW.filter((g) => fresh.includes(g[1])).map((g) => g[2]).at(-1)}${fresh.length > 1 ? ` 말고도 ${fresh.length - 1}개가 더` : ''} 생겼어요.`), 600);
+  if (fresh.length) setTimeout(() => toast(`마을에 ${V.GROW.filter((g) => fresh.includes(g[1])).map((g) => g[2]).at(-1)}${fresh.length > 1 ? ` 말고도 ${fresh.length - 1}개가 더` : fresh[0].startsWith('house') ? '이' : '가'} 생겼어요.`), 600);
   return h('section', { class: 'top-v' },
     h('div', { class: 'row between' }, h('div', {}, h('span', { class: 'small day' }, `${+t.slice(5, 7)}월 ${+t.slice(8)}일 ${'일월화수목금토'[T.weekday(t)]}요일`), h('h1', {}, '단어의숲')), h('a', { class: 'plate', href: '#words' }, '외운 단어 ', h('b', {}, S.learnedCount(state)))),
     h('div', { class: 'stage' }, img('land'), ...things.map((x) => x[1]).filter(Boolean),
@@ -478,8 +478,8 @@ function drawPick() {
   sitting();
   $app.replaceChildren(h('div', { class: 'study' }, studyTop(),
     h('div', { class: 'q' }, h('div', { class: 'qcard' }, h('div', { class: 'tags' }, h('span', { class: 'tag' }, '헷갈리는 짝')),
-      h('div', { class: 'ko' }, dialog(ex.ko.split(' // ').map(koNodes))),
       h('div', { class: 'en', lang: 'en' }, dialog([[ex.pre.replaceAll(' // ', ' – '), h('span', { class: `gap ${over ? 'ok' : ''}` }, over ? ex.answer : ' '), ex.post.replaceAll(' // ', ' – ')]])),
+      h('div', { class: 'ko' }, dialog(ex.ko.split(' // ').map(koNodes))),
       over && compare(pair, item.answer)),
     !over && (pal ? h('div', { class: 'talk' }, h('div', { class: 'msg' }, said), pal.el) : h('div', { class: 'msg' }, said))),
     h('div', { class: 'picks' }, over ? [h('div', { class: `msg ${right ? 'good' : 'bad'}`, role: 'status' }, line(right ? 'good' : 'again'), said), h('button', { class: 'next', onclick: next }, '다음 문제')]
@@ -702,6 +702,14 @@ function studyTop() {
   const p = drill ?? S.progress(state, words, now()), back = !drill ? ['#home', '홈으로'] : drill.focus === 'pairs' ? ['#pairs', '짝 모음으로'] : drill.focus === 'listen' ? ['#home', '홈으로'] : drill.focus ? ['#wrong', '오답노트로'] : ['#stars', '별표 문장으로'];
   return h('div', { class: 'top' }, h('button', { onclick: () => go(back[0]), 'aria-label': back[1] }, svg('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true' }, svg('path', { d: 'M15 5l-7 7 7 7' }))), bar(p), h('span', { class: 'small dim' }, `${p.done}/${p.goal}`));
 }
+/** 이 단어의 나무. 오래 기억할수록 크고, 틀린 단어는 시들었다가 맞히면 살아난다. */
+function plant() {
+  const c = state.cards[q.id], over = q.phase === 'done', size = V.plantOf(c), grew = over && !q.failed && !q.watered;
+  if (over) q.watered = true;
+  const dry = q.failed || (!over && q.kind === 'retry');
+  return h('div', { class: `plant p${size} ${dry ? 'dry' : ''} ${grew ? 'water' : ''}`, role: 'img', 'aria-label': dry ? '시든 나무' : ['새싹', '어린나무', '큰 나무'][size] },
+    h('img', { src: `${V.VIL}${['bud', 'tree0', 'tree4'][size]}.webp`, alt: '' }), grew && [0, 1, 2].map((i) => h('i', { style: `--i:${i}` })));
+}
 function drawStudy() {
   const { ex, word, phase } = q, ears = q.listen && phase === 'ask'; // 듣기 문제는 답하기 전까지 뜻을 가린다
   const pre = ex.pre.split(' // '), post = ex.post.split(' // ');
@@ -714,9 +722,10 @@ function drawStudy() {
   $app.replaceChildren(h('div', { class: 'study' },
     studyTop(),
     h('div', { class: 'q' }, h('div', { class: 'qcard' },
-      h('div', { class: 'tags' }, h('span', { class: 'tag' }, q.listen ? '듣기' : kind), q.golden && h('span', { class: 'tag gold' }, '황금 문제 ×3'), q.kind === 'new' && word.level && h('span', {}, `${TOPICS.find((d) => d.topic === word.topic)?.name ?? ''} · 난이도 ${word.level}`), when && h('span', {}, when)),
-      h('div', { class: `ko ${ears ? 'mask' : ''}` }, ears && hearBox(), ex.ko ? dialog(ex.ko.split(' // ').map(koNodes)) : null, h('div', { class: ex.ko ? 'gloss' : '' }, word.meaning)),
-      h('div', { class: 'en', lang: word.lang }, dialog(lines))),
+      h('div', { class: 'tags' }, h('span', { class: 'tag' }, q.listen ? '듣기' : kind), q.golden && h('span', { class: 'tag gold' }, '황금 문제 ×3'), q.kind === 'new' && !q.golden && word.level && h('span', {}, `${TOPICS.find((d) => d.topic === word.topic)?.name ?? ''} · 난이도 ${word.level}`), when && h('span', {}, when)),
+      plant(),
+      h('div', { class: 'en', lang: word.lang }, dialog(lines)),
+      h('div', { class: `ko ${q.listen ? 'ears' : ''} ${ears ? 'mask' : ''}` }, ears && hearBox(), ex.ko ? dialog(ex.ko.split(' // ').map(koNodes)) : null, h('div', { class: ex.ko ? 'gloss' : '' }, word.meaning))),
     phase === 'done' && state.memos[q.id] && h('div', { class: 'memo small' }, `메모: ${state.memos[q.id]}`),
     sitting() ? h('div', { class: 'talk' }, foot, pal.el) : foot),
     phase === 'done' ? afterPanel() : typing()));
@@ -1197,8 +1206,8 @@ const dark = matchMedia('(prefers-color-scheme: dark)');
 function theme() {
   const { mode } = state.settings, on = mode === 'dark' || (mode === 'auto' && dark.matches);
   document.documentElement.dataset.theme = on ? 'dark' : 'light';
-  const full = !!document.querySelector('.study'), vil = !!document.querySelector('.vil'); // 학습 화면은 바탕이 카드 색이라 상태 표시줄도 맞춘다
-  document.querySelector('meta[name=theme-color]').content = on ? (vil ? '#111b3a' : full ? '#1c1c21' : '#101013') : (vil ? '#bfe6ff' : full ? '#ffffff' : '#f2f4f6');
+  const vil = !!document.querySelector('.vil,.study,.done'); // 마을, 학습, 완료 화면은 하늘색에 상태 표시줄도 맞춘다
+  document.querySelector('meta[name=theme-color]').content = on ? (vil ? '#111b3a' : '#101013') : (vil ? '#bfe6ff' : '#f2f4f6');
 }
 dark.addEventListener('change', theme);
 new MutationObserver(theme).observe($app, { childList: true });

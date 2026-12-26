@@ -7,6 +7,8 @@ export const GROW = [[3, 'tree6', '첫 나무'], [15, 'tree3', '연못가 나무
   [200, 'tree0', '언덕 위 나무'], [300, 'tree4', '노란 열매 나무'], [450, 'house2', '보라 알집'], [650, 'tree1', '빨간 열매 나무'], [900, 'tree5', '울타리 나무']];
 /** 단어 하나가 주는 점수: 만나면 1, 일주일 넘게 기억하면 2, 외우면 4 */
 export const worth = (c) => (c.known || c.interval >= 35 ? 4 : c.interval >= 7 ? 2 : 1);
+/** 단어 하나의 나무: 0 새싹, 1 어린나무(7일 이상), 2 큰 나무(35일 이상) */
+export const plantOf = (c) => (c ? { 1: 0, 2: 1, 4: 2 }[worth(c)] : 0);
 export const points = (state) => Object.values(state.cards).reduce((n, c) => n + worth(c), 0);
 /** 지금 있는 것들과 다음에 생길 것 */
 export function village(state) {
