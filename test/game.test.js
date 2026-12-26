@@ -134,3 +134,21 @@ test('캐릭터와 옷의 모든 조합에 그림 파일이 있다', () => {
   for (const m of G.MATES) for (const n of m.dino ? [0, 1, 2] : [0]) for (const color of [undefined, 'blue', 'violet']) for (const mood of ['calm', 'happy', 'wow', 'sad', 'blink'])
     for (const x of G.ITEMS) for (const f of layers({ color, ...(x.slot !== 'color' && { [x.slot]: x.id }) }, mood, m.id, n)) assert.ok(statSync(f).size > 500, `${f}: 빈 그림`);
 });
+
+test('첫 알은 무료이고 문제를 풀면 금이 가다가 태어난다', () => {
+  const s = S.newState(T); s.game.gems = 10;
+  assert.equal(G.takeEgg(s, 'x', 6), false); assert.equal(G.takeEgg(s, 'warm', 6), true); assert.equal(s.game.gems, 10); assert.equal(G.takeEgg(s, 'cool', 6), false, '한 번에 하나');
+  const seen = []; for (let i = 0; i < 6; i++) { G.warm(s); seen.push(G.crackOf(s.game.egg)); }
+  assert.deepEqual(seen, [0, 1, 1, 2, 2, 2]); assert.ok(G.ripe(s.game.egg)); assert.equal(G.warm(s), false);
+  assert.deepEqual(validate(structuredClone(s)).game.egg, { kind: 'warm', n: 6, need: 6 });
+  for (const bad of [{ kind: 'zz', n: 0, need: 1 }, { kind: 'warm', n: 'x', need: 1 }, 3]) assert.equal(validate({ ...structuredClone(s), game: { ...structuredClone(s.game), egg: bad } }).game.egg, null);
+  assert.equal(G.hatch(s, () => 0.99), 'lava'); assert.equal(s.game.mate, 'lava'); assert.equal(s.game.egg, null); assert.equal(G.hatch(s), null);
+});
+test('산 알에서는 없는 공룡만 같은 확률로 나오고, 다 모으면 살 수 없다', () => {
+  assert.deepEqual(G.EGGS.flatMap((e) => e.ids).sort(), G.DINOS.map((m) => m.id).sort());
+  const count = {}; for (let i = 0; i < 300; i++) { const s = S.newState(T); G.takeEgg(s, 'cool'); const id = G.hatch(s, () => i / 300); count[id] = (count[id] ?? 0) + 1; }
+  assert.deepEqual(count, { water: 100, wind: 100, steel: 100 });
+  const s = S.newState(T); G.takeEgg(s, 'warm'); G.hatch(s); s.game.gems = 299; assert.equal(G.takeEgg(s, 'cool'), false);
+  s.game.gems = 1800; for (const k of ['warm', 'cool', 'cool', 'cool', 'earth', 'earth']) { assert.equal(G.takeEgg(s, k), true); assert.ok(G.ripe(s.game.egg)); G.hatch(s); }
+  assert.equal(s.game.gems, 0); assert.equal(G.dexCount(s), 7); s.game.gems = 999; for (const e of G.EGGS) assert.equal(G.takeEgg(s, e.kind), false); assert.equal(s.game.gems, 999);
+});

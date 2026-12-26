@@ -60,8 +60,45 @@ export function buy(state, id) {
   g.gems -= priceOf(state, m); g.mates[id] = newMate(); g.mate = id;
   return true;
 }
+/** 공룡알. 알마다 태어날 수 있는 속성이 정해져 있고, 그 안에서는 모두 같은 확률이다. */
+export const EGGS = [
+  { kind: 'warm', name: '따뜻한 알', ids: ['fire', 'lava'] }, { kind: 'cool', name: '시원한 알', ids: ['water', 'wind', 'steel'] }, { kind: 'earth', name: '포근한 알', ids: ['leaf', 'stone'] },
+];
+export const EGG_PRICE = 300;
+/** 이 알에서 태어날 수 있는 공룡. 이미 함께 사는 공룡은 나오지 않는다. */
+export const inEgg = (state, kind) => DINOS.filter((m) => EGGS.find((e) => e.kind === kind)?.ids.includes(m.id) && !state.game.mates[m.id]);
+export const eggPrice = (state) => (DINOS.some((m) => state.game.mates[m.id]) ? EGG_PRICE : 0);
+/** 알을 하나 품는다. 첫 알은 무료이고 need문제를 풀어야 태어난다. 다이아로 산 알은 바로 깨울 수 있다. */
+export function takeEgg(state, kind, need = 0) {
+  const g = state.game, price = eggPrice(state);
+  if (g.egg || !inEgg(state, kind).length || g.gems < price) return false;
+  g.gems -= price; g.egg = { kind, n: 0, need: price ? 0 : need };
+  return true;
+}
+export const ripe = (egg) => egg.n >= egg.need;
+/** 금이 간 정도(0~2) */
+export const crackOf = (egg) => (ripe(egg) ? 2 : Math.floor((3 * egg.n) / egg.need));
+/** 문제를 하나 풀 때마다 알이 따뜻해진다. 금이 더 갔으면 true */
+export function warm(state) {
+  const e = state.game.egg;
+  if (!e || ripe(e)) return false;
+  const was = crackOf(e); e.n += 1;
+  return crackOf(e) > was;
+}
+/** 알에서 공룡이 태어난다. 태어난 공룡의 id를 돌려준다. */
+export function hatch(state, random = Math.random) {
+  const g = state.game;
+  if (!g.egg) return null;
+  const mine = inEgg(state, g.egg.kind), pool = mine.length ? mine : DINOS.filter((m) => !g.mates[m.id]);
+  g.egg = null;
+  if (!pool.length) return null;
+  const { id } = pool[Math.min(pool.length - 1, Math.floor(random() * pool.length))];
+  g.mates[id] = newMate(); g.mate = id;
+  return id;
+}
+export const eggOk = (e) => EGGS.some((x) => x.kind === e?.kind) && [e.n, e.need].every((n) => Number.isInteger(n) && n >= 0);
 export function choose(state, id) { if (state.game.mates[id]) state.game.mate = id; }
-export const blankGame = () => ({ xp: 0, gems: 100, mate: 'flame', mates: { flame: newMate() }, combo: 0, best: 0, days: {}, clears: {}, medals: {}, today: null, shown: '' });
+export const blankGame = () => ({ xp: 0, gems: 100, mate: 'flame', mates: { flame: newMate() }, combo: 0, best: 0, days: {}, clears: {}, medals: {}, today: null, shown: '', egg: null });
 
 /** 레벨. 한 단계 오르는 데 300점에서 시작해 100점씩 더 든다. */
 export function levelOf(xp) {
