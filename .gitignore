@@ -3,3 +3,5 @@ docs/
 node_modules/
 *.zip
 tools/village/out/
+tools/mon/out/
+__pycache__/
