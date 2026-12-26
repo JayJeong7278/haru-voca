@@ -1,13 +1,13 @@
 // VERSION은 `npm run release`가 파일 내용으로 계산해 넣는다.
-const VERSION = 'a3d7bf6905';
+const VERSION = '69f4ee7cdc';
 const FILES = ['./', 'index.html', 'style.css', 'manifest.webmanifest', 'src/app.js', 'src/srs.js', 'src/stats.js', 'src/answer.js', 'src/level.js', 'src/words.js', 'src/dict.js', 'src/etym.js', 'src/stars.js', 'src/feel.js', 'src/game.js', 'src/buddy.js', 'src/csv.js', 'src/store.js', 'words/en.txt', 'words/en-review.txt', 'words/toeic.txt', 'words/toefl.txt', 'words/biz.txt', 'words/trip.txt', 'words/etym.txt', 'fonts/Pretendard-Medium.subset.woff2', 'fonts/Pretendard-Bold.subset.woff2', 'icons/dict-192.png', 'icons/dict-512.png'];
-const CACHE = `haru-voca-r-${VERSION}`;
+const CACHE = `haru-voca-r-${VERSION}`, MON = 'haru-mon-1'; // 캐릭터 그림은 처음 볼 때 받아 따로 보관한다
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', (e) => {
   e.waitUntil(caches.keys().then(async (ks) => {
-    await Promise.all(ks.filter((k) => k.startsWith('haru-voca-') && k !== CACHE).map((k) => caches.delete(k)));
+    await Promise.all(ks.filter((k) => k.startsWith('haru-voca-') && k !== CACHE || (k.startsWith('haru-mon-') && k !== MON)).map((k) => caches.delete(k)));
     await self.clients.claim();
     // 스스로 다시 여는 기능이 없던 옛 버전 화면은 여기서 새로 연다. 기다리면 서로 막히므로 await하지 않는다.
     if (ks.some((k) => /^haru-voca-[0-9a-f]{10}$/.test(k))) {
@@ -17,5 +17,14 @@ self.addEventListener('activate', (e) => {
 });
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;
+  if (new URL(e.request.url).pathname.includes('/mon/')) {
+    return e.respondWith(caches.open(MON).then(async (c) => {
+      const hit = await c.match(e.request);
+      if (hit) return hit;
+      const r = await fetch(e.request);
+      if (r.ok) e.waitUntil(c.put(e.request, r.clone()));
+      return r;
+    }));
+  }
   e.respondWith(caches.open(CACHE).then((c) => c.match(e.request, { ignoreSearch: true })).then((r) => r ?? fetch(e.request)));
 });

@@ -8,7 +8,7 @@ import { load, save, validate } from './store.js';
 import * as D from './dict.js';
 import * as Y from './etym.js';
 import * as G from './game.js';
-import { buddy, itemPic } from './buddy.js';
+import { buddy, itemPic, layers } from './buddy.js';
 import { HAPTIC, NOTES, chime, comboNotes, vibration, vibeLevel, playKey, playFanfare, balloon, dragToClose } from './feel.js';
 import { findStar, toggleStar, starQueue } from './stars.js';
 
@@ -166,6 +166,15 @@ const playing = () => state.settings.game !== false;
 const ding = (notes, volume) => { if (state.settings.cheerSound !== false) chime(notes, volume); };
 const num = (n) => n.toLocaleString('ko-KR');
 const me = (mood, wear = G.mateOf(state).wear) => buddy(svg, wear, mood, state.game.mate, G.stageOf(state, state.game.mate));
+/** 인터넷이 없을 때도 보이도록, 함께하는 캐릭터와 다음 진화 모습을 미리 받아 둔다 */
+function fetchMates() {
+  if (!playing()) return;
+  const list = Object.keys(state.game.mates).flatMap((id) => {
+    const n = G.stageOf(state, id), { wear } = state.game.mates[id], next = G.DINOS.some((m) => m.id === id) && n < 2 ? [n, n + 1] : [n];
+    return next.flatMap((k) => ['calm', 'happy'].flatMap((mood) => layers(wear, mood, id, k)));
+  });
+  for (const src of new Set(list)) new Image().src = src;
+}
 const gems = (n, sign = '') => h('span', { class: 'gem', 'aria-label': `다이아 ${n}개` }, svg('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true' }, svg('path', { d: 'M6.5 3.5h11L22.5 9.5 12 21.5 1.5 9.5z', class: 'g1' }), svg('path', { d: 'M8 9.5h8L12 21.5zM6.5 3.5L8 9.5H1.5zM17.5 3.5L16 9.5h6.5z', class: 'g2' })), `${sign}${num(n)}`);
 const levelBar = (lv) => h('div', { class: 'lvbar' }, h('b', {}, `Lv.${lv.level}`), bar({ done: lv.have, goal: lv.need }), h('span', {}, `${num(lv.have)} / ${num(lv.need)}`));
 /** 어원 보기, 별표, 다시 듣기로도 오늘의 도전이 채워진다 */
@@ -1037,6 +1046,7 @@ try {
   const texts = await Promise.all(DECKS.map(async (d) => { const r = await fetch(d.file); if (!r.ok) throw new Error(d.file); return r.text(); }));
   builtin = DECKS.flatMap((d, i) => parseDeck(texts[i], d));
   reindex(); route();
+  setTimeout(fetchMates, 1500);
 } catch (e) {
   $app.replaceChildren(h('div', { class: 'page' }, h('p', {}, '단어 파일을 불러오지 못했어요. 인터넷 연결을 확인하고 다시 열어 주세요.'), h('p', { class: 'dim small' }, e.message)));
 }

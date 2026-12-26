@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import * as G from '../src/game.js';
 import * as S from '../src/srs.js';
 import { validate } from '../src/store.js';
-import { itemPic, buddy } from '../src/buddy.js';
+import { itemPic, buddy, layers } from '../src/buddy.js';
+import { statSync } from 'node:fs';
 const T = '2026-12-25', ok = { correct: true, hinted: false }, no = { correct: false, hinted: false };
 
 test('콤보는 힌트 없이 맞히면 오르고, 힌트는 그대로, 틀리면 끊긴다', () => {
@@ -127,4 +128,9 @@ test('공룡 그림은 단계마다 다르고 숫자가 깨지지 않는다', ()
   const all = G.DINOS.flatMap((m) => [0, 1, 2].map((n) => buddy(svg, {}, 'calm', m.id, n).replace(/bd\d+/g, '')));
   assert.equal(new Set(all).size, 21); assert.ok(all.every((x) => !/NaN|undefined/.test(x)));
   assert.equal(new Set(G.MATES.map((m) => m.id)).size, G.MATES.length);
+});
+
+test('캐릭터와 옷의 모든 조합에 그림 파일이 있다', () => {
+  for (const m of G.MATES) for (const n of m.dino ? [0, 1, 2] : [0]) for (const color of [undefined, 'blue', 'violet']) for (const mood of ['calm', 'happy', 'wow'])
+    for (const x of G.ITEMS) for (const f of layers({ color, ...(x.slot !== 'color' && { [x.slot]: x.id }) }, mood, m.id, n)) assert.ok(statSync(f).size > 500, `${f}: 빈 그림`);
 });
