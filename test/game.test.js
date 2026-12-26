@@ -152,3 +152,8 @@ test('산 알에서는 없는 공룡만 같은 확률로 나오고, 다 모으�
   s.game.gems = 1800; for (const k of ['warm', 'cool', 'cool', 'cool', 'earth', 'earth']) { assert.equal(G.takeEgg(s, k), true); assert.ok(G.ripe(s.game.egg)); G.hatch(s); }
   assert.equal(s.game.gems, 0); assert.equal(G.dexCount(s), 7); s.game.gems = 999; for (const e of G.EGGS) assert.equal(G.takeEgg(s, e.kind), false); assert.equal(s.game.gems, 999);
 });
+test('선물 코드는 기록 하나에 한 번만 받는다', () => {
+  const s = S.newState(T), [[print, n]] = Object.entries(G.GIFTS), was = s.game.gems;
+  assert.equal(G.openGift(s, 'toString'), null); assert.equal(G.openGift(s, print), n); assert.equal(s.game.gems, was + n);
+  const b = validate(structuredClone(s)); assert.equal(G.openGift(b, print), 0); assert.equal(b.game.gems, was + n); assert.equal(G.cleanCode(' ab-c 2'), 'ABC2');
+});

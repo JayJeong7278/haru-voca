@@ -96,6 +96,17 @@ export function hatch(state, random = Math.random) {
   g.mates[id] = newMate(); g.mate = id;
   return id;
 }
+/** 선물 코드. 코드는 적어 두지 않고 지문(SHA-256)만 둔다. 기록 하나에 한 번씩만 받는다. */
+export const GIFTS = { 'acb4cbc45ffa8703d321424840a6a6ce0dd8388df2329bc29248bfa4188baf5a': 2100 };
+export const cleanCode = (s) => s.toUpperCase().replace(/[^A-Z0-9]/g, '');
+/** 받은 다이아. 이미 받았으면 0, 없는 코드면 null */
+export function openGift(state, print) {
+  const g = state.game, n = Object.hasOwn(GIFTS, print) ? GIFTS[print] : null;
+  if (!n) return null;
+  if (g.gifts?.includes(print)) return 0;
+  g.gems += n; g.gifts = [...(g.gifts ?? []), print];
+  return n;
+}
 export const eggOk = (e) => EGGS.some((x) => x.kind === e?.kind) && [e.n, e.need].every((n) => Number.isInteger(n) && n >= 0);
 export function choose(state, id) { if (state.game.mates[id]) state.game.mate = id; }
 export const blankGame = () => ({ xp: 0, gems: 100, mate: 'flame', mates: { flame: newMate() }, combo: 0, best: 0, days: {}, clears: {}, medals: {}, today: null, shown: '', egg: null });

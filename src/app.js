@@ -1305,6 +1305,14 @@ function vibeTest() {
           h('p', { class: 'dim' }, '길게는 느껴지는데 글자를 칠 때 안 느껴지면, 진동 세기를 ‘강하게’로 바꿔 보세요.')],
     h('button', { class: 'btn primary block', style: 'margin-top:14px', onclick: vibeTest }, '다시 울려 보기'));
 }
+function giftSheet() {
+  const input = h('input', { type: 'text', autocomplete: 'off', autocapitalize: 'characters', spellcheck: false });
+  sheet(h('h2', {}, '선물 코드'), h('label', { class: 'field' }, h('span', {}, '받은 코드를 넣어 주세요'), input), h('button', { class: 'btn primary block', onclick: async () => {
+    const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(G.cleanCode(input.value))), n = G.openGift(state, [...new Uint8Array(bytes)].map((x) => x.toString(16).padStart(2, '0')).join(''));
+    if (!n) return toast(n === 0 ? '이미 받은 선물이에요.' : '코드를 다시 확인해 주세요.');
+    persist(); $sheet.close(); ding(NOTES.level, 0.13); buzz(HAPTIC.ok); go('#play'); toast(`다이아 ${num(n)}개를 받았어요!`);
+  } }, '선물 받기'));
+}
 function settings() {
   let taps = 0; // 버전을 다섯 번 누르면 주인 열쇠를 넣는 창이 열린다
   const ver = h('span', { class: 'dim small', onclick: () => { if (P.ready() && ++taps === 5) { taps = 0; ownerSheet(); } } }, '버전 확인 중');
@@ -1331,6 +1339,7 @@ function settings() {
       !HERE.standalone && h('button', { class: 'btn block', style: 'margin-top:10px', onclick: () => sheet(h('h2', {}, '앱으로 설치하기'), HERE.os === 'ios' && !HERE.inapp && h('p', { class: 'dim small' }, '홈 화면에 추가한 앱에는 기록이 따로 저장돼요. 이미 공부한 기록이 있으면 먼저 백업을 저장하고, 새로 연 앱에서 복원해 주세요.'), howInstall()) }, '앱으로 설치하는 방법')),
     C.counting() && h('section', { class: 'card' }, row('사용 인원 세기에 참여', h('input', { type: 'checkbox', checked: st.count, onchange: (e) => setCount(e.target.checked) })), h('p', { class: 'dim small' }, '이름이나 학습 기록 없이, 이 기기에서 처음 쓴 날과 마지막에 쓴 날만 서버에 남겨요.'),
       C.isOwner() && h('a', { class: 'btn block', href: '#people' }, '사용 인원 보기')),
+    playing() && h('section', { class: 'card' }, h('div', { class: 'set' }, h('span', {}, '선물 코드'), h('button', { class: 'btn', onclick: giftSheet }, '넣기'))),
     h('section', { class: 'card' }, h('div', { class: 'row between' }, ver, h('button', { class: 'btn', onclick: checkUpdate }, '업데이트 확인'))));
   globalThis.caches?.keys().then((ks) => { const k = ks.filter((x) => x.startsWith('haru-voca-')).at(-1); if (k) ver.textContent = `버전 ${k.slice(-6)}`; });
 }
