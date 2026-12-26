@@ -8,7 +8,8 @@ import { load, save, validate } from './store.js';
 import * as D from './dict.js';
 import * as Y from './etym.js';
 import * as G from './game.js';
-import { buddy, itemPic, layers } from './buddy.js';
+import { MOODS, buddy, itemPic, layers, live } from './buddy.js';
+import { MOVES, line as palLine, petLine, reaction } from './pal.js';
 import { HAPTIC, NOTES, chime, comboNotes, vibration, vibeLevel, playKey, playFanfare, balloon, dragToClose } from './feel.js';
 import { findStar, toggleStar, starQueue } from './stars.js';
 
@@ -171,9 +172,48 @@ function fetchMates() {
   if (!playing()) return;
   const list = Object.keys(state.game.mates).flatMap((id) => {
     const n = G.stageOf(state, id), { wear } = state.game.mates[id], next = G.DINOS.some((m) => m.id === id) && n < 2 ? [n, n + 1] : [n];
-    return next.flatMap((k) => ['calm', 'happy'].flatMap((mood) => layers(wear, mood, id, k)));
+    return next.flatMap((k) => (id === state.game.mate ? MOODS : ['calm', 'happy']).flatMap((mood) => layers(wear, mood, id, k)));
   });
   for (const src of new Set(list)) new Image().src = src;
+}
+const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+/** 움직이고 표정이 바뀌는 캐릭터 */
+function makePal() {
+  const pic = live(svg, G.mateOf(state).wear, state.game.mate, G.stageOf(state, state.game.mate)), body = h('div', { class: 'body' }, pic), el = h('div', { class: 'pal' }, body);
+  let rest;
+  const move = (name) => { if (!still()) body.animate(MOVES[name][0], { duration: MOVES[name][1], easing: 'ease-in-out' }); };
+  /** 튀어나오는 별이나 하트 */
+  const burst = (n, d) => {
+    if (still()) return;
+    for (let i = 0; i < n; i++) {
+      const a = Math.PI * (1.12 + (0.76 * (i + 0.5)) / n), far = 46 + Math.random() * 26, to = `translate(${Math.cos(a) * far}px,${Math.sin(a) * far}px)`;
+      const s = svg('svg', { viewBox: '0 0 24 24', class: 'bit', 'aria-hidden': 'true' }, svg('path', { d, style: `fill:${d === HEART ? '#ff5c8a' : ['#ffc53d', '#ff8a3d', '#4dabf7'][i % 3]}` }));
+      el.append(s);
+      s.animate([{ transform: 'scale(.2)', opacity: 0 }, { transform: `${to} scale(1)`, opacity: 1, offset: 0.45 }, { transform: `${to} translateY(-10px) scale(.6)`, opacity: 0 }], { duration: 800 + Math.random() * 300, delay: i * 25, fill: 'backwards', easing: 'cubic-bezier(.2,.7,.4,1)' }).onfinish = () => s.remove();
+    }
+  };
+  /** ms가 있으면 그 뒤에 평소 얼굴로 돌아온다 */
+  const react = (r, ms, d = STAR) => {
+    clearTimeout(rest); pic.dataset.mood = r.mood; move(r.move); burst(r.burst ?? 0, d);
+    if (ms) rest = setTimeout(() => { pic.dataset.mood = 'calm'; }, ms);
+  };
+  return { el, move, react, calm: () => { clearTimeout(rest); pic.dataset.mood = 'calm'; } };
+}
+const HEART = 'M12 20.5C5 15.5 2.5 12 2.5 8.4A4.9 4.9 0 0 1 12 6.7a4.9 4.9 0 0 1 9.5 1.7c0 3.6-2.5 7.1-9.5 12.1z', STAR = 'M12 2.2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.4l-6.1 3.4 1.4-6.8L2.2 9.3l6.9-.8z';
+/** 쓰다듬을 수 있는 캐릭터. 홈과 내 캐릭터 화면에서 쓴다. */
+let pets = 0;
+function petPal() {
+  const p = makePal(), t = now();
+  let word, hide, last = 0, fast = 0;
+  const btn = h('button', { class: 'pet', 'aria-label': `${G.mateInfo(state).name} 쓰다듬기`, onclick: () => {
+    const at = Date.now(), day = S.progress(state, words, t); fast = at - last < 700 ? fast + 1 : 0; last = at;
+    p.react(reaction(fast > 0 && fast % 4 === 0 ? 'thrilled' : 'pet'), 1800, HEART); buzz(HAPTIC.tap);
+    if (word && fast % 4) return; // 빠르게 여러 번 누르면 말은 천천히 바뀐다
+    word?.remove(); clearTimeout(hide);
+    word = h('span', { class: 'word', role: 'status' }, petLine({ kind: state.game.mate, hour: new Date().getHours(), streak: S.streak(state, t), left: day.goal - day.done, done: day.done }, pets++));
+    btn.append(word); hide = setTimeout(() => { word?.remove(); word = null; }, 2600);
+  } }, p.el);
+  return btn;
 }
 const gems = (n, sign = '') => h('span', { class: 'gem', 'aria-label': `다이아 ${n}개` }, svg('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true' }, svg('path', { d: 'M6.5 3.5h11L22.5 9.5 12 21.5 1.5 9.5z', class: 'g1' }), svg('path', { d: 'M8 9.5h8L12 21.5zM6.5 3.5L8 9.5H1.5zM17.5 3.5L16 9.5h6.5z', class: 'g2' })), `${sign}${num(n)}`);
 const levelBar = (lv) => h('div', { class: 'lvbar' }, h('b', {}, `Lv.${lv.level}`), bar({ done: lv.have, goal: lv.need }), h('span', {}, `${num(lv.have)} / ${num(lv.need)}`));
@@ -186,7 +226,7 @@ function announce(won) {
 function buddyCard(t) {
   const list = G.quests(state, t), left = list.filter((x) => !x.done).length;
   return h('section', { class: 'card' },
-    h('a', { class: 'mate', href: '#play' }, me(left ? 'calm' : 'happy'), h('div', {}, h('div', { class: 'row between' }, h('h2', {}, G.mateInfo(state).name), h('span', { class: 'row', style: 'gap:0' }, gems(state.game.gems), chev())), levelBar(G.levelOf(G.mateOf(state).xp)))),
+    h('div', { class: 'mate' }, petPal(), h('a', { href: '#play' }, h('div', { class: 'row between' }, h('h2', {}, G.mateInfo(state).name), h('span', { class: 'row', style: 'gap:0' }, gems(state.game.gems), chev())), levelBar(G.levelOf(G.mateOf(state).xp)))),
     !G.dexCount(state) && h('a', { class: 'btn block starter', href: '#play' }, '첫 공룡을 무료로 골라 보세요'),
     h('div', { class: 'quests' }, h('div', { class: 'row between' }, h('b', {}, left ? '오늘의 도전' : '오늘의 도전을 모두 해냈어요'), h('span', { class: 'dim small' }, `하나에 ${G.QUEST_XP}점, 다이아 ${G.GEMS.quest}개`)),
       list.map((x) => h('div', { class: x.done ? 'won' : '' }, line(x.done ? 'good' : 'ring'), h('span', {}, x.name), h('span', { class: 'dim small' }, x.done ? '완료' : `${x.have}/${x.goal}`)))));
@@ -229,7 +269,7 @@ function playPage() {
     persist(); buzz(HAPTIC.tap); playPage();
   };
   page('#play', h('div', { class: 'row between' }, h('h1', {}, `내 캐릭터 ${info.name}`), gems(g.gems)),
-    h('section', { class: 'card center' }, h('div', { class: 'big' }, me('happy')), levelBar(lv), info.dino && h('p', { class: 'small' }, el(info), ' ', evolveText(mate, lv)), h('p', { class: 'dim small' }, coming ? `레벨 ${coming.level}에 '${coming.name}' 선물이 기다려요.` : '모든 선물을 다 모았어요.')),
+    h('section', { class: 'card center' }, h('div', { class: 'big' }, petPal()), levelBar(lv), info.dino && h('p', { class: 'small' }, el(info), ' ', evolveText(mate, lv)), h('p', { class: 'dim small' }, coming ? `레벨 ${coming.level}에 '${coming.name}' 선물이 기다려요.` : '모든 선물을 다 모았어요.')),
     h('section', { class: 'card' }, h('div', { class: 'row between' }, h('h2', {}, '공룡'), h('span', { class: 'dim small' }, '고른 캐릭터만 레벨이 올라요')),
       G.dexCount(state) === 0 && h('p', { class: 'dim small' }, '첫 공룡은 무료예요. 마음에 드는 속성을 골라 보세요.'),
       mateCells(G.DINOS), h('a', { class: 'btn block', href: '#dex' }, `공룡 도감 ${G.dexCount(state)} / ${G.DINOS.length * 3}`),
@@ -258,6 +298,7 @@ function shopSheet(m) {
 }
 /** 공부하는 중에 잠깐 나타났다 사라지는 응원. 누를 필요도, 기다릴 필요도 없다. */
 function pep(title, sub, mood) {
+  if (pal && q.room) return say(title, sub);
   document.querySelector('.pep')?.remove();
   const el = h('div', { class: 'pep', role: 'status' }, me(mood), h('div', {}, h('b', {}, title), h('span', {}, sub)));
   document.body.append(el); setTimeout(() => el.remove(), 2600);
@@ -268,6 +309,7 @@ function celebrate() {
   const g = q.got;
   if (!g || !playing()) return;
   const n = state.today.reviewed.length + state.today.news.length, p = S.progress(state, words, now()), left = p.goal - p.done;
+  pal?.react(reaction('right', g.combo));
   if (g.combo > 1) ding(comboNotes(g.combo)); else if (g.golden) ding(NOTES.coin);
   if (g.combo && g.combo % 5 === 0) { pep(`${g.combo}콤보!`, g.combo >= 15 ? '아무도 못 말려요' : g.combo >= 10 ? '완전히 불붙었어요' : '한 번도 안 틀리고 있어요', 'wow'); buzz([30, 60, 30, 60, 60]); }
   else if (g.golden) pep('황금 문제 성공!', `+${g.xp}점, 다이아 ${G.GEMS.golden}개`, 'wow');
@@ -473,6 +515,31 @@ function blank() {
 function drawInput() {
   document.getElementById('blank').replaceWith(blank());
   const m = $app.querySelector('.msg'); m.className = `msg ${q.tone}`; m.textContent = q.msg;
+  fitPal(); waitIdle();
+}
+/** 공부 화면 아래에 앉아 있는 캐릭터. 안내도 이 친구가 말풍선으로 말한다. */
+let pal, palOf = '', idle, spoke = 0;
+function sitting() {
+  if (!playing()) return (pal = null);
+  const key = JSON.stringify([state.game.mate, G.stageOf(state, state.game.mate), G.mateOf(state).wear]);
+  if (!pal || palOf !== key) { pal = makePal(); palOf = key; pal.el.addEventListener('click', () => { pal.react(reaction('pet'), q?.phase === 'done' ? 0 : 1600, HEART); buzz(HAPTIC.tap); }); }
+  return pal;
+}
+const sayBox = (s) => h('div', { class: 'bubble', role: 'status' }, h('b', {}, s.title), s.sub && h('span', {}, s.sub));
+function say(title, sub) { q.say = { title, sub }; $app.querySelector('.talk')?.firstChild.replaceWith(sayBox(q.say)); }
+/** 문장이 길어 자리가 모자라면 캐릭터를 줄이고, 그래도 모자라면 숨긴다 */
+function fitPal() {
+  const box = $app.querySelector('.q'), talk = $app.querySelector('.talk');
+  if (!talk) return;
+  for (q.room ??= 3; q.room > 0; q.room--) { talk.dataset.room = q.room; if ([...box.children].reduce((n, x) => n + x.offsetHeight + 8, 8) <= box.clientHeight) return; } // 몸짓 때문에 넘친 것은 세지 않는다
+  talk.dataset.room = 0;
+}
+/** 한참 못 쓰고 있으면 힌트가 있다고 한 번 알려 준다 */
+function waitIdle() {
+  clearTimeout(idle);
+  if (!pal || q.phase !== 'ask' || q.nudged || q.hinted) return;
+  const mine = q;
+  idle = setTimeout(() => { if (q !== mine || q.phase !== 'ask' || location.hash !== '#study' || q.msg) return; q.nudged = true; q.msg = '천천히 해도 돼요. 어려우면 힌트를 눌러 보세요.'; drawInput(); pal?.react(reaction('almost'), 1500); }, 25000);
 }
 function drawStudy() {
   const { ex, word, phase } = q, p = drill ?? S.progress(state, words, now());
@@ -481,6 +548,7 @@ function drawStudy() {
   const lines = [...pre.slice(0, -1).map((x) => [t(x)]), [t(pre.at(-1)), blank(), t(post[0])], ...post.slice(1).map((x) => [t(x)])];
   const kind = { new: '새 단어', review: '복습', retry: '재도전', star: '별표 문장' }[q.kind];
   const when = drill ? '' : phase === 'ask' ? (q.last ? (S.daysBetween(q.last, now()) ? `${span(S.daysBetween(q.last, now()))} 전 학습` : '오늘 학습') : '') : dueText(state.cards[q.id]);
+  const foot = phase !== 'done' ? h('div', { class: `msg ${q.tone}`, role: 'status' }, q.msg) : q.say && playing() && q.room ? sayBox(q.say) : h('div', { class: 'peek' }, '파란 단어를 누르면 어원, 다른 단어를 누르면 뜻이 나와요');
   shownPage = '';
   $app.replaceChildren(h('div', { class: 'study' },
     h('div', { class: 'top' }, h('button', { onclick: () => go(drill ? '#stars' : '#home'), 'aria-label': drill ? '별표 문장으로' : '홈으로' }, svg('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true' }, svg('path', { d: 'M15 5l-7 7 7 7' }))), bar(p), h('span', { class: 'small dim' }, `${p.done}/${p.goal}`)),
@@ -488,9 +556,10 @@ function drawStudy() {
       h('div', { class: 'tags' }, h('span', { class: 'tag' }, kind), q.golden && h('span', { class: 'tag gold' }, '황금 문제 ×3'), q.kind === 'new' && word.level && h('span', {}, `${TOPICS.find((d) => d.topic === word.topic)?.name ?? ''} · 난이도 ${word.level}`), when && h('span', {}, when)),
       h('div', { class: 'ko' }, ex.ko ? dialog(ex.ko.split(' // ').map(koNodes)) : null, h('div', { class: ex.ko ? 'gloss' : '' }, word.meaning)),
       h('div', { class: 'en', lang: word.lang }, dialog(lines))),
-    phase === 'done' ? h('div', { class: 'peek' }, '파란 단어를 누르면 어원, 다른 단어를 누르면 뜻이 나와요') : h('div', { class: `msg ${q.tone}`, role: 'status' }, q.msg),
-    phase === 'done' && state.memos[q.id] && h('div', { class: 'memo small' }, `메모: ${state.memos[q.id]}`)),
+    phase === 'done' && state.memos[q.id] && h('div', { class: 'memo small' }, `메모: ${state.memos[q.id]}`),
+    sitting() ? h('div', { class: 'talk' }, foot, pal.el) : foot),
     phase === 'done' ? afterPanel() : typing()));
+  fitPal(); waitIdle();
 }
 // 키를 누르는 순간 화면이 바뀌면 같은 터치의 click이 새 버튼에 떨어진다. 키보드에서 시작한 터치는 키보드 밖을 누르지 못하게 한다.
 // 저절로 정답 처리된 직후 습관적으로 누른 '확인'이 '다음 문제'를 누르지 않게 잠깐 막는다.
@@ -580,9 +649,9 @@ function type(k) {
     while (q.typed.length < q.ex.answer.length && /[^\p{L}\p{N}]/u.test(q.ex.answer[q.typed.length]) && k !== 'back') q.typed += q.ex.answer[q.typed.length];
     if (normalize(q.typed) === normalize(q.ex.answer)) return finish();
   }
-  drawInput();
+  pal?.move('tap'); drawInput();
 }
-function shake(msg) { q.msg = msg; q.tone = 'bad'; buzz(HAPTIC.bad); drawStudy(); $app.querySelector('.qcard')?.classList.add('shake'); }
+function shake(msg) { q.msg = msg; q.tone = 'bad'; buzz(HAPTIC.bad); drawStudy(); $app.querySelector('.qcard')?.classList.add('shake'); pal?.react(reaction(q.failed ? 'wrong' : 'almost'), q.failed ? 2600 : 1600); }
 function grade(correct) {
   if (drill) {
     if (!correct) drill.queue.push(q.star);
@@ -625,7 +694,7 @@ function hint() {
   const kept = keepCorrect(q.input, q.ex.answer);
   q.input = editSlots(kept, q.ex.answer.split(' ')[kept.at][0], q.ex.answer);
   if (check(slotText(q.input), q.ex.answer, q.word.word) === 'correct') return submit();
-  q.msg = drill ? '첫 글자를 넣어 드렸어요.' : '힌트를 쓰면 맞혀도 복습 간격이 늘지 않아요.'; q.tone = ''; drawStudy();
+  q.msg = drill ? '첫 글자를 넣어 드렸어요.' : '힌트를 쓰면 맞혀도 복습 간격이 늘지 않아요.'; q.tone = ''; drawStudy(); pal?.react(reaction('hint'), 1500);
 }
 function reveal() { toCopy('정답을 한 번 따라 써 보세요.'); }
 function finish() {
@@ -634,10 +703,14 @@ function finish() {
   q.phase = 'done'; q.msg = q.failed ? (drill ? '마지막에 한 번 더 나와요.' : '5분쯤 뒤에 다시 나와요.') : '정답이에요.'; q.tone = q.failed ? '' : 'good';
   buzz(q.failed ? HAPTIC.tap : HAPTIC.ok); drawStudy();
   if (!q.failed) $app.querySelectorAll('.blank').forEach((el) => el.classList.add('ding'));
+  if (pal) {
+    const what = q.failed ? 'copied' : 'right', text = palLine(what, spoke++);
+    pal.react(reaction(what)); if (text && q.room) say(text);
+  }
   celebrate();
   if (state.settings.autoSpeak) speak(full(q.ex));
 }
-function next() { flushTime(); hush(); window.speechSynthesis?.cancel(); q = null; study(); $app.querySelector('.qcard')?.classList.add('in'); }
+function next() { flushTime(); hush(); window.speechSynthesis?.cancel(); q = null; pal?.calm(); study(); $app.querySelector('.qcard')?.classList.add('in'); }
 function stopListening() { const r = listening; listening = null; r?.abort(); }
 function listen() {
   if (listening) { stopListening(); return drawStudy(); }

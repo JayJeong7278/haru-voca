@@ -131,6 +131,6 @@ test('공룡 그림은 단계마다 다르고 숫자가 깨지지 않는다', ()
 });
 
 test('캐릭터와 옷의 모든 조합에 그림 파일이 있다', () => {
-  for (const m of G.MATES) for (const n of m.dino ? [0, 1, 2] : [0]) for (const color of [undefined, 'blue', 'violet']) for (const mood of ['calm', 'happy', 'wow'])
+  for (const m of G.MATES) for (const n of m.dino ? [0, 1, 2] : [0]) for (const color of [undefined, 'blue', 'violet']) for (const mood of ['calm', 'happy', 'wow', 'sad', 'blink'])
     for (const x of G.ITEMS) for (const f of layers({ color, ...(x.slot !== 'color' && { [x.slot]: x.id }) }, mood, m.id, n)) assert.ok(statSync(f).size > 500, `${f}: 빈 그림`);
 });

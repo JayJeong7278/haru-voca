@@ -199,27 +199,33 @@ def face(g,mood):
     """얼굴: 유리알 같은 눈, 작은 입, 볼. 화면을 바꿀 때마다 새로 붙일 수 있게 물체 목록을 돌려준다"""
     k0=len(OBJ); hx,hy,hz=g.head[:3]; n=g.n; hs=g.head[3]; line=mat('line','#2a1a22',.4)
     ey=hz+.07; ex=.50*hs
-    if mood=='happy':
+    if mood in('happy','blink'): # 웃는 눈은 위로, 깜빡이는 눈은 아래로 휜다
         for s in (-1,1):
             pts=[]
-            for i in range(13): t=i/12*2-1; p,nn=g.front(s*ex+t*.2,ey-.02+.17*(1-t*t)); pts.append(p+nn*.012)
+            for i in range(13): t=i/12*2-1; p,nn=g.front(s*ex+t*.2,ey-.02+.17*(1-t*t) if mood=='happy' else ey-.05-.07*(1-t*t)); pts.append(p+nn*.012)
             tube(pts,lambda t:.042,line)
             for e in (pts[0],pts[-1]): ball(e,.042,line)
     else:
         dark=mat('eye','#1c1420',.05,coat=1); iris=mat('iris',PAL.get(g.kind,(0,)*4+(g.__dict__.get('eyec','#8a5a3a'),))[4],.25,emit=.55); hi=mat('hi','#ffffff',.2,emit=1.0); wh=mat('white','#ffffff',.25)
+        k=1.13 if mood=='wow' else 1
         for s in (-1,1):
             p,nn=g.front(s*ex,ey); q=(-nn).to_track_quat('Y','Z').to_matrix().to_4x4()
-            def on(o,x,y,z): o.data.transform(Matrix.Translation(p)@q@Matrix.Translation((x,y,z)))
+            def on(o,x,y,z): o.data.transform(Matrix.Translation(p)@q@Matrix.Scale(k,4)@Matrix.Translation((x,y,z)))
             on(ball((0,0,0),(.205,.075,.27),dark),0,0,0)
             on(ball((0,0,0),(.150,.03,.135),iris),0,-.052,-.095)
             on(ball((0,0,0),(.092,.03,.12),dark),0,-.068,-.04)
             on(ball((0,0,0),(.066,.03,.078),hi),-.055,-.078,.105); on(ball((0,0,0),(.03,.02,.034),hi),.07,-.082,-.10)
-            if n and g.kind in PAL: # 자란 공룡은 눈썹뼈가 살짝 기울어 야무지다
+            if mood=='wow': on(ball((0,0,0),(.045,.02,.05),hi),.075,-.080,.10); on(ball((0,0,0),(.028,.02,.03),hi),-.07,-.082,-.13)
+            if mood=='sad': # 안쪽이 올라간 걱정스러운 눈썹
+                pts=[]
+                for i in range(9): t=i/8*2-1; pp,nn2=g.front(s*ex+t*.17,ey+.36-s*t*.075-.02*t*t); pts.append(pp)
+                tube(pts,lambda t:.024+.022*math.sin(math.pi*t),mat('brow',vcol=False,color=dk(g.skin),rough=.5))
+            elif n and g.kind in PAL and mood!='wow': # 자란 공룡은 눈썹뼈가 살짝 기울어 야무지다
                 a=.02+.055*n; pts=[]
                 for i in range(9): t=i/8*2-1; pp,nn2=g.front(s*ex+t*.21,ey+.315+s*t*a*.55-.03*t*t); pts.append(pp+nn2*.0)
                 tube(pts,lambda t:.028+.028*math.sin(math.pi*t),mat('brow',vcol=False,color=dk(g.skin),rough=.5))
     dz=g.__dict__.get('mz',-.33)*hs; w=.15
-    if mood=='happy':
+    if mood in('happy','wow'):
         p,nn=g.front(0,hz+dz-.03); q=(-nn).to_track_quat('Y','Z').to_matrix().to_4x4()
         # 활짝 벌린 입
         pts=[(-.19,.05),(-.1,.03),(0,.022),(.1,.03),(.19,.05)]+[(.19*math.cos(a),.05-.21*math.sin(a)) for a in [R(20*i) for i in range(1,9)]]
@@ -227,9 +233,9 @@ def face(g,mood):
         t=ball((0,0,0),(.105,.03,.07),mat('tongue','#ff8b96',.4)); t.data.transform(Matrix.Translation(p)@q@Matrix.Translation((0,-.022,-.095)))
     else:
         pts=[]
-        for i in range(15): t=i/14*2-1; p,nn=g.front(t*w,hz+dz-.055*(1-t*t)); pts.append(p+nn*.006)
+        for i in range(15): t=i/14*2-1; p,nn=g.front(t*w,hz+dz-(.055*(1-t*t) if mood!='sad' else .05-.05*(1-t*t))); pts.append(p+nn*.006)
         tube(pts,lambda t:.022,line); [ball(e,.022,line) for e in (pts[0],pts[-1])]
-        if n and g.kind in ('fire','steel'):
+        if n and g.kind in ('fire','steel') and mood!='sad':
             for s in (-1,1): p,nn=g.front(s*w*.82,hz+dz-.05); puff(p+nn*.0+Vector((0,0,.03)),(0,-.1,-1),.105,.034,.9,mat('fang','#ffffff',.25))
     if g.kind in PAL:
         for s in (-1,1): p,nn=g.front(s*.1*hs,hz-.05*hs-.03); ball(p,(.026,.02,.02),line)

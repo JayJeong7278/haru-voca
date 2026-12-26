@@ -30,5 +30,6 @@ for k,n in forms[a::b]:
             for o in OBJ: o.is_holdout=True
             for it in ITEMS: w=wear(g,it); out(f'{nm}_{it}',80); [bpy.data.objects.remove(o,do_unlink=True) for o in w]
             for o in OBJ: o.is_holdout=False
-        drop(f); face(g,'happy'); out(tag+'-happy')
+        
+        for m in ('happy','wow','sad','blink'): drop(f); f=face(g,m); out(tag+'-'+m)
     print('T',nm,round(time.time()-t,1),flush=True)
