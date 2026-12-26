@@ -119,7 +119,7 @@ function nav(cur) {
 let shownPage = '';
 /** 다른 탭으로 옮길 때만 떠오르는 움직임을 준다 */
 function page(cur, ...kids) {
-  $app.replaceChildren(h('div', { class: ['#home', '#words'].includes(cur) ? 'page vil' : 'page' }, ...kids), nav(cur));
+  $app.replaceChildren(h('div', { class: 'page vil' }, ...kids), nav(cur));
   shownPage = cur;
 }
 
@@ -143,7 +143,7 @@ function home() {
           : h('div', { class: 'dim' }, '오늘 볼 단어를 모두 끝냈어요.'),
       !p.started && !short && p.goal > Day.QUICK && h('button', { class: 'plain', onclick: () => startShort(Day.QUICK) }, `바쁜 날엔 1분 공부, ${Day.QUICK}문제만`),
       short && !finished && h('button', { class: 'plain', onclick: () => { fullDay(); home(); } }, '원래 분량으로 하기'),
-      finished && F.hardWords(state, words, t).length > 2 && h('a', { class: 'btn block', style: 'margin-top:10px', href: '#wrong' }, '헷갈리는 단어 집중 훈련'),
+      finished && F.hardWords(state, words, t).length > 2 && h('a', { class: 'btn block', style: 'margin-top:10px', href: '#wrong' }, '시든 나무 살리기'),
       h('div', { class: 'row prog' }, bar(p), h('div', { class: 'goal' }, p.done, h('small', {}, ` / ${p.goal}`))),
       h('div', { class: 'counts' }, h('span', {}, '새 단어 심기', h('b', {}, p.newGoal - p.newDone)), h('span', {}, '복습 물 주기', h('b', {}, p.reviewGoal - p.reviewDone)), h('span', {}, '재도전', h('b', {}, p.retry))),
       p.backlog > 0 && !short && h('div', { class: 'dim small', style: 'margin-top:10px' }, `밀린 복습 ${p.backlog}개는 다음 날로 넘어갑니다.`)),
@@ -330,9 +330,9 @@ function playPage() {
     if (mate.wear[x.slot] === x.id) delete mate.wear[x.slot]; else mate.wear[x.slot] = x.id;
     persist(); buzz(HAPTIC.tap); playPage();
   };
-  page('#play', h('div', { class: 'row between' }, h('h1', {}, `내 캐릭터 ${info.name}`), gems(g.gems)),
+  page('#play', h('div', { class: 'row between' }, h('h1', {}, `내 공룡 ${info.name}`), gems(g.gems)),
     h('section', { class: 'card center' }, h('div', { class: 'big' }, petPal()), levelBar(lv), info.dino && h('p', { class: 'small' }, el(info), ' ', evolveText(mate, lv)), h('p', { class: 'dim small' }, coming ? `레벨 ${coming.level}에 '${coming.name}' 선물이 기다려요.` : '모든 선물을 다 모았어요.')),
-    h('section', { class: 'card' }, h('div', { class: 'row between' }, h('h2', {}, '공룡'), h('span', { class: 'dim small' }, '고른 캐릭터만 레벨이 올라요')),
+    h('section', { class: 'card' }, h('div', { class: 'row between' }, h('h2', {}, '공룡'), h('span', { class: 'dim small' }, '고른 공룡만 레벨이 올라요')),
       G.dexCount(state) === 0 && h('p', { class: 'dim small' }, '첫 공룡은 무료예요. 마음에 드는 속성을 골라 보세요.'),
       mateCells(G.DINOS), h('a', { class: 'btn block', href: '#dex' }, `공룡 도감 ${G.dexCount(state)} / ${G.DINOS.length * 3}`),
       h('p', { class: 'dim small' }, `다이아는 하루 분량을 끝내면 ${G.GEMS.clear}개, 도전 하나에 ${G.GEMS.quest}개, 황금 문제에 ${G.GEMS.golden}개를 받아요. 레벨 업, 진화, 메달에도 있어요.`)),
@@ -509,7 +509,7 @@ function starsPage() {
 }
 function focusDone() {
   const { goal, clean, focus, cured, again } = drill, t = now(), won = focus === 'words' && playing() && G.focused(state, t), left = focus === 'words' ? F.plan(state, words, F.pairs, t).left : 1;
-  const text = { words: ['집중 훈련을 끝냈어요', '다른 단어도 훈련하기', '#wrong', '오답노트로'], pairs: ['짝 고르기를 끝냈어요', '한 번 더', '#pairs', '짝 모음 보기'], listen: ['듣기 연습을 끝냈어요', '10문제 더 듣기', '#home', '홈으로'] }[focus];
+  const text = { words: ['시든 나무를 돌봤어요', '다른 나무도 살리기', '#wrong', '오답노트로'], pairs: ['짝 고르기를 끝냈어요', '한 번 더', '#pairs', '짝 모음 보기'], listen: ['듣기 연습을 끝냈어요', '10문제 더 듣기', '#home', '홈으로'] }[focus];
   const names = (ids) => h('div', { class: 'chips' }, [...new Set(ids)].map((id) => byId.get(id)?.word).filter(Boolean).map((w) => h('span', {}, w)));
   shownPage = ''; persist();
   $app.replaceChildren(h('div', { class: 'done' }, h('div', { class: 'mid' }, playing() && h('div', { class: 'big' }, me(clean === goal ? 'wow' : 'happy')),
@@ -718,7 +718,7 @@ function drawStudy() {
   const pre = ex.pre.split(' // '), post = ex.post.split(' // ');
   const t = phase === 'done' ? tapWords : (x) => x;
   const lines = [...pre.slice(0, -1).map((x) => [t(x)]), [t(pre.at(-1)), blank(), t(post[0])], ...post.slice(1).map((x) => [t(x)])];
-  const kind = { new: '새 단어', review: '복습', retry: '재도전', star: '별표 문장', focus: '집중 훈련' }[q.kind];
+  const kind = { new: '새 단어', review: '복습', retry: '재도전', star: '별표 문장', focus: '시든 나무' }[q.kind];
   const when = drill ? '' : phase === 'ask' ? (q.last ? (S.daysBetween(q.last, now()) ? `${span(S.daysBetween(q.last, now()))} 전 학습` : '오늘 학습') : '') : dueText(state.cards[q.id]);
   const foot = phase !== 'done' ? h('div', { class: `msg ${q.tone}`, role: 'status' }, q.msg) : q.say && playing() && q.room ? sayBox(q.say) : h('div', { class: 'peek' }, '파란 단어를 누르면 어원, 다른 단어를 누르면 뜻이 나와요');
   shownPage = '';
@@ -970,9 +970,9 @@ function wrongNote() {
   const most = ws.filter((w) => state.cards[w.id].lapses > 0).sort((a, b) => state.cards[b.id].lapses - state.cards[a.id].lapses).slice(0, 30);
   const hard = F.hardWords(state, words, now()), left = hard.filter((w) => state.focus[w.id]?.last !== now());
   page('#wrong', h('h1', {}, '오답노트'),
-    h('section', { class: 'card' }, h('div', { class: 'row between' }, h('h2', {}, '집중 훈련'), hard.length > 0 && h('span', { class: 'dim small' }, `헷갈리는 단어 ${hard.length}개`)),
-      h('p', { class: 'dim small' }, !hard.length ? '자꾸 틀리는 단어가 생기면 여기서 모아 연습할 수 있어요.' : !left.length ? '오늘은 다 했어요. 내일 한 번 더 맞히면 목록에서 빠져요.' : `자주 틀린 단어부터 ${Math.min(F.SIZE, left.length)}개씩 풀어요. 서로 다른 날에 두 번 맞히면 목록에서 빠져요.`),
-      left.length > 0 && [h('div', { class: 'chips' }, left.slice(0, F.SIZE).map((w) => h('span', {}, w.word))), h('button', { class: 'btn primary block', style: 'margin-top:14px', onclick: () => startFocus() }, '훈련 시작')],
+    h('section', { class: 'card' }, h('div', { class: 'row between' }, h('h2', {}, '시든 나무 살리기'), hard.length > 0 && h('span', { class: 'dim small' }, `${hard.length}그루`)),
+      h('p', { class: 'dim small' }, !hard.length ? '자꾸 틀리는 단어는 나무가 시들어요. 생기면 여기서 모아 살릴 수 있어요.' : !left.length ? '오늘은 다 돌봤어요. 내일 한 번 더 맞히면 살아나요.' : `자주 틀린 단어부터 ${Math.min(F.SIZE, left.length)}개씩 풀어요. 서로 다른 날 두 번 맞히면 살아나요.`),
+      left.length > 0 && [h('div', { class: 'chips' }, left.slice(0, F.SIZE).map((w) => h('span', {}, w.word))), h('button', { class: 'btn primary block', style: 'margin-top:14px', onclick: () => startFocus() }, '살리기')],
       h('a', { class: 'btn block', style: 'margin-top:10px', href: '#pairs' }, '헷갈리는 짝 모음')),
     h('section', { class: 'card' }, h('h2', {}, '가장 많이 잊은 단어'), most.length ? most.map((w) => wordRow(w, `${state.cards[w.id].lapses}회`)) : h('p', { class: 'dim' }, '아직 잊은 단어가 없어요.')),
     h('section', { class: 'card' }, h('h2', {}, '최근에 잊은 단어'), recent.length ? recent.map((w) => wordRow(w, state.cards[w.id].lastLapse.slice(5).replace('-', '/'))) : h('p', { class: 'dim' }, '이 앱에서 잊은 단어가 여기에 모여요.')));
@@ -1227,11 +1227,9 @@ const dark = matchMedia('(prefers-color-scheme: dark)');
 function theme() {
   const { mode } = state.settings, on = mode === 'dark' || (mode === 'auto' && dark.matches);
   document.documentElement.dataset.theme = on ? 'dark' : 'light';
-  const vil = !!document.querySelector('.vil,.study,.done'); // 마을, 학습, 완료 화면은 하늘색에 상태 표시줄도 맞춘다
-  document.querySelector('meta[name=theme-color]').content = on ? (vil ? '#111b3a' : '#101013') : (vil ? '#bfe6ff' : '#f2f4f6');
+  document.querySelector('meta[name=theme-color]').content = on ? '#111b3a' : '#bfe6ff';
 }
 dark.addEventListener('change', theme);
-new MutationObserver(theme).observe($app, { childList: true });
 /** 1초 동안 길게 울려 본다. 이것도 안 느껴지면 앱이 아니라 폰이 막고 있는 것이다. */
 function vibeTest() {
   const sent = navigator.vibrate?.(1500); // 안드로이드 13부터 1초 이하는 터치 진동으로 분류돼 따로 막힐 수 있어 더 길게 울린다
@@ -1402,7 +1400,7 @@ let installer = null, step = 0, greeted = '';
 addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); installer = e; if (location.hash === '#settings') route(); });
 addEventListener('appinstalled', () => { installer = null; });
 const newcomer = () => !broken && !localStorage.getItem('vocab.welcomed') && !Object.keys(state.history).length && !Object.keys(state.cards).length;
-const INTRO = () => ({ title: '단어의숲', text: '문장으로 익히는 무료 영어 단어 앱이에요. 공룡도 키울 수 있어요!', url: HOME_URL });
+const INTRO = () => ({ title: '단어의숲', text: '영어 단어를 심으면 공룡 마을이 자라요. 무료로 쓸 수 있어요!', url: HOME_URL });
 async function share(x) {
   const data = x?.url ? x : INTRO();
   if (navigator.share) { try { return await navigator.share(data); } catch (e) { if (e.name === 'AbortError') return; } }
@@ -1424,25 +1422,34 @@ function outsideBox() {
 }
 const haveSheet = () => sheet(h('h2', {}, '쓰던 기록 이어 가기'), h('p', { class: 'dim small' }, '백업 파일을 복원하면 학습 기록과 캐릭터가 모두 돌아와요.'),
   h('div', { class: 'row', style: 'flex-wrap:wrap' }, fileButton('백업 복원', '.json,application/json', (f) => { $sheet.close(); return restore(f); }), fileButton('단어 파일 가져오기', '.csv,text/csv', (f) => { $sheet.close(); return importCsv(f); })));
+/** 다 자란 마을. 공부하면 이렇게 된다는 걸 첫 화면에서 보여 준다. */
+function dreamTown() {
+  const pc = (x) => `${(x * 100).toFixed(2)}%`, spot = (x, y, w, hh) => `left:${pc(x)};top:${pc(y)};width:${pc(w)};height:${pc(hh)}`, img = (id) => h('img', { src: `${V.VIL}${id}.webp`, alt: '', style: spot(...V.BOX[id]) });
+  const things = ['house0', 'fire', ...V.GROW.map((g) => g[1])].map((id) => [id, img(id)]);
+  ['fire', 'leaf', 'water'].forEach((el, i) => { const [x, y] = V.AT[`r${i}`], k = i ? 0.16 : 0.2; things.push([`r${i}`, h('span', { class: 'folk', style: `left:${pc(x - k / 2)};top:${pc(y)};width:${pc(k)};--d:${-i * 0.7}s` }, buddy(svg, {}, i ? 'calm' : 'happy', el, i ? 0 : 1))]); });
+  things.sort((a, b) => V.AT[a[0]][1] - V.AT[b[0]][1]);
+  const [x, y] = V.AT.hub, [, , w, hh] = V.BOX.sail;
+  return h('div', { class: 'stage', 'aria-hidden': 'true' }, img('land'), ...things.map((t) => t[1]), h('div', { class: 'sail', style: spot(x - w / 2, y - hh / 2, w, hh) }, h('img', { src: `${V.VIL}sail.webp`, alt: '' })));
+}
 /** 처음 온 사람에게 한 번만 보이는 안내 */
 function welcome() {
   const list = steps(HERE, !!installer), name = list[step = Math.min(step, list.length - 1)], end = step === list.length - 1, st = state.settings;
   const finish = () => { localStorage.setItem('vocab.welcomed', '1'); step = 0; persist(); if (C.counting()) { C.tell(); countMe(); } setTimeout(fetchMates, 500); go(invite ? '#friends' : '#study'); };
   const move = () => { persist(); if (end) finish(); else { step++; welcome(); } };
-  const choice = (on, title, about, onclick) => h('button', { class: 'opt', 'aria-pressed': on, onclick: () => { onclick(); buzz(HAPTIC.tap); persist(); welcome(); } }, h('b', {}, title), h('span', {}, about));
+  const choice = (on, title, about, onclick, size) => h('button', { class: 'opt', 'aria-pressed': on, onclick: () => { onclick(); buzz(HAPTIC.tap); persist(); welcome(); } }, size !== undefined && treePic('', size, [0.9, 0.72, 0.6][size]), h('span', { class: 'txt' }, h('b', {}, title), h('span', {}, about)));
   const dinos = state.game.mates, picked = G.DINOS.find((m) => dinos[m.id]);
   const body = {
-    hello: () => [h('div', { class: 'trio3' }, ['leaf', 'fire', 'water'].map((x, i) => buddy(svg, {}, i === 1 ? 'happy' : 'calm', x, i === 1 ? 1 : 0))), h('h1', {}, '단어의숲'), h('p', { class: 'lead2' }, invite ? '친구가 리그에 초대했어요' : '문장으로 익히는 영어 단어'),
-      HERE.inapp ? outsideBox() : h('ul', { class: 'why' }, [['pen', '문장 속 빈칸을 채우며 배워요'], ['again', '잊을 때쯤 다시 물어봐요'], ['good', '공부하면 캐릭터가 자라요']].map(([ic, x]) => h('li', {}, line(ic), x))),
-      h('p', { class: 'dim small' }, '가입 없이 무료로 써요. 기록은 이 기기에만 저장돼요.', C.counting() && ' 몇 명이 쓰는지만 익명으로 세고, 설정에서 끌 수 있어요.')],
+    hello: () => [dreamTown(), h('h1', {}, '단어의숲'), h('p', { class: 'lead2' }, invite ? '친구가 리그에 초대했어요' : '단어를 심으면 공룡 마을이 자라요'),
+      HERE.inapp ? outsideBox() : h('ul', { class: 'why' }, ['문장 속 빈칸을 채워 단어를 심어요', '잊을 때쯤 다시 물어봐 줘요', '오래 기억하면 큰 나무가 돼요'].map((x, i) => h('li', {}, treePic('', i, [0.62, 0.5, 0.42][i]), x))),
+      h('p', { class: 'dim small free0' }, '가입 없이 무료로 써요. 기록은 이 기기에만 저장돼요.', C.counting() && ' 몇 명이 쓰는지만 익명으로 세고, 설정에서 끌 수 있어요.')],
     install: () => [h('h1', {}, '홈 화면에 두면 편해요'), h('p', { class: 'dim' }, HERE.os === 'ios' ? '아이폰은 홈 화면에 추가한 앱에 기록이 따로 저장돼요. 그래서 시작하기 전에 먼저 추가하는 게 좋아요.' : '앱처럼 바로 열 수 있고, 인터넷이 없어도 공부할 수 있어요.'), howInstall()],
-    level: () => [h('h1', {}, '어떤 단어부터 볼까요?'), h('p', { class: 'dim' }, '풀다 보면 실력에 맞게 저절로 바뀌어요.'), LEVELS.map((x) => choice(state.level.v === x.v, x.name, x.about, () => { state.level = { v: x.v, n: 0 }; }))],
+    level: () => [h('h1', {}, '어떤 단어부터 심을까요?'), h('p', { class: 'dim' }, '풀다 보면 실력에 맞게 저절로 바뀌어요.'), LEVELS.map((x, i) => choice(state.level.v === x.v, x.name, x.about, () => { state.level = { v: x.v, n: 0 }; }, i))],
     topics: () => [h('h1', {}, '어떤 영어가 필요해요?'), h('p', { class: 'dim' }, '여러 개를 골라도 돼요. 나중에 설정에서 바꿀 수 있어요.'), TOPICS.map((d) => choice(st.topics.includes(d.topic), d.name, d.about, () => {
       const next = TOPICS.map((x) => x.topic).filter((x) => (x === d.topic ? !st.topics.includes(x) : st.topics.includes(x)));
       if (next.length) st.topics = next; else toast('하나 이상 골라 주세요.');
     }))],
-    amount: () => [h('h1', {}, '하루에 얼마나 할까요?'), h('p', { class: 'dim' }, '처음 며칠은 복습할 단어가 적어서 더 금방 끝나요.'), AMOUNTS.map((x) => choice(st.newPerDay === x.newPerDay && st.reviewPerDay === x.reviewPerDay, x.name, `새 단어 ${x.newPerDay}개, 복습 ${x.reviewPerDay}개까지`, () => { st.newPerDay = x.newPerDay; st.reviewPerDay = x.reviewPerDay; }))],
-    mate: () => [h('h1', {}, '함께할 공룡을 골라요'), h('p', { class: 'dim' }, picked ? `${picked.names[0]}: ${picked.abouts[0]}.` : '첫 공룡은 무료예요. 공부하면 레벨이 오르고 진화해요.'), h('div', { class: 'closet dex' }, G.DINOS.map((m) => h('button', { 'aria-pressed': !!dinos[m.id], onclick: () => {
+    amount: () => [h('h1', {}, '하루에 얼마나 심을까요?'), h('p', { class: 'dim' }, '처음 며칠은 복습할 단어가 적어서 더 금방 끝나요.'), AMOUNTS.map((x, i) => choice(st.newPerDay === x.newPerDay && st.reviewPerDay === x.reviewPerDay, x.name, `새 단어 ${x.newPerDay}개, 복습 ${x.reviewPerDay}개까지`, () => { st.newPerDay = x.newPerDay; st.reviewPerDay = x.reviewPerDay; }, i))],
+    mate: () => [h('h1', {}, '함께 살 공룡을 골라요'), h('p', { class: 'dim' }, picked ? `${picked.names[0]}: ${picked.abouts[0]}.` : '첫 공룡은 무료예요. 공부하면 레벨이 오르고 진화해요.'), h('div', { class: 'closet dex' }, G.DINOS.map((m) => h('button', { 'aria-pressed': !!dinos[m.id], onclick: () => {
       if (picked && picked !== m) { delete dinos[picked.id]; state.game.mate = 'flame'; } // 시작하기 전에는 마음껏 바꿔 고른다
       if (!dinos[m.id]) G.buy(state, m.id);
       buzz(HAPTIC.tap); persist(); welcome();
@@ -1450,10 +1457,10 @@ function welcome() {
   }[name]();
   const later = name === 'install' || (name === 'hello' && HERE.inapp), stuck = name === 'mate' && !picked;
   shownPage = '';
-  $app.replaceChildren(h('div', { class: `greet h-${name} ${greeted === name ? '' : 'in'}` },
+  $app.replaceChildren(h('div', { class: `greet vil h-${name} ${greeted === name ? '' : 'in'}` },
     h('div', { class: 'top' }, step > 0 ? h('button', { onclick: () => { step--; welcome(); }, 'aria-label': '뒤로' }, svg('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true' }, svg('path', { d: 'M15 5l-7 7 7 7' }))) : h('i'), step > 0 ? bar({ done: step, goal: list.length - 1 }) : h('i')),
     h('div', { class: 'mid' }, body),
-    h('div', { class: 'foot' }, h('button', { class: `btn block ${later && !end ? '' : 'primary'}`, disabled: stuck, onclick: move }, stuck ? '공룡을 하나 골라 주세요' : end ? (invite ? '친구 리그로 가기' : '첫 단어 배우기') : name === 'hello' ? (HERE.inapp ? '여기서 그냥 써 볼게요' : '시작하기') : later ? '설치하지 않고 써 볼게요' : '다음'),
+    h('div', { class: 'foot' }, h('button', { class: `btn block ${later && !end ? '' : 'primary'}`, disabled: stuck, onclick: move }, stuck ? '공룡을 하나 골라 주세요' : end ? (invite ? '친구 리그로 가기' : '첫 단어 심기') : name === 'hello' ? (HERE.inapp ? '여기서 그냥 써 볼게요' : '시작하기') : later ? '설치하지 않고 써 볼게요' : '다음'),
       name === 'hello' && h('button', { class: 'plain', onclick: haveSheet }, '쓰던 기록이 있어요'))));
   greeted = name;
 }
