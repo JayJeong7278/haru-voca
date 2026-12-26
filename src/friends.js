@@ -46,7 +46,7 @@ const put = (x) => { me = { ...me, ...x }; localStorage.setItem(KEY, JSON.string
 export const mine = () => (me?.code ? me : null);
 export const setSeen = (rows) => put({ rows, seen: Date.now() });
 
-async function post(url, body, token, method = 'POST') {
+export async function post(url, body, token, method = 'POST') {
   let r;
   try {
     r = await fetch(url, { method, keepalive: true, signal: AbortSignal.timeout(12000), headers: { 'content-type': 'application/json', ...(token && { authorization: `Bearer ${token}` }) }, body: body && JSON.stringify(body) });
@@ -57,7 +57,7 @@ async function post(url, body, token, method = 'POST') {
   throw new FriendError(r.status === 404 || /NOT_FOUND|No document/.test(why) && !/USER_NOT_FOUND/.test(why) ? 'missing' : /TOKEN_EXPIRED|USER_NOT_FOUND|USER_DISABLED|INVALID_REFRESH/.test(why) ? 'lost' : r.status === 429 ? 'full' : r.status === 403 ? 'denied' : 'server');
 }
 /** 가입 없이 이 기기만의 번호를 받는다. 한 시간마다 열쇠를 새로 받는다. */
-async function token() {
+export async function token() {
   if (me?.token && me.until > Date.now() + 60000) return me.token;
   busy ??= (async () => {
     if (me?.refresh) {
@@ -72,11 +72,12 @@ async function token() {
   try { return await busy; } catch (e) { if (e.kind === 'lost') forget(true); throw e; }
 }
 function forget(all) { if (all) me = null; else if (me) { const { uid, token: t, refresh, until, nick } = me; me = { uid, token: t, refresh, until, nick }; } localStorage.setItem(KEY, JSON.stringify(me)); }
-const root = () => `projects/${FIRE.project}/databases/(default)/documents`;
-const pack = (o) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, typeof v === 'number' ? { integerValue: String(v) } : { stringValue: v }]));
+export const uid = async () => { await token(); return me.uid; };
+export const root = () => `projects/${FIRE.project}/databases/(default)/documents`;
+export const pack = (o) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, typeof v === 'number' ? { integerValue: String(v) } : { stringValue: v }]));
 const open = (f = {}) => Object.fromEntries(Object.entries(f).map(([k, v]) => [k, 'integerValue' in v ? +v.integerValue : v.stringValue ?? v.timestampValue]));
 const write = (path, data, more) => ({ update: { name: `${root()}/${path}`, fields: pack(data) }, updateTransforms: [{ fieldPath: 'at', setToServerValue: 'REQUEST_TIME' }], ...more });
-const commit = async (writes) => post(`${FIRE.db}/v1/${root()}:commit`, { writes }, await token());
+export const commit = async (writes) => post(`${FIRE.db}/v1/${root()}:commit`, { writes }, await token());
 const get = async (path) => post(`${FIRE.db}/v1/${root()}/${path}`, null, await token(), 'GET');
 
 export async function create(name, data) {

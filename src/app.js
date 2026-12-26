@@ -13,6 +13,7 @@ import { MOVES, line as palLine, petLine, reaction } from './pal.js';
 import * as F from './focus.js';
 import { isListen, listenQueue } from './listen.js';
 import * as P from './friends.js';
+import * as C from './count.js';
 import { AMOUNTS, LEVELS, outside, steps, where } from './start.js';
 import { HAPTIC, NOTES, chime, comboNotes, vibration, vibeLevel, playKey, playFanfare, balloon, dragToClose } from './feel.js';
 import { findStar, toggleStar, starQueue } from './stars.js';
@@ -1143,7 +1144,8 @@ function vibeTest() {
     h('button', { class: 'btn primary block', style: 'margin-top:14px', onclick: vibeTest }, '다시 울려 보기'));
 }
 function settings() {
-  const ver = h('span', { class: 'dim small' }, '버전 확인 중');
+  let taps = 0; // 버전을 다섯 번 누르면 주인 열쇠를 넣는 창이 열린다
+  const ver = h('span', { class: 'dim small', onclick: () => { if (P.ready() && ++taps === 5) { taps = 0; ownerSheet(); } } }, '버전 확인 중');
   const st = state.settings, put = (k, v) => { st[k] = v; persist(); };
   const row = (label, el) => h('label', { class: 'set' }, h('span', {}, label), el);
   const num = (k, max) => h('input', { type: 'number', min: 0, max, value: st[k], onchange: (e) => { const n = Math.min(max, Math.max(0, Math.round(+e.target.value) || 0)); e.target.value = n; put(k, n); } });
@@ -1165,6 +1167,8 @@ function settings() {
       h('p', { class: 'dim small' }, 'CSV 열: 단어, 뜻, 예문, 번역 (뒤의 두 개는 선택)')),
     h('section', { class: 'card' }, h('h2', {}, '친구와 함께'), h('p', { class: 'dim small' }, '친구는 자기 폰에서 처음부터 시작해요. 내 기록은 보이지 않아요.'), h('button', { class: 'btn primary block', onclick: share }, '친구에게 알리기'),
       !HERE.standalone && h('button', { class: 'btn block', style: 'margin-top:10px', onclick: () => sheet(h('h2', {}, '앱으로 설치하기'), HERE.os === 'ios' && !HERE.inapp && h('p', { class: 'dim small' }, '홈 화면에 추가한 앱에는 기록이 따로 저장돼요. 이미 공부한 기록이 있으면 먼저 백업을 저장하고, 새로 연 앱에서 복원해 주세요.'), howInstall()) }, '앱으로 설치하는 방법')),
+    C.counting() && h('section', { class: 'card' }, row('사용 인원 세기에 참여', h('input', { type: 'checkbox', checked: st.count, onchange: (e) => setCount(e.target.checked) })), h('p', { class: 'dim small' }, '이름이나 학습 기록 없이, 이 기기에서 처음 쓴 날과 마지막에 쓴 날만 서버에 남겨요.'),
+      C.isOwner() && h('a', { class: 'btn block', href: '#people' }, '사용 인원 보기')),
     h('section', { class: 'card' }, h('div', { class: 'row between' }, ver, h('button', { class: 'btn', onclick: checkUpdate }, '업데이트 확인'))));
   globalThis.caches?.keys().then((ks) => { const k = ks.filter((x) => x.startsWith('haru-voca-')).at(-1); if (k) ver.textContent = `버전 ${k.slice(-6)}`; });
 }
@@ -1172,8 +1176,9 @@ function settings() {
 // ── 친구 리그 ──
 const WHY = { offline: '인터넷 연결을 확인하고 다시 시도해 주세요.', missing: '그 코드의 리그를 찾지 못했어요. 코드를 다시 확인해 주세요.', out: '이 리그에서 나왔어요. 다시 들어가려면 초대 코드가 필요해요.', full: '오늘은 접속이 많아요. 내일 다시 시도해 주세요.', lost: '접속 정보가 만료됐어요. 초대 코드로 다시 들어와 주세요.' };
 const why = (e) => WHY[e.kind] ?? '지금은 연결할 수 없어요. 잠시 뒤에 다시 시도해 주세요.';
-let invite = '';
+let invite = '', ownerKey = '';
 try {
+  ownerKey = (P.ready() && new URLSearchParams(location.search).get('owner')) || '';
   const code = P.ready() && P.codeIn(new URLSearchParams(location.search).get('join'));
   if (code) localStorage.setItem('haru.invite', code);
   if (location.search) history.replaceState(null, '', location.pathname + location.hash);
@@ -1263,6 +1268,31 @@ function friendsPage(fresh) {
 }
 document.addEventListener('visibilitychange', () => { if (document.hidden && leagueOn() && P.mine() && !broken) P.send(myCard()).catch(() => {}); });
 
+// ── 사용 인원 ──
+/** 하루에 한 번 '오늘 씀'만 남긴다. 쓰던 사람에게는 먼저 알리고 다음에 열 때부터 센다. */
+function countMe() {
+  if (!C.counting() || !state.settings.count || broken || newcomer()) return;
+  if (C.told()) return C.count(now()).catch(() => {});
+  C.tell();
+  toast('다음부터 몇 명이 쓰는지 익명으로 세요.', { label: '세지 않기', run: () => setCount(false) });
+}
+function setCount(on) {
+  state.settings.count = on; persist();
+  if (on) { C.tell(); countMe(); } else C.uncount().catch(() => toast('인터넷에 연결된 뒤 다시 꺼 주세요. 서버에 남은 표시를 지우지 못했어요.'));
+}
+async function becomeOwner(key) {
+  try { await C.claim(key.trim()); toast('이제 이 기기에서 사용 인원을 볼 수 있어요.'); go('#people'); } catch (e) { toast(e.kind === 'denied' ? '주인 열쇠가 맞지 않아요.' : why(e)); }
+}
+const ownerSheet = () => { const input = h('input', { type: 'text', autocomplete: 'off', autocapitalize: 'none', spellcheck: false }); sheet(h('h2', {}, '주인 열쇠 넣기'), h('label', { class: 'field' }, h('span', {}, '사용 인원을 볼 수 있는 열쇠'), input), h('button', { class: 'btn primary block', onclick: () => { $sheet.close(); becomeOwner(input.value); } }, '확인')); };
+function peoplePage() {
+  if (!C.isOwner()) return go('#home');
+  const cell = (n, name) => h('div', {}, h('b', {}, n), h('span', { class: 'dim small' }, name)), box = h('div', { class: 'people' }, h('p', { class: 'dim' }, '세는 중이에요.'));
+  page('#settings', h('h1', {}, '사용 인원'), h('section', { class: 'card' }, box),
+    h('p', { class: 'dim small', style: 'margin:0 4px' }, '기기 수로 세요. 한 사람이 폰과 컴퓨터에서 쓰면 2명이고, 앱을 지웠다 다시 깔아도 새로 세요. 세지 않기로 한 사람은 빠져요. 이 화면은 주인 열쇠를 넣은 기기에서만 보여요.'));
+  C.people(now()).then((x) => box.replaceChildren(h('div', { class: 'nums' }, cell(num(x.today), '오늘'), cell(num(x.week), '이번 주')), h('div', { class: 'nums' }, cell(num(x.month), '최근 30일'), cell(num(x.all), '지금까지')), h('p', { class: 'small', style: 'margin:0' }, `이번 주에 새로 온 사람 ${num(x.fresh)}명`)),
+    (e) => box.replaceChildren(h('p', {}, e.kind === 'denied' ? '주인 열쇠를 다시 넣어 주세요.' : why(e)), h('button', { class: 'btn', onclick: e.kind === 'denied' ? ownerSheet : peoplePage }, e.kind === 'denied' ? '열쇠 넣기' : '다시 시도')));
+}
+
 // ── 처음 온 사람, 설치, 알리기 ──
 const HERE = where(navigator.userAgent, { standalone: matchMedia('(display-mode: standalone)').matches || navigator.standalone === true, touch: navigator.maxTouchPoints });
 const HOME_URL = new URL('./', location.href).href.split(/[?#]/)[0];
@@ -1295,14 +1325,14 @@ const haveSheet = () => sheet(h('h2', {}, '쓰던 기록 이어 가기'), h('p',
 /** 처음 온 사람에게 한 번만 보이는 안내 */
 function welcome() {
   const list = steps(HERE, !!installer), name = list[step = Math.min(step, list.length - 1)], end = step === list.length - 1, st = state.settings;
-  const finish = () => { localStorage.setItem('vocab.welcomed', '1'); step = 0; persist(); setTimeout(fetchMates, 500); go(invite ? '#friends' : '#study'); };
+  const finish = () => { localStorage.setItem('vocab.welcomed', '1'); step = 0; persist(); if (C.counting()) { C.tell(); countMe(); } setTimeout(fetchMates, 500); go(invite ? '#friends' : '#study'); };
   const move = () => { persist(); if (end) finish(); else { step++; welcome(); } };
   const choice = (on, title, about, onclick) => h('button', { class: 'opt', 'aria-pressed': on, onclick: () => { onclick(); buzz(HAPTIC.tap); persist(); welcome(); } }, h('b', {}, title), h('span', {}, about));
   const dinos = state.game.mates, picked = G.DINOS.find((m) => dinos[m.id]);
   const body = {
     hello: () => [h('div', { class: 'trio3' }, ['leaf', 'fire', 'water'].map((x, i) => buddy(svg, {}, i === 1 ? 'happy' : 'calm', x, i === 1 ? 1 : 0))), h('h1', {}, '하루보카'), h('p', { class: 'lead2' }, invite ? '친구가 리그에 초대했어요' : '문장으로 익히는 영어 단어'),
       HERE.inapp ? outsideBox() : h('ul', { class: 'why' }, [['pen', '문장 속 빈칸을 채우며 배워요'], ['again', '잊을 때쯤 다시 물어봐요'], ['good', '공부하면 캐릭터가 자라요']].map(([ic, x]) => h('li', {}, line(ic), x))),
-      h('p', { class: 'dim small' }, '가입 없이 무료로 써요. 기록은 이 기기에만 저장돼요.')],
+      h('p', { class: 'dim small' }, '가입 없이 무료로 써요. 기록은 이 기기에만 저장돼요.', C.counting() && ' 몇 명이 쓰는지만 익명으로 세고, 설정에서 끌 수 있어요.')],
     install: () => [h('h1', {}, '홈 화면에 두면 편해요'), h('p', { class: 'dim' }, HERE.os === 'ios' ? '아이폰은 홈 화면에 추가한 앱에 기록이 따로 저장돼요. 그래서 시작하기 전에 먼저 추가하는 게 좋아요.' : '앱처럼 바로 열 수 있고, 인터넷이 없어도 공부할 수 있어요.'), howInstall()],
     level: () => [h('h1', {}, '어떤 단어부터 볼까요?'), h('p', { class: 'dim' }, '풀다 보면 실력에 맞게 저절로 바뀌어요.'), LEVELS.map((x) => choice(state.level.v === x.v, x.name, x.about, () => { state.level = { v: x.v, n: 0 }; }))],
     topics: () => [h('h1', {}, '어떤 영어가 필요해요?'), h('p', { class: 'dim' }, '여러 개를 골라도 돼요. 나중에 설정에서 바꿀 수 있어요.'), TOPICS.map((d) => choice(st.topics.includes(d.topic), d.name, d.about, () => {
@@ -1327,11 +1357,11 @@ function welcome() {
 }
 
 // ── 시작 ──
-const routes = { '#home': home, '#study': study, '#words': wordbook, '#wrong': wrongNote, '#stats': stats, '#topics': topicsPage, '#level': levelPage, '#stars': starsPage, '#pairs': pairsPage, '#play': playPage, '#friends': () => friendsPage(true), '#dex': dexPage, '#settings': settings };
+const routes = { '#home': home, '#study': study, '#words': wordbook, '#wrong': wrongNote, '#stats': stats, '#topics': topicsPage, '#level': levelPage, '#stars': starsPage, '#pairs': pairsPage, '#play': playPage, '#friends': () => friendsPage(true), '#people': peoplePage, '#dex': dexPage, '#settings': settings };
 function route() { if (newcomer()) return welcome(); (routes[location.hash] ?? home)(); }
 function go(hash) { if (location.hash === hash) route(); else location.hash = hash; }
 /** 화면 넘김. 안쪽 화면은 오른쪽에서 밀려 들어오고, 돌아갈 때는 오른쪽으로 빠진다. */
-const depth = (hash) => ({ '#topics': 1, '#level': 1, '#stars': 1, '#play': 1, '#friends': 1, '#dex': 2, '#study': 2 }[hash] ?? 0);
+const depth = (hash) => ({ '#topics': 1, '#level': 1, '#stars': 1, '#play': 1, '#friends': 1, '#people': 1, '#dex': 2, '#study': 2 }[hash] ?? 0);
 let lastHash = location.hash;
 function slide(draw) {
   const d = depth(location.hash) - depth(lastHash);
@@ -1379,6 +1409,9 @@ try {
   builtin = DECKS.flatMap((d, i) => parseDeck(texts[i], d));
   reindex(); if (invite && !newcomer()) history.replaceState(null, '', '#friends');
   route();
+  if (ownerKey) becomeOwner(ownerKey);
+  setTimeout(countMe, 2500);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && C.told()) countMe(); });
   setTimeout(() => { fetchMates(); F.loadPairs().catch(() => {}); }, 1500);
 } catch (e) {
   $app.replaceChildren(h('div', { class: 'page' }, h('p', {}, '단어 파일을 불러오지 못했어요. 인터넷 연결을 확인하고 다시 열어 주세요.'), h('p', { class: 'dim small' }, e.message)));

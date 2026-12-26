@@ -233,3 +233,4 @@ button.tile{width:100%;background:none;border:0;font:inherit;color:inherit;text-
 .pals li{padding:0}.pals button{display:flex;align-items:center;gap:10px;width:100%;padding:8px 14px 8px 12px;border-radius:14px;background:none;color:inherit;text-align:left;font-weight:inherit}.pals .buddy{flex:none;width:46px;height:49px}.pals button>span:nth-of-type(1){flex:1;min-width:0;overflow-wrap:anywhere}.pals button>span:nth-of-type(2){white-space:nowrap}.pals small{display:block;font-size:13px;font-weight:500;color:var(--dim)}.won{display:flex;align-items:center;gap:6px;margin:8px 0 0}.won svg{width:22px;height:22px}.btn.danger{background:var(--bad,#f04452);color:#fff}.btn:disabled{opacity:.5}
 .league.pals span:nth-child(2){flex:none}
 .won.won svg{flex:none;width:22px;height:24px;margin:0}dialog .btn.danger{margin-top:18px}
+.people{display:grid;gap:18px}
