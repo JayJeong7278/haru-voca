@@ -1,9 +1,14 @@
 // VERSION은 `npm run release`가 파일 내용으로 계산해 넣는다.
-const VERSION = 'abecac49cf';
-const FILES = ['./', 'index.html', 'style.css', 'manifest.webmanifest', 'src/app.js', 'src/srs.js', 'src/stats.js', 'src/answer.js', 'src/level.js', 'src/words.js', 'src/dict.js', 'src/etym.js', 'src/stars.js', 'src/feel.js', 'src/game.js', 'src/buddy.js', 'src/pal.js', 'src/focus.js', 'src/listen.js', 'src/start.js', 'src/friends.js', 'src/fire.js', 'src/count.js', 'src/daily.js', 'src/village.js', 'src/village-map.js', 'village/1/bud.webp', 'village/1/fire.webp', 'village/1/house0.webp', 'village/1/house1.webp', 'village/1/house2.webp', 'village/1/land.webp', 'village/1/mill.webp', 'village/1/sail.webp', 'village/1/tree0.webp', 'village/1/tree1.webp', 'village/1/tree2.webp', 'village/1/tree3.webp', 'village/1/tree4.webp', 'village/1/tree5.webp', 'village/1/tree6.webp', 'src/csv.js', 'src/store.js', 'words/en.txt', 'words/en-review.txt', 'words/toeic.txt', 'words/toefl.txt', 'words/biz.txt', 'words/trip.txt', 'words/etym.txt', 'words/pairs.txt', 'fonts/Pretendard-Medium.subset.woff2', 'fonts/Pretendard-Bold.subset.woff2', 'icons/forest-192.png', 'icons/forest-512.png'];
+const VERSION = '63b3239148';
+const FILES = ['./', 'index.html', 'style.css', 'manifest.webmanifest', 'src/app.js', 'src/srs.js', 'src/stats.js', 'src/answer.js', 'src/level.js', 'src/words.js', 'src/dict.js', 'src/etym.js', 'src/stars.js', 'src/feel.js', 'src/game.js', 'src/buddy.js', 'src/pal.js', 'src/focus.js', 'src/listen.js', 'src/start.js', 'src/friends.js', 'src/fire.js', 'src/count.js', 'src/daily.js', 'src/village.js', 'src/village-map.js', 'village/1/bud.webp', 'village/1/fire.webp', 'village/1/house0.webp', 'village/1/house1.webp', 'village/1/house2.webp', 'village/1/land.webp', 'village/1/mill.webp', 'village/1/sail.webp', 'village/1/tree0.webp', 'village/1/tree1.webp', 'village/1/tree2.webp', 'village/1/tree3.webp', 'village/1/tree4.webp', 'village/1/tree5.webp', 'village/1/tree6.webp', 'village/1/w-big0.webp', 'village/1/w-big1.webp', 'village/1/w-bud.webp', 'village/1/w-dry.webp', 'village/1/w-drybud.webp', 'village/1/w-young.webp', 'src/csv.js', 'src/store.js', 'words/en.txt', 'words/en-review.txt', 'words/toeic.txt', 'words/toefl.txt', 'words/biz.txt', 'words/trip.txt', 'words/etym.txt', 'words/pairs.txt', 'fonts/Pretendard-Medium.subset.woff2', 'fonts/Pretendard-Bold.subset.woff2', 'icons/forest-192.png', 'icons/forest-512.png'];
 const CACHE = `haru-voca-r-${VERSION}`, MON = 'haru-mon-1'; // 캐릭터 그림은 처음 볼 때 받아 따로 보관한다
+/** 파일 하나를 받아 둔다. 신호가 약해 놓치면 잠시 뒤 다시 받고, 끝내 안 되면 설치를 미뤄 옛 버전을 그대로 쓴다. */
+async function keep(cache, file, left = 3) {
+  try { return await cache.add(new Request(file, { cache: 'reload' })); }
+  catch (e) { if (!left) throw e; await new Promise((r) => setTimeout(r, 400 * (4 - left))); return keep(cache, file, left - 1); }
+}
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then((c) => Promise.all(FILES.map((f) => keep(c, f)))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', (e) => {
   e.waitUntil(caches.keys().then(async (ks) => {

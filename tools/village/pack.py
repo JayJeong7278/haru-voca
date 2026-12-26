@@ -17,4 +17,6 @@ for f in sorted(os.listdir(O)):
         cx,cy=im.width/2,im.height/2; r=max(cx-b[0],b[2]-cx,cy-b[1],b[3]-cy)+2; b=tuple(round(v) for v in(cx-r,cy-r,cx+r,cy+r))
     im.crop(b).save(V+n+'.webp',quality=86,method=6,alpha_quality=90)
     box[n]=[round(b[0]/im.width,4),round(b[1]/im.height,4),round((b[2]-b[0])/im.width,4),round((b[3]-b[1])/im.height,4)]
+for f in sorted(os.listdir(O+'wood')): # 단어 숲의 나무: 바닥을 맞춰 정사각형으로
+    im=Image.open(O+'wood/'+f).convert('RGBA'); b=im.getchannel('A').point(lambda a:255 if a>8 else 0).getbbox(); q=Image.new('RGBA',(320,320)); q.paste(im.crop((0,b[1],320,b[3])),(0,320-(b[3]-b[1]))); q.save(V+'w-'+f[:-4]+'.webp',quality=86,method=6,alpha_quality=90)
 open(H+'/../../src/village-map.js','w').write('// tools/village/pack.py가 만든다. BOX: [왼쪽, 위, 너비, 높이], AT: 발 디딘 자리 [가로, 세로]. 모두 그림 크기에 대한 비율.\nexport const BOX = '+json.dumps(box)+';\nexport const AT = '+json.dumps(at)+';\n')

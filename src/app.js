@@ -84,7 +84,8 @@ function dueText(c) {
 const ICON = {
   star: 'M12 2.8a1 1 0 0 1 .9.56l2.5 5.06 5.6.82a1 1 0 0 1 .55 1.7l-4.04 3.94.95 5.56a1 1 0 0 1-1.45 1.05L12 18.87l-5 2.62a1 1 0 0 1-1.46-1.05l.96-5.56-4.05-3.94a1 1 0 0 1 .56-1.7l5.6-.82 2.5-5.06a1 1 0 0 1 .89-.56z',
   home: 'M11.2 3.3 3.6 9.6A1.6 1.6 0 0 0 3 10.9V19a2 2 0 0 0 2 2h4.2v-5.5a1 1 0 0 1 1-1h3.6a1 1 0 0 1 1 1V21H19a2 2 0 0 0 2-2v-8.1a1.6 1.6 0 0 0-.6-1.3l-7.6-6.3a1.3 1.3 0 0 0-1.6 0z',
-  words: 'M5 3h12.5A1.5 1.5 0 0 1 19 4.5v12a.5.5 0 0 1-.5.5H6.5a1.2 1.2 0 0 0 0 2.4h12a.8.8 0 0 1 0 1.6H6.2A3.2 3.2 0 0 1 3 17.8V5a2 2 0 0 1 2-2zm3 4a1 1 0 0 0 0 2h6a1 1 0 0 0 0-2z',
+  words: 'M12 2.2a5 5 0 0 1 4.9 4 4.4 4.4 0 0 1-.9 8.7H13.2V20a1.2 1.2 0 0 1-2.4 0v-5.1H8a4.4 4.4 0 0 1-.9-8.7A5 5 0 0 1 12 2.2z',
+  book: 'M5 3h12.5A1.5 1.5 0 0 1 19 4.5v12a.5.5 0 0 1-.5.5H6.5a1.2 1.2 0 0 0 0 2.4h12a.8.8 0 0 1 0 1.6H6.2A3.2 3.2 0 0 1 3 17.8V5a2 2 0 0 1 2-2zm3 4a1 1 0 0 0 0 2h6a1 1 0 0 0 0-2z',
   wrong: 'M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18zM9.7 8.3a1 1 0 0 0-1.4 1.4l2.3 2.3-2.3 2.3a1 1 0 0 0 1.4 1.4l2.3-2.3 2.3 2.3a1 1 0 0 0 1.4-1.4L13.4 12l2.3-2.3a1 1 0 0 0-1.4-1.4L12 10.6z',
   stats: 'M5 12.5h2A1.5 1.5 0 0 1 8.5 14v5A1.5 1.5 0 0 1 7 20.5H5A1.5 1.5 0 0 1 3.5 19v-5A1.5 1.5 0 0 1 5 12.5zM11 3.5h2A1.5 1.5 0 0 1 14.5 5v14a1.5 1.5 0 0 1-1.5 1.5h-2A1.5 1.5 0 0 1 9.5 19V5A1.5 1.5 0 0 1 11 3.5zM17 8.5h2a1.5 1.5 0 0 1 1.5 1.5v9a1.5 1.5 0 0 1-1.5 1.5h-2a1.5 1.5 0 0 1-1.5-1.5v-9A1.5 1.5 0 0 1 17 8.5z',
   settings: 'M5 5.5h7.2a3 3 0 0 1 5.6 0H19a1.25 1.25 0 0 1 0 2.5h-1.2a3 3 0 0 1-5.6 0H5a1.25 1.25 0 0 1 0-2.5zM5 16h1.2a3 3 0 0 1 5.6 0H19a1.25 1.25 0 0 1 0 2.5h-7.2a3 3 0 0 1-5.6 0H5A1.25 1.25 0 0 1 5 16z',
@@ -113,12 +114,12 @@ const pic = (name) => svg('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true' }
 const chev = () => h('span', { class: 'chev', 'aria-hidden': 'true' }, '›');
 function nav(cur) {
   const item = (key, label) => h('a', { href: `#${key}`, 'aria-current': cur === `#${key}` ? 'page' : null }, icon(key), label);
-  return h('nav', {}, h('div', {}, item('home', '홈'), item('words', '단어장'), item('wrong', '오답노트'), item('stats', '기록'), item('settings', '설정')));
+  return h('nav', {}, h('div', {}, item('home', '홈'), item('words', '단어 숲'), item('wrong', '오답노트'), item('stats', '기록'), item('settings', '설정')));
 }
 let shownPage = '';
 /** 다른 탭으로 옮길 때만 떠오르는 움직임을 준다 */
 function page(cur, ...kids) {
-  $app.replaceChildren(h('div', { class: cur === '#home' ? 'page vil' : 'page' }, ...kids), nav(cur));
+  $app.replaceChildren(h('div', { class: ['#home', '#words'].includes(cur) ? 'page vil' : 'page' }, ...kids), nav(cur));
   shownPage = cur;
 }
 
@@ -688,7 +689,9 @@ function say(title, sub) { q.say = { title, sub }; $app.querySelector('.talk')?.
 function fitPal() {
   const box = $app.querySelector('.q'), talk = $app.querySelector('.talk');
   if (!talk) return;
-  for (q.room ??= 3; q.room > 0; q.room--) { talk.dataset.room = q.room; if ([...box.children].reduce((n, x) => n + x.offsetHeight + 8, 8) <= box.clientHeight) return; } // 몸짓 때문에 넘친 것은 세지 않는다
+  const px = (el, ...keys) => { const c = getComputedStyle(el); return keys.reduce((n, k) => n + (parseFloat(c[k]) || 0), 0); };
+  const need = () => [...box.children].reduce((n, x) => n + x.offsetHeight + (x.matches('.qcard') ? 0 : px(x, 'marginTop', 'marginBottom')), px(box, 'paddingTop', 'paddingBottom')); // 표지판의 위아래 여백은 남는 자리다
+  for (q.room ??= 3; q.room > 0; q.room--) { talk.dataset.room = q.room; if (need() <= box.clientHeight) return; } // 몸짓 때문에 넘친 것은 세지 않는다
   talk.dataset.room = 0;
 }
 /** 한참 못 쓰고 있으면 힌트가 있다고 한 번 알려 준다 */
@@ -707,8 +710,8 @@ function plant() {
   const c = state.cards[q.id], over = q.phase === 'done', size = V.plantOf(c), grew = over && !q.failed && !q.watered;
   if (over) q.watered = true;
   const dry = q.failed || (!over && q.kind === 'retry');
-  return h('div', { class: `plant p${size} ${dry ? 'dry' : ''} ${grew ? 'water' : ''}`, role: 'img', 'aria-label': dry ? '시든 나무' : ['새싹', '어린나무', '큰 나무'][size] },
-    h('img', { src: `${V.VIL}${['bud', 'tree0', 'tree4'][size]}.webp`, alt: '' }), grew && [0, 1, 2].map((i) => h('i', { style: `--i:${i}` })));
+  return h('div', { class: `plant p${size} ${dry ? 'dry' : ''} ${grew ? 'water' : ''}`, role: 'img', 'aria-label': dry ? '시든 나무' : STAGE[size] },
+    h('img', { src: `${V.VIL}${V.treeOf(q.id, size, dry)}.webp`, alt: '' }), grew && [0, 1, 2].map((i) => h('i', { style: `--i:${i}` })));
 }
 function drawStudy() {
   const { ex, word, phase } = q, ears = q.listen && phase === 'ask'; // 듣기 문제는 답하기 전까지 뜻을 가린다
@@ -913,24 +916,40 @@ addEventListener('keydown', (e) => {
   if (k) { e.preventDefault(); type(k); }
 });
 
-// ── 단어장 / 오답노트 ──
+// ── 단어 숲 / 오답노트 ──
 function wordRow(w, extra) {
   const c = state.cards[w.id];
   return h('button', { class: 'item', onclick: () => wordSheet(w.id) }, h('div', { class: 'row between' }, h('b', {}, w.word), h('span', { class: 'dim small' }, extra ?? (c ? dueText(c) : '새 단어'))), h('span', { class: 'dim' }, w.meaning));
 }
-let query = '', filter = 'all', shown = 60;
+/** 단어 나무 그림 */
+const treePic = (id, size, k = 1, dry) => h('span', { class: 'tree', 'aria-hidden': 'true' }, h('img', { src: `${V.VIL}${V.treeOf(id, size, dry)}.webp`, alt: '', loading: 'lazy', style: `width:${Math.round([66, 72, 92][size] * k)}px` }));
+const STAGE = ['새싹', '어린나무', '큰 나무'];
+let query = '', filter = 'all', group = 'trees', shown = 48, asList = localStorage.getItem('haru.forest') === 'list';
+/** 단어 숲. 만난 단어가 기억한 기간만큼 자란 나무로 서 있고, 자꾸 틀리는 단어는 시들어 있다. */
 function wordbook() {
-  const list = h('div'), found = h('div');
+  const list = h('div'), found = h('section', { class: 'card', hidden: true }), top = h('div');
+  const hard = F.hardWords(state, words, now()), dry = new Set(hard.map((w) => w.id)), left = hard.filter((w) => state.focus[w.id]?.last !== now());
+  const kindOf = (w) => (dry.has(w.id) ? 'dry' : String(V.plantOf(state.cards[w.id])));
+  const met = words.filter((w) => state.cards[w.id]).sort((a, b) => dry.has(b.id) - dry.has(a.id) || (state.cards[b.id].last ?? '').localeCompare(state.cards[a.id].last ?? ''));
+  const count = { dry: 0, 0: 0, 1: 0, 2: 0 }; for (const w of met) count[kindOf(w)]++;
+  const tab = (key, size, name) => h('button', { 'aria-pressed': filter === key && group === 'trees', onclick: () => { filter = filter === key ? 'all' : key; group = 'trees'; shown = 48; buzz(HAPTIC.tap); draw(); } }, treePic('', size, 0.6, key === 'dry'), h('b', {}, num(count[key])), h('span', {}, name));
+  const drawTop = () => top.replaceChildren(...query.trim() || !met.length ? [] : [h('div', { class: 'grown4', role: 'group', 'aria-label': '나무 고르기' }, tab('0', 0, '새싹'), tab('1', 1, '어린나무'), tab('2', 2, '큰 나무'), tab('dry', 1, '시든 나무')),
+    ...(group === 'trees' && (filter === 'dry' || filter === 'all') && hard.length ? [h('section', { class: 'card wood save' }, h('div', { class: 'ask' }, playing() && h('div', {}, me(left.length ? 'sad' : 'happy')), h('div', {}, h('b', {}, left.length ? `시든 나무 ${hard.length}그루` : '오늘 돌볼 시든 나무를 다 돌봤어요'), h('span', { class: 'dim small' }, left.length ? '서로 다른 날 두 번 맞히면 살아나요.' : '내일 한 번 더 맞히면 살아나요.')),
+      left.length > 0 && h('button', { class: 'btn primary', onclick: () => startFocus() }, '살리기')))] : [])]);
   const draw = () => {
-    const s = query.trim().toLowerCase(), many = s ? Math.min(shown, 5 + shown - 60) : shown;
-    const hit = words.filter((w) => (!s || w.word.toLowerCase().includes(s) || w.meaning.includes(s)) && {
-      all: true, learning: state.cards[w.id] && !state.cards[w.id].known, known: state.cards[w.id]?.known, mine: w.id.startsWith('my:'),
-    }[filter]);
+    drawTop();
+    const s = query.trim().toLowerCase(), many = s ? Math.min(shown, 5 + shown - 48) : shown;
+    const hit = s ? words.filter((w) => w.word.toLowerCase().includes(s) || w.meaning.includes(s))
+      : group === 'new' ? words.filter((w) => !state.cards[w.id]) : group === 'mine' ? words.filter((w) => w.id.startsWith('my:')) : met.filter((w) => filter === 'all' || kindOf(w) === filter);
     if (s) hit.sort((a, b) => (b.word.toLowerCase() === s) - (a.word.toLowerCase() === s));
-    list.replaceChildren(h('p', { class: 'dim small' }, `${s ? '단어장 ' : ''}${hit.length.toLocaleString('ko')}개`), ...hit.slice(0, many).map((w) => wordRow(w)),
-      ...(hit.length > many ? [h('button', { class: 'btn block', style: 'margin-top:12px', onclick: () => { shown += 100; draw(); } }, '더 보기')] : []));
-    if (!s) return found.replaceChildren();
-    const head = h('h2', { style: 'margin:28px 0 4px' }, '사전에서 찾기');
+    const more = hit.length > many ? h('button', { class: 'btn block', style: 'margin-top:12px', onclick: () => { shown += 96; draw(); } }, '더 보기') : '', forest = !s && group === 'trees' && !asList;
+    const line1 = h('div', { class: 'row between fhead' }, h('span', {}, `${s ? '내 단어 ' : ''}${num(hit.length)}개`), !s && group === 'trees' && met.length > 0 && h('button', { onclick: () => { asList = !asList; localStorage.setItem('haru.forest', asList ? 'list' : 'trees'); draw(); } }, asList ? '숲으로 보기' : '목록으로 보기'));
+    if (!s && group === 'trees' && !met.length) list.replaceChildren(h('section', { class: 'card wood back' }, treePic('', 0, 1.3), h('h2', {}, '아직 심은 단어가 없어요'), h('p', { class: 'dim' }, '새 단어를 배우면 여기에 새싹이 돋고, 오래 기억할수록 큰 나무로 자라요.'), h('button', { class: 'btn primary block', onclick: () => go('#study') }, '첫 단어 심기')));
+    else if (forest) list.replaceChildren(h('div', { class: 'forest' }, line1, hit.length ? h('div', { class: 'woods' }, hit.slice(0, many).map((w) => { const size = V.plantOf(state.cards[w.id]), d = dry.has(w.id); return h('button', { onclick: () => wordSheet(w.id), 'aria-label': `${w.word}, ${d ? '시든 나무' : STAGE[size]}` }, treePic(w.id, size, 1, d), h('span', { class: 'name' }, w.word)); })) : h('p', { class: 'dim' }, { dry: '시든 나무가 없어요. 잘 돌보고 있어요.', 0: '지금은 새싹이 없어요.', 1: '일주일 넘게 기억한 단어가 여기에 자라요.', 2: '한 달 넘게 기억한 단어가 여기에 자라요.' }[filter]), more));
+    else list.replaceChildren(h('section', { class: 'card' }, line1, ...hit.slice(0, many).map((w) => wordRow(w)), !hit.length && !s && h('p', { class: 'dim' }, group === 'mine' ? '직접 추가한 단어가 없어요.' : '해당하는 단어가 없어요.'), more));
+    if (!s) { found.hidden = true; return found.replaceChildren(); }
+    found.hidden = false;
+    const head = h('h2', { style: 'margin:0 0 4px' }, '사전에서 찾기');
     if (!D.dict) {
       found.replaceChildren(head, h('p', { class: 'dim small' }, '사전을 불러오는 중이에요.'));
       return D.loadDict().then(() => list.isConnected && draw(), () => found.replaceChildren(head, h('p', { class: 'dim small' }, '사전을 받지 못했어요. 인터넷 연결을 확인해 주세요.')));
@@ -940,9 +959,9 @@ function wordbook() {
       : [h('p', { class: 'dim small' }, '사전에 없는 말이에요.')]),
     !es.length && /[a-z]/i.test(s) ? h('div', { class: 'row lost' }, h('button', { class: 'btn', onclick: () => addSheet(query.trim()) }, '직접 추가'), dict({ word: query }, 'btn', '네이버 사전')) : '');
   };
-  page('#words', h('div', { class: 'row between' }, h('h1', {}, '단어장'), h('button', { class: 'btn', onclick: () => addSheet() }, '단어 추가')),
-    h('div', { class: 'row' }, h('input', { type: 'search', placeholder: '단어나 뜻 검색', 'aria-label': '검색', value: query, oninput: (e) => { query = e.target.value; shown = 60; draw(); } }),
-      select([['all', '전체'], ['learning', '학습 중'], ['known', '아는 단어'], ['mine', '직접 추가']], filter, (v) => { filter = v; shown = 60; draw(); }, '보기')), list, found);
+  page('#words', h('div', { class: 'row between fh' }, h('h1', {}, '단어 숲'), h('button', { class: 'btn', onclick: () => addSheet() }, '단어 추가')),
+    h('div', { class: 'row' }, h('input', { type: 'search', placeholder: '단어나 뜻 검색', 'aria-label': '검색', value: query, oninput: (e) => { query = e.target.value; shown = 48; draw(); } }),
+      select([['trees', '심은 단어'], ['new', '안 심은 단어'], ['mine', '직접 추가']], group, (v) => { group = v; filter = 'all'; shown = 48; draw(); }, '보기')), top, list, found);
   draw();
 }
 function wrongNote() {
@@ -962,8 +981,10 @@ function wordSheet(id) {
   const w = byId.get(id), c = state.cards[id];
   const memo = h('textarea', { rows: 2, value: state.memos[id] ?? '', placeholder: '외우는 방법, 헷갈리는 점', onchange: (e) => { if (e.target.value.trim()) state.memos[id] = e.target.value.trim(); else delete state.memos[id]; persist(); } });
   const en = h('input', { placeholder: `${w.word} 이(가) 들어간 문장` }), ko = h('input', { placeholder: '번역 (선택)' });
+  const size = V.plantOf(c), dry = c && F.hardWords(state, [w], now()).length > 0;
   sheet(h('div', { class: 'row between' }, h('h1', { style: 'margin:0' }, w.word), h('button', { class: 'btn', onclick: () => speak(w.word.replaceAll('~', '')) }, '듣기')),
     h('p', {}, w.meaning, w.pron && ` · ${w.pron}`),
+    c && h('div', { class: 'grows' }, treePic(id, size, [0.85, 0.75, 0.6][size], dry), h('div', {}, h('b', {}, dry ? '시든 나무' : STAGE[size]), h('span', { class: 'dim small' }, dry ? '자꾸 틀린 단어예요. 서로 다른 날 두 번 맞히면 살아나요.' : ['일주일 넘게 기억하면 어린나무가 돼요.', '35일 넘게 기억하면 큰 나무가 돼요.', '오래 기억하고 있는 단어예요.'][size]))),
     c && h('p', { class: 'dim small' }, `총 ${c.seen}회 학습 · ${c.lapses}회 잊음 · ${dueText(c)}`),
     F.pairOf(F.pairs, w.word) && h('div', { class: 'field' }, h('b', {}, '헷갈리기 쉬운 짝'), compare(F.pairOf(F.pairs, w.word))),
     w.examples.map((ex) => h('div', { class: 'ex' }, starButton(id, ex, () => { if ($sheet.open) wordSheet(id); }), ex.pre.replaceAll(' // ', ' – '), h('span', { class: 'good' }, ex.answer), ex.post.replaceAll(' // ', ' – '), h('small', {}, ex.ko.replace(/[{}]/g, '').replaceAll(' // ', ' – ')))),
@@ -1031,7 +1052,7 @@ function addSheet(start = '') {
       !D.dict && w ? h('p', { class: 'dim small' }, '사전을 불러오는 중이에요.') : '',
       base ? h('p', { class: 'dim small' }, '기본형: ', h('b', {}, entry.word)) : '',
       D.dict && w.length > 1 && !entry ? h('p', { class: 'dim small' }, '사전에 없는 말이에요. 뜻을 직접 써 주세요. ', dict({ word: w }, '', '네이버 사전에서 보기')) : '',
-      have.length ? h('div', {}, h('p', { class: 'dim small', style: 'margin-bottom:0' }, '이미 단어장에 있어요. 누르면 먼저 배울 수 있어요.'), ...have.map((x) => wordRow(x))) : '');
+      have.length ? h('div', {}, h('p', { class: 'dim small', style: 'margin-bottom:0' }, '이미 단어 숲에 있어요. 누르면 먼저 배울 수 있어요.'), ...have.map((x) => wordRow(x))) : '');
   };
   const add = () => {
     const w = entry?.word ?? word.value.trim(), meaning = [...(entry?.means ?? []).filter((m) => picked.has(m)), own.value.trim()].filter(Boolean).join(', ');
@@ -1040,7 +1061,7 @@ function addSheet(start = '') {
     if (!meaning) return toast('뜻을 고르거나 직접 써 주세요.');
     const ex = userSentence(w, en.value, ko.value);
     if (en.value.trim() && !ex) return toast('예문에서 단어를 찾지 못했어요. 빈칸으로 만들 부분을 [ ]로 감싸 주세요.');
-    if (words.some((x) => x.word.toLowerCase() === w.toLowerCase() && x.meaning === meaning)) return toast('이미 단어장에 있어요.');
+    if (words.some((x) => x.word.toLowerCase() === w.toLowerCase() && x.meaning === meaning)) return toast('이미 단어 숲에 있어요.');
     state.custom.push({ id: customId(), lang: 'en', word: w, meaning, pron: '', examples: ex ? [ex] : [] });
     persist(); reindex(); $sheet.close(); if (location.hash !== '#study') route();
     toast('추가했어요. 새 단어로 먼저 나와요.');
@@ -1049,7 +1070,7 @@ function addSheet(start = '') {
     h('label', { class: 'field' }, h('span', {}, '영어 단어나 표현'), word), info,
     h('div', { class: 'field' }, h('span', {}, '뜻 (여러 개 고를 수 있어요)'), chips, own),
     h('details', { class: 'field' }, h('summary', {}, '예문 (선택)'), h('div', { style: 'display:grid;gap:8px;margin-top:8px' }, en, ko)),
-    h('button', { class: 'btn primary block', onclick: add }, '단어장에 추가'));
+    h('button', { class: 'btn primary block', onclick: add }, '단어 숲에 추가'));
   find();
   if (!D.dict) D.loadDict().then(find, () => info.replaceChildren(h('p', { class: 'dim small' }, '사전을 받지 못했어요. 뜻을 직접 써서 추가할 수 있어요.')));
   if (!start) word.focus();
