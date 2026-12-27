@@ -123,10 +123,19 @@ export const hash = (s) => { let x = 2166136261; for (const c of s) x = Math.imu
 export const isGolden = (day, id) => hash(`${day}|${id}`) % 8 === 0;
 
 const QUESTS = [
-  [{ key: 'etym', goal: 1, name: '맞힌 단어의 어원 보기' }, { key: 'star', goal: 1, name: '마음에 드는 문장에 별표하기' }, { key: 'listen', goal: 3, name: '문장 3번 다시 듣기' }],
-  [{ key: 'combo', goal: 4, name: '4콤보 만들기' }, { key: 'combo', goal: 6, name: '6콤보 만들기' }, { key: 'combo', goal: 8, name: '8콤보 만들기' }],
-  [{ key: 'first', goal: 10, name: '한 번에 10문제 맞히기' }, { key: 'first', goal: 15, name: '한 번에 15문제 맞히기' }, { key: 'xp', goal: 300, name: '300점 모으기' }],
+  [{ key: 'etym', goal: 1, name: '단어 어원 1번 보기' }, { key: 'star', goal: 1, name: '좋아하는 문장 1개 저장하기' }, { key: 'listen', goal: 3, name: '예문 3번 다시 듣기' }],
+  [{ key: 'combo', goal: 4, name: '4문제 연속 맞히기' }, { key: 'combo', goal: 6, name: '6문제 연속 맞히기' }, { key: 'combo', goal: 8, name: '8문제 연속 맞히기' }],
+  [{ key: 'first', goal: 10, name: '첫 시도에 10문제 맞히기' }, { key: 'first', goal: 15, name: '첫 시도에 15문제 맞히기' }, { key: 'xp', goal: 300, name: '경험치 300 모으기' }],
 ];
+/** 도전을 누르면 나오는 방법 */
+export const HOW = {
+  etym: '정답을 맞힌 뒤 문장 속 그 단어를 누르면 어원이 나와요.',
+  star: '정답을 맞힌 뒤 별표를 누르면 별표 문장에 저장돼요.',
+  listen: '정답을 맞힌 뒤 다시 듣기나 느리게를 누르면 돼요.',
+  combo: '힌트 없이 틀리지 않고 이어서 맞혀요. 틀리면 처음부터 다시 세고, 힌트를 쓴 문제는 세지 않아요.',
+  first: '힌트 없이 처음에 바로 맞힌 문제를 세요. 연속이 아니어도 괜찮아요.',
+  xp: '문제를 풀 때마다 경험치가 쌓여요. 연속으로 맞히면 더 많이 받아요.',
+};
 export const QUEST_XP = 50, CLEAR_XP = 100, FOCUS_XP = 50;
 function today(state, day) {
   const g = state.game;

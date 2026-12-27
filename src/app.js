@@ -326,16 +326,19 @@ const levelBar = (lv) => h('div', { class: 'lvbar' }, h('b', {}, `Lv.${lv.level}
 function did(key) { const won = G.did(state, now(), key); persist(); announce(won); }
 function announce(won) {
   if (!won.length || !playing()) return;
-  toast(`도전 성공! ${won.map((x) => x.name).join(', ')} +${G.QUEST_XP * won.length}점, 다이아 ${G.GEMS.quest * won.length}개`); ding(NOTES.coin);
+  toast(`${won.length > 1 ? `도전 ${won.length}개 성공!` : `도전 성공! ${won[0].name}.`} 경험치 +${G.QUEST_XP * won.length}, 다이아 +${G.GEMS.quest * won.length}`); ding(NOTES.coin);
 }
 const tapEgg = () => { const e = state.game.egg; if (G.ripe(e)) return hatchShow(route); buzz(HAPTIC.tap); toast(`${josa(eggName(e.kind), '이', '가')} 꿈틀거려요. ${eggLeft(e)}.`); };
+/** 도전을 누르면 어떻게 하는지 알려 준다 */
+const questSheet = (x) => sheet(h('h2', {}, x.name), h('p', { class: 'dim', style: 'word-break:keep-all' }, G.HOW[x.key]), h('p', { class: 'row between qnow' }, h('span', {}, '지금까지'), h('b', {}, x.done ? '완료' : `${x.have}/${x.goal}`)),
+  h('button', { class: 'btn primary block', onclick: () => $sheet.close() }, '확인'));
 function buddyCard(t) {
   const list = G.quests(state, t), left = list.filter((x) => !x.done).length;
   return h('section', { class: 'card' },
     h('div', { class: 'mate' }, petPal(), h('a', { href: '#play' }, h('div', { class: 'row between' }, h('h2', {}, G.mateInfo(state).name), h('span', { class: 'row', style: 'gap:0' }, gems(state.game.gems), chev())), levelBar(G.levelOf(G.mateOf(state).xp)))),
     state.game.egg ? h('button', { class: 'eggline', onclick: tapEgg }, eggPic(state.game.egg.kind, G.crackOf(state.game.egg)), h('span', {}, h('b', {}, eggName(state.game.egg.kind)), eggLeft(state.game.egg)), G.ripe(state.game.egg) && h('i', {}, '깨우기')) : !G.dexCount(state) && h('a', { class: 'btn block starter', href: '#play' }, '첫 공룡알을 무료로 받아 보세요'),
-    h('div', { class: 'quests' }, h('div', { class: 'row between' }, h('b', {}, left ? '오늘의 도전' : '오늘의 도전을 모두 해냈어요'), h('span', { class: 'dim small' }, `하나에 ${G.QUEST_XP}점, 다이아 ${G.GEMS.quest}개`)),
-      list.map((x) => h('div', { class: x.done ? 'won' : '' }, line(x.done ? 'good' : 'ring'), h('span', {}, x.name), h('span', { class: 'dim small' }, x.done ? '완료' : `${x.have}/${x.goal}`)))));
+    h('div', { class: 'quests' }, h('p', {}, h('b', {}, left ? ['오늘의 도전 ', h('i', {}, `${list.length - left}/${list.length}`)] : '오늘의 도전 완료!'), h('small', {}, `하나마다 경험치 ${G.QUEST_XP} · 다이아 ${G.GEMS.quest}개`)),
+      list.map((x) => h('button', { class: x.done ? 'won' : '', onclick: () => questSheet(x) }, line(x.done ? 'good' : 'ring'), h('span', {}, x.name), h('em', {}, x.done ? ['완료', line('check')] : `${x.have}/${x.goal}`)))));
 }
 const medalPic = (tier) => svg('svg', { viewBox: '0 0 48 56', class: `medal ${tier}`, 'aria-hidden': 'true' },
   svg('path', { d: 'M13 2h9l5 17-9 5zM35 2h-9l-5 17 9 5z', class: 'rib' }), svg('circle', { cx: 24, cy: 36, r: 17, class: 'rim' }), svg('circle', { cx: 24, cy: 36, r: 12.5, class: 'disc' }),
