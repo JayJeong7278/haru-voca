@@ -34,8 +34,8 @@ export function playKey(key, volume) {
   } catch { /* 소리를 못 내도 입력은 계속된다 */ }
 }
 
-/** 달성 효과음(4초). 불이 확 붙는 소리 → 올라가는 종소리 → 오늘 불꽃이 다 찰 때 맑은 종 한 번 */
-export const FILLED = 1.75; // 오늘 불꽃이 다 차는 때(초). style.css의 움직임과 맞춘다
+/** 달성 효과음(4초). 잎이 확 펴지는 바람 소리 → 올라가는 종소리 → 오늘 잎이 다 펴질 때 맑은 종 한 번 */
+export const FILLED = 1.75; // 오늘 잎이 다 펴지는 때(초). style.css의 움직임과 맞춘다
 export function fanfare(rate, big = false) {
   const n = Math.round(rate * 4), d = new Float32Array(n);
   let low = 0, lower = 0;

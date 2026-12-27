@@ -4,7 +4,7 @@ import { addDays, studied } from './srs.js';
 export const MEDALS = [{ tier: 'gold', name: '금메달', days: 25 }, { tier: 'silver', name: '은메달', days: 15 }, { tier: 'bronze', name: '동메달', days: 5 }];
 /** 캐릭터와 다이아 값. 처음에는 불꽃이뿐이고, 레벨과 옷은 캐릭터마다 따로 쌓인다. */
 export const MATES = [
-  { id: 'flame', name: '불꽃이', price: 0, about: '연속 학습 불꽃에서 태어났어요' }, { id: 'bean', name: '콩이', price: 150, about: '물 대신 단어를 먹고 자라요' },
+  { id: 'flame', name: '불꽃이', price: 0, about: '마을 모닥불에서 태어났어요' }, { id: 'bean', name: '콩이', price: 150, about: '물 대신 단어를 먹고 자라요' },
   { id: 'drop', name: '퐁이', price: 250, about: '졸릴 때 톡 깨워 주는 물방울' }, { id: 'cloud', name: '몽실', price: 400, about: '저녁 하늘에서 내려온 구름' },
   { id: 'spark', name: '반짝', price: 550, about: '외운 단어만큼 빛나는 별' }, { id: 'rock', name: '돌이', price: 700, about: '한 번 외우면 안 잊는 돌멩이' },
   { id: 'ghost', name: '포포', price: 900, about: '틀린 단어 곁을 맴도는 꼬마 유령' }, { id: 'dragon', name: '용용', price: 1200, about: '단어를 보물처럼 모으는 아기 용' },
