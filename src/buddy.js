@@ -18,7 +18,7 @@ export const live = (svg, wear, kind, stage, mood = 'calm') =>
     ...MOODS.map((m) => svg('image', { href: layers(wear, m, kind, stage)[0], width: 400, height: 425, class: `m m-${m}` })),
     ...layers(wear, 'calm', kind, stage).slice(1).map((href) => svg('image', { href, width: 400, height: 425 })));
 /** 여덟 방향 걷는 그림과 행동 그림이 있는 캐릭터 */
-export const WALKS = ['steel0', 'steel1', 'steel2', 'fire0', 'water0', 'wind0', 'fire1', 'water1', 'wind1'];
+export const WALKS = ['steel0', 'steel1', 'steel2', 'fire0', 'water0', 'wind0', 'fire1', 'water1', 'wind1', 'fire2', 'water2', 'wind2'];
 /** 움직이는 그림 파일들(몸, 옷). part: w 걷기, a 행동. 없으면 null */
 export function strides(wear = {}, kind, stage, part = 'w') {
   const form = `${kind}${stage}`; if (!WALKS.includes(form)) return null;
