@@ -17,3 +17,10 @@ export const live = (svg, wear, kind, stage, mood = 'calm') =>
   svg('svg', { viewBox: '0 0 400 425', 'aria-hidden': 'true', class: 'buddy live', 'data-mood': mood },
     ...MOODS.map((m) => svg('image', { href: layers(wear, m, kind, stage)[0], width: 400, height: 425, class: `m m-${m}` })),
     ...layers(wear, 'calm', kind, stage).slice(1).map((href) => svg('image', { href, width: 400, height: 425 })));
+/** 여덟 방향 걷는 그림이 있는 캐릭터 */
+export const WALKS = ['steel0', 'steel1', 'steel2'];
+/** 걷는 그림 파일들(몸, 옷). 없으면 null */
+export function strides(wear = {}, kind, stage) {
+  const form = `${kind}${stage}`; if (!WALKS.includes(form)) return null;
+  return [`w-${form}${wear.color ? `-${wear.color}` : ''}`, ...['body', 'face', 'head'].filter((s) => wear[s]).map((s) => `w-${form}_${wear[s]}`)].map((n) => `${MON}${n}.webp`);
+}

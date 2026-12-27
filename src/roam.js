@@ -1,12 +1,13 @@
 // 마을 화면에서 공룡을 걷게 하고 일을 시킨다. 화면이 바뀌면(요소가 떨어지면) 저절로 멈춘다.
-import { FRUIT, SPOTS, chores, pick, route, sizeAt } from './walk.js';
+import { FRUIT, SPOTS, along, chores, curve, heading, pick, route, row, sizeAt, turn } from './walk.js';
 import { MOVES } from './pal.js';
 const pc = (x) => `${(x * 100).toFixed(2)}%`;
 let here = 'fire', last = '';
+const PACE = 0.12, STRIDE = 0.1; // 1초에 가는 거리와 두 걸음의 거리(마을 너비에 대한 비율)
 /** 처음 놓을 자리와 크기 */
 export const place = () => { const [x, y] = SPOTS[here], k = sizeAt(y); return `left:${pc(x)};top:${pc(y)};width:${pc(k)};z-index:${Math.round(y * 1000)}`; };
 /** stage: 마을, el: 공룡, parts: { body(좌우), step(몸짓), pic(표정) }, art: 그림 폴더, h: 요소 만들기 */
-export function roam({ stage, el, parts: { body, step, pic }, art, h, have, fire }) {
+export function roam({ stage, el, parts: { body, step, pic }, art, h, have, fire, strides }) {
   const alive = () => el.isConnected, img = (name, cls = '') => h('img', { src: `${art}p-${name}.webp`, alt: '', class: `prop ${cls}` });
   const wait = (ms) => new Promise((r) => { setTimeout(r, ms); });
   const face = (side) => { body.style.transform = side > 0 ? 'scaleX(-1)' : ''; };
@@ -22,19 +23,35 @@ export function roam({ stage, el, parts: { body, step, pic }, art, h, have, fire
     await thing.animate([0, 0.2, 0.4, 0.6, 0.8, 1].map((k) => ({ transform: at(k) })), { duration: ms, fill: 'forwards' }).finished.catch(() => {});
   };
   const hands = (side, y) => { const [x, foot] = SPOTS[here], k = sizeAt(foot); return [x + side * k * 0.34, foot - k * y]; };
+  // 걷는 그림: 방향마다 한 줄, 걸음마다 한 칸. 다 받은 뒤에만 쓰고, 그 전에는 서 있는 그림으로 걷는다.
+  let legs = null, dir = 1, cell = 0;
+  if (strides) Promise.all(strides.map((src) => { const i = new Image(); i.src = src; return i.decode(); })).then(() => {
+    legs = h('span', { class: 'legs' }); legs.style.backgroundImage = [...strides].reverse().map((s) => `url("${s}")`).join(','); step.append(legs); body.style.transition = 'none';
+  }, () => {});
+  const draw = () => { const [y, flip] = row(dir); legs.style.backgroundPosition = `${cell / 7 * 100}% ${y * 25}%`; legs.style.transform = `translate(-50%,-50%) scaleX(${flip})`; };
+  const legsOn = (on) => { if (on) { face(-1); draw(); } step.classList.toggle('going', on); };
+  /** 제자리에서 그쪽으로 돌아선다 */
+  const spin = async (to) => { while (dir !== to && alive()) { dir = turn(dir, to); cell = (cell + 1) % 8; draw(); await wait(85); } };
+  const frame = () => new Promise((r) => { const t = setTimeout(() => r(performance.now()), 400); requestAnimationFrame((n) => { clearTimeout(t); r(n); }); }); // 화면이 꺼져 있어도 멈춰 서지 않는다
+  /** 일을 할 쪽을 본다. 서 있는 그림은 비스듬히 앞을 본다. */
+  async function settle(side) { if (legs && step.classList.contains('going')) { await spin(side > 0 ? 7 : 1); legsOn(false); } face(side); dir = side > 0 ? 7 : 1; }
   async function walk(to) {
-    const waddle = step.animate([{ transform: 'rotate(-5deg)' }, { transform: 'translateY(-5%) rotate(0)' }, { transform: 'rotate(5deg)' }, { transform: 'translateY(-5%) rotate(0)' }, { transform: 'rotate(-5deg)' }], { duration: 620, iterations: Infinity });
-    mood('calm');
-    for (const id of route(here, to)) {
-      if (!alive()) break;
-      const [x0, y0] = SPOTS[here], [x, y] = SPOTS[id], { width: W, height: H } = stage.getBoundingClientRect(), ms = Math.hypot((x - x0) * W, (y - y0) * H) / W / 0.13 * 1000;
-      if (Math.abs(x - x0) > 0.015) face(x > x0 ? 1 : -1);
-      here = id;
-      el.style.transition = `width ${ms}ms linear`; el.style.width = pc(sizeAt(y)); el.style.left = pc(x); el.style.top = pc(y); el.style.zIndex = Math.round(Math.max(y, y0) * 1000);
-      await el.animate([{ transform: `translate(${(x0 - x) * W}px,${(y0 - y) * H}px)` }, { transform: 'none' }], { duration: ms }).finished.catch(() => {});
-      el.style.zIndex = Math.round(y * 1000);
+    const way = route(here, to); if (!way.length) return;
+    const ratio = stage.offsetHeight / stage.offsetWidth || 1.09, path = curve([here, ...way], ratio), all = path.at(-1)[2], ahead = (d, now) => { const a = along(path, d), b = along(path, Math.min(all, d + 0.02)); return heading(b[0] - a[0], (b[1] - a[1]) * ratio, now); };
+    mood('calm'); here = to;
+    const walked = !!legs; let sway = null;
+    if (walked) { legsOn(true); await spin(ahead(0)); }
+    else sway = step.animate([{ transform: 'rotate(-5deg)' }, { transform: 'translateY(-5%) rotate(0)' }, { transform: 'rotate(5deg)' }, { transform: 'translateY(-5%) rotate(0)' }, { transform: 'rotate(-5deg)' }], { duration: 620, iterations: Infinity });
+    let d = 0, before = performance.now(), turned = 0;
+    while (d < all && alive()) {
+      const t = await frame(), dt = Math.min(0.1, Math.max(0, t - before) / 1000); before = t;
+      d = Math.min(all, d + PACE * dt * Math.min(1, 0.3 + d / 0.04, 0.3 + (all - d) / 0.04)); // 천천히 출발하고 천천히 선다
+      const [x, y] = along(path, d); el.style.left = pc(x); el.style.top = pc(y); el.style.width = pc(sizeAt(y)); el.style.zIndex = Math.round(y * 1000);
+      const want = d < all - 0.012 ? ahead(d, dir) : dir;
+      if (walked) { if (want !== dir && t - turned > 85) { dir = turn(dir, want); turned = t; } cell = Math.floor(d / STRIDE * 8) % 8; draw(); }
+      else if (want % 4) face(want > 4 ? 1 : -1);
     }
-    waddle.cancel();
+    sway?.cancel();
   }
   const act = {
     /** 장작을 던져 넣으면 불이 커진다 */
@@ -86,7 +103,7 @@ export function roam({ stage, el, parts: { body, step, pic }, art, h, have, fire
       const list = chores({ have, fire, hour: new Date().getHours() }), job = (!last && list[0]) || pick(list, last);
       last = job.do;
       await walk(job.at); if (!alive()) break;
-      face(job.side); await wait(200);
+      await settle(job.side); await wait(200);
       await act[job.do](job); mood('calm'); await wait(500 + Math.random() * 900);
     }
   })();
