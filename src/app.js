@@ -886,7 +886,7 @@ function drawStudy() {
   const pre = ex.pre.split(' // '), post = ex.post.split(' // ');
   const t = phase === 'done' ? tapWords : (x) => x;
   const lines = [...pre.slice(0, -1).map((x) => [t(x)]), [t(pre.at(-1)), blank(), t(post[0])], ...post.slice(1).map((x) => [t(x)])];
-  const kind = { new: '새 단어', review: '복습', retry: '재도전', star: '별표 문장', focus: '시든 나무' }[q.kind];
+  const kind = { new: '새 단어', review: '복습', retry: '오답 복습', star: '별표 문장', focus: '시든 나무' }[q.kind];
   const when = drill ? '' : phase === 'ask' ? (q.last ? (S.daysBetween(q.last, now()) ? `${span(S.daysBetween(q.last, now()))} 전 학습` : '오늘 학습') : '') : dueText(state.cards[q.id]);
   const foot = phase !== 'done' ? h('div', { class: `msg ${q.tone}`, role: 'status' }, q.msg) : q.say && playing() && q.room ? sayBox(q.say) : h('div', { class: 'peek' }, '파란 단어를 누르면 어원, 다른 단어를 누르면 뜻이 나와요');
   shownPage = '';
