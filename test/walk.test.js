@@ -39,6 +39,6 @@ test('가는 쪽을 보고, 가까운 쪽으로 돌아선다', () => {
 test('행동 순서는 있는 그림만 쓰고, 물건 자리가 모두 있다', () => {
   for (const [name, seq] of Object.entries(SEQ)) { if (!['taste', 'chew'].includes(name)) assert.ok(ROWS.includes(seq[0]), name); for (const [c, ms] of seq.filter(Array.isArray)) assert.ok(c >= 0 && c < 8 && ms > 0 && ms <= 1200, name); }
   for (const f of Object.keys(HOLD)) for (const k of ['log', 'fruit', 'spout']) assert.ok(HOLD[f]?.[k]?.every((x) => x > 0 && x < 1), `${f} ${k}`);
-  for (const f of Object.keys(HOLD)) assert.ok(WALKS.includes(f));
+  assert.deepEqual(Object.keys(HOLD).sort(), [...WALKS].sort());
   const l = onStage([0.3, 0.5], [0.5, 0.6], 0.16, 1.09, -1), r = onStage([0.3, 0.5], [0.5, 0.6], 0.16, 1.09, 1); assert.ok(l[0] < 0.5 && r[0] > 0.5 && Math.abs(l[0] + r[0] - 1) < 1e-9 && l[1] < 0.6);
 });
