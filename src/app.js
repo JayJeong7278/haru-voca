@@ -1446,8 +1446,24 @@ function settings() {
     C.counting() && h('section', { class: 'card' }, row('사용 인원 세기에 참여', h('input', { type: 'checkbox', checked: st.count, onchange: (e) => setCount(e.target.checked) })), h('p', { class: 'dim small' }, '이름이나 학습 기록 없이, 이 기기에서 처음 쓴 날과 마지막에 쓴 날만 서버에 남겨요.'),
       C.isOwner() && h('a', { class: 'btn block', href: '#people' }, '사용 인원 보기')),
     playing() && h('section', { class: 'card' }, h('div', { class: 'set' }, h('span', {}, '선물 코드'), h('button', { class: 'btn', onclick: giftSheet }, '넣기'))),
-    h('section', { class: 'card' }, h('div', { class: 'row between' }, ver, h('button', { class: 'btn', onclick: checkUpdate }, '업데이트 확인'))));
+    h('section', { class: 'card' }, h('div', { class: 'row between' }, ver, h('button', { class: 'btn', onclick: checkUpdate }, '업데이트 확인')), h('button', { class: 'credit', onclick: creditSheet }, h('span', {}, '자료 출처와 라이선스'), chev())));
   globalThis.caches?.keys().then((ks) => { const k = ks.filter((x) => x.startsWith('haru-voca-')).at(-1); if (k) ver.textContent = `버전 ${k.slice(-6)}`; });
+}
+
+/** 앱에 쓴 공개 자료. 저작자와 사용 조건을 적는 것이 이 자료들을 쓰는 조건이다. */
+const CREDITS = [
+  ['kengdic', '한영사전 · Joe Speigle 외', 'MPL 2.0', 'https://github.com/garfieldnate/kengdic', 'https://www.mozilla.org/MPL/2.0/'],
+  ['Wiktionary', '위키낱말사전의 한국어 번역 · Wiktionary 기여자들', 'CC BY-SA 4.0', 'https://www.wiktionary.org/', 'https://creativecommons.org/licenses/by-sa/4.0/deed.ko'],
+  ['Open Multilingual Wordnet', '위 번역을 정리한 자료', 'CC BY-SA', 'https://github.com/omwn/omw-data', 'https://creativecommons.org/licenses/by-sa/4.0/deed.ko'],
+  ['WordNet 3.0', '사전의 영어 예문 · © 2006 Princeton University. All rights reserved.', 'WordNet 3.0 License', 'https://wordnet.princeton.edu/', 'https://wordnet.princeton.edu/license-and-commercial-use'],
+  ['Pretendard', '글꼴 · © 2021 길형진', 'SIL OFL 1.1', 'https://github.com/orioncactus/pretendard', 'fonts/LICENSE.txt'],
+];
+function creditSheet() {
+  const out = (href, text) => h('a', { href, target: '_blank', rel: 'noopener' }, text);
+  sheet(h('h2', {}, '자료 출처와 라이선스'), h('p', { class: 'dim small', style: 'word-break:keep-all' }, '학습 단어의 뜻과 예문, 어원 설명, 그림은 직접 만들었어요. 단어를 찾아 추가하는 사전과 글꼴은 아래 공개 자료를 골라 다듬어 썼어요.'),
+    h('div', { class: 'credits' }, CREDITS.map(([name, what, lic, home, terms]) => h('div', {}, h('b', {}, out(home, name)), h('span', {}, what), out(terms, lic)))),
+    h('p', { class: 'dim small', style: 'word-break:keep-all' }, '다듬은 사전 자료는 CC BY-SA 4.0으로 누구나 쓸 수 있어요. ', out('words/DICT-LICENSE.md', '자세히')),
+    h('button', { class: 'btn primary block', onclick: () => $sheet.close() }, '확인'));
 }
 
 // ── 친구 리그 ──

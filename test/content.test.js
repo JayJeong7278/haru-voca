@@ -30,8 +30,10 @@ test('모든 예문은 빈칸 하나, 번역 강조, 대화 줄 수 일치', () 
 test('개인 단어 파일의 104개가 모두 기본 단어와 짝지어지고 복습일이 그대로다', { skip: !existsSync('data/my-words.csv') }, () => {
   const st = newState('2026-12-25'), rows = parseCsv(decode(readFileSync('data/my-words.csv')));
   assert.deepEqual(importRows(st, allWords(all, st), rows, '2026-12-25'), { added: 0, progress: 104, skipped: 0 });
-  for (const r of rows.slice(1)) {
-    const w = decks[1].find((x) => x.word === r[0] && x.meaning === r[1]);
+  const nth = {};
+  for (const r of rows.slice(1)) { // 뜻풀이는 새로 썼으므로 단어와 순서로 짝짓는다
+    const n = nth[r[0]] = (nth[r[0]] ?? 0) + 1, w = decks[1].filter((x) => x.word === r[0])[n - 1];
+    assert.notEqual(w.meaning, r[1]);
     assert.equal(st.cards[w.id].due, r[3]);
     if (+r[4] >= 8) assert.ok(w.examples.length >= 3, w.word);
   }

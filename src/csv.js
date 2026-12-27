@@ -38,12 +38,16 @@ export function importRows(state, words, rows, today) {
   const hasHead = rows[0].includes('단어');
   const head = hasHead ? rows[0] : ['단어', '뜻', '예문', '번역'];
   const known = new Map(words.map((w) => [key(w.word, w.meaning), w.id]));
+  const ids = new Set(words.map((w) => w.id)), nth = {};
+  const review = (word) => { const n = nth[word] = (nth[word] ?? 0) + 1, id = `enr:${word}${n > 1 ? `~${n}` : ''}`; return ids.has(id) ? id : undefined; };
   const res = { added: 0, progress: 0, skipped: 0 };
   for (const r of hasHead ? rows.slice(1) : rows) {
     const get = (n) => r[head.indexOf(n)] ?? '';
     const word = get('단어'), meaning = get('뜻');
     if (!word || !meaning) { res.skipped++; continue; }
+    const due = toDay(get('다음 복습일'));
     let id = known.get(key(word, meaning)), touched = false;
+    if (!id && due) id = review(word); // 뜻풀이가 달라도 복습하던 단어면 기본 단어로 잇는다
     if (!id) {
       const ex = userSentence(word, get('예문'), get('번역'));
       id = customId();
@@ -51,7 +55,6 @@ export function importRows(state, words, rows, today) {
       known.set(key(word, meaning), id);
       res.added++; touched = true;
     }
-    const due = toDay(get('다음 복습일'));
     if (due && !state.cards[id]) {
       const num = (n, d) => { const v = parseInt(get(n), 10); return Number.isFinite(v) && v >= 0 ? v : d; };
       state.cards[id] = { interval: Math.max(1, num('간격(일)', 1)), due, seen: num('학습 횟수', 0), lapses: num('잊은 횟수', 0), known: false };
