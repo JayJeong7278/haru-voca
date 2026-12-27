@@ -184,14 +184,17 @@ export function setKnown(state, id, known, today) {
   else if (c) c.known = false;
 }
 
+/** 하루에 이만큼 풀어야 연속 학습으로 친다. 남은 문제가 모자란 날은 오늘 분량을 끝내면 된다. 이 규칙이 생기기 전날까지는 한 문제만 풀었어도 친다. */
+export const STREAK_MIN = 3, STREAK_RULE = '2026-12-27';
+const counts = (state, d) => { const x = state.history[d]; return !!x && (d < STREAK_RULE || x.n >= STREAK_MIN || !!state.game.clears[d]); };
 /** streakBase = {count, through}: through 날짜까지 이미 count일 연속. */
 export function streak(state, today) {
   const base = state.streakBase;
-  let d = state.history[today] ? today : addDays(today, -1);
+  let d = counts(state, today) ? today : addDays(today, -1);
   let n = 0;
   while (true) {
     if (base && d <= base.through) return d === base.through ? n + base.count : n;
-    if (state.history[d]) n += 1;
+    if (counts(state, d)) n += 1;
     else if (!state.guard?.days[d]) return n; // 보호권으로 지킨 날은 잇기만 하고 세지 않는다
     d = addDays(d, -1);
   }
@@ -200,7 +203,7 @@ export function streak(state, today) {
 /** 그날 공부했는지. 이어받은 연속일에 들어가는 날도 포함한다. */
 export function studied(state, d) {
   const b = state.streakBase;
-  return !!state.history[d] || !!(b && d <= b.through && d > addDays(b.through, -b.count));
+  return counts(state, d) || !!(b && d <= b.through && d > addDays(b.through, -b.count));
 }
 /** 다음 목표: 7, 30, 50, 100, 그 뒤로는 50일마다 */
 export const streakGoal = (n) => [7, 30, 50].find((g) => g > n) ?? (Math.floor(n / 50) + 1) * 50;

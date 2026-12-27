@@ -315,3 +315,7 @@ html,html:has(.vil,.done){background:#dcefc9}html:has(.study){background:#8fc267
 .tagv{transition:opacity .25s}.tagv.thin{opacity:.28}
 .legs{position:absolute;left:50%;top:50%;width:138.1%;aspect-ratio:1;transform:translate(-50%,-50%);background-size:800% 500%;visibility:hidden;pointer-events:none}.going .legs{visibility:visible}.going .live{visibility:hidden}[data-theme=dark] .legs{filter:brightness(.72) saturate(.92)}
 .legs.hand{background-size:800% 900%}.acting .legs{visibility:hidden}.acting .legs.hand{visibility:visible}.going .legs.hand{visibility:hidden}.acting.going .legs.hand{visibility:visible}.acting .live{visibility:hidden}
+/* 공부하다 그만할 때 */
+.sparks{display:flex;gap:10px;margin:18px 0 14px}.sparks svg{width:46px;height:52px;fill:var(--card)}.sparks .on{fill:var(--fire)}
+.earned{display:grid;gap:12px;font-size:16px}.earned .lvbar{margin:-4px 0 0}.earned .plus{font-size:20px;color:var(--txt);font-variant-numeric:tabular-nums}
+@media (max-height:700px){.trip :is(.big,.hero){zoom:.5}.trip .trio{margin:12px 0 10px;padding:12px 6px}.trip .card{padding:14px 18px}.trip .earned{gap:8px}.trip .foot{grid-template-columns:1fr 1fr}.trip .more{grid-column:1/-1}}

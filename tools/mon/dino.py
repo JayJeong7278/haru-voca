@@ -56,6 +56,7 @@ def build(kind,n,paint_=None):
         lr=[.25,.31,.4][n]*(.9 if kind=='wind' else 1)
         for s in (-1,1):
             fy,fz,sw=gait(n,s); fy-=(ACT or {}).get('foot',0); parts.append(((s*bw*.78,by-.1+fy*.45,leg+lr*.75+fz*.5),(lr*1.05,lr*1.25,lr*1.35))); parts.append(((s*bw*.86,by-.42+fy,lr*.5+fz),(lr*.92,lr*1.35,lr*.55))); g.feet.append((s*bw*.86,by-.42-lr*1.3+fy,lr*.8,fz)); ay=-sw*[.13,.17,.22][n]; az=abs(sw)*.03
+            if kind=='wind' and ACT and 'hand' in ACT: q=spot(g,hs,ACT['hand'][s] if isinstance(ACT['hand'],dict) else ACT['hand']); q.x*=s; g.__dict__.setdefault('hand',{})[s]=q
             if kind!='wind':
                 ar=[.125,.15,.19][n]
                 if ACT and 'hand' in ACT:
@@ -200,7 +201,7 @@ def f_lava(g,A,grad):
     if n: 
         for a in range(0,360,72): dd=Vector((math.cos(R(a)),math.sin(R(a))*.8,.45)); puff(t+Vector((0,0,r*.5))+dd*r*.75,dd,r*.8,r*.26,.9,sp,sg)
 def f_wind(g,A,grad):
-    n=g.n; hx,hy,hz=g.head[:3]; k=[.5,.8,1.1][n]
+    n=g.n; hx,hy,hz=g.head[:3]; hs=g.head[3]; k=[.5,.8,1.1][n]
     ps=bez([(0,hy-.18,hz+.5),(0,hy+.05,hz+.65+k*.5),(0,hy+k*.6,hz+.7+k*.85),(0,hy+k*1.5,hz+.75+k*1.0)],26)
     o=tube(ps,lambda t:(.28+.05*n)*(1-t)**.75+.03,A,flat=.55); y=[p.y for p in ps]; paint(o,lambda c,_:grad(np.clip((c[:,1]-y[0])/(y[-1]-y[0]),0,1)),A)
     # 날개: 앞뼈와 말랑한 막
@@ -214,6 +215,11 @@ def f_wind(g,A,grad):
         poly=[(sx*p.x,p.z) for p in top]+[(sx*p.x,p.z) for p in lo]
         if sx<0: poly=poly[::-1]
         M4=Matrix.Translation((sx*g.body[3]*.62,.30,bz))@Euler((R(-8),0,R(sx*-16))).to_matrix().to_4x4()
+        if POSE is not None: M4=M4@Matrix.Rotation(-sx*R(13)*math.sin(2*POSE),4,'Y') # 걸을 때 날개를 살짝 파닥인다
+        rest=hands(g,hs)['rest']; q=getattr(g,'hand',{}).get(sx)
+        if q is not None and (abs(q.x)-rest[0])**2+(q.y-rest[1])**2+(q.z-rest[2])**2>1e-4: # 날개 끝이 손 자리에 닿게 돌린다
+            o0=M4.translation; d0=M4@Vector((sx*W*1.0,0,W*.62))-o0; d1=q-o0; k1=max(.62,min([1.7,1.2,1.05][n],d1.length/d0.length)); M4=Matrix.Translation(o0)@d0.rotation_difference(d1).to_matrix().to_4x4()@Matrix.Scale(k1,4)@Matrix.Translation(-o0)@M4
+            g.hand[sx]=o0+d1.normalized()*d0.length*k1
         o=outline(poly,wm,.05,False,None,.02); cc=lambda c,_:mix(hexc('#ffffff'),hexc('#a9c6ff'),step(.15,1.05,np.abs(c[:,0])/W)); paint(o,cc,wm); o.data.transform(M4)
         for ps_,r in [(top,.075+.02*n)]+[(bez([top[9],(top[9]+t)/2+Vector((.04*W,0,0)),t],10),.03+.008*n) for t in tips[1:3]]:
             q=tube([Vector((sx*p.x,-.02,p.z)) for p in ps_],taper(r,r*.45),bone); q.data.transform(M4)

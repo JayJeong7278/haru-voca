@@ -15,7 +15,7 @@ export function endShort(state) { delete state.today.short; delete state.today.l
 
 /** 마지막으로 공부한 날. 이어받은 연속일도 친다. */
 export function lastDay(state, today) {
-  const days = Object.keys(state.history).filter((d) => d < today), b = state.streakBase;
+  const days = Object.keys(state.history).filter((d) => d < today && studied(state, d)), b = state.streakBase;
   if (b?.count > 0 && b.through < today) days.push(b.through);
   return days.sort().at(-1) ?? null;
 }

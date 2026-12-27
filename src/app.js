@@ -194,18 +194,20 @@ function villageTop(t, p) {
 }
 const FLAME = 'M17 2c1 6 11 10 11 20a12 12 0 0 1-24 0c0-5 3-8 5-11 1 2 2 3 3 4 3-4 5-8 5-13z';
 const flames = (days, t) => h('div', { class: 'flames' }, days.map((d, i) => {
-  const kept = state.guard.days[d] && !state.history[d], on = S.studied(state, d), name = d === t ? '오늘' : '일월화수목금토'[T.weekday(d)];
+  const on = S.studied(state, d), kept = state.guard.days[d] && !on, name = d === t ? '오늘' : '일월화수목금토'[T.weekday(d)];
   const icon = svg('svg', { viewBox: '0 0 32 36', 'aria-hidden': 'true', style: `--k:${52 + i * 8}%` },
     ...(kept ? [svg('path', { d: 'M16 5l11 4.3v8.4c0 7-4.6 12-11 15-6.4-3-11-8-11-15V9.3z', class: 'kept' })] : [d === t && svg('path', { d: FLAME, class: 'base' }), svg('path', { d: FLAME, class: 'fl' })].filter(Boolean)), ...(on || kept ? [svg('path', { d: 'M10.5 22.5l4 4 7-8', class: 'ck' })] : []));
   return h('div', { class: `${on ? 'on' : ''} ${d === t ? 'today' : ''}`, role: 'img', 'aria-label': `${name} ${on ? '공부함' : kept ? '보호권으로 지킴' : '아직 안 함'}` }, icon, h('span', {}, name));
 }));
+/** 오늘 연속 학습까지 남은 문제 수 */
+const toStreak = () => Math.max(0, S.STREAK_MIN - (state.history[now()]?.n ?? 0));
 /** 연속 학습일과 최근 7일 불꽃. 오늘에 가까울수록 진하고, 쉰 날은 빈 불꽃이다. */
 function streakCard(days, t) {
   const n = S.streak(state, t), goal = S.streakGoal(n);
   return h('section', { class: 'card scard' },
     h('div', { class: 'row between' }, h('h2', { class: 'sline' }, '연속 학습 ', h('span', { class: 'streak' }, `${n}일`)), h('span', { class: 'dim small' }, `목표 ${goal}일`)),
     flames(days, t),
-    !state.history[t] && n > 0 && h('p', { class: 'tip' }, state.guard.days[S.addDays(t, -1)] ? `보호권이 ${n}일 연속 기록을 지켰어요. 오늘 한 문제만 풀면 이어져요.` : '한 문제만 풀어도 연속일이 이어져요.'),
+    !S.studied(state, t) && h('p', { class: 'tip' }, state.guard.days[S.addDays(t, -1)] ? `보호권이 ${n}일 연속 기록을 지켰어요. 오늘 ${toStreak()}문제만 풀면 이어져요.` : `${toStreak()}문제만 ${toStreak() < S.STREAK_MIN ? '더 ' : ''}풀면 ${n > 0 ? '연속일이 이어져요' : '연속 학습이 시작돼요'}.`),
     h('button', { class: 'guard', onclick: shieldSheet }, line('shield'), h('span', {}, '연속 기록 보호권'), h('b', {}, `${state.guard.n}개`), chev()));
 }
 /** 보호권 설명과 사기 */
@@ -437,11 +439,19 @@ function celebrate() {
   const n = state.today.reviewed.length + state.today.news.length, p = S.progress(state, words, now()), left = p.goal - p.done;
   pal?.react(reaction('right', g.combo));
   if (g.combo > 1) ding(comboNotes(g.combo)); else if (g.golden) ding(NOTES.coin);
-  if (g.combo && g.combo % 5 === 0) { pep(`${g.combo}콤보!`, g.combo >= 15 ? '아무도 못 말려요' : g.combo >= 10 ? '완전히 불붙었어요' : '한 번도 안 틀리고 있어요', 'wow'); buzz([30, 60, 30, 60, 60]); }
+  if (q.kind !== 'retry' && state.history[now()].n === S.STREAK_MIN && left > 0) { const d = S.streak(state, now()); pep(d > 1 ? `${d}일 연속 달성!` : '연속 학습 1일째!', '이제 언제 그만둬도 기록이 이어져요', 'wow'); buzz([30, 60, 30]); }
+  else if (g.combo && g.combo % 5 === 0) { pep(`${g.combo}콤보!`, g.combo >= 15 ? '아무도 못 말려요' : g.combo >= 10 ? '완전히 불붙었어요' : '한 번도 안 틀리고 있어요', 'wow'); buzz([30, 60, 30, 60, 60]); }
   else if (g.golden) pep('황금 문제 성공!', `+${g.xp}점, 다이아 ${G.GEMS.golden}개`, 'wow');
   else if (q.kind !== 'retry' && n % 10 === 0 && left > 0) pep(left <= 10 ? '거의 다 왔어요' : '좋아요, 이 흐름이에요', `벌써 ${n}문제를 풀었어요`, 'happy');
   if (q.crack && !g.won.length) { toast(G.ripe(state.game.egg) ? '알이 흔들려요. 곧 태어날 것 같아요!' : '알에 금이 갔어요!'); ding(NOTES.coin); }
   announce(g.won);
+}
+/** 숫자가 0에서 차오른다 */
+function countUp(el, total, pre = '') {
+  el.textContent = pre + num(total);
+  if (document.hidden || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const at = Date.now(), run = () => { const k = Math.min(1, (Date.now() - at) / 900); el.textContent = pre + num(Math.round(total * (1 - (1 - k) ** 3))); if (k < 1 && el.isConnected) requestAnimationFrame(run); };
+  run();
 }
 /** 학습을 끝낸 뒤 한 장씩 넘기는 보상 화면. 다 보면 done을 부른다. */
 function rewardSlides(list, done) {
@@ -463,10 +473,7 @@ function rewardSlides(list, done) {
     shownPage = '';
     $app.replaceChildren(h('div', { class: `done reward r-${r.type}`, onclick: next }, r.type === 'evolve' ? h('div', { class: 'rays', 'aria-hidden': 'true' }) : r.type !== 'points' && confetti(), h('div', { class: 'mid' }, body), h('div', { class: 'foot' }, h('button', { class: 'btn primary block' }, '계속'))));
     ding(r.type === 'points' ? NOTES.coin : r.type === 'level' || r.type === 'evolve' ? NOTES.level : NOTES.medal, 0.13); buzz([30, 50, 60]);
-    if (r.type === 'points' && !document.hidden && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      const run = () => { const k = Math.min(1, (Date.now() - at) / 900); count.textContent = num(Math.round(total * (1 - (1 - k) ** 3))); if (k < 1 && count.isConnected) requestAnimationFrame(run); };
-      run();
-    }
+    if (r.type === 'points') countUp(count, total);
   };
   show(0);
 }
@@ -618,13 +625,14 @@ function loadQuestion() {
   q = { ...nq, golden, listen, day: now(), word, ex, last: card?.last, input: newSlots(ex.answer), typed: '', phase: 'ask', hinted: false, second: false, msg: '', tone: '' };
 }
 function study() {
-  stopListening();
+  stopListening(); asking = false;
   if (!drill) guardStreak();
   if (!drill && q && q.phase === 'ask' && q.day !== now()) q = null; // 자정이 지나면 새 날의 문제로
   if (!q && applyUpdate()) return;
   if (!q || (q.kind !== 'pick' && !byId.has(q.id))) loadQuestion();
   if (!q) return drill ? drillDone() : state.today.short && state.today.date === now() && S.progress(state, words, now()).done ? shortDone() : doneScreen();
   if (q.kind === 'pick') return drawPick();
+  if (!drill && !trip) { trip = { n: 0, first: 0, fresh: 0, again: 0, sec: 0, xp: state.game.xp, gems: state.game.gems }; keepTrip(); }
   drawStudy();
   if (q.listen && q.phase === 'ask' && !q.heard) { q.heard = true; sayIt(); }
 }
@@ -659,6 +667,7 @@ const bonfire = () => svg('svg', { viewBox: '-8 -10 48 50', 'aria-hidden': 'true
 /** 짧은 공부를 끝낸 화면. 원래 분량으로 되돌려 두고, 더 할지 묻는다. */
 function shortDone() {
   if (playing() && state.game.egg) return hatchShow(shortDone);
+  setTrip(null); localStorage.setItem('haru.lit', now());
   const t = now(), n = state.today.short, before = state.today.reviewed.length + state.today.news.length, was = n === Day.EASY;
   fullDay();
   const p = S.progress(state, words, t), left = p.goal - p.done, streak = S.streak(state, t), got = was && playing() ? Day.gift(state, t) : 0;
@@ -671,8 +680,71 @@ function shortDone() {
   h('div', { class: 'foot' }, h('p', { class: 'more' }, `오늘 분량은 ${left}문제 남았어요.`), h('button', { class: 'btn block', style: 'margin:0', onclick: () => study() }, '이어서 더 하기'), h('button', { class: 'btn primary block', onclick: () => go('#home') }, '오늘은 여기까지'))));
   buzz([30, 50, 60]); if (state.settings.cheerSound !== false) playFanfare(false);
 }
+/** 이번에 앉아서 푼 것. 새 버전으로 다시 열려도 이어지게 창이 열려 있는 동안 적어 둔다. xp와 gems는 시작할 때 가진 양이다. */
+let trip = (() => { try { return JSON.parse(sessionStorage.getItem('haru.trip')); } catch { return null; } })(), asking = false, parked = null;
+function keepTrip() { if (trip) sessionStorage.setItem('haru.trip', JSON.stringify(trip)); else sessionStorage.removeItem('haru.trip'); }
+function setTrip(x) { trip = x; keepTrip(); }
+const tried = () => !!trip && trip.n + trip.again > 0;
+/** 공부하다가 그만할 때. 푼 것이 있으면 그냥 나가지 않고, 연속 학습 → 레벨 업·진화 → 이번에 공부한 것을 차례로 보여 준다. */
+function quit() {
+  const t = now();
+  if (!tried()) { setTrip(null); return go('#home'); }
+  stopListening(); hush(); window.speechSynthesis?.cancel(); clearTimeout(idle); flushTime(); keepTrip(); persist();
+  if (q?.phase !== 'ask' && !S.nextQuestion(state, words, t)) { q = null; return study(); } // 마지막 문제까지 풀었으면 끝낸 화면으로
+  parked = q?.phase === 'ask' ? q : null; q = null; asking = true;
+  if (!S.studied(state, t)) return nearScreen();
+  const grown = () => {
+    const list = playing() ? G.grown(state, t) : [];
+    if (list.length) return rewardSlides(list, () => { G.seenRewards(state, list, t, state.game.shown); persist(); hatch(); });
+    hatch();
+  };
+  const hatch = () => (playing() && state.game.egg && G.ripe(state.game.egg) ? hatchShow(tripScreen) : tripScreen());
+  if (localStorage.getItem('haru.lit') === t) return grown();
+  localStorage.setItem('haru.lit', t); litScreen(grown);
+}
+function resume() { q = parked; parked = null; study(); }
+const leave = () => go('#home');
+const last7 = (t) => flames(Array.from({ length: 7 }, (_, i) => S.addDays(t, i - 6)), t);
+/** 연속 학습까지 조금 남았을 때 */
+function nearScreen() {
+  const left = toStreak(), n = S.streak(state, now()), xp = state.game.xp - trip.xp;
+  shownPage = '';
+  $app.replaceChildren(h('div', { class: 'done near' }, h('div', { class: 'mid' }, playing() && h('div', { class: 'big' }, me('wow')),
+    h('p', { class: 'eyebrow' }, '잠깐만요!'), h('h1', {}, `${left}문제만 더 풀면`, h('br'), n > 0 ? `${n + 1}일 연속이에요` : '연속 학습 1일째예요'),
+    h('div', { class: 'sparks', role: 'img', 'aria-label': `${S.STREAK_MIN}문제 중 ${S.STREAK_MIN - left}문제` }, Array.from({ length: S.STREAK_MIN }, (_, i) => svg('svg', { viewBox: '0 0 32 36', class: i < S.STREAK_MIN - left ? 'on' : '' }, svg('path', { d: FLAME })))),
+    h('p', {}, playing() && xp > 0 ? `지금까지 푼 것과 ${num(xp)}점은 저장해 뒀어요.` : '지금까지 푼 것은 저장해 뒀어요.')),
+  h('div', { class: 'foot' }, h('button', { class: 'btn primary block', onclick: resume }, '이어서 풀기'), h('button', { class: 'btn block', onclick: leave }, '그만하기'))));
+  buzz(HAPTIC.tap);
+}
+/** 오늘 처음으로 연속 학습을 이었을 때 */
+function litScreen(after) {
+  const t = now(), c = T.cheer(state, t), at = Date.now();
+  shownPage = '';
+  $app.replaceChildren(h('div', { class: 'done fresh lit' }, confetti(), h('div', { class: 'mid' }, h('div', { class: 'hero' }, bonfire()),
+    h('p', { class: 'eyebrow' }, c.n > 1 ? '연속 학습을 이었어요' : '연속 학습이 시작됐어요'), h('h1', {}, c.n > 1 ? `${c.n}일 연속 달성!` : '연속 1일째!'), h('p', {}, '오늘 기록은 이제 안전해요.'),
+    h('div', { class: 'card', style: 'margin-top:18px' }, last7(t), h('div', { class: 'row between goalrow' }, h('span', {}, `${c.goal}일 연속까지`), h('b', {}, `${c.left}일 남았어요`)), bar({ done: c.n, goal: c.goal }))),
+  h('div', { class: 'foot' }, h('button', { class: 'btn primary block', onclick: () => { if (Date.now() - at > 350) after(); } }, '계속'))));
+  buzz(c.big ? [40, 60, 40, 60, 120] : [30, 50, 60]); if (state.settings.cheerSound !== false) playFanfare(c.big);
+}
+/** 이번에 공부한 것과 얻은 것 */
+function tripScreen() {
+  const t = now(), { n, first, fresh, again, sec } = trip, xp = state.game.xp - trip.xp, got = state.game.gems - trip.gems, p = S.progress(state, words, t), left = p.goal - p.done;
+  const stat = (v, label) => h('div', {}, h('b', {}, v), h('span', {}, label)), points = h('b', { class: 'plus' });
+  const line = !n ? '포기하지 않고 다시 풀어서 더 오래 기억할 거예요.' : first === n && n > 2 ? '한 번도 틀리지 않았어요. 대단해요!' : again ? `틀렸던 단어 ${again}개도 다시 맞혔어요.` : fresh ? `새 단어 ${fresh}개를 마을에 심었어요.` : '잊기 전에 다시 봐서 더 오래 기억할 거예요.';
+  shownPage = '';
+  $app.replaceChildren(h('div', { class: 'done trip' }, h('div', { class: 'mid' }, playing() ? h('div', { class: 'big' }, me('happy')) : h('div', { class: 'hero' }, bonfire()),
+    h('p', { class: 'eyebrow' }, '여기까지도 잘했어요'), h('h1', {}, n ? `이번에 ${n}문제를 풀었어요` : `틀렸던 단어 ${again}개를 맞혔어요`), h('p', {}, line),
+    h('div', { class: 'trio' }, n ? [stat(n, '푼 문제'), stat(`${Math.round((first / n) * 100)}%`, '한 번에 맞힘')] : stat(again, '다시 맞힘'), stat(sec ? T.clock(sec) : '–', '공부 시간')),
+    h('div', { class: 'card earned' }, playing() && [h('div', { class: 'row between' }, h('span', {}, '경험치'), points), levelBar(G.levelOf(G.mateOf(state).xp)), got > 0 && h('div', { class: 'row between' }, h('span', {}, '다이아'), gems(got, '+'))],
+      h('div', { class: 'row between' }, h('span', {}, '연속 학습'), h('b', { class: 'streak' }, `${S.streak(state, t)}일`)))),
+  h('div', { class: 'foot' }, left > 0 && h('p', { class: 'more' }, `오늘 분량은 ${left}문제 남았어요.`), h('button', { class: 'btn block', style: 'margin:0', onclick: resume }, '이어서 풀기'), h('button', { class: 'btn primary block', onclick: leave }, '홈으로'))));
+  if (playing()) { countUp(points, xp, '+'); ding(NOTES.coin, 0.13); } buzz([30, 50, 60]);
+}
 function doneScreen() {
-  const t = now(), p = S.progress(state, words, t), day = state.history[t], c = T.cheer(state, t);
+  const t = now(), p = S.progress(state, words, t), day = state.history[t];
+  setTrip(null); if (p.done) localStorage.setItem('haru.lit', t);
+  if (p.done && !state.game.clears[t]) { G.clear(state, t); persist(); }
+  const c = T.cheer(state, t);
   const canExtra = p.backlog > 0 || S.freshWords(state, words).length > 0;
   const buttons = [
     canExtra && h('p', { class: 'more' }, p.done ? '이 기세로 조금만 더 해 볼까요?' : '새로 공부를 시작해 볼까요?'),
@@ -681,7 +753,6 @@ function doneScreen() {
   shownPage = '';
   if (!p.done) return $app.replaceChildren(h('div', { class: 'done' }, h('div', { class: 'mid' }, h('h1', {}, '지금 풀 문제가 없어요')), ...buttons.filter(Boolean)));
   const key = `${t}:${p.done}`, fresh = cheered !== key;
-  if (!state.game.clears[t]) { G.clear(state, t); persist(); }
   if (playing()) {
     const list = G.rewards(state, t, key);
     if (list.length) { hush(); return rewardSlides(list, () => { G.seenRewards(state, list, t, key); persist(); doneScreen(); }); }
@@ -770,7 +841,7 @@ function waitIdle() {
 }
 function studyTop() {
   const p = drill ?? S.progress(state, words, now()), back = !drill ? ['#home', '홈으로'] : drill.focus === 'pairs' ? ['#pairs', '짝 모음으로'] : drill.focus === 'listen' ? ['#home', '홈으로'] : drill.focus ? ['#wrong', '오답노트로'] : ['#stars', '별표 문장으로'];
-  return h('div', { class: 'top' }, h('button', { onclick: () => go(back[0]), 'aria-label': back[1] }, svg('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true' }, svg('path', { d: 'M15 5l-7 7 7 7' }))), bar(p), h('span', { class: 'small dim' }, `${p.done}/${p.goal}`), !drill && playing() && state.game.egg && eggPic(state.game.egg.kind, G.crackOf(state.game.egg)));
+  return h('div', { class: 'top' }, h('button', { onclick: () => (drill ? go(back[0]) : quit()), 'aria-label': back[1] }, svg('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true' }, svg('path', { d: 'M15 5l-7 7 7 7' }))), bar(p), h('span', { class: 'small dim' }, `${p.done}/${p.goal}`), !drill && playing() && state.game.egg && eggPic(state.game.egg.kind, G.crackOf(state.game.egg)));
 }
 /** 이 단어의 나무. 오래 기억할수록 크고, 틀린 단어는 시들었다가 맞히면 살아난다. */
 function plant() {
@@ -909,7 +980,8 @@ function grade(correct) {
   if (size) state.history[now()].vocab = size;
   q.got = G.score(state, now(), { correct, hinted: q.hinted, golden: q.golden, retry: q.kind === 'retry' });
   if (q.kind !== 'retry' && G.warm(state)) q.crack = true;
-  flushTime(); persist();
+  if (trip) { if (q.kind === 'retry') trip.again += +correct; else { trip.n++; trip.first += +correct; trip.fresh += +(q.kind === 'new'); } }
+  flushTime(); keepTrip(); persist();
 }
 function submit() {
   if (q.phase === 'copy') return shake('흐린 글자를 그대로 따라 써 보세요.');
@@ -1156,7 +1228,8 @@ function touchTime() {
 function flushTime() {
   const day = state.history[now()];
   if (!day) return;
-  day.sec = (day.sec ?? 0) + Math.round(pendingMs / 1000); pendingMs = 0;
+  const sec = Math.round(pendingMs / 1000); pendingMs = 0;
+  day.sec = (day.sec ?? 0) + sec; if (trip && !drill) trip.sec += sec;
 }
 document.addEventListener('pointerdown', touchTime, true);
 document.addEventListener('keydown', touchTime, true);
@@ -1559,6 +1632,9 @@ function slide(draw) {
   v.ready.catch(() => {}); v.finished.catch(() => {});
 }
 addEventListener('hashchange', () => {
+  // 뒤로 밀어서 나가도 이번에 공부한 것을 먼저 보여 준다
+  if (lastHash === '#study' && location.hash !== '#study' && !drill && !asking && tried()) { history.pushState(null, '', '#study'); if ($sheet.open) $sheet.close(); return quit(); }
+  if (asking) { asking = false; q = parked; parked = null; setTrip(null); }
   hush();
   stopListening(); window.speechSynthesis?.cancel();
   if (q?.phase === 'done' || q?.phase === 'copy') q = null;

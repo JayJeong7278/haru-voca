@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { EASY, QUICK, buyShield, comeback, endShort, gift, guard, lastDay, startShort } from '../src/daily.js';
 import { addDays, answer, newState, nextQuestion, progress, streak, studied } from '../src/srs.js';
 import { validate } from '../src/store.js';
+import { grown, rewards, seenRewards } from '../src/game.js';
 const T = '2026-12-27', ago = (n) => addDays(T, -n), on = (s, ...n) => { for (const x of n) s.history[ago(x)] = { n: 5, review: 0, correct: 0 }; return s; };
 const words = Array.from({ length: 60 }, (_, i) => ({ id: `en:w${i}`, word: `w${i}`, topic: 'basic', level: 3, examples: [{}] }));
 
@@ -45,4 +46,19 @@ test('3일 넘게 쉬었을 때만 맞이하고, 선물은 한 번', () => {
 test('예전 기록과 깨진 기록에도 보호권이 생긴다', () => {
   const s = newState(T); delete s.guard; assert.equal(validate(JSON.parse(JSON.stringify(s))).guard.n, 1); s.guard = { n: 'x' }; assert.equal(validate(s).guard.n, 1);
   s.guard = { n: 2, days: { [T]: 1 }, checked: T, gift: '' }; assert.deepEqual(validate(s).guard, s.guard);
+});
+
+test('하루 3문제를 풀어야 연속 학습으로 치고, 예전 기록은 한 문제여도 그대로다', () => {
+  const day = (n) => ({ n, review: 0, correct: 0 }), s = newState(ago(9));
+  s.history[ago(2)] = day(1); s.history[ago(1)] = day(2); s.history[T] = day(2);
+  assert.equal(streak(s, T), 2); assert.equal(studied(s, T), false);
+  s.history[T].n = 3; assert.equal(streak(s, T), 3); assert.ok(studied(s, T));
+  const next = addDays(T, 1); s.history[next] = day(1); assert.equal(streak(s, next), 3); assert.equal(lastDay(s, addDays(T, 2)), T);
+  s.game.clears[next] = 1; assert.equal(streak(s, next), 4, '남은 문제가 모자라도 오늘 분량을 끝내면 친다');
+});
+test('중간에 그만해도 레벨 업은 한 번만, 오늘 끝냈을 때의 보상은 그대로 남는다', () => {
+  const s = newState(T); s.history[T] = { n: 3, review: 0, correct: 0 }; s.game.mates[s.game.mate].xp = 400;
+  const list = grown(s, T); assert.deepEqual(list.map((r) => r.type), ['level']);
+  seenRewards(s, list, T, s.game.shown); assert.deepEqual(grown(s, T), []);
+  assert.deepEqual(rewards(s, T, `${T}:9`).slice(0, 2).map((r) => r.type), ['points', 'trophy']);
 });

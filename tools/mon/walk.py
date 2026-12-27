@@ -22,6 +22,6 @@ for f in range(a,8,b):
             for o in OBJ: o.is_holdout=True
             for it in ITEMS:
                 w=wear(g,it)
-                for d,y in enumerate(YAW): aim(y,bob,roll); out(f'{it}-{d}{f}')
+                for d,y in enumerate(YAW): aim(y,bob,roll); shoot_item(D+f'{it}-{d}{f}.png',w)
                 [bpy.data.objects.remove(o,do_unlink=True) for o in w]
     print('T',FORM,f,round(time.time()-t,1),flush=True)

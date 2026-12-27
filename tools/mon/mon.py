@@ -141,3 +141,14 @@ def frame(size,cx,cz):
     co.data.sensor_fit='VERTICAL'; co.data.angle=2*math.atan(size/2/d)
     el=R(9); co.location=(cx,-d*math.cos(el),cz+d*math.sin(el)); co.rotation_euler=(Vector((cx,0,cz))-co.location).to_track_quat('-Z','Y').to_euler()
 def shoot(path): s=bpy.context.scene; s.render.filepath=path; bpy.ops.render.render(write_still=True)
+
+def shoot_item(path,items,spp=28):
+    """옷만 뽑는다. 옷이 있는 네모만 그려서 빠르다. 몸은 미리 is_holdout으로 둔다."""
+    from bpy_extras.object_utils import world_to_camera_view as wc
+    s=bpy.context.scene; bpy.context.view_layer.update(); dg=bpy.context.evaluated_depsgraph_get(); X=[];Y=[]
+    for o in items:
+        e=o.evaluated_get(dg)
+        for c in e.bound_box: q=wc(s,s.camera,o.matrix_world@Vector(c)); X.append(q.x); Y.append(q.y)
+    r=s.render; r.use_border=True; r.use_crop_to_border=False; m=.02
+    r.border_min_x,r.border_max_x,r.border_min_y,r.border_max_y=max(0,min(X)-m),min(1,max(X)+m),max(0,min(Y)-m),min(1,max(Y)+m)
+    k=(s.cycles.samples,s.cycles.use_denoising); s.cycles.samples=spp; s.cycles.use_denoising=False; shoot(path); s.cycles.samples,s.cycles.use_denoising=k; r.use_border=False

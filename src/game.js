@@ -208,6 +208,8 @@ export function rewards(state, day, key) {
   if (info.dino && stage > stageAt(me.seen)) out.push({ type: 'evolve', from: stageAt(me.seen), stage, name: info.names[stage], about: info.abouts[stage], gems: GEMS.evolve });
   return out;
 }
+/** 중간에 그만할 때 보여 줄 레벨 업과 진화. 오늘 분량을 끝냈을 때의 보상은 남겨 둔다. */
+export const grown = (state, day) => rewards(state, day, null).filter((r) => r.type === 'level' || r.type === 'evolve');
 export function seenRewards(state, list, day, key) {
   const g = state.game, me = mateOf(state);
   g.shown = key;

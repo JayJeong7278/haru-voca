@@ -27,6 +27,7 @@ def at(v): # 그림 칸 안에서의 자리(0~1)
     from bpy_extras.object_utils import world_to_camera_view as w; q=w(bpy.context.scene,bpy.context.scene.camera,mon.ROOT.matrix_world@v); return [round(q.x,3),round(1-q.y,3)]
 def out(n): shoot(D+n+'.png')
 cells=[(r,f) for r in range(len(ROWS)) for f in range(8)]; info={}
+if os.environ.get('CELLS'): cells=[(int(x[0]),int(x[1])) for x in os.environ['CELLS'].split(',')]
 for r,f in cells[a::b]:
     p=list(ROWS.values())[r][f]; dino.ACT=p
     for pt in (None,) if BASE or SOME else (None,'blue','violet'):
@@ -37,6 +38,6 @@ for r,f in cells[a::b]:
             info[f'{r}{f}']=dict(hand=at((g.hand[-1]+g.hand[1])/2),**({'prop':at(g.prop)} if 'prop' in p else {}),**({'spout':at(g.spout)} if hasattr(g,'spout') else {}))
         if pt is None and not BASE:
             for o in OBJ: o.is_holdout=True
-            for it in ITEMS: w=wear(g,it); aim(p); out(f'{it}-{r}{f}'); [bpy.data.objects.remove(o,do_unlink=True) for o in w]
+            for it in ITEMS: w=wear(g,it); aim(p); shoot_item(D+f'{it}-{r}{f}.png',w); [bpy.data.objects.remove(o,do_unlink=True) for o in w]
     print('T',r,f,flush=True)
 if not SOME: json.dump(info,open(D+f'../{FORM}-{a}.json','w'))
