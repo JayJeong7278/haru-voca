@@ -1,6 +1,6 @@
 # 단어의숲 마을 그림. 블렌더(pip install bpy)로 빚는다.
 import bpy,math,random,json,sys
-from mathutils import Vector
+from mathutils import Vector,Matrix
 from bpy_extras.object_utils import world_to_camera_view as W2C
 bpy.ops.wm.read_factory_settings(use_empty=True); C=bpy.context; sc=C.scene; random.seed(7)
 def hx(h): 
@@ -113,6 +113,18 @@ at=lambda p:(lambda v:[round(v.x,4),round(1-v.y,4)])(W2C(sc,cam,Vector(p)))
 pts=dict(fire=(.15,-2.3,.25),hub=(.55,4.05,3.0),**{f'tree{i}':a[:3] for i,a in enumerate(TREES)},**{f'house{i}':a[:3] for i,a in enumerate(HOUSES)},bud=(0,-.2,0),
   r0=(1.35,-1.75,0),r1=(-3.0,-2.75,0),r2=(1.6,2.0,.55),r3=(-.75,-4.45,0),r4=(-.3,1.7,.55),r5=(3.9,-3.9,0),r6=(-1.35,-1.3,0),field=(-2.2,-5.05,0),pond=(-3.2,-.5,0),mill=(.55,4.75,3.7))
 json.dump({k:at(p) for k,p in pts.items()},open(D+'at.json','w'))
+if os.environ.get('BIG'): # 축하 화면용: 바닥과 그림자 없이 하나씩 크게. 풍차는 날개까지 단다 → out/big/*.png
+    os.makedirs(D+'big',exist_ok=True); sc.render.resolution_x*=3; sc.render.resolution_y*=3; L=[k for k in GR if k=='mill' or (k[:4] in('tree','hous') and k!='house0')]
+    T=Matrix.Translation((.55,0,3.0))@Matrix.Rotation(.45,4,'Y')@Matrix.Translation((-.55,0,-3.0))
+    for o in GR['sail']: o.matrix_world=T@o.matrix_world
+    C.view_layer.update()
+    for n in L[int(sys.argv[-2])::int(sys.argv[-1])]:
+        on=GR[n]+(GR['sail'] if n=='mill' else [])
+        for os_ in GR.values():
+            for o in os_: o.hide_render=o not in on
+        P=[W2C(sc,cam,o.matrix_world@Vector(c)) for o in on for c in o.bound_box]; r=sc.render; r.use_border=r.use_crop_to_border=True; r.border_min_x=max(0,min(p.x for p in P)-.01); r.border_max_x=min(1,max(p.x for p in P)+.01); r.border_min_y=max(0,min(p.y for p in P)-.01); r.border_max_y=min(1,max(p.y for p in P)+.01)
+        r.filepath=D+'big/'+n+'.png'; bpy.ops.render.render(write_still=True)
+    sys.exit()
 ONLY=os.environ.get('ONLY','').split(',') if os.environ.get('ONLY') else list(GR)
 for n in ONLY[int(sys.argv[-2])::int(sys.argv[-1])]:
     for k,os_ in GR.items():

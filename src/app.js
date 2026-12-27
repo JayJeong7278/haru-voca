@@ -11,6 +11,7 @@ import * as G from './game.js';
 import { MOODS, buddy, itemPic, layers, live, strides } from './buddy.js';
 import { HOLD } from './acts.js';
 import { place, roam } from './roam.js';
+import { FRUIT } from './walk.js';
 import { MOVES, line as palLine, petLine, reaction } from './pal.js';
 import * as F from './focus.js';
 import { isListen, listenQueue } from './listen.js';
@@ -126,6 +127,7 @@ function page(cur, ...kids) {
 }
 
 function home() {
+  if (playing() && !broken && V.unboxed(state).length) return builtShow();
   guardStreak();
   if (state.today.short && S.progress(state, words, now()).done >= S.progress(state, words, now()).goal) fullDay();
   const t = now(), p = S.progress(state, words, t), back = !p.started && !state.today.short && p.goal > 0 && Day.comeback(state, t), short = state.today.short && state.today.date === t, acc = S.accuracy(state, t), vocab = L.vocabulary(state, byId);
@@ -164,7 +166,8 @@ function home() {
 }
 /** 마을 그림. 조각을 뒤에서 앞으로 겹치고, 이름표를 누르면 그 일을 한다. */
 function villageTop(t, p) {
-  const v = V.village(state), n = S.streak(state, t), lit = S.studied(state, t), key = 'haru.village', before = localStorage.getItem(key), fresh = before === null ? [] : v.have.slice(+before);
+  const v = V.village(state), n = S.streak(state, t), lit = S.studied(state, t), key = 'haru.village', before = localStorage.getItem(key), fresh = popped.length ? popped : before === null ? [] : v.have.slice(+before);
+  popped = [];
   if (!broken) localStorage.setItem(key, v.have.length);
   const pc = (x) => `${x * 100}%`, img = (id, cls = '') => { const [x, y, w, hh] = V.BOX[id]; return h('img', { 'data-id': id, src: `${V.VIL}${id}.webp`, alt: '', class: `${cls} ${fresh.includes(id) ? 'grown' : ''}`, style: `left:${pc(x)};top:${pc(y)};width:${pc(w)};height:${pc(hh)};z-index:${id === 'land' ? 0 : Math.round(V.AT[id === 'mill' ? 'tree1' : id][1] * 1000)}` }); };
   const at = (id, box) => { const [x, y] = V.AT[id], [bx, by, w, hh] = V.BOX[box]; return `left:${pc(x - w / 2)};top:${pc(y - hh * (box === 'sail' ? 0.5 : 0.75))};width:${pc(w)};height:${pc(hh)}`; };
@@ -179,7 +182,7 @@ function villageTop(t, p) {
   const egg = playing() && state.game.egg;
   if (egg) things.push(['egg', h('button', { class: `eggv ${G.ripe(egg) ? 'ripe' : ''}`, 'aria-label': `${eggName(egg.kind)}. ${eggLeft(egg)}`, onclick: tapEgg, style: `left:${pc(0.465)};top:${pc(0.385)};z-index:385` }, eggPic(egg.kind, G.crackOf(egg)))]);
   const tag = (x, y, text, b, onclick) => h('button', { class: 'tagv', style: `left:${pc(x)};top:${pc(y)}`, onclick }, text, b && h('b', {}, b)), news = p.newGoal - p.newDone, water = p.reviewGoal - p.reviewDone;
-  if (fresh.length) setTimeout(() => toast(`마을에 ${V.GROW.filter((g) => fresh.includes(g[1])).map((g) => g[2]).at(-1)}${fresh.length > 1 ? ` 말고도 ${fresh.length - 1}개가 더` : fresh[0].startsWith('house') ? '이' : '가'} 생겼어요.`), 600);
+  if (fresh.length && !playing()) setTimeout(() => toast(`마을에 ${V.GROW.filter((g) => fresh.includes(g[1])).map((g) => g[2]).at(-1)}${fresh.length > 1 ? ` 말고도 ${fresh.length - 1}개가 더` : fresh[0].startsWith('house') ? '이' : '가'} 생겼어요.`), 600);
   const stage = h('div', { class: 'stage' }, img('land'), ...things.map((x) => x[1]).filter(Boolean), folk,
     v.have.includes('mill') && h('div', { class: 'sail', style: at('hub', 'sail') }, h('img', { src: `${V.VIL}sail.webp`, alt: '' })),
     tag(0.715, 0.705, n > 0 ? '연속 학습 불꽃' : '연속 학습 시작하기', n > 0 && `${n}일`, () => (n > 0 ? document.querySelector('.scard').scrollIntoView({ behavior: still() ? 'auto' : 'smooth', block: 'center' }) : go('#study'))),
@@ -193,10 +196,25 @@ function villageTop(t, p) {
     h('button', { class: 'grow', onclick: scoreSheet }, v.next
       ? [h('span', {}, `단어를 ${v.have.length ? '더 ' : ''}익히면 ${josa(v.next.name, '이', '가')} 생겨요`), h('b', {}, `${v.next.left}점 남음`, line('next'))] : h('span', {}, '마을이 가득 찼어요', line('next'))));
 }
+/** 방금 선물을 받아서 마을 그림에서 자라날 것들 */
+let popped = [];
+const builtPic = (id) => h('img', { class: 'built', src: `${V.VIL}g-${id}.webp`, alt: '' });
+/** 마을에 새로 생긴 것을 축하하고 다이아를 준다. 받기를 누르기 전에 나가면 다음에 다시 보여 준다. */
+function builtShow() {
+  const list = V.unboxed(state), one = list.length === 1 && list[0], sum = list.reduce((a, x) => a + x.gems, 0), at = Date.now();
+  const about = one && (one.id === 'mill' ? '배운 단어를 귀로도 익혀 보세요.' : FRUIT[one.id] ? `${josa(G.mateInfo(state).name, '이', '가')} 열매를 따 먹으러 갈 거예요.` : '단어를 익힌 만큼 마을이 자랐어요.');
+  const take = () => { if (Date.now() - at < 350) return; V.unbox(state); popped = list.map((x) => x.id); persist(); ding(NOTES.coin, 0.13); route(); scrollTo(0, 0); };
+  shownPage = '';
+  $app.replaceChildren(h('div', { class: 'done reward r-built' }, confetti(), h('div', { class: 'mid' },
+    h('div', { class: `big ${one ? '' : 'many'}` }, list.map((x) => builtPic(x.id))),
+    h('p', { class: 'eyebrow' }, one ? '마을에 새로 생겼어요' : '단어를 익힌 만큼 마을이 자랐어요'), h('h1', {}, one ? one.name : `마을에 ${list.length}가지가 생겼어요`), one && h('p', {}, about), gems(sum, '+')),
+  h('div', { class: 'foot' }, h('button', { class: 'btn primary block', onclick: take }, `다이아 ${sum}개 받기`))));
+  ding(NOTES.medal, 0.13); buzz([30, 50, 60]);
+}
 /** 마을 점수가 어떻게 쌓이는지, 지금 몇 점인지 */
 function scoreSheet() {
   const v = V.village(state), n = [0, 0, 0]; for (const c of Object.values(state.cards)) n[V.plantOf(c)]++;
-  sheet(h('h2', {}, '마을 점수'), h('p', { class: 'dim' }, v.next ? `${v.next.left}점 더 모으면 ${josa(v.next.name, '이', '가')} 생겨요.` : '마을에 생길 것을 모두 모았어요.'),
+  sheet(h('h2', {}, '마을 점수'), h('p', { class: 'dim' }, v.next ? `${v.next.left}점 더 모으면 ${josa(v.next.name, '이', '가')} 생겨요.${playing() ? ` 다이아 ${V.GROW.find((g) => g[1] === v.next.id)[3]}개도 받아요.` : ''}` : '마을에 생길 것을 모두 모았어요.'),
     h('table', { class: 'score' }, h('thead', {}, h('tr', {}, h('th', {}, '단어'), h('th', {}, '하나에'), h('th', {}, '내 단어'))),
       h('tbody', {}, [['새로 만난 단어', '한 번 이상 공부', 1], ['기억하는 단어', '일주일 넘게 기억', 2], ['외운 단어', '35일 넘게 기억', 4]].map(([name, how, pt], i) =>
         h('tr', {}, h('th', {}, treePic('', i, [0.5, 0.45, 0.38][i]), h('span', {}, name, h('small', {}, how))), h('td', {}, `${pt}점`), h('td', {}, `${n[i].toLocaleString()}개`)))),
