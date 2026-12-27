@@ -214,7 +214,7 @@ function builtShow() {
 /** 마을 점수가 어떻게 쌓이는지, 지금 몇 점인지 */
 function scoreSheet() {
   const v = V.village(state), n = [0, 0, 0]; for (const c of Object.values(state.cards)) n[V.plantOf(c)]++;
-  sheet(h('h2', {}, '마을 점수'), h('p', { class: 'dim' }, v.next ? `${v.next.left}점 더 모으면 ${josa(v.next.name, '이', '가')} 생겨요.${playing() ? ` 다이아 ${V.GROW.find((g) => g[1] === v.next.id)[3]}개도 받아요.` : ''}` : '마을에 생길 것을 모두 모았어요.'),
+  sheet(h('h2', {}, '마을 점수'), h('p', { class: 'dim' }, v.next ? [`${v.next.left}점 더 모으면 ${josa(v.next.name, '이', '가')} 생겨요.`, playing() && [h('br'), `다이아 ${V.GROW.find((g) => g[1] === v.next.id)[3]}개도 받아요.`]] : '마을에 생길 것을 모두 모았어요.'),
     h('table', { class: 'score' }, h('thead', {}, h('tr', {}, h('th', {}, '단어'), h('th', {}, '하나에'), h('th', {}, '내 단어'))),
       h('tbody', {}, [['새로 만난 단어', '한 번 이상 공부', 1], ['기억하는 단어', '일주일 넘게 기억', 2], ['외운 단어', '35일 넘게 기억', 4]].map(([name, how, pt], i) =>
         h('tr', {}, h('th', {}, treePic('', i, [0.5, 0.45, 0.38][i]), h('span', {}, name, h('small', {}, how))), h('td', {}, `${pt}점`), h('td', {}, `${n[i].toLocaleString()}개`)))),
