@@ -808,6 +808,8 @@ const tapWords = (s) => s.split(/([A-Za-z][A-Za-z'’-]*)/).map((x, i) => (i % 2
 const dialog = (parts) => (parts.length < 2 ? h('div', {}, parts[0])
   : parts.map((x, i) => h('div', { class: 'line' }, h('span', {}, 'AB'[i % 2]), h('div', {}, x))));
 const koNodes = (s) => s.split(/(\{[^}]*\})/).map((x) => (x.startsWith('{') ? h('em', {}, x.slice(1, -1)) : x));
+/** 빈칸 바로 뒤의 문장 부호. 혼자 다음 줄로 떨어지지 않게 빈칸에 붙여 둔다. */
+const tail = (ex) => /^[^\s\p{L}\p{N}]*/u.exec(ex.post.split(' // ')[0])[0];
 /** 빈칸. 정답이 여러 단어면 단어마다 밑줄을 따로 그린다. */
 function blank() {
   const { answer } = q.ex, { slots, at } = q.input;
@@ -831,7 +833,7 @@ function blank() {
       if (all.length > 1) el.classList.add(slotOk(q.input, i, answer) ? 'ok' : now ? 'now' : 'todo');
     }
     from += w.length + 1;
-    return [i > 0 && ' ', el];
+    return [i > 0 && ' ', i === all.length - 1 && tail(q.ex) ? h('span', { class: 'keep' }, el, tail(q.ex)) : el];
   });
   return h('span', { id: 'blank', 'aria-label': `빈칸, 단어 ${cells.length}개` }, cells);
 }
@@ -884,7 +886,7 @@ function drawStudy() {
   const { ex, word, phase } = q, ears = q.listen && phase === 'ask'; // 듣기 문제는 답하기 전까지 뜻을 가린다
   const pre = ex.pre.split(' // '), post = ex.post.split(' // ');
   const t = phase === 'done' ? tapWords : (x) => x;
-  const lines = [...pre.slice(0, -1).map((x) => [t(x)]), [t(pre.at(-1)), blank(), t(post[0])], ...post.slice(1).map((x) => [t(x)])];
+  const lines = [...pre.slice(0, -1).map((x) => [t(x)]), [t(pre.at(-1)), blank(), t(post[0].slice(tail(ex).length))], ...post.slice(1).map((x) => [t(x)])];
   const kind = { new: '새 단어', review: '복습', retry: '오답 복습', star: '별표 문장', focus: '시든 나무' }[q.kind];
   const when = drill ? '' : phase === 'ask' ? (q.last ? (S.daysBetween(q.last, now()) ? `${span(S.daysBetween(q.last, now()))} 전 학습` : '오늘 학습') : '') : dueText(state.cards[q.id]);
   const foot = phase !== 'done' ? h('div', { class: `msg ${q.tone}`, role: 'status' }, q.msg) : q.say && playing() && q.room ? sayBox(q.say) : h('div', { class: 'peek' }, '파란 단어를 누르면 어원, 다른 단어를 누르면 뜻이 나와요');
@@ -1483,7 +1485,7 @@ function settings() {
     C.counting() && h('section', { class: 'card' }, row('사용 인원 세기에 참여', h('input', { type: 'checkbox', checked: st.count, onchange: (e) => setCount(e.target.checked) })), h('p', { class: 'dim small' }, '이름이나 학습 기록 없이, 이 기기에서 처음 쓴 날과 마지막에 쓴 날만 서버에 남겨요.'),
       C.isOwner() && h('a', { class: 'btn block', href: '#people' }, '사용 인원 보기')),
     playing() && h('section', { class: 'card' }, h('div', { class: 'set' }, h('span', {}, '선물 코드'), h('button', { class: 'btn', onclick: giftSheet }, '넣기'))),
-    h('section', { class: 'card' }, h('div', { class: 'row between' }, ver, !N.native && h('button', { class: 'btn', onclick: checkUpdate }, '업데이트 확인')), h('button', { class: 'credit', onclick: creditSheet }, h('span', {}, '자료 출처와 라이선스'), chev())));
+    h('section', { class: 'card' }, h('div', { class: 'row between' }, ver, !N.native && h('button', { class: 'btn', onclick: checkUpdate }, '업데이트 확인')), h('button', { class: 'credit', onclick: creditSheet }, h('span', {}, '자료 출처와 라이선스'), chev()), h('a', { class: 'credit', href: `${N.WEB}privacy.html`, target: '_blank', rel: 'noopener' }, h('span', {}, '개인정보처리방침'), chev())));
   if (N.native) ver.textContent = `버전 ${N.version()}`;
   else globalThis.caches?.keys().then((ks) => { const k = ks.filter((x) => x.startsWith('haru-voca-')).at(-1); if (k) ver.textContent = `버전 ${k.slice(-6)}`; });
 }
