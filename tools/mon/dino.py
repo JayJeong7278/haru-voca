@@ -38,14 +38,18 @@ def build(kind,n,paint_=None):
     hs=[1.0,.98,.96][n]
     if g.quad:
         bw=[.56,.74,.95][n]; bl=[.72,1.0,1.32][n]; bh=[.5,.66,.86][n]; leg=[.2,.36,.5][n]; bz=leg+bh*.85; by=[.72,.95,1.2][n]
-        hz=bz+[.62,.68,.72][n]; hy=-.18; g.body=(0,by,bz,bw,bl,bh)
+        act=ACT or {}; u=[.72,1,1.3][n]; bz-=act.get('down',0)*leg # 네 발 공룡의 자세: 몸이 기울어도 디딘 발은 땅에 붙어 있다
+        dy,dz=act.get('head',(0,0)); hz=bz+[.62,.68,.72][n]+dz*u; hy=-.18+dy*u; g.body=(0,by,bz,bw,bl,bh)
+        pit=R(act.get('pitch',0)); yp=by+bl*.55 if act.get('rear') else by; Rx=Matrix.Rotation(pit,3,'X'); g.shift=Vector((0,yp*(1-math.cos(pit)),-yp*math.sin(pit))); g.ground=lambda v:Rx.transposed()@(Vector(v)-g.shift)
         parts+=[((0,by,bz),(bw,bl,bh)),((0,by-bl*.55,bz+.12),(bw*.85,.6,bh*.85))]
         lr=[.21,.27,.34][n]
         for s in (-1,1):
             for q,y in enumerate((by-bl*.58,by+bl*.55)):
-                fy,fz,_=gait(n,s,math.pi*q); cap((s*bw*.62,y,bz-.05),(s*bw*.68,y-.04+fy,lr*.8+fz),lr*1.15,lr); parts.append(((s*bw*.68,y-.1+fy,lr*.62+fz),(lr*1.12,lr*1.25,lr*.66))); g.feet.append((s*bw*.68,y-.1-lr*1.2+fy,lr,fz))
+                fy,fz,_=gait(n,s,math.pi*q); off=act.get('hind' if q else 'paw'); off=off.get(s) if isinstance(off,dict) else off; free=off is not None and off[1]>0; ox,oy,oz=(act.get('splay',0)*u,)+((off[0]*u,off[1]*u) if off else (0,0))
+                ft=Vector((s*(bw*.68+ox),y-.1+fy+oy,lr*.62+fz+oz)); ft=ft if free or not ACT or (n==0 and act.get('rear')) else g.ground(ft); fz=ft.z-lr*.62
+                cap((s*bw*.62,y,bz-.05),ft+Vector((0,.06,lr*.18)),lr*1.15,lr); parts.append((tuple(ft),(lr*1.12,lr*1.25,lr*.66))); g.feet.append((ft.x,ft.y-lr*1.2,lr,fz))
         e=by+bl; tl=[.55,.85,1.15][n]
-        g.tail=[(0,e-.25,bz+.05),(.15,e+tl*.55,bz-.1),(.5,e+tl*.95,bz+tl*.35),(.55,e+tl*.9,bz+tl*.85)]; g.tail=sway(n,g.tail)
+        g.tail=[(0,e-.25,bz+.05),(.15,e+tl*.55,bz-.1),(.5,e+tl*.95,bz+tl*.35),(.55,e+tl*.9,bz+tl*.85)]; g.tail=[(x+act.get('wag',0)*w,y,z) for (x,y,z),w in zip(sway(n,g.tail),(0,.05,.3,.5))]
         path(g.tail,[.3,.38,.48][n],.09)
         g.neck=(0,hy+.42,hz-.62,[.56,.66,.76][n]); g.yaw=-36
     else:
@@ -94,18 +98,21 @@ def build(kind,n,paint_=None):
         for k in (-1,0,1): ball((x+k*r*.52,y+.05+abs(k)*.05,r*.26+fz),(r*.2,r*.3,r*.2),claw)
     globals()['f_'+kind](g,A,grad)
     if n==0: eggshell(g)
+    if g.quad: p,_=g.front(0,hz-.33*hs); g.hand={-1:p,1:p} # 물건은 입으로 문다
     return g
 def prop(g,kind,k=1,tilt=0):
     """두 손 사이에 든 물건. 몸과 함께 그려서 손과 겹치는 순서가 맞다."""
     u=[1,1.12,1.35][g.n]; c=(g.hand[-1]+g.hand[1])/2; k0=len(OBJ)
     if kind in('red','yellow'):
-        z=.36*u*k; c=c+Vector((0,-.10*u,.10*u)); ball(c,(z*.95,z*.95,z*.9),mat('fruit'+kind,'#ff6f60' if kind=='red' else '#ffc93c',.28)); q=[c+Vector((.02,0,z*.8)),c+Vector((.06*k,0,z*1.35))]; tube(bez([q[0],q[1]],4),.035*u*k,mat('stem','#8a5d3b',.5)); ball(c+Vector((.17*u*k,0,z*1.25)),(.15*u*k,.08*u*k,.05*u*k),mat('leafy','#4fae58',.4),(0,-.35,0))
+        z=.36*u*k; c=g.ground((0,c.y-.10*u,z*.9)) if g.quad else c+Vector((0,-.10*u,.10*u)); # 네 발 공룡은 바닥에 놓고 먹는다
+        ball(c,(z*.95,z*.95,z*.9),mat('fruit'+kind,'#ff6f60' if kind=='red' else '#ffc93c',.28)); q=[c+Vector((.02,0,z*.8)),c+Vector((.06*k,0,z*1.35))]; tube(bez([q[0],q[1]],4),.035*u*k,mat('stem','#8a5d3b',.5)); ball(c+Vector((.17*u*k,0,z*1.25)),(.15*u*k,.08*u*k,.05*u*k),mat('leafy','#4fae58',.4),(0,-.35,0))
     if kind=='log':
-        c=c+Vector((0,-.12*u,.12*u)); T=Matrix.Translation(c)@Matrix.Rotation(tilt,4,'Y')
+        c=c+(Vector((0,-.10*u,0)) if g.quad else Vector((0,-.12*u,.12*u))); T=Matrix.Translation(c)@Matrix.Rotation(tilt,4,'Y')
         o=tube([Vector((x*u,0,0)) for x in(-.62,-.3,0,.3,.62)],.2*u,mat('bark','#8a5d3b',.7)); o.data.transform(T)
         for s in(-1,1): o=ball((s*.63*u,0,0),(.03*u,.17*u,.17*u),mat('ring','#e8c48f',.7)); o.data.transform(T)
     if kind=='can':
         b=mat('canb','#35b3a4',.35); y=mat('cany','#ffcf4a',.35); w=u*.46; c=c+Vector((0,-.30*u,-.02)); T=Matrix.Translation(c)@Matrix.Rotation(tilt,4,'X')@Matrix.Scale(w,4)
+        if g.quad: T=Matrix.Translation((g.hand[-1]+g.hand[1])/2+Vector((0,-.05*u,0)))@Matrix.Rotation(tilt,4,'X')@Matrix.Scale(w,4)@Matrix.Translation((0,.05,-.98)); c=T@Vector((0,0,0)) # 위쪽 손잡이를 문다
         A=[tube([Vector((0,0,-.62)),Vector((0,0,-.55)),Vector((0,0,.40)),Vector((0,0,.46))],lambda t:.60 if .01<t<.99 else .54,b,n=36), tube([Vector((0,-.45,-.25)),Vector((0,-.95,.25)),Vector((0,-1.15,.48))],taper(.15,.10),b), tube([Vector((0,-1.10,.42)),Vector((0,-1.28,.60))],lambda t:.13+.15*t,y), tube(bez([(0,.5,.32),(0,1.15,.55),(0,1.1,-.45),(0,.52,-.35)],20),.085,y), tube(bez([(0,.42,.4),(0,.2,.98),(0,-.3,.98),(0,-.42,.4)],20),.085,y)]
         for o in A: o.data.transform(T)
         g.spout=T@Vector((0,-1.35,.62))

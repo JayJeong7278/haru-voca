@@ -2,8 +2,8 @@
 /** 발 디딜 자리 [가로, 세로]. 마을 그림 크기에 대한 비율이다. */
 export const SPOTS = {
   gate: [0.475, 0.815], bend: [0.565, 0.75], fire: [0.61, 0.6236], back: [0.49, 0.558], fork: [0.42, 0.535], west: [0.33, 0.522], tree3: [0.205, 0.5],
-  pond: [0.405, 0.6], gap: [0.449, 0.69], field: [0.44, 0.75], row: [0.35, 0.708], tree6: [0.215, 0.702], low: [0.585, 0.558], step: [0.585, 0.475],
-  hill: [0.55, 0.42], house: [0.4, 0.44], mill: [0.54, 0.335], tree1: [0.61, 0.3], east: [0.68, 0.54], tree4: [0.785, 0.505],
+  pond: [0.405, 0.6], gap: [0.449, 0.69], field: [0.44, 0.75], row: [0.35, 0.708], tree6: [0.278, 0.71], low: [0.585, 0.558], step: [0.585, 0.475],
+  hill: [0.55, 0.42], house: [0.4, 0.44], mill: [0.54, 0.335], tree1: [0.582, 0.296], east: [0.68, 0.54], tree4: [0.805, 0.512],
 };
 const ROADS = 'gate-bend bend-fire fire-low low-back back-fork fork-west west-tree3 fork-pond pond-gap gap-field gate-field field-row row-tree6 low-step step-hill hill-house hill-mill mill-tree1 low-east east-tree4'.split(' ').map((x) => x.split('-'));
 const far = (a, b) => Math.hypot(SPOTS[a][0] - SPOTS[b][0], SPOTS[a][1] - SPOTS[b][1]);
