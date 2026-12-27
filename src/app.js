@@ -1294,13 +1294,13 @@ let range = 'week';
 function stats() {
   const t = now(), list = T.buckets(state, t, range), sum = T.totals(list), grow = T.learnedSeries(state, t, range);
   const stat = (v, label) => h('div', {}, h('b', {}, v), h('span', { class: 'dim small' }, label));
-  const info = h('p', { class: 'dim small', role: 'status' }, '칸을 누르면 그날 기록이 나와요.');
+  const info = h('p', { class: 'dim small', role: 'status' }, '누르면 그날 기록이 나와요.');
   const weeks = T.calendar(state, t);
   const cal = h('div', { class: 'cal' }, weeks.map((w, i) => {
     const m = w[0].day.slice(5, 7), newMonth = i > 0 && m !== weeks[i - 1][0].day.slice(5, 7);
-    return h('div', {}, h('span', {}, newMonth ? `${+m}월` : ''), w.map((c) => (c ? h('i', { class: `lv${c.lv}`, 'data-day': c.day, 'data-n': c.n }) : h('i', { class: 'no' }))));
+    return h('div', {}, h('span', {}, newMonth ? `${+m}월` : ''), w.map((c) => (c ? h('i', { class: c.kept ? 'kept' : `lv${c.lv}`, 'data-day': c.day, 'data-n': c.n }) : h('i', { class: 'no' }))));
   }));
-  cal.addEventListener('click', (e) => { const { day, n } = e.target.dataset; if (!day) return; info.textContent = `${day.replaceAll('-', '. ')} · ${+n ? `${n}문제` : '기록 없음'}`; cal.querySelector('.sel')?.classList.remove('sel'); e.target.classList.add('sel'); });
+  cal.addEventListener('click', (e) => { const { day, n } = e.target.dataset; if (!day) return; info.textContent = `${day.replaceAll('-', '. ')} · ${+n ? `${n}문제` : e.target.classList.contains('kept') ? '보호권으로 지킨 날' : '쉰 날'}`; cal.querySelector('.sel')?.classList.remove('sel'); e.target.classList.add('sel'); });
   const v = state.level.v, auto = state.settings.difficulty !== 'order';
   const table = h('table', {}, h('tr', {}, ['기간', '문제', '시간', '정답률'].map((x) => h('th', {}, x))),
     list.filter((b) => b.n).reverse().map((b) => h('tr', {}, [b.name, b.n, b.sec ? T.duration(b.sec) : '–', b.review ? `${Math.round((b.correct / b.review) * 100)}%` : '–'].map((x) => h('td', {}, x)))));
@@ -1313,7 +1313,8 @@ function stats() {
       : h('section', { class: 'card' }, h('h2', {}, '외운 단어'), h('div', { class: 'goal' }, S.learnedCount(state), h('small', {}, '개')), h('p', { class: 'dim small' }, '이틀 이상 공부하면 변화가 그래프로 나와요.')),
     h('section', { class: 'card' }, h('div', { class: 'row between' }, h('h2', {}, '새 단어 난이도'), h('div', { class: 'read' }, h('b', {}, auto ? v.toFixed(1) : '–'), ' / 5')),
       h('p', { class: 'dim small', style: 'margin:0' }, !auto ? '정해진 순서로 나오고 있어요. 설정에서 자동 조절을 켤 수 있어요.' : state.level.n < 10 ? '새 단어를 몇 개 더 풀면 실력에 맞춰져요.' : '바로 맞히면 올라가고, 틀리거나 힌트를 쓰면 내려가요.')),
-    h('section', { class: 'card' }, h('h2', {}, '연간 학습'), cal, h('div', { class: 'row between wrap' }, info, h('div', { class: 'key dim small' }, '적음', [0, 1, 2, 3, 4].map((i) => h('i', { class: `lv${i}` })), '많음'))),
+    h('section', { class: 'card' }, h('h2', {}, '연간 학습'), cal, info,
+      h('div', { class: 'key' }, [['lv1', '조금'], ['lv2', '절반 넘게'], ['lv3', '하루 분량'], ['lv4', '더 많이'], weeks.flat().some((c) => c?.kept) && ['kept', '보호권']].filter(Boolean).map(([c, name]) => h('span', {}, h('i', { class: c }), name)))),
     h('details', { class: 'card' }, h('summary', {}, '표로 보기'), sum.n ? table : h('p', { class: 'dim' }, '아직 기록이 없어요.')));
   cal.scrollLeft = cal.scrollWidth;
 }

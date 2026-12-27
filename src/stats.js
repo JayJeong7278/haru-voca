@@ -48,7 +48,7 @@ export function learnedSeries(state, today, range) {
   });
 }
 
-/** 최근 53주 달력. 세로는 월~일. 진하기는 하루 목표 대비. */
+/** 최근 53주 달력. 세로는 월~일. 하루 분량에 견주어 새싹(1), 작은 잎(2), 큰 잎(3), 꽃(4)으로 자란다. kept는 보호권으로 지킨 날. */
 export function calendar(state, today) {
   const goal = Math.max(1, state.settings.newPerDay + state.settings.reviewPerDay);
   const monday = addDays(today, -((weekday(today) + 6) % 7));
@@ -56,7 +56,7 @@ export function calendar(state, today) {
     const day = addDays(monday, (w - 52) * 7 + i);
     if (day > today) return null;
     const n = state.history[day]?.n ?? 0, r = n / goal;
-    return { day, n, lv: !n ? 0 : r < 0.5 ? 1 : r < 1 ? 2 : r <= 1.2 ? 3 : 4 };
+    return { day, n, lv: !n ? 0 : r < 0.5 ? 1 : r < 1 ? 2 : r <= 1.2 ? 3 : 4, kept: !n && !!state.guard?.days[day] };
   }));
 }
 export function duration(sec) {
