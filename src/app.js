@@ -190,7 +190,18 @@ function villageTop(t, p) {
   return h('section', { class: 'top-v' },
     h('div', { class: 'row between' }, h('div', {}, h('span', { class: 'small day' }, `${+t.slice(5, 7)}월 ${+t.slice(8)}일 ${'일월화수목금토'[T.weekday(t)]}요일`), h('h1', {}, '단어의숲')), h('a', { class: 'plate', href: '#words' }, '외운 단어 ', h('b', {}, S.learnedCount(state)))),
     stage,
-    h('p', { class: 'grow' }, v.next ? `${v.have.length ? '' : '단어를 익히면 마을이 자라요. '}${v.next.name}까지 ${v.next.left}점` : '마을이 가득 찼어요'));
+    h('button', { class: 'grow', onclick: scoreSheet }, v.next
+      ? [h('span', {}, `단어를 ${v.have.length ? '더 ' : ''}익히면 ${josa(v.next.name, '이', '가')} 생겨요`), h('b', {}, `${v.next.left}점 남음`, line('next'))] : h('span', {}, '마을이 가득 찼어요', line('next'))));
+}
+/** 마을 점수가 어떻게 쌓이는지, 지금 몇 점인지 */
+function scoreSheet() {
+  const v = V.village(state), n = [0, 0, 0]; for (const c of Object.values(state.cards)) n[V.plantOf(c)]++;
+  sheet(h('h2', {}, '마을 점수'), h('p', { class: 'dim' }, v.next ? `${v.next.left}점 더 모으면 ${josa(v.next.name, '이', '가')} 생겨요.` : '마을에 생길 것을 모두 모았어요.'),
+    h('table', { class: 'score' }, h('thead', {}, h('tr', {}, h('th', {}, '단어'), h('th', {}, '하나에'), h('th', {}, '내 단어'))),
+      h('tbody', {}, [['새로 만난 단어', '한 번 이상 공부', 1], ['기억하는 단어', '일주일 넘게 기억', 2], ['외운 단어', '35일 넘게 기억', 4]].map(([name, how, pt], i) =>
+        h('tr', {}, h('th', {}, treePic('', i, [0.5, 0.45, 0.38][i]), h('span', {}, name, h('small', {}, how))), h('td', {}, `${pt}점`), h('td', {}, `${n[i].toLocaleString()}개`)))),
+      h('tfoot', {}, h('tr', {}, h('th', {}, '지금까지 모은 점수'), h('td', { colspan: 2 }, `${v.n.toLocaleString()}점`)))),
+    h('button', { class: 'btn primary block', onclick: () => $sheet.close() }, '확인'));
 }
 const FLAME = 'M17 2c1 6 11 10 11 20a12 12 0 0 1-24 0c0-5 3-8 5-11 1 2 2 3 3 4 3-4 5-8 5-13z';
 const flames = (days, t) => h('div', { class: 'flames' }, days.map((d, i) => {
@@ -922,7 +933,7 @@ function typing() {
       h('div', {}, key('-', '-', 'fn w'), key(' ', '띄어쓰기', 'sp'), key('enter', '확인', 'go'))));
 }
 /** 맞힌 뒤 화면. 문장이 움직이지 않게 도구 줄과 키보드가 있던 자리에 같은 크기로 놓는다. */
-const LINE = {
+const LINE = { next: 'M9 5.5l6.5 6.5L9 18.5',
   again: 'M4 12a8 8 0 1 0 2.6-5.9M4 3.8v4.7h4.7', slow: 'M5.3 18a8.7 8.7 0 1 1 13.4 0M12 13.3L8.3 9.6', word: 'M4 9.5v5h3.3L12 18.5v-13L7.3 9.5zM15.3 9.2a4 4 0 0 1 0 5.6M18 6.5a7.8 7.8 0 0 1 0 11',
   info: 'M12 3.5a8.5 8.5 0 1 1 0 17 8.5 8.5 0 0 1 0-17zM12 11v5M12 7.7v.1', dict: 'M10.5 4a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13zM15.3 15.3L20 20',
   pen: 'M4 20l1-4.5L16 4.5a2.1 2.1 0 0 1 3.5 3.5L8.5 19z',
