@@ -6,7 +6,7 @@ import { commit, pack, post, ready, root, token, uid } from './friends.js';
 
 const KEY = 'haru.count', OWNER = 'haru.owner';
 /** 개발용 컴퓨터에서 연 것은 세지 않는다. */
-export const counting = () => ready() && (location.hostname.endsWith('.github.io') || !!FIRE.test);
+export const counting = () => ready() && (!!globalThis.ForestApp || location.hostname.endsWith('.github.io') || !!FIRE.test);
 const read = () => { try { return JSON.parse(localStorage.getItem(KEY)) ?? {}; } catch { return {}; } };
 const keep = (x) => localStorage.setItem(KEY, JSON.stringify(x));
 export const newId = (bytes = crypto.getRandomValues(new Uint8Array(24))) => [...bytes].map((b) => 'abcdefghijklmnopqrstuvwxyz012345'[b % 32]).join('');

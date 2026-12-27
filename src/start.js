@@ -12,8 +12,8 @@ export function outside({ os, inapp }, url) {
   return '';
 }
 /** 안내 순서. 아이폰은 홈 화면에 추가하면 기록이 따로 저장되므로 설치부터 한다. */
-export function steps({ os, standalone }, canInstall) {
-  const pick = ['level', 'topics', 'amount', 'mate'];
+export function steps({ os, standalone }, canInstall, alarm) {
+  const pick = ['level', 'topics', 'amount', ...(alarm ? ['remind'] : []), 'mate'];
   if (standalone) return ['hello', ...pick];
   return os === 'ios' ? ['hello', 'install', ...pick] : os === 'android' || canInstall ? ['hello', ...pick, 'install'] : ['hello', ...pick];
 }

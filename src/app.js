@@ -20,6 +20,7 @@ import * as P from './friends.js';
 import * as C from './count.js';
 import * as Day from './daily.js';
 import * as V from './village.js';
+import * as N from './native.js';
 import { AMOUNTS, LEVELS, outside, steps, where } from './start.js';
 import { HAPTIC, NOTES, chime, comboNotes, vibration, vibeLevel, playKey, playFanfare, balloon, dragToClose } from './feel.js';
 import { findStar, toggleStar, starQueue } from './stars.js';
@@ -30,7 +31,7 @@ let builtin = [], words = [], byId = new Map(), q = null, extraN = 10, listening
 
 const now = () => S.dayStr();
 function persist() {
-  try { save(state); } catch { toast('저장 공간이 부족해 기록하지 못했어요. 설정에서 백업해 주세요.'); }
+  try { save(state); if (N.native) N.tell(S.studied(state, now()) ? now() : S.addDays(now(), -1), S.streak(state, now())); } catch { toast('저장 공간이 부족해 기록하지 못했어요. 설정에서 백업해 주세요.'); }
 }
 function reindex() { words = allWords(builtin, state); byId = new Map(words.map((w) => [w.id, w])); }
 
@@ -74,7 +75,7 @@ function speak(text, rate = 1, lang = 'en-US', on = {}) {
   synth.speak(u);
 }
 const full = (ex) => (ex.pre + ex.answer + ex.post).replaceAll(' // ', ' ');
-const buzz = (p) => { const v = vibration(p, state.settings.vibrate); if (v) navigator.vibrate?.(v); };
+const buzz = (p) => { const v = vibration(p, state.settings.vibrate); if (v) N.native ? N.buzz(p, vibeLevel(state.settings.vibrate)) : navigator.vibrate?.(v); };
 
 // ── 날짜 표현 ──
 const span = (n) => (n >= 60 ? `${Math.round(n / 30)}개월` : `${n}일`);
@@ -879,6 +880,7 @@ function plant() {
     h('img', { src: `${V.VIL}${V.treeOf(q.id, size, dry)}.webp`, alt: '' }), grew && [0, 1, 2].map((i) => h('i', { style: `--i:${i}` })));
 }
 function drawStudy() {
+  if (N.native) requestAnimationFrame(paintBars);
   const { ex, word, phase } = q, ears = q.listen && phase === 'ask'; // 듣기 문제는 답하기 전까지 뜻을 가린다
   const pre = ex.pre.split(' // '), post = ex.post.split(' // ');
   const t = phase === 'done' ? tapWords : (x) => x;
@@ -1380,31 +1382,52 @@ async function importCsv(file) {
   persist(); reindex(); if (q?.phase === 'ask') q = null; route();
   toast(`새 단어 ${r.added}개, 학습 기록 ${r.progress}개를 가져왔어요. 건너뜀 ${r.skipped}개.`);
 }
-function download(text, name) {
+/** 파일로 저장한다. 앱에서는 저장할 곳을 고르게 하고, 저장했는지 돌려준다. */
+async function download(text, name) {
+  if (N.native) return N.saveFile(name, text);
   const url = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
   h('a', { href: url, download: name }).click();
   setTimeout(() => URL.revokeObjectURL(url), 10000);
+  return true;
 }
-function backup() { state.lastBackup = now(); persist(); download(JSON.stringify(state), `단어의숲-${now()}.json`); route(); }
+async function backup() {
+  const old = state.lastBackup;
+  state.lastBackup = now(); persist();
+  if (!await download(JSON.stringify(state), `단어의숲-${now()}.json`)) { state.lastBackup = old; persist(); return; }
+  if (N.native) toast('백업을 저장했어요.');
+  route();
+}
 async function restore(file) {
   let s;
   try { s = validate(JSON.parse(await file.text())); } catch { return toast('이 앱의 백업 파일이 아니에요. 지금 기록은 그대로예요.'); }
   if (!confirm('지금 기록을 지우고 백업 파일의 기록으로 바꿀까요?')) return;
   state = s; broken = false; q = null; persist(); reindex(); theme(); route(); toast('복원했어요.');
+  if (N.native && !N.reminder().asked) remindSheet();
 }
 const dark = matchMedia('(prefers-color-scheme: dark)');
 function theme() {
   const { mode } = state.settings, on = mode === 'dark' || (mode === 'auto' && dark.matches);
   document.documentElement.dataset.theme = on ? 'dark' : 'light';
   document.querySelector('meta[name=theme-color]').content = on ? '#111b3a' : '#bfe6ff';
+  paintBars();
+}
+/** 앱에서는 폰의 위아래 줄을 지금 화면의 색에 맞춘다. */
+function paintBars() {
+  if (!N.native) return;
+  const root = getComputedStyle(document.documentElement), on = document.documentElement.dataset.theme === 'dark', kb = $app.querySelector('.kb');
+  const hex = (c) => (c.startsWith('#') ? c : `#${c.match(/\d+/g).slice(0, 3).map((x) => (+x).toString(16).padStart(2, '0')).join('')}`);
+  N.bars(on ? '#111b3a' : '#bfe6ff', hex($app.querySelector('nav') ? root.getPropertyValue('--card').trim() : kb ? getComputedStyle(kb).backgroundColor : root.backgroundColor), on);
 }
 dark.addEventListener('change', theme);
 /** 1초 동안 길게 울려 본다. 이것도 안 느껴지면 앱이 아니라 폰이 막고 있는 것이다. */
 function vibeTest() {
-  const sent = navigator.vibrate?.(1500); // 안드로이드 13부터 1초 이하는 터치 진동으로 분류돼 따로 막힐 수 있어 더 길게 울린다
+  const sent = N.native ? (N.buzz([1500], 'strong'), true) : navigator.vibrate?.(1500); // 안드로이드 13부터 1초 이하는 터치 진동으로 분류돼 따로 막힐 수 있어 더 길게 울린다
   const step = (title, text) => h('div', { class: 'item' }, h('b', {}, title), h('div', { class: 'dim' }, text));
   sheet(h('h2', {}, '진동 시험'),
-    !navigator.vibrate ? h('p', {}, '이 브라우저는 진동을 지원하지 않아요. 크롬으로 설치하면 쓸 수 있어요.')
+    N.native ? [h('p', {}, '방금 1.5초 동안 울렸어요. 안 느껴졌다면 차례로 확인해 주세요.'),
+      step('1. 폰의 진동 세기 올리기', '설정 → 소리 및 진동 → 진동 세기에서 ‘시스템’과 ‘미디어’를 올리고, 터치할 때 울리는 진동도 켜 주세요.'), step('2. 절전 모드 꺼 보기', '폰에 따라 절전 중에 진동이 멈춰요.'),
+      h('p', { class: 'dim' }, '길게는 느껴지는데 글자를 칠 때 약하면, 진동 세기를 ‘강하게’로 바꿔 보세요.')]
+    : !navigator.vibrate ? h('p', {}, '이 브라우저는 진동을 지원하지 않아요. 크롬으로 설치하면 쓸 수 있어요.')
       : !sent ? h('p', {}, '브라우저가 진동을 막았어요. 창을 닫고 다시 눌러 보세요.')
         : [h('p', {}, '방금 1.5초 동안 울리라고 보냈어요. 안 느껴졌다면 차례로 확인해 주세요.'),
           step('1. 무음 풀기', '크롬은 폰이 무음이면 웹앱의 진동을 보내지 않아요. 다른 앱은 무음에서도 울릴 수 있어요. 소리를 끄고 싶으면 무음 대신 ‘진동’ 모드로 바꿔 주세요.'),
@@ -1412,6 +1435,19 @@ function vibeTest() {
           h('p', { class: 'dim' }, '길게는 느껴지는데 글자를 칠 때 안 느껴지면, 진동 세기를 ‘강하게’로 바꿔 보세요.')],
     h('button', { class: 'btn primary block', style: 'margin-top:14px', onclick: vibeTest }, '다시 울려 보기'));
 }
+/** 매일 알림. 폰이 스스로 보내므로 인터넷이 없어도 온다. */
+function remindCard() {
+  const r = N.reminder(), set = (on, at) => N.remind(on, at).then((x) => { if (on && !x.allowed) remindBlocked(); if (location.hash === '#settings') { const y = scrollY; route(); scrollTo(0, y); } });
+  return h('section', { class: 'card' }, h('h2', {}, '매일 알림'),
+    h('label', { class: 'set' }, h('span', {}, '공부할 시간에 알려 주기'), h('input', { type: 'checkbox', checked: r.on && r.allowed, onchange: (e) => set(e.target.checked, r.at) })),
+    h('label', { class: 'set' }, h('span', {}, '알림 시간'), h('input', { type: 'time', value: r.at, onchange: (e) => { if (e.target.value) set(true, e.target.value); } })),
+    h('p', { class: 'dim small' }, '이미 공부한 날에는 보내지 않아요. 폰이 절전 중이면 조금 늦게 올 수 있어요.'),
+    r.on && r.allowed && h('button', { class: 'btn block', onclick: () => { N.tryRemind(); toast('알림을 한 번 보냈어요.'); } }, '지금 한번 받아 보기'));
+}
+const remindBlocked = () => sheet(h('h2', {}, '폰에서 알림이 꺼져 있어요'), h('p', {}, '폰 설정에서 단어의숲의 알림을 켜면 받을 수 있어요.'), h('button', { class: 'btn primary block', onclick: () => { $sheet.close(); N.openAlarmSettings(); } }, '폰 설정 열기'));
+const remindSheet = () => sheet(h('h2', {}, '매일 언제 알려 드릴까요?'), h('p', { class: 'dim small' }, '이미 공부한 날에는 보내지 않아요.'),
+  h('div', { class: 'pickhour' }, N.HOURS.map(([at, name]) => h('button', { class: 'btn', onclick: () => { $sheet.close(); N.remind(true, at).then((x) => (x.allowed ? toast(`매일 ${name}에 알려 드릴게요.`) : remindBlocked())); } }, name))),
+  h('button', { class: 'plain', onclick: () => { $sheet.close(); N.remind(false, '20:00'); } }, '알림 받지 않기'));
 function giftSheet() {
   const input = h('input', { type: 'text', autocomplete: 'off', autocapitalize: 'characters', spellcheck: false });
   sheet(h('h2', {}, '선물 코드'), h('label', { class: 'field' }, h('span', {}, '받은 코드를 넣어 주세요'), input), h('button', { class: 'btn primary block', onclick: async () => {
@@ -1438,6 +1474,7 @@ function settings() {
       row('답한 뒤 문장 읽어주기', tick('autoSpeak')), row('게임 효과 (경험치·콤보·보상)', tick('game')), row('콤보와 달성 효과음', tick('cheerSound')), row('키보드 소리', select([['normal', '보통'], ['soft', '작게'], ['off', '끄기']], st.keySound, (v) => put('keySound', v), '키보드 소리')), row('진동', select([['strong', '강하게'], ['normal', '보통'], ['soft', '약하게'], ['off', '끄기']], vibeLevel(st.vibrate), (v) => { put('vibrate', v); buzz(HAPTIC.tap); }, '진동')),
       row('진동이 안 느껴지나요?', h('button', { class: 'btn', onclick: vibeTest }, '시험하기')),
       row('화면', select([['light', '밝게'], ['dark', '어둡게'], ['auto', '휴대폰 설정 따라']], st.mode, (v) => { put('mode', v); theme(); }, '화면'))),
+    N.native && remindCard(),
     h('section', { class: 'card' }, h('h2', {}, '데이터'), h('p', { class: 'dim small' }, `기록은 이 폰에만 저장됩니다. 마지막 백업: ${state.lastBackup ?? '없음'}`),
       h('div', { class: 'row', style: 'flex-wrap:wrap' }, h('button', { class: 'btn primary', onclick: backup }, '백업 저장'), fileButton('백업 복원', '.json,application/json', restore), fileButton('단어 파일 가져오기', '.csv,text/csv', importCsv)),
       h('p', { class: 'dim small' }, 'CSV 열: 단어, 뜻, 예문, 번역 (뒤의 두 개는 선택)')),
@@ -1446,8 +1483,9 @@ function settings() {
     C.counting() && h('section', { class: 'card' }, row('사용 인원 세기에 참여', h('input', { type: 'checkbox', checked: st.count, onchange: (e) => setCount(e.target.checked) })), h('p', { class: 'dim small' }, '이름이나 학습 기록 없이, 이 기기에서 처음 쓴 날과 마지막에 쓴 날만 서버에 남겨요.'),
       C.isOwner() && h('a', { class: 'btn block', href: '#people' }, '사용 인원 보기')),
     playing() && h('section', { class: 'card' }, h('div', { class: 'set' }, h('span', {}, '선물 코드'), h('button', { class: 'btn', onclick: giftSheet }, '넣기'))),
-    h('section', { class: 'card' }, h('div', { class: 'row between' }, ver, h('button', { class: 'btn', onclick: checkUpdate }, '업데이트 확인')), h('button', { class: 'credit', onclick: creditSheet }, h('span', {}, '자료 출처와 라이선스'), chev())));
-  globalThis.caches?.keys().then((ks) => { const k = ks.filter((x) => x.startsWith('haru-voca-')).at(-1); if (k) ver.textContent = `버전 ${k.slice(-6)}`; });
+    h('section', { class: 'card' }, h('div', { class: 'row between' }, ver, !N.native && h('button', { class: 'btn', onclick: checkUpdate }, '업데이트 확인')), h('button', { class: 'credit', onclick: creditSheet }, h('span', {}, '자료 출처와 라이선스'), chev())));
+  if (N.native) ver.textContent = `버전 ${N.version()}`;
+  else globalThis.caches?.keys().then((ks) => { const k = ks.filter((x) => x.startsWith('haru-voca-')).at(-1); if (k) ver.textContent = `버전 ${k.slice(-6)}`; });
 }
 
 /** 앱에 쓴 공개 자료. 저작자와 사용 조건을 적는 것이 이 자료들을 쓰는 조건이다. */
@@ -1587,8 +1625,8 @@ function peoplePage() {
 }
 
 // ── 처음 온 사람, 설치, 알리기 ──
-const HERE = where(navigator.userAgent, { standalone: matchMedia('(display-mode: standalone)').matches || navigator.standalone === true, touch: navigator.maxTouchPoints });
-const HOME_URL = new URL('./', location.href).href.split(/[?#]/)[0];
+const HERE = where(navigator.userAgent, { standalone: N.native || matchMedia('(display-mode: standalone)').matches || navigator.standalone === true, touch: navigator.maxTouchPoints });
+const HOME_URL = N.native ? N.WEB : new URL('./', location.href).href.split(/[?#]/)[0];
 let installer = null, step = 0, greeted = '';
 addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); installer = e; if (location.hash === '#settings') route(); });
 addEventListener('appinstalled', () => { installer = null; });
@@ -1596,6 +1634,7 @@ const newcomer = () => !broken && !localStorage.getItem('vocab.welcomed') && !Ob
 const INTRO = () => ({ title: '단어의숲', text: '영어 단어를 심으면 공룡 마을이 자라요. 무료로 쓸 수 있어요!', url: HOME_URL });
 async function share(x) {
   const data = x?.url ? x : INTRO();
+  if (N.native) return N.share(data);
   if (navigator.share) { try { return await navigator.share(data); } catch (e) { if (e.name === 'AbortError') return; } }
   try { await navigator.clipboard.writeText(`${data.text}\n${data.url}`); toast('주소를 복사했어요. 대화창에 붙여 넣어 보내 주세요.'); }
   catch { sheet(h('h2', {}, '이 주소를 보내 주세요'), h('p', { style: 'user-select:all;-webkit-user-select:all;word-break:break-all' }, data.url)); }
@@ -1626,7 +1665,7 @@ function dreamTown() {
 }
 /** 처음 온 사람에게 한 번만 보이는 안내 */
 function welcome() {
-  const list = steps(HERE, !!installer), name = list[step = Math.min(step, list.length - 1)], end = step === list.length - 1, st = state.settings;
+  const list = steps(HERE, !!installer, N.native), name = list[step = Math.min(step, list.length - 1)], end = step === list.length - 1, st = state.settings;
   const finish = () => { localStorage.setItem('vocab.welcomed', '1'); step = 0; if (state.game.egg) state.game.egg.need = firstNeed(); persist(); if (C.counting()) { C.tell(); countMe(); } setTimeout(fetchMates, 500); go(invite ? '#friends' : '#study'); };
   const move = () => { persist(); if (end) finish(); else { step++; welcome(); } };
   const choice = (on, title, about, onclick, size) => h('button', { class: 'opt', 'aria-pressed': on, onclick: () => { onclick(); buzz(HAPTIC.tap); persist(); welcome(); } }, size !== undefined && treePic('', size, [0.9, 0.72, 0.6][size]), h('span', { class: 'txt' }, h('b', {}, title), h('span', {}, about)));
@@ -1642,6 +1681,9 @@ function welcome() {
       if (next.length) st.topics = next; else toast('하나 이상 골라 주세요.');
     }))],
     amount: () => [h('h1', {}, '하루에 얼마나 심을까요?'), h('p', { class: 'dim' }, '처음 며칠은 복습할 단어가 적어서 더 금방 끝나요.'), AMOUNTS.map((x, i) => choice(st.newPerDay === x.newPerDay && st.reviewPerDay === x.reviewPerDay, x.name, `새 단어 ${x.newPerDay}개, 복습 ${x.reviewPerDay}개까지`, () => { st.newPerDay = x.newPerDay; st.reviewPerDay = x.reviewPerDay; }, i))],
+    remind: () => { const r = N.reminder(), set = (on, at) => N.remind(on, at).then(() => { if (list[step] === 'remind') welcome(); });
+      return [h('h1', {}, '언제 알려 드릴까요?'), h('p', { class: 'dim' }, '매일 그 시간에 알려 드려요. 이미 공부한 날에는 보내지 않아요.'), N.HOURS.map(([at, name]) => h('button', { class: 'opt', 'aria-pressed': r.on && r.at === at, onclick: () => { buzz(HAPTIC.tap); set(true, at); } }, h('span', { class: 'txt' }, h('b', {}, name)))),
+        h('button', { class: 'opt', 'aria-pressed': r.asked && !r.on, onclick: () => { buzz(HAPTIC.tap); set(false, r.at); } }, h('span', { class: 'txt' }, h('b', {}, '알림 받지 않기'), h('span', {}, '나중에 설정에서 켤 수 있어요')))]; },
     mate: () => [h('h1', {}, '공룡알을 하나 골라요'), h('p', { class: 'dim' }, picked ? eggOdds(picked) : '어떤 공룡이 태어날지는 아무도 몰라요.'), eggCells(picked, (kind) => {
       for (const m of G.DINOS) delete dinos[m.id];
       state.game.mate = 'flame'; state.game.egg = null; G.takeEgg(state, kind, 1); // 시작하기 전에는 마음껏 바꿔 고른다
@@ -1660,7 +1702,7 @@ function welcome() {
 
 // ── 시작 ──
 const routes = { '#home': home, '#study': study, '#words': wordbook, '#wrong': wrongNote, '#stats': stats, '#topics': topicsPage, '#level': levelPage, '#stars': starsPage, '#pairs': pairsPage, '#play': playPage, '#friends': () => friendsPage(true), '#people': peoplePage, '#dex': dexPage, '#settings': settings };
-function route() { if (newcomer()) return welcome(); (routes[location.hash] ?? home)(); }
+function route() { if (newcomer()) welcome(); else (routes[location.hash] ?? home)(); paintBars(); }
 function go(hash) { if (location.hash === hash) route(); else location.hash = hash; }
 /** 화면 넘김. 안쪽 화면은 오른쪽에서 밀려 들어오고, 돌아갈 때는 오른쪽으로 빠진다. */
 const depth = (hash) => ({ '#topics': 1, '#level': 1, '#stars': 1, '#play': 1, '#friends': 1, '#people': 1, '#dex': 2, '#study': 2 }[hash] ?? 0);
@@ -1698,7 +1740,15 @@ function applyUpdate() {
   if (!updated || busy) return false;
   updated = false; location.reload(); return true;
 }
-if ('serviceWorker' in navigator) {
+// 폰의 뒤로 버튼: 열린 창을 닫고, 안내는 한 단계 뒤로, 홈이 아니면 이전 화면으로. false를 돌려주면 앱을 내린다.
+N.onBack(() => {
+  if ($sheet.open) { $sheet.close(); return true; }
+  if (newcomer()) { if (!step) return false; step--; welcome(); return true; }
+  if (['', '#home'].includes(location.hash)) return false;
+  if (depth(location.hash) && history.length > 1) history.back(); else go('#home');
+  return true;
+});
+if (!N.native && 'serviceWorker' in navigator) {
   const had = !!navigator.serviceWorker.controller;
   navigator.serviceWorker.addEventListener('controllerchange', () => { if (had) { updated = true; applyUpdate(); } });
   navigator.serviceWorker.register('./sw.js').then((r) => { reg = r; }).catch(() => {});
