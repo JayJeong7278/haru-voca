@@ -9,6 +9,7 @@ import * as D from './dict.js';
 import * as Y from './etym.js';
 import * as G from './game.js';
 import { MOODS, buddy, itemPic, layers, live, strides } from './buddy.js';
+import { HOLD } from './acts.js';
 import { place, roam } from './roam.js';
 import { MOVES, line as palLine, petLine, reaction } from './pal.js';
 import * as F from './focus.js';
@@ -184,7 +185,8 @@ function villageTop(t, p) {
     tag(0.715, 0.705, n > 0 ? '모닥불' : '불씨 피우기', n > 0 && `${n}일`, () => (n > 0 ? document.querySelector('.scard').scrollIntoView({ behavior: still() ? 'auto' : 'smooth', block: 'center' }) : go('#study'))),
     news > 0 && tag(0.31, 0.845, '새 단어', news, () => go('#study')), water > 0 && tag(0.24, 0.535, '물 주기', water, () => go('#study')),
     v.have.includes('mill') && !!window.speechSynthesis && tag(0.5448, 0.045, '듣기 풍차', '', () => startFocus('listen')));
-  if (folk && !still()) roam({ stage, el: folk, parts, art: V.VIL, h, have: v.have, fire: n > 0, strides: strides(G.mateOf(state).wear, state.game.mate, G.stageOf(state, state.game.mate)) });
+  const looks = folk && [G.mateOf(state).wear, state.game.mate, G.stageOf(state, state.game.mate)];
+  if (folk && !still()) roam({ stage, el: folk, parts, art: V.VIL, h, have: v.have, fire: n > 0, strides: strides(...looks), acts: strides(...looks, 'a'), hold: HOLD[looks[1] + looks[2]] });
   return h('section', { class: 'top-v' },
     h('div', { class: 'row between' }, h('div', {}, h('span', { class: 'small day' }, `${+t.slice(5, 7)}월 ${+t.slice(8)}일 ${'일월화수목금토'[T.weekday(t)]}요일`), h('h1', {}, '단어의숲')), h('a', { class: 'plate', href: '#words' }, '외운 단어 ', h('b', {}, S.learnedCount(state)))),
     stage,

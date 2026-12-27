@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { FRUIT, SPOTS, along, chores, curve, heading, near, pick, route, row, turn } from '../src/walk.js';
+import { HOLD, ROWS, SEQ, onStage } from '../src/acts.js';
+import { WALKS } from '../src/buddy.js';
 import { AT, GROW } from '../src/village.js';
 test('어디서든 어디로든 길을 따라 갈 수 있다', () => {
   for (const a of Object.keys(SPOTS)) for (const b of Object.keys(SPOTS)) {
@@ -33,4 +35,10 @@ test('가는 쪽을 보고, 가까운 쪽으로 돌아선다', () => {
   assert.deepEqual([heading(-1, -0.35, 2), heading(-1, -0.35, 3), heading(0, 1, 2), heading(0.1, 1, 0), heading(0.05, -1, 0)], [2, 3, 0, 0, 4]);
   for (let a = 0; a < 8; a++) for (let b = 0; b < 8; b++) { let d = a, n = 0; while (d !== b) { d = turn(d, b); n++; } assert.ok(n <= 4); }
   assert.deepEqual([row(1), row(7), row(4), row(6)], [[1, 1], [1, -1], [4, 1], [2, -1]]);
+});
+test('행동 순서는 있는 그림만 쓰고, 물건 자리가 모두 있다', () => {
+  for (const [name, seq] of Object.entries(SEQ)) { if (!['taste', 'chew'].includes(name)) assert.ok(ROWS.includes(seq[0]), name); for (const [c, ms] of seq.filter(Array.isArray)) assert.ok(c >= 0 && c < 8 && ms > 0 && ms <= 1200, name); }
+  for (const f of Object.keys(HOLD)) for (const k of ['log', 'fruit', 'spout']) assert.ok(HOLD[f]?.[k]?.every((x) => x > 0 && x < 1), `${f} ${k}`);
+  for (const f of Object.keys(HOLD)) assert.ok(WALKS.includes(f));
+  const l = onStage([0.3, 0.5], [0.5, 0.6], 0.16, 1.09, -1), r = onStage([0.3, 0.5], [0.5, 0.6], 0.16, 1.09, 1); assert.ok(l[0] < 0.5 && r[0] > 0.5 && Math.abs(l[0] + r[0] - 1) < 1e-9 && l[1] < 0.6);
 });

@@ -8,6 +8,16 @@ PAINT={'blue':('#3f86f5','#dff0ff'),'violet':('#9a63f0','#f1e4ff')}
 QUAD=('leaf','stone','lava')
 class M: pass
 POSE=None # 걷는 동작의 한 순간(0~2π). None이면 가만히 선 자세
+ACT=None # 두 발 공룡의 행동 자세. hand: {-1: 자리 이름이나 두 자리 사이, 1: ...}, foot: 발을 앞으로 내민 정도, head: 머리 (앞뒤, 위아래)
+def hands(g,hs):
+    """손이 가는 자리들. 오른쪽(+x) 손 기준이고 왼손은 뒤집는다."""
+    bx,by,bz,bw,bl,bh=g.body; hx,hy,hz=g.head[:3]; f=by-bl
+    return {'rest':(bw*.96+.02,-.56,bz+bh*.05),'chest':(.33,f-.45,bz+bh*.36),'mouth':(.31,hy-1.16*hs,hz-.60*hs),'up':(1.10*hs,-.42,hz-.12*hs),'high':(.40,hy-1.12*hs,hz-.18*hs),
+            'fwd':(.36,f-.82,bz+bh*.50),'push':(.34,f-.92,bz+bh*.92),'low':(bw*.62,f-.40,bz-bh*.05),'side':(bw+.80,-.18,bz+bh*.78),'hug':(.16,f-.26,bz+bh*.42),'belly':(.30,f-.20,bz+bh*.05),'cheek':(.62*hs,hy-.92*hs,hz-.52*hs)}
+def spot(g,hs,w):
+    P=hands(g,hs)
+    if isinstance(w,str): return Vector(P[w])
+    a,b,t=w; return Vector(P[a]).lerp(Vector(P[b]),t)
 def gait(n,s,off=0):
     """발 하나의 (앞뒤, 위아래) 움직임과 0~1 앞뒤 비율. s: 왼쪽 -1, 오른쪽 1"""
     if POSE is None: return 0,0,0
@@ -41,13 +51,16 @@ def build(kind,n,paint_=None):
     else:
         slim=.86 if kind=='wind' else 1
         bw=[.6,.72,.92][n]*slim; bh=[.52,.76,1.06][n]; leg=[.16,.24,.36][n]; bz=leg+bh*.9; by=.12
-        hz=bz+bh*.62+.66; hy=-.12; g.body=(0,by,bz,bw,bw*.88,bh)
+        hz=bz+bh*.62+.66; hy=-.12; dy,dz=(ACT or {}).get('head',(0,0)); hy+=dy; hz+=dz; g.head=(0,hy,hz); g.body=(0,by,bz,bw,bw*.88,bh)
         parts+=[((0,by,bz),(bw,bw*.88,bh)),((0,by+.02,bz-bh*.32),(bw*1.1,bw*.98,bh*.62)),((0,.02,bz+bh*.7),(bw*.62,.5*slim,.4))]
         lr=[.25,.31,.4][n]*(.9 if kind=='wind' else 1)
         for s in (-1,1):
-            fy,fz,sw=gait(n,s); parts.append(((s*bw*.78,by-.1+fy*.45,leg+lr*.75+fz*.5),(lr*1.05,lr*1.25,lr*1.35))); parts.append(((s*bw*.86,by-.42+fy,lr*.5+fz),(lr*.92,lr*1.35,lr*.55))); g.feet.append((s*bw*.86,by-.42-lr*1.3+fy,lr*.8,fz)); ay=-sw*[.13,.17,.22][n]; az=abs(sw)*.03
+            fy,fz,sw=gait(n,s); fy-=(ACT or {}).get('foot',0); parts.append(((s*bw*.78,by-.1+fy*.45,leg+lr*.75+fz*.5),(lr*1.05,lr*1.25,lr*1.35))); parts.append(((s*bw*.86,by-.42+fy,lr*.5+fz),(lr*.92,lr*1.35,lr*.55))); g.feet.append((s*bw*.86,by-.42-lr*1.3+fy,lr*.8,fz)); ay=-sw*[.13,.17,.22][n]; az=abs(sw)*.03
             if kind!='wind':
-                ar=[.125,.15,.19][n]; cap((s*bw*.72,-.12,bz+bh*.42),(s*(bw*.98+.04),-.46+ay*.8,bz+bh*.08+az),ar*1.25,ar); parts.append(((s*(bw*.96+.02),-.56+ay,bz+bh*.05+az),ar*1.12))
+                ar=[.125,.15,.19][n]
+                if ACT and 'hand' in ACT:
+                    q=spot(g,hs,ACT['hand'][s] if isinstance(ACT['hand'],dict) else ACT['hand']); q.x*=s; k0=len(parts); a0=Vector((s*bw*.72,-.12,bz+bh*.42)); mid=a0.lerp(q,.5)+Vector((s*.10,0,-.06)); path([a0,mid,q],ar*1.25,ar,10); g.__dict__.setdefault('arms',[]).extend(bez([a0,mid,q],20)[4:]); g.ar=ar; parts.append((q,ar*1.14)); g.__dict__.setdefault('hand',{})[s]=q; g.__dict__.setdefault('skip',set()).update(range(k0,len(parts))); continue
+                cap((s*bw*.72,-.12,bz+bh*.42),(s*(bw*.98+.04),-.46+ay*.8,bz+bh*.08+az),ar*1.25,ar); parts.append(((s*(bw*.96+.02),-.56+ay,bz+bh*.05+az),ar*1.12))
         tl=[.6,.85,1.15][n]
         g.tail=[(0,by+bw*.6,bz-bh*.35),(.25,by+bw+tl*.6,bz-bh*.62),(.9,by+bw+tl*.8,bz-bh*.4),(1.0+tl*.35,by+bw+tl*.35,bz+tl*.45)]; g.tail=sway(n,g.tail)
         path(g.tail,[.34,.42,.54][n],.08)
@@ -57,6 +70,11 @@ def build(kind,n,paint_=None):
     hr=(1.0*hs,.92*hs,.84*hs); g.head=(0,hy,hz)+hr
     parts+=[((0,hy,hz),hr),((0,hy-.12,hz-.2),(.94*hs,.84*hs,.6*hs))]
     mz=(0,hy-.66*hs,hz-.27*hs); parts+=[(mz,(.52*hs,[.4,.46,.52][n]*hs,.32*hs)),((0,hy-.78*hs,hz-.12*hs),(.32*hs,[.24,.3,.36][n]*hs,.22*hs))]
+    if hasattr(g,'skip'): # 목에 두르는 것은 팔을 뺀 몸에 맞춘다
+        o=fuse([p for i,p in enumerate(parts) if i not in g.skip],.06); g.ringtree=caster(o).tree; OBJ.remove(o); bpy.data.objects.remove(o,do_unlink=True)
+        rest=[p for i,p in enumerate(parts) if i not in g.skip]; ar=[.125,.15,.19][n] # 목걸이와 망토는 팔을 내린 몸에 맞춰야 서 있을 때와 자리가 같다
+        for s in (-1,1): rest+=capdata((s*bw*.72,-.12,bz+bh*.42),(s*(bw*.98+.04),-.46,bz+bh*.08),ar*1.25,ar)+[((s*(bw*.96+.02),-.56,bz+bh*.05),ar*1.12)]
+        o=fuse(rest,.06); g.resttree=caster(o).tree; OBJ.remove(o); bpy.data.objects.remove(o,do_unlink=True)
     body=fuse(parts,[.04,.045,.05][n])
     b0,b1=np.array(hexc(back)),np.array(hexc(belly)); bc=g.body
     def col(c,nn):
@@ -64,7 +82,9 @@ def build(kind,n,paint_=None):
         muz=1-step(.86,1.04,np.sqrt(((c[:,0])/(.62*hs))**2+((c[:,1]-mz[1]+.05)/(.62*hs))**2+((c[:,2]-mz[2]+.05)/(.36*hs))**2))
         if g.quad: bel=step(-.30,-.52,(c[:,2]-bc[2])/bc[5])*step(.72,.5,np.abs(c[:,0])/bc[3])*(c[:,2]>g.lr*1.3)*step(-.2,-.5,nn[:,2])
         else: bel=(1-step(.62,.74,np.sqrt((c[:,0]/bc[3])**2+((c[:,2]-bc[2]+.05*bc[5])/(bc[5]*1.18))**2)))*step(-.05,-.25,c[:,1]-bc[1])*step(-.2,-.45,nn[:,1])
-        w=np.clip(np.maximum(muz,bel),0,1); base=mix(b0,b0*.72,step(.2,.95,nn[:,2]*.6+.4*step(.3,1.2,c[:,1]))*.45)
+        w=np.clip(np.maximum(muz,bel),0,1)
+        if hasattr(g,'arms'): w=w*step(1.3*g.ar,1.6*g.ar,np.min(np.linalg.norm(c[:,None]-np.array(g.arms)[None],axis=2),1)) # 앞으로 뻗은 팔은 배 색이 묻지 않는다
+        base=mix(b0,b0*.72,step(.2,.95,nn[:,2]*.6+.4*step(.3,1.2,c[:,1]))*.45)
         if kind=='lava': pass
         return base*(1-w[:,None])+b1*w[:,None]
     paint(body,col,skin); g.front=caster(body); g.skin=back
@@ -74,6 +94,21 @@ def build(kind,n,paint_=None):
     globals()['f_'+kind](g,A,grad)
     if n==0: eggshell(g)
     return g
+def prop(g,kind,k=1,tilt=0):
+    """두 손 사이에 든 물건. 몸과 함께 그려서 손과 겹치는 순서가 맞다."""
+    u=[1,1.12,1.35][g.n]; c=(g.hand[-1]+g.hand[1])/2; k0=len(OBJ)
+    if kind in('red','yellow'):
+        z=.36*u*k; c=c+Vector((0,-.10*u,.10*u)); ball(c,(z*.95,z*.95,z*.9),mat('fruit'+kind,'#ff6f60' if kind=='red' else '#ffc93c',.28)); q=[c+Vector((.02,0,z*.8)),c+Vector((.06*k,0,z*1.35))]; tube(bez([q[0],q[1]],4),.035*u*k,mat('stem','#8a5d3b',.5)); ball(c+Vector((.17*u*k,0,z*1.25)),(.15*u*k,.08*u*k,.05*u*k),mat('leafy','#4fae58',.4),(0,-.35,0))
+    if kind=='log':
+        c=c+Vector((0,-.12*u,.12*u)); T=Matrix.Translation(c)@Matrix.Rotation(tilt,4,'Y')
+        o=tube([Vector((x*u,0,0)) for x in(-.62,-.3,0,.3,.62)],.2*u,mat('bark','#8a5d3b',.7)); o.data.transform(T)
+        for s in(-1,1): o=ball((s*.63*u,0,0),(.03*u,.17*u,.17*u),mat('ring','#e8c48f',.7)); o.data.transform(T)
+    if kind=='can':
+        b=mat('canb','#35b3a4',.35); y=mat('cany','#ffcf4a',.35); w=u*.46; c=c+Vector((0,-.30*u,-.02)); T=Matrix.Translation(c)@Matrix.Rotation(tilt,4,'X')@Matrix.Scale(w,4)
+        A=[tube([Vector((0,0,-.62)),Vector((0,0,-.55)),Vector((0,0,.40)),Vector((0,0,.46))],lambda t:.60 if .01<t<.99 else .54,b,n=36), tube([Vector((0,-.45,-.25)),Vector((0,-.95,.25)),Vector((0,-1.15,.48))],taper(.15,.10),b), tube([Vector((0,-1.10,.42)),Vector((0,-1.28,.60))],lambda t:.13+.15*t,y), tube(bez([(0,.5,.32),(0,1.15,.55),(0,1.1,-.45),(0,.52,-.35)],20),.085,y), tube(bez([(0,.42,.4),(0,.2,.98),(0,-.3,.98),(0,-.42,.4)],20),.085,y)]
+        for o in A: o.data.transform(T)
+        g.spout=T@Vector((0,-1.35,.62))
+    g.prop=c; return OBJ[k0:]
 def eggshell(g):
     bx,by,bz,bw,bl,bh=g.body; w=bw*1.28+.1; l=(bl if not g.quad else bl*1.02)*1.22+.12; cz=.72; N=60;K=14;v=[];f=[]
     for j in range(K+1):
@@ -339,7 +374,7 @@ def wear(g,id):
     def ring(z,lift=.05,y0=ny,N=72,tilt=0):
         out=[]
         for i in range(N):
-            a=2*math.pi*i/N; d=Vector((math.cos(a),math.sin(a),tilt*math.sin(a))).normalized(); h=tree.ray_cast(Vector((0,y0,z))+d*6,-d); r=((h[0]-Vector((0,y0,z))).length if h[0] else nr); out.append(r)
+            a=2*math.pi*i/N; d=Vector((math.cos(a),math.sin(a),tilt*math.sin(a))).normalized(); h=getattr(g,'ringtree' if id=='scarf' else 'resttree',tree).ray_cast(Vector((0,y0,z))+d*6,-d); r=((h[0]-Vector((0,y0,z))).length if h[0] else nr); out.append(r)
         out=[min(r,nr*1.75) for r in out]
         for _ in range(8): out=[(out[i-1]+2*out[i]+out[(i+1)%N])/4 for i in range(N)]
         return [Vector((0,y0,z))+Vector((math.cos(2*math.pi*i/N),math.sin(2*math.pi*i/N),tilt*math.sin(2*math.pi*i/N)))*(r+lift) for i,r in enumerate(out)]
@@ -355,7 +390,7 @@ def wear(g,id):
         for s in (-1,1): ball(p+Vector((s*.21,0,.0)),(.24,.10,.17),m,(0,s*.12,0)); ball(p+Vector((s*.33,-.01,0)),(.10,.09,.20),m)
         ball(p+Vector((0,-.05,0)),(.10,.10,.115),mat('bowk','#1c4fc8',.4))
     if id=='star':
-        gold=mat('gold','#f2b63a',.22,1.0); loop(ps,.032,gold); p=front+Vector((0,-.07,-.24)); outline(star2(.24,.56)[::-1],gold,.1,False,Matrix.Translation(p)@Matrix.Rotation(R(-12),4,'X'),.03)
+        gold=mat('gold','#f2b63a',.22,1.0); loop(ps,.032,gold); p=front+Vector((0,.04 if ACT and g.n==0 else -.07,-.24)); outline(star2(.24,.56)[::-1],gold,.1,False,Matrix.Translation(p)@Matrix.Rotation(R(-12),4,'X'),.03)
     if id=='cape':
         m=mat('cape','#7443d8',.6); m.use_backface_culling=False; L=[.8,1.15,1.6][g.n] if g.kind in PAL else .95; v=[];f=[];K=12; idx=[i for i in range(N) if ps[i].y>ny-.12*nr]; idx.sort(key=lambda i:math.atan2(ps[i].y-ny+.12*nr,ps[i].x)); C=len(idx)
         for j in range(K+1):
