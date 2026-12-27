@@ -131,7 +131,8 @@ function home() {
   guardStreak();
   if (state.today.short && S.progress(state, words, now()).done >= S.progress(state, words, now()).goal) fullDay();
   const t = now(), p = S.progress(state, words, t), back = !p.started && !state.today.short && p.goal > 0 && Day.comeback(state, t), short = state.today.short && state.today.date === t, acc = S.accuracy(state, t), vocab = L.vocabulary(state, byId);
-  const finished = p.done >= p.goal && !p.retry;
+  const finished = p.done >= p.goal && !p.retry, left = p.goal - p.done;
+  const todo = (name, n, goal) => h('span', {}, name, n > 0 ? h('b', {}, `${n}개`) : h('b', { class: goal > 0 ? 'ok' : 'none' }, goal > 0 ? ['완료', line('check')] : '없음'));
   const canExtra = finished && (p.backlog > 0 || S.freshWords(state, words).length > 0);
   const days = Array.from({ length: 7 }, (_, i) => S.addDays(t, i - 6));
   page('#home',
@@ -140,17 +141,17 @@ function home() {
     S.backupDue(state, t) && h('div', { class: 'card row between' }, h('span', {}, '백업한 지 7일이 지났어요.'), h('button', { class: 'btn', onclick: backup }, '백업')),
     villageTop(t, p),
     back ? backCard(back, p) : h('section', { class: 'card wood' },
-      h('div', { class: 'ask' }, playing() && h('div', {}, me('happy')), h('div', {}, playing() && h('span', { class: 'dim small' }, `${G.mateInfo(state).name}의 부탁`),
-        h('div', { class: 'lead' }, finished ? '오늘 학습을 모두 끝냈어요' : short ? `짧은 공부, ${p.goal - p.done}문제 남았어요` : p.started ? `${p.goal - p.done}문제 남았어요` : `오늘은 ${p.goal}문제예요`))),
-      !finished ? h('button', { class: 'btn primary block', onclick: () => go('#study') }, p.started ? '이어서 돌보기' : '마을 돌보기')
+      h('div', { class: 'ask' }, playing() && h('div', {}, me('happy')), h('div', {}, playing() && h('span', { class: 'dim small' }, `${josa(G.mateInfo(state).name, '과', '와')} 오늘의 공부`),
+        h('div', { class: 'lead' }, finished ? '오늘 학습을 모두 끝냈어요' : p.started && left <= 5 ? (left > 0 ? `${left}문제만 더 하면 끝!` : '틀린 문제만 다시 풀면 끝!') : short ? `짧은 공부, ${p.goal - p.done}문제 남았어요` : p.started ? `${p.goal - p.done}문제 남았어요` : `오늘은 ${p.goal}문제예요`))),
+      !finished ? h('button', { class: 'btn primary block', onclick: () => go('#study') }, p.started ? '이어서 공부하기' : '오늘 공부 시작하기')
         : canExtra ? h('div', { class: 'row' }, stepper(), h('button', { class: 'btn primary block', onclick: startExtra }, '추가 학습'))
           : h('div', { class: 'dim' }, '오늘 볼 단어를 모두 끝냈어요.'),
       !p.started && !short && p.goal > Day.QUICK && h('button', { class: 'plain', onclick: () => startShort(Day.QUICK) }, `바쁜 날엔 1분 공부, ${Day.QUICK}문제만`),
       short && !finished && h('button', { class: 'plain', onclick: () => { fullDay(); home(); } }, '원래 분량으로 하기'),
       finished && F.hardWords(state, words, t).length > 2 && h('a', { class: 'btn block', style: 'margin-top:10px', href: '#wrong' }, '시든 나무 살리기'),
       h('div', { class: 'row prog' }, bar(p), h('div', { class: 'goal' }, p.done, h('small', {}, ` / ${p.goal}`))),
-      h('div', { class: 'counts' }, h('span', {}, '새 단어 심기', h('b', {}, p.newGoal - p.newDone)), h('span', {}, '복습 물 주기', h('b', {}, p.reviewGoal - p.reviewDone)), h('span', {}, '재도전', h('b', {}, p.retry))),
-      p.backlog > 0 && !short && h('div', { class: 'dim small', style: 'margin-top:10px' }, `밀린 복습 ${p.backlog}개는 다음 날로 넘어갑니다.`)),
+      h('div', { class: 'counts' }, todo('새 단어', p.newGoal - p.newDone, p.newGoal), todo('복습', p.reviewGoal - p.reviewDone, p.reviewGoal), todo('틀린 문제', p.retry, 0)),
+      p.backlog > 0 && !short && h('div', { class: 'dim small', style: 'margin-top:10px' }, `남은 복습 ${p.backlog}개는 내일 이어서 해요.`)),
     streakCard(days, t),
     playing() && buddyCard(t),
     weekCard(days, t),
@@ -186,7 +187,7 @@ function villageTop(t, p) {
   const stage = h('div', { class: 'stage' }, img('land'), ...things.map((x) => x[1]).filter(Boolean), folk,
     v.have.includes('mill') && h('div', { class: 'sail', style: at('hub', 'sail') }, h('img', { src: `${V.VIL}sail.webp`, alt: '' })),
     tag(0.715, 0.705, n > 0 ? '연속 학습 불꽃' : '연속 학습 시작하기', n > 0 && `${n}일`, () => (n > 0 ? document.querySelector('.scard').scrollIntoView({ behavior: still() ? 'auto' : 'smooth', block: 'center' }) : go('#study'))),
-    news > 0 && tag(0.31, 0.845, '새 단어', news, () => go('#study')), water > 0 && tag(0.24, 0.535, '물 주기', water, () => go('#study')),
+    news > 0 && tag(0.31, 0.845, '새 단어', news, () => go('#study')), water > 0 && tag(0.24, 0.535, '복습', water, () => go('#study')),
     v.have.includes('mill') && !!window.speechSynthesis && tag(0.5448, 0.066, '리스닝 발전소', '', () => startFocus('listen')));
   const looks = folk && [G.mateOf(state).wear, state.game.mate, G.stageOf(state, state.game.mate)];
   if (folk && !still()) roam({ stage, el: folk, parts, art: V.VIL, h, have: v.have, fire: n > 0, strides: strides(...looks), acts: strides(...looks, 'a'), hold: HOLD[looks[1] + looks[2]] });
@@ -951,7 +952,7 @@ function typing() {
       h('div', {}, key('-', '-', 'fn w'), key(' ', '띄어쓰기', 'sp'), key('enter', '확인', 'go'))));
 }
 /** 맞힌 뒤 화면. 문장이 움직이지 않게 도구 줄과 키보드가 있던 자리에 같은 크기로 놓는다. */
-const LINE = { next: 'M9 5.5l6.5 6.5L9 18.5',
+const LINE = { check: 'M5 12.5l4.8 4.8L19 7.5', next: 'M9 5.5l6.5 6.5L9 18.5',
   again: 'M4 12a8 8 0 1 0 2.6-5.9M4 3.8v4.7h4.7', slow: 'M5.3 18a8.7 8.7 0 1 1 13.4 0M12 13.3L8.3 9.6', word: 'M4 9.5v5h3.3L12 18.5v-13L7.3 9.5zM15.3 9.2a4 4 0 0 1 0 5.6M18 6.5a7.8 7.8 0 0 1 0 11',
   info: 'M12 3.5a8.5 8.5 0 1 1 0 17 8.5 8.5 0 0 1 0-17zM12 11v5M12 7.7v.1', dict: 'M10.5 4a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13zM15.3 15.3L20 20',
   pen: 'M4 20l1-4.5L16 4.5a2.1 2.1 0 0 1 3.5 3.5L8.5 19z',
