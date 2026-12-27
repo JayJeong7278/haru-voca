@@ -156,7 +156,7 @@ function home() {
       leagueOn() && leagueTile(),
       h('a', { class: 'tile', href: '#topics' }, h('span', { class: 'ic' }, pic('topics')), h('span', {}, '학습 주제', h('small', {}, topicNames())), chev()),
       h('a', { class: 'tile', href: '#stars' }, h('span', { class: 'ic y' }, pic('star')), h('span', {}, '별표 문장', h('small', {}, '좋아하는 문장 모음')), h('b', {}, `${state.stars.length}개`), chev()),
-      Object.keys(state.cards).length > 0 && !!window.speechSynthesis && h('button', { class: 'tile', onclick: () => startFocus('listen') }, h('span', { class: 'ic g' }, line('word')), h('span', {}, '듣기 연습', h('small', {}, '배운 단어를 듣고 써 보기')), h('b', {}, '10문제'), chev()),
+      Object.keys(state.cards).length > 0 && !!window.speechSynthesis && h('button', { class: 'tile', onclick: () => startFocus('listen') }, h('span', { class: 'ic g' }, line('word')), h('span', {}, '리스닝 연습', h('small', {}, '배운 단어를 듣고 써 보기')), h('b', {}, '10문제'), chev()),
       h('a', { class: 'tile', href: '#level' }, h('span', { class: 'ic o' }, pic('trophy')), h('span', {}, '내 어휘력', h('small', {}, vocab.need ? `새 단어 ${vocab.need}개 더 풀면 나와요` : `만난 새 단어 ${vocab.n}개로 추정`)), h('b', {}, vocab.need ? '–' : `상위 ${L.topPercent(vocab.size)}%`), chev()),
       h('a', { class: 'tile', href: '#stats' }, h('span', { class: 'ic g' }, pic('rate')), h('span', {}, '복습 정답률', h('small', {}, '최근 7일')), h('b', {}, acc == null ? '–' : `${acc}%`), chev()),
       h('a', { class: 'tile', href: '#words' }, h('span', { class: 'ic p' }, pic('book')), h('span', {}, '외운 단어', h('small', {}, '복습 간격 35일 이상')), h('b', {}, `${S.learnedCount(state)}개`), chev()),
@@ -182,7 +182,7 @@ function villageTop(t, p) {
   if (fresh.length) setTimeout(() => toast(`마을에 ${V.GROW.filter((g) => fresh.includes(g[1])).map((g) => g[2]).at(-1)}${fresh.length > 1 ? ` 말고도 ${fresh.length - 1}개가 더` : fresh[0].startsWith('house') ? '이' : '가'} 생겼어요.`), 600);
   const stage = h('div', { class: 'stage' }, img('land'), ...things.map((x) => x[1]).filter(Boolean), folk,
     v.have.includes('mill') && h('div', { class: 'sail', style: at('hub', 'sail') }, h('img', { src: `${V.VIL}sail.webp`, alt: '' })),
-    tag(0.715, 0.705, n > 0 ? '연속 학습 불꽃' : '불씨 피우기', n > 0 && `${n}일`, () => (n > 0 ? document.querySelector('.scard').scrollIntoView({ behavior: still() ? 'auto' : 'smooth', block: 'center' }) : go('#study'))),
+    tag(0.715, 0.705, n > 0 ? '연속 학습 불꽃' : '연속 학습 시작하기', n > 0 && `${n}일`, () => (n > 0 ? document.querySelector('.scard').scrollIntoView({ behavior: still() ? 'auto' : 'smooth', block: 'center' }) : go('#study'))),
     news > 0 && tag(0.31, 0.845, '새 단어', news, () => go('#study')), water > 0 && tag(0.24, 0.535, '물 주기', water, () => go('#study')),
     v.have.includes('mill') && !!window.speechSynthesis && tag(0.5448, 0.066, '리스닝 발전소', '', () => startFocus('listen')));
   const looks = folk && [G.mateOf(state).wear, state.game.mate, G.stageOf(state, state.game.mate)];
@@ -592,7 +592,7 @@ function starsPage() {
 }
 function focusDone() {
   const { goal, clean, focus, cured, again } = drill, t = now(), won = focus === 'words' && playing() && G.focused(state, t), left = focus === 'words' ? F.plan(state, words, F.pairs, t).left : 1;
-  const text = { words: ['시든 나무를 돌봤어요', '다른 나무도 살리기', '#wrong', '오답노트로'], pairs: ['짝 고르기를 끝냈어요', '한 번 더', '#pairs', '짝 모음 보기'], listen: ['듣기 연습을 끝냈어요', '10문제 더 듣기', '#home', '홈으로'] }[focus];
+  const text = { words: ['시든 나무를 돌봤어요', '다른 나무도 살리기', '#wrong', '오답노트로'], pairs: ['짝 고르기를 끝냈어요', '한 번 더', '#pairs', '짝 모음 보기'], listen: ['리스닝 연습을 끝냈어요', '10문제 더 듣기', '#home', '홈으로'] }[focus];
   const names = (ids) => h('div', { class: 'chips' }, [...new Set(ids)].map((id) => byId.get(id)?.word).filter(Boolean).map((w) => h('span', {}, w)));
   shownPage = ''; persist();
   $app.replaceChildren(h('div', { class: 'done' }, h('div', { class: 'mid' }, playing() && h('div', { class: 'big' }, me(clean === goal ? 'wow' : 'happy')),
@@ -658,7 +658,7 @@ function sayIt(rate) {
 function readInstead() {
   q.listen = false; window.speechSynthesis.cancel(); drawStudy();
   if (drill) for (const x of drill.queue) x.listen = false;
-  else toast('뜻을 보고 풀어 보세요.', { label: '오늘은 듣기 끄기', run: () => { state.settings.listenOff = now(); persist(); } });
+  else toast('뜻을 보고 풀어 보세요.', { label: '오늘은 리스닝 끄기', run: () => { state.settings.listenOff = now(); persist(); } });
 }
 const hearBox = () => h('div', { class: 'hear' }, h('button', { class: 'play', onclick: () => sayIt() }, line('word'), '다시 듣기'), h('button', { onclick: () => sayIt(0.6) }, line('slow'), '느리게'));
 let cheered = ''; // 같은 결과를 다시 그릴 때는 축하 효과를 되풀이하지 않는다
@@ -874,7 +874,7 @@ function drawStudy() {
   $app.replaceChildren(h('div', { class: 'study' },
     studyTop(),
     h('div', { class: 'q' }, h('div', { class: 'qcard' },
-      h('div', { class: 'tags' }, h('span', { class: 'tag' }, q.listen ? '듣기' : kind), q.golden && h('span', { class: 'tag gold' }, '황금 문제 ×3'), q.kind === 'new' && !q.golden && word.level && h('span', {}, `${TOPICS.find((d) => d.topic === word.topic)?.name ?? ''} · 난이도 ${word.level}`), when && h('span', {}, when)),
+      h('div', { class: 'tags' }, h('span', { class: 'tag' }, q.listen ? '리스닝' : kind), q.golden && h('span', { class: 'tag gold' }, '황금 문제 ×3'), q.kind === 'new' && !q.golden && word.level && h('span', {}, `${TOPICS.find((d) => d.topic === word.topic)?.name ?? ''} · 난이도 ${word.level}`), when && h('span', {}, when)),
       plant(),
       h('div', { class: 'en', lang: word.lang }, dialog(lines)),
       h('div', { class: `ko ${q.listen ? 'ears' : ''} ${ears ? 'mask' : ''}` }, ears && hearBox(), ex.ko ? dialog(ex.ko.split(' // ').map(koNodes)) : null, h('div', { class: ex.ko ? 'gloss' : '' }, word.meaning))),
@@ -1418,7 +1418,7 @@ function settings() {
     h('section', { class: 'card' }, h('h2', {}, '소리와 화면'),
       row('음성', select([['', '자동 (미국식)'], ...voicesFor('en').map((v) => [v.voiceURI, `${v.name} (${v.lang})`])], st.voice, (v) => { put('voice', v); speak('This is how I sound.'); }, '음성')),
       row('말하는 속도', select([['0.8', '느리게'], ['1', '보통'], ['1.2', '빠르게']], String(st.rate), (v) => { put('rate', +v); speak('This is how I sound.'); }, '속도')),
-      row('듣기 문제', select([['off', '끄기'], ['some', '가끔'], ['often', '자주']], st.listen, (v) => { put('listen', v); st.listenOff = ''; persist(); if (q?.phase === 'ask') q = null; }, '듣기 문제')),
+      row('리스닝 문제', select([['off', '끄기'], ['some', '가끔'], ['often', '자주']], st.listen, (v) => { put('listen', v); st.listenOff = ''; persist(); if (q?.phase === 'ask') q = null; }, '리스닝 문제')),
       row('답한 뒤 문장 읽어주기', tick('autoSpeak')), row('게임 효과 (점수·콤보·보상)', tick('game')), row('콤보와 달성 효과음', tick('cheerSound')), row('키보드 소리', select([['normal', '보통'], ['soft', '작게'], ['off', '끄기']], st.keySound, (v) => put('keySound', v), '키보드 소리')), row('진동', select([['strong', '강하게'], ['normal', '보통'], ['soft', '약하게'], ['off', '끄기']], vibeLevel(st.vibrate), (v) => { put('vibrate', v); buzz(HAPTIC.tap); }, '진동')),
       row('진동이 안 느껴지나요?', h('button', { class: 'btn', onclick: vibeTest }, '시험하기')),
       row('화면', select([['light', '밝게'], ['dark', '어둡게'], ['auto', '휴대폰 설정 따라']], st.mode, (v) => { put('mode', v); theme(); }, '화면'))),
