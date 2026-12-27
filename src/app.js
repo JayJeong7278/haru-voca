@@ -1544,25 +1544,30 @@ const working = (run) => async (e) => {
   b.disabled = true;
   try { await run(); } catch (x) { if (!x.kind) console.error(x); toast(why(x)); if (['out', 'lost'].includes(x.kind)) { $sheet.close(); if (location.hash === '#friends') friendsPage(); } } finally { b.disabled = false; }
 };
+/** 만 14세 미만은 보호자 동의 없이 별명을 받을 수 없어서 처음 한 번 확인한다. */
+const AGE = 'haru.age14';
+const ageField = () => localStorage.getItem(AGE) !== '1' && h('label', { class: 'row agree' }, h('span', {}, '만 14세 이상이에요'), h('input', { type: 'checkbox', id: 'age14' }));
+const ageOk = () => { const box = document.getElementById('age14'); if (!box) return true; if (!box.checked) { toast('친구 리그는 만 14세부터 쓸 수 있어요.'); return false; } localStorage.setItem(AGE, '1'); return true; };
 const nickOf = (input) => { const n = P.cleanNick(input.value); if (!n) { toast('별명을 적어 주세요.'); input.focus(); return ''; } localStorage.setItem('haru.nick', n); return n; };
 const SHARED = '별명, 주간 점수, 연속 학습일, 캐릭터만 같은 리그 친구에게 보여요. 공부한 단어와 기록은 올리지 않아요.';
 function entered(text) { setInvite(''); $sheet.close(); ding(NOTES.level, 0.13); buzz(HAPTIC.ok); toast(text); go('#friends'); syncLeague(true).then(() => location.hash === '#friends' && friendsPage(), () => {}); }
 function makeLeague() {
   const nick = nickField(), name = h('input', { type: 'text', maxLength: 12, placeholder: '예: 영어 모임', autocomplete: 'off' });
-  sheet(h('h2', {}, '새 리그 만들기'), h('label', { class: 'field' }, h('span', {}, '내 별명 (8자까지)'), nick), h('label', { class: 'field' }, h('span', {}, '리그 이름'), name), h('p', { class: 'dim small' }, SHARED),
-    h('button', { class: 'btn primary block', onclick: working(async () => { const n = nickOf(nick); if (!n) return; await P.create(P.cleanNick(name.value) || '우리 리그', myCard(n)); entered('리그를 만들었어요. 친구를 초대해 보세요!'); }) }, '만들기'));
+  sheet(h('h2', {}, '새 리그 만들기'), h('label', { class: 'field' }, h('span', {}, '내 별명 (8자까지)'), nick), h('label', { class: 'field' }, h('span', {}, '리그 이름'), name), ageField(), h('p', { class: 'dim small' }, SHARED),
+    h('button', { class: 'btn primary block', onclick: working(async () => { const n = nickOf(nick); if (!n || !ageOk()) return; await P.create(P.cleanNick(name.value) || '우리 리그', myCard(n)); entered('리그를 만들었어요. 친구를 초대해 보세요!'); }) }, '만들기'));
 }
 function enterLeague(code = '') {
   const nick = nickField(), input = h('input', { type: 'text', value: code && P.showCode(code), placeholder: '예: ABCD-EFGH', autocomplete: 'off', autocapitalize: 'characters', spellcheck: false }), old = P.mine();
   const title = h('h2', {}, code ? '친구 리그 초대' : '초대 코드로 들어가기');
   if (code) P.peek(code).then((n) => { title.textContent = `'${n}' 리그에 초대받았어요`; }, (e) => { if (e.kind === 'missing') toast(why(e)); });
   sheet(title, h('label', { class: 'field' }, h('span', {}, '내 별명 (8자까지)'), nick), h('label', { class: 'field' }, h('span', {}, '초대 코드'), input),
-    old && h('p', { class: 'small' }, `지금 있는 '${old.name}' 리그에서는 나가게 돼요.`), h('p', { class: 'dim small' }, SHARED),
+    old && h('p', { class: 'small' }, `지금 있는 '${old.name}' 리그에서는 나가게 돼요.`), ageField(), h('p', { class: 'dim small' }, SHARED),
     h('button', { class: 'btn primary block', onclick: working(async () => {
       const n = nickOf(nick), c = P.codeIn(input.value);
       if (!n) return;
       if (!c) return toast('초대 코드는 글자와 숫자 8자리예요.');
       if (c === old?.code) { setInvite(''); $sheet.close(); return toast('이미 들어와 있는 리그예요.'); }
+      if (!ageOk()) return;
       await P.join(c, myCard(n)); entered(`'${P.mine().name}' 리그에 들어왔어요!`);
     }) }, '들어가기'));
 }
