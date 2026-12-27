@@ -182,9 +182,9 @@ function villageTop(t, p) {
   if (fresh.length) setTimeout(() => toast(`마을에 ${V.GROW.filter((g) => fresh.includes(g[1])).map((g) => g[2]).at(-1)}${fresh.length > 1 ? ` 말고도 ${fresh.length - 1}개가 더` : fresh[0].startsWith('house') ? '이' : '가'} 생겼어요.`), 600);
   const stage = h('div', { class: 'stage' }, img('land'), ...things.map((x) => x[1]).filter(Boolean), folk,
     v.have.includes('mill') && h('div', { class: 'sail', style: at('hub', 'sail') }, h('img', { src: `${V.VIL}sail.webp`, alt: '' })),
-    tag(0.715, 0.705, n > 0 ? '모닥불' : '불씨 피우기', n > 0 && `${n}일`, () => (n > 0 ? document.querySelector('.scard').scrollIntoView({ behavior: still() ? 'auto' : 'smooth', block: 'center' }) : go('#study'))),
+    tag(0.715, 0.705, n > 0 ? '연속 학습 불꽃' : '불씨 피우기', n > 0 && `${n}일`, () => (n > 0 ? document.querySelector('.scard').scrollIntoView({ behavior: still() ? 'auto' : 'smooth', block: 'center' }) : go('#study'))),
     news > 0 && tag(0.31, 0.845, '새 단어', news, () => go('#study')), water > 0 && tag(0.24, 0.535, '물 주기', water, () => go('#study')),
-    v.have.includes('mill') && !!window.speechSynthesis && tag(0.5448, 0.045, '듣기 풍차', '', () => startFocus('listen')));
+    v.have.includes('mill') && !!window.speechSynthesis && tag(0.5448, 0.066, '리스닝 발전소', '', () => startFocus('listen')));
   const looks = folk && [G.mateOf(state).wear, state.game.mate, G.stageOf(state, state.game.mate)];
   if (folk && !still()) roam({ stage, el: folk, parts, art: V.VIL, h, have: v.have, fire: n > 0, strides: strides(...looks), acts: strides(...looks, 'a'), hold: HOLD[looks[1] + looks[2]] });
   return h('section', { class: 'top-v' },
