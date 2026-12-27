@@ -354,7 +354,8 @@ const TEAR = '0,178 34,150 72,192 112,152 152,196 194,154 236,194 268,158 300,17
 const CRACK = ['', 'M176 6L158 44L186 70L164 104', `M176 6L158 44L186 70L164 104L152 196M186 70L214 88M164 104L138 116M${TEAR.replaceAll(' ', 'L')}M72 192L62 226M236 194L250 232`];
 const eggPic = (kind, crack = 0) => h('span', { class: 'egg', 'aria-hidden': 'true' }, h('img', { src: `${V.VIL}e-${kind}.webp`, alt: '' }), crack > 0 && svg('svg', { viewBox: '0 0 300 384' }, svg('path', { d: CRACK[crack], class: 'cw' }), svg('path', { d: CRACK[crack] })));
 const eggName = (kind) => G.EGGS.find((e) => e.kind === kind).name;
-const josa = (word, a, b) => word + ((word.charCodeAt(word.length - 1) - 0xac00) % 28 ? a : b);
+/** 받침에 맞는 조사를 붙인다. 숫자로 끝나면 읽는 소리(영일이삼사오육칠팔구)를 따른다. */
+const josa = (word, a, b) => { const c = String(word).at(-1); return word + ((/\d/.test(c) ? '013678'.includes(c) : (c.charCodeAt(0) - 0xac00) % 28) ? a : b); };
 /** 알에서 나올 수 있는 속성. 확률을 숨기지 않는다. */
 const eggOdds = (kind) => { const list = G.inEgg(state, kind); return list.length > 1 ? `${list.map((m) => m.el).join(', ')} 속성 중 하나가 같은 확률로 태어나요.` : `${list[0].el} 속성이 태어나요.`; };
 const eggLeft = (e) => (G.ripe(e) ? '이제 태어날 것 같아요!' : `${e.need - e.n}문제만 더 풀면 태어나요`);
@@ -407,7 +408,7 @@ const mateCells = (list) => h('div', { class: 'closet mates' }, list.map((m) => 
 function dexPage() {
   const n = G.dexCount(state), all = G.DINOS.length * 3;
   page('#dex', h('div', { class: 'row between' }, h('h1', {}, '공룡 도감'), h('b', {}, `${n} / ${all}`)),
-    h('section', { class: 'card' }, h('p', { class: 'dim small', style: 'margin-top:0' }, `공룡은 레벨 ${G.EVOLVE.join('과 ')}에 진화해요. 진화하면 도감이 채워져요.`), bar({ done: n, goal: all })),
+    h('section', { class: 'card' }, h('p', { class: 'dim small', style: 'margin-top:0' }, `공룡은 레벨 ${josa(G.EVOLVE[0], '과', '와')} ${G.EVOLVE[1]}에 진화해요. 진화하면 도감이 채워져요.`), bar({ done: n, goal: all })),
     G.DINOS.map((m) => {
       const have = state.game.mates[m.id] ? G.stageOf(state, m.id) : -1;
       return h('section', { class: 'card' }, h('div', { class: 'row' }, el(m), h('h2', { style: 'margin:0' }, m.species)),
@@ -417,6 +418,13 @@ function dexPage() {
 const dexSheet = (m, i) => sheet(h('div', { class: 'center' }, h('div', { class: 'big' }, buddy(svg, {}, 'happy', m.id, i)), h('h2', { style: 'margin:0 0 6px' }, m.names[i]), h('div', {}, el(m), h('span', { class: 'dim small' }, ` ${m.species}`)), h('p', {}, `${m.abouts[i]}.`),
   h('div', { class: 'trio spec' }, h('div', {}, h('b', {}, `No.${G.dexNo(m.id, i)}`), h('span', {}, '도감 번호')), h('div', {}, h('b', {}, `${m.m[i]}m`), h('span', {}, '키')), h('div', {}, h('b', {}, `${num(m.kg[i])}kg`), h('span', {}, '몸무게')))));
 const weekName = (ago) => (ago === 0 ? '이번 주의 나' : ago === 1 ? '지난주의 나' : `${ago}주 전의 나`);
+/** 다이아를 어떻게 받는지 */
+function gemSheet() {
+  const m = G.GEMS.medal, v = V.GROW.map((x) => x[3]);
+  sheet(h('h2', {}, '다이아 받는 방법'), h('table', { class: 'score earn' }, h('tbody', {}, [['하루 분량 끝내기', G.GEMS.clear], ['오늘의 도전 하나', G.GEMS.quest], ['황금 문제 맞히기', G.GEMS.golden], ['헷갈리는 단어 훈련', G.GEMS.focus, '하루에 한 번'], ['레벨 업', G.GEMS.level], ['공룡 진화', G.GEMS.evolve],
+    ['이달의 메달', `${m.bronze}~${m.gold}`, '동·은·금메달마다 달라요'], ['마을에 새로 생긴 것', `${Math.min(...v)}~${Math.max(...v)}`, '나중에 생길수록 많아요']].map(([name, n, how]) => h('tr', {}, h('th', {}, h('span', {}, name, how && h('small', {}, how))), h('td', {}, gems(n)))))),
+    h('button', { class: 'btn primary block', onclick: () => $sheet.close() }, '확인'));
+}
 function playPage() {
   const t = now(), g = state.game, mate = G.mateOf(state), info = G.mateInfo(state), lv = G.levelOf(mate.xp), lg = G.league(state, t), month = t.slice(0, 7), days = G.monthDays(state, month), next = G.nextMedal(days);
   const medals = Object.entries(g.medals).sort(([a], [b]) => (a < b ? 1 : -1)), coming = G.ITEMS.find((x) => x.level > lv.level);
@@ -425,19 +433,18 @@ function playPage() {
     if (mate.wear[x.slot] === x.id) delete mate.wear[x.slot]; else mate.wear[x.slot] = x.id;
     persist(); buzz(HAPTIC.tap); playPage();
   };
-  page('#play', h('div', { class: 'row between' }, h('h1', {}, `내 공룡 ${info.name}`), gems(g.gems)),
-    h('section', { class: 'card center' }, h('div', { class: 'big' }, petPal()), levelBar(lv), info.dino && h('p', { class: 'small' }, el(info), ' ', evolveText(mate, lv)), h('p', { class: 'dim small' }, coming ? `레벨 ${coming.level}에 '${coming.name}' 선물이 기다려요.` : '모든 선물을 다 모았어요.')),
+  page('#play', h('div', { class: 'row between' }, h('h1', {}, `내 ${info.dino ? '공룡' : '친구'} ${info.name}`), h('button', { class: 'purse', 'aria-label': `다이아 ${num(g.gems)}개. 받는 방법 보기`, onclick: gemSheet }, gems(g.gems), chev())),
+    h('section', { class: 'card center' }, h('div', { class: 'big' }, petPal()), levelBar(lv), info.dino && h('p', { class: 'small' }, el(info), ` 속성 · ${evolveText(mate, lv)}`), h('p', { class: 'dim small' }, coming ? `${josa(`레벨 ${coming.level}`, '이', '가')} 되면 ${josa(coming.name, '을', '를')} 받아요.` : '옷장에 있는 것을 모두 받았어요.')),
     eggCard(),
-    h('section', { class: 'card' }, h('div', { class: 'row between' }, h('h2', {}, '공룡'), h('span', { class: 'dim small' }, '고른 공룡만 레벨이 올라요')),
-      G.dexCount(state) > 0 ? mateCells(G.DINOS.filter((m) => g.mates[m.id])) : h('p', { class: 'dim small' }, '아직 태어난 공룡이 없어요.'), h('a', { class: 'btn block', href: '#dex' }, `공룡 도감 ${G.dexCount(state)} / ${G.DINOS.length * 3}`),
-      h('p', { class: 'dim small' }, `다이아는 하루 분량을 끝내면 ${G.GEMS.clear}개, 도전 하나에 ${G.GEMS.quest}개, 황금 문제에 ${G.GEMS.golden}개를 받아요. 레벨 업, 진화, 메달에도 있어요.`)),
-    h('section', { class: 'card' }, h('h2', {}, '다른 친구들'), mateCells(G.MATES.filter((m) => !m.dino))),
-    h('section', { class: 'card' }, h('div', { class: 'row between' }, h('h2', {}, `${info.name}의 옷장`), h('span', { class: 'dim small' }, `${G.ITEMS.filter((x) => x.level <= lv.level).length} / ${G.ITEMS.length}`)),
+    h('section', { class: 'card' }, h('div', { class: 'row between' }, h('h2', {}, '함께할 공룡'), h('span', { class: 'dim small' }, '고른 공룡이 경험치를 받아요')),
+      G.dexCount(state) > 0 ? mateCells(G.DINOS.filter((m) => g.mates[m.id])) : h('p', { class: 'dim small' }, '아직 태어난 공룡이 없어요.'), h('a', { class: 'btn block', href: '#dex' }, `공룡 도감 ${G.dexCount(state)} / ${G.DINOS.length * 3}`)),
+    h('section', { class: 'card' }, h('h2', {}, '함께할 친구'), mateCells(G.MATES.filter((m) => !m.dino))),
+    h('section', { class: 'card' }, h('div', { class: 'row between' }, h('h2', {}, `${info.name}의 옷장`), h('span', { class: 'dim small' }, `${G.ITEMS.length}개 중 ${G.ITEMS.filter((x) => x.level <= lv.level).length}개`)),
       h('div', { class: 'closet' }, G.ITEMS.map((x) => { const open = x.level <= lv.level; return h('button', { class: open ? '' : 'lock', 'aria-pressed': mate.wear[x.slot] === x.id, onclick: () => wear(x) }, itemPic(svg, x.id, state.game.mate, G.stageOf(state, state.game.mate)), h('span', {}, open ? x.name : `레벨 ${x.level}`)); }))),
-    h('section', { class: 'card' }, h('div', { class: 'row between' }, h('h2', {}, '나와의 리그'), h('span', { class: 'dim small' }, '월요일마다 새로 시작')),
-      h('p', { class: 'dim small' }, lg.rows.length < 2 ? '다음 주부터 지난주의 나와 겨룰 수 있어요.' : lg.above ? `${num(lg.above.xp - lg.mine + 1)}점만 더 모으면 ${weekName(lg.above.ago)}를 앞질러요.` : '지금까지의 나 중에 가장 잘하고 있어요.'),
+    h('section', { class: 'card' }, h('div', { class: 'row between' }, h('h2', {}, '지난주의 나와 겨루기'), h('span', { class: 'dim small' }, '매주 새로 시작')),
+      h('p', { class: 'dim small' }, lg.rows.length < 2 ? '다음 주부터 지난주의 나와 겨룰 수 있어요.' : lg.above ? `${num(lg.above.xp - lg.mine + 1)}점만 더 모으면 ${weekName(lg.above.ago)}를 앞질러요.` : '지금까지 중 가장 잘하고 있어요!'),
       h('ol', { class: 'league' }, lg.rows.map((r, i) => h('li', { class: r.ago ? '' : 'me' }, h('b', {}, i + 1), h('span', {}, weekName(r.ago)), h('span', {}, `${num(r.xp)}점`))))),
-    h('section', { class: 'card' }, h('div', { class: 'row between' }, h('h2', {}, '이달의 메달'), h('span', { class: 'dim small' }, `${+month.slice(5)}월 ${days}일 공부`)),
+    h('section', { class: 'card' }, h('div', { class: 'row between' }, h('h2', {}, '이달의 메달'), h('span', { class: 'dim small' }, days ? `${+month.slice(5)}월에 ${days}일 공부했어요` : '이번 달은 아직이에요')),
       h('p', { class: 'dim small' }, next ? `${next.days - days}일 더 공부하면 ${next.name}이에요.` : '금메달까지 다 채웠어요.'),
       h('div', { class: 'medals' }, G.MEDALS.toReversed().map((m) => h('div', { class: days >= m.days ? '' : 'lock' }, medalPic(m.tier), h('span', {}, `${m.days}일`)))),
       medals.length > 0 && h('div', { class: 'shelf' }, medals.map(([m, tier]) => h('span', {}, medalPic(tier), `${m.slice(2, 4)}년 ${+m.slice(5)}월`)))),
@@ -448,7 +455,7 @@ function eggCard() {
   const e = state.game.egg, price = G.eggPrice(state), left = G.DINOS.filter((m) => !state.game.mates[m.id]).length;
   if (e) return h('section', { class: 'card center' }, h('div', { class: 'bigegg' }, eggPic(e.kind, G.crackOf(e))), h('h2', { style: 'margin:12px 0 0' }, eggName(e.kind)), h('p', { class: 'dim' }, eggLeft(e)), G.ripe(e) ? h('button', { class: 'btn primary block', style: 'margin-top:14px', onclick: tapEgg }, '알 깨우기') : h('div', { style: 'margin-top:14px' }, bar({ done: e.n, goal: e.need })));
   if (!left) return h('section', { class: 'card' }, h('h2', {}, '공룡알'), h('p', { class: 'dim', style: 'margin:0' }, '공룡 일곱이 모두 태어났어요. 이제 진화시켜 도감을 채워 보세요.'));
-  return h('section', { class: 'card' }, h('div', { class: 'row between' }, h('h2', {}, '공룡알'), price ? gems(price) : h('b', { class: 'free' }, '첫 알 무료')), eggCells('', eggSheet), h('p', { class: 'dim small', style: 'margin:12px 0 0' }, '아직 없는 공룡만 태어나고, 한 알 안에서는 확률이 모두 같아요.'));
+  return h('section', { class: 'card' }, h('div', { class: 'row between' }, h('h2', {}, '공룡알 데려오기'), price ? h('span', { class: 'row dim small', style: 'gap:5px' }, '알 하나에 ', gems(price)) : h('b', { class: 'free' }, '첫 알 무료')), eggCells('', eggSheet), h('p', { class: 'dim small', style: 'margin:12px 0 0' }, '이미 있는 공룡은 다시 안 나와요. 알에 적힌 속성은 나올 확률이 같아요.'));
 }
 function pickMate(m) { G.choose(state, m.id); persist(); buzz(HAPTIC.tap); playPage(); scrollTo(0, 0); }
 function shopSheet(m) {
