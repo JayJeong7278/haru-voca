@@ -537,15 +537,6 @@ function stepper() {
   return h('div', { class: 'stepper' }, h('button', { onclick: set(-5), 'aria-label': '줄이기' }, '−'), b, h('button', { onclick: set(5), 'aria-label': '늘리기' }, '+'));
 }
 function startExtra() { S.addExtra(state, words, extraN, now()); persist(); go('#study'); }
-function streakSheet() {
-  const input = h('input', { type: 'number', min: 0, inputMode: 'numeric', value: state.streakBase?.count ?? '' });
-  sheet(h('h2', {}, '연속 학습일 이어받기'), h('label', { class: 'field' }, h('span', {}, '어제까지 며칠 연속으로 공부했나요?'), input),
-    h('button', { class: 'btn primary block', onclick: () => {
-      const n = parseInt(input.value, 10);
-      if (!(n >= 0)) return toast('숫자를 입력해 주세요.');
-      state.streakBase = { count: n, through: S.addDays(now(), -1) }; persist(); $sheet.close(); route();
-    } }, '저장'));
-}
 
 // ── 학습 ──
 let drill = null; // 별표 문장이나 헷갈리는 단어만 푸는 연습. 복습 일정, 오답, 오늘 문제 수에는 반영하지 않는다.
@@ -1431,8 +1422,7 @@ function settings() {
   page('#settings', h('h1', {}, '설정'),
     h('section', { class: 'card' }, h('h2', {}, '하루 분량'), row('새 단어', num('newPerDay', 100)), row('복습', num('reviewPerDay', 200)),
       row('학습 주제', h('button', { class: 'btn', onclick: () => go('#topics') }, topicNames())),
-      row('새 단어 난이도', select([['easy', '쉽게'], ['normal', '적당히'], ['hard', '어렵게'], ['order', '정해진 순서']], st.difficulty, (v) => { put('difficulty', v); if (q?.phase === 'ask') q = null; }, '새 단어 난이도')),
-      h('div', { class: 'set' }, h('span', {}, `이어받은 연속일 ${state.streakBase?.count ?? 0}일`), h('button', { class: 'btn', onclick: streakSheet }, '수정'))),
+      row('새 단어 난이도', select([['easy', '쉽게'], ['normal', '적당히'], ['hard', '어렵게'], ['order', '정해진 순서']], st.difficulty, (v) => { put('difficulty', v); if (q?.phase === 'ask') q = null; }, '새 단어 난이도'))),
     h('section', { class: 'card' }, h('h2', {}, '소리와 화면'),
       row('음성', select([['', '자동 (미국식)'], ...voicesFor('en').map((v) => [v.voiceURI, `${v.name} (${v.lang})`])], st.voice, (v) => { put('voice', v); speak('This is how I sound.'); }, '음성')),
       row('말하는 속도', select([['0.8', '느리게'], ['1', '보통'], ['1.2', '빠르게']], String(st.rate), (v) => { put('rate', +v); speak('This is how I sound.'); }, '속도')),
