@@ -441,7 +441,7 @@ function playPage() {
       h('p', { class: 'dim small' }, next ? `${next.days - days}일 더 공부하면 ${next.name}이에요.` : '금메달까지 다 채웠어요.'),
       h('div', { class: 'medals' }, G.MEDALS.toReversed().map((m) => h('div', { class: days >= m.days ? '' : 'lock' }, medalPic(m.tier), h('span', {}, `${m.days}일`)))),
       medals.length > 0 && h('div', { class: 'shelf' }, medals.map(([m, tier]) => h('span', {}, medalPic(tier), `${m.slice(2, 4)}년 ${+m.slice(5)}월`)))),
-    h('section', { class: 'card nums' }, h('div', {}, h('b', {}, num(g.xp)), h('span', { class: 'dim small' }, '모은 점수')), h('div', {}, h('b', {}, `${g.best}콤보`), h('span', { class: 'dim small' }, '최고 콤보'))));
+    h('section', { class: 'card nums' }, h('div', {}, h('b', {}, num(g.xp)), h('span', { class: 'dim small' }, '모은 경험치')), h('div', {}, h('b', {}, `${g.best}콤보`), h('span', { class: 'dim small' }, '최고 콤보'))));
 }
 /** 품고 있는 알이나, 데려올 수 있는 알 */
 function eggCard() {
@@ -476,7 +476,7 @@ function celebrate() {
   if (g.combo > 1) ding(comboNotes(g.combo)); else if (g.golden) ding(NOTES.coin);
   if (q.kind !== 'retry' && state.history[now()].n === S.STREAK_MIN && left > 0) { const d = S.streak(state, now()); pep(d > 1 ? `${d}일 연속 달성!` : '연속 학습 1일째!', '이제 언제 그만둬도 기록이 이어져요', 'wow'); buzz([30, 60, 30]); }
   else if (g.combo && g.combo % 5 === 0) { pep(`${g.combo}콤보!`, g.combo >= 15 ? '아무도 못 말려요' : g.combo >= 10 ? '완전히 불붙었어요' : '한 번도 안 틀리고 있어요', 'wow'); buzz([30, 60, 30, 60, 60]); }
-  else if (g.golden) pep('황금 문제 성공!', `+${g.xp}점, 다이아 ${G.GEMS.golden}개`, 'wow');
+  else if (g.golden) pep('황금 문제 성공!', `경험치 +${g.xp}, 다이아 +${G.GEMS.golden}`, 'wow');
   else if (q.kind !== 'retry' && n % 10 === 0 && left > 0) pep(left <= 10 ? '거의 다 왔어요' : '좋아요, 이 흐름이에요', `벌써 ${n}문제를 풀었어요`, 'happy');
   if (q.crack && !g.won.length) { toast(G.ripe(state.game.egg) ? '알이 흔들려요. 곧 태어날 것 같아요!' : '알에 금이 갔어요!'); ding(NOTES.coin); }
   announce(g.won);
@@ -497,7 +497,7 @@ function rewardSlides(list, done) {
     const r = list[i], total = state.game.days[t] ?? 0, count = h('b', { class: 'count' }, num(total)), at = Date.now();
     const next = () => { if (Date.now() - at > 350) show(i + 1); }; // 앞 장을 누른 손가락이 다음 장까지 넘기지 않게
     const body = {
-      points: () => [h('div', { class: 'big' }, me('happy')), h('p', { class: 'eyebrow' }, '오늘 모은 점수'), count, state.game.today?.date === t && state.game.today.gems > 0 && gems(state.game.today.gems, '+'), levelBar(G.levelOf(G.mateOf(state).xp)),
+      points: () => [h('div', { class: 'big' }, me('happy')), h('p', { class: 'eyebrow' }, '오늘 모은 경험치'), count, state.game.today?.date === t && state.game.today.gems > 0 && gems(state.game.today.gems, '+'), levelBar(G.levelOf(G.mateOf(state).xp)),
         lg.pace != null && h('p', {}, lg.mine > lg.pace ? `지난주 이맘때보다 ${num(lg.mine - lg.pace)}점 앞서고 있어요.` : lg.mine === lg.pace ? '지난주 이맘때와 똑같아요.' : `지난주 이맘때의 나까지 ${num(lg.pace - lg.mine)}점 남았어요.`)],
       trophy: () => [h('div', { class: 'big cup' }, pic('trophy')), h('h1', {}, `${num(r.n)}번째 학습 완료`), h('p', {}, '하루하루가 쌓여 여기까지 왔어요.')],
       medal: () => [h('div', { class: 'big' }, medalPic(r.medal.tier)), h('h1', {}, `${r.month}월 ${r.medal.name}`), h('p', {}, `이번 달에 ${r.n}일이나 공부했어요.`), gems(r.gems, '+')],
@@ -612,7 +612,7 @@ function focusDone() {
   shownPage = ''; persist();
   $app.replaceChildren(h('div', { class: 'done' }, h('div', { class: 'mid' }, playing() && h('div', { class: 'big' }, me(clean === goal ? 'wow' : 'happy')),
     h('p', { class: 'eyebrow' }, text[0]), h('h1', {}, clean === goal ? '모두 한 번에 맞혔어요' : `${goal}개 중 ${clean}개를 한 번에 맞혔어요`),
-    won && h('p', { class: 'row', style: 'justify-content:center' }, `+${G.FOCUS_XP}점`, gems(G.GEMS.focus, '+')),
+    won && h('p', { class: 'row', style: 'justify-content:center' }, `경험치 +${G.FOCUS_XP}`, gems(G.GEMS.focus, '+')),
     cured.length > 0 && h('div', { class: 'card' }, h('h2', {}, '이제 헷갈리지 않는 단어'), names(cured)),
     again.length > 0 && h('div', { class: 'card' }, h('h2', {}, '한 번 더 볼 단어'), names(again), focus === 'words' && h('p', { class: 'dim small' }, '다음 훈련에 먼저 나와요.'))),
     h('div', { class: 'foot' }, left > 0 && h('button', { class: 'btn primary block', onclick: () => startFocus(focus === 'words' ? undefined : focus) }, text[1]), h('button', { class: `btn block ${left > 0 ? '' : 'primary'}`, onclick: () => go(text[2]) }, text[3]))));
@@ -732,7 +732,7 @@ function nearScreen() {
   $app.replaceChildren(h('div', { class: 'done near' }, h('div', { class: 'mid' }, playing() && h('div', { class: 'big' }, me('wow')),
     h('p', { class: 'eyebrow' }, '잠깐만요!'), h('h1', {}, `${left}문제만 더 풀면`, h('br'), n > 0 ? `${n + 1}일 연속이에요` : '연속 학습 1일째예요'),
     h('div', { class: 'sprouts', role: 'img', 'aria-label': `${S.STREAK_MIN}문제 중 ${S.STREAK_MIN - left}문제` }, Array.from({ length: S.STREAK_MIN }, (_, i) => svg('svg', { viewBox: '-17 -39 34 41', class: i < S.STREAK_MIN - left ? 'on' : '' }, svg('path', { d: LEAF })))),
-    h('p', {}, playing() && xp > 0 ? `지금까지 푼 것과 ${num(xp)}점은 저장해 뒀어요.` : '지금까지 푼 것은 저장해 뒀어요.')),
+    h('p', {}, playing() && xp > 0 ? `푼 문제와 경험치 +${num(xp)}, 모두 저장했어요.` : '푼 문제는 모두 저장했어요.')),
   h('div', { class: 'foot' }, h('button', { class: 'btn primary block', onclick: resume }, '이어서 풀기'), h('button', { class: 'btn block', onclick: leave }, '그만하기'))));
   buzz(HAPTIC.tap);
 }
@@ -1428,7 +1428,7 @@ function settings() {
       row('음성', select([['', '자동 (미국식)'], ...voicesFor('en').map((v) => [v.voiceURI, `${v.name} (${v.lang})`])], st.voice, (v) => { put('voice', v); speak('This is how I sound.'); }, '음성')),
       row('말하는 속도', select([['0.8', '느리게'], ['1', '보통'], ['1.2', '빠르게']], String(st.rate), (v) => { put('rate', +v); speak('This is how I sound.'); }, '속도')),
       row('리스닝 문제', select([['off', '끄기'], ['some', '가끔'], ['often', '자주']], st.listen, (v) => { put('listen', v); st.listenOff = ''; persist(); if (q?.phase === 'ask') q = null; }, '리스닝 문제')),
-      row('답한 뒤 문장 읽어주기', tick('autoSpeak')), row('게임 효과 (점수·콤보·보상)', tick('game')), row('콤보와 달성 효과음', tick('cheerSound')), row('키보드 소리', select([['normal', '보통'], ['soft', '작게'], ['off', '끄기']], st.keySound, (v) => put('keySound', v), '키보드 소리')), row('진동', select([['strong', '강하게'], ['normal', '보통'], ['soft', '약하게'], ['off', '끄기']], vibeLevel(st.vibrate), (v) => { put('vibrate', v); buzz(HAPTIC.tap); }, '진동')),
+      row('답한 뒤 문장 읽어주기', tick('autoSpeak')), row('게임 효과 (경험치·콤보·보상)', tick('game')), row('콤보와 달성 효과음', tick('cheerSound')), row('키보드 소리', select([['normal', '보통'], ['soft', '작게'], ['off', '끄기']], st.keySound, (v) => put('keySound', v), '키보드 소리')), row('진동', select([['strong', '강하게'], ['normal', '보통'], ['soft', '약하게'], ['off', '끄기']], vibeLevel(st.vibrate), (v) => { put('vibrate', v); buzz(HAPTIC.tap); }, '진동')),
       row('진동이 안 느껴지나요?', h('button', { class: 'btn', onclick: vibeTest }, '시험하기')),
       row('화면', select([['light', '밝게'], ['dark', '어둡게'], ['auto', '휴대폰 설정 따라']], st.mode, (v) => { put('mode', v); theme(); }, '화면'))),
     h('section', { class: 'card' }, h('h2', {}, '데이터'), h('p', { class: 'dim small' }, `기록은 이 폰에만 저장됩니다. 마지막 백업: ${state.lastBackup ?? '없음'}`),
