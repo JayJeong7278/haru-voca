@@ -331,3 +331,4 @@ html,html:has(.vil,.done){background:#dcefc9}html:has(.study){background:#8fc267
 .credit{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:44px;margin-top:10px;padding:0;background:none;color:var(--sub);font-size:15px;font-weight:400;text-align:left}.credits{display:grid;gap:14px;margin:16px 0}.credits>div{display:grid;gap:2px;font-size:14px;color:var(--dim)}.credits b{font-size:16px}.credits a{color:var(--txt);justify-self:start}.credits b a{color:var(--text)}
 .pickhour{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 6px}
 .keep{white-space:nowrap}a.credit{margin-top:0;text-decoration:none}
+.blank .seen{letter-spacing:.06em}

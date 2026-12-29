@@ -66,3 +66,16 @@ export function keepCorrect(s, expected) {
   const slots = s.slots.map((x, i) => (slotOk(s, i, expected) ? x : ''));
   return { slots, at: Math.max(0, slots.indexOf('')), fresh: false };
 }
+
+/** 절반 이상 맞게 쓴 단어에서 맞은 글자의 자리. 순서가 맞는 글자만 치고, 절반이 안 되거나 짧은 단어면 null */
+export function rightLetters(typed, word) {
+  const a = [...normalize(typed).replaceAll(' ', '')], b = [...word.toLowerCase().replace(/[‘’]/g, "'")], n = a.length, m = b.length;
+  const letter = b.map((c) => /\p{L}/u.test(c)), size = letter.filter(Boolean).length;
+  if (size < 4 || !n) return null;
+  const len = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(0));
+  for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) len[i][j] = a[i] === b[j] ? 1 + len[i + 1][j + 1] : Math.max(len[i + 1][j], len[i][j + 1]);
+  const on = b.map((_, j) => !letter[j]);
+  for (let i = 0, j = 0; i < n && j < m;) if (a[i] === b[j]) { on[j] = true; i++; j++; } else if (len[i + 1][j] > len[i][j + 1]) i++; else j++;
+  const hit = on.filter((x, j) => x && letter[j]).length;
+  return hit < size && hit * 2 >= Math.max(n, size) ? on : null;
+}

@@ -4,7 +4,7 @@ import { validate as validateState } from '../src/store.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as S from '../src/srs.js';
-import { check, editSlots, heard, keepCorrect, newSlots, slotOk, slotText } from '../src/answer.js';
+import { check, editSlots, heard, keepCorrect, newSlots, slotOk, slotText, rightLetters } from '../src/answer.js';
 import { parseDeck, userSentence, pickExample } from '../src/words.js';
 import { decode, parseCsv, importRows } from '../src/csv.js';
 import { buckets, calendar, cheer, clock, duration, learnedSeries, totals } from '../src/stats.js';
@@ -283,4 +283,19 @@ test('달성 효과음은 깨지지 않고, 오늘 불꽃이 다 찰 때 종이 
     assert.ok(d.every((x) => Number.isFinite(x) && Math.abs(x) <= 1)); assert.ok(Math.abs(d.at(-1)) < 0.001);
     assert.ok(loud(FILLED + 0.01, FILLED + 0.12) > loud(FILLED - 0.12, FILLED - 0.01));
   }
+});
+
+test('절반 이상 맞으면 맞은 글자의 자리를 알려 준다', () => {
+  const see = (a, b) => { const x = rightLetters(a, b); return x && [...b].map((c, i) => (x[i] ? c : '_')).join(''); };
+  assert.equal(see('agunta', 'agenda'), 'ag_n_a');
+  assert.equal(see('acomodate', 'accommodate').replace(/_/g, '').length, 9);
+  assert.equal(see('recieve', 'receive').length, 7);
+  assert.equal(see('zzzz', 'agenda'), null);
+  assert.equal(see('agxxxx', 'agenda'), null); // 6개 중 2개
+  assert.equal(see('agexxx', 'agenda'), 'age___'); // 딱 절반
+  assert.equal(see('ageabcdefghijk', 'agenda'), null); // 아무 글자나 길게 쓴 것
+  assert.equal(see('cat', 'car'), null);
+  assert.equal(see('', 'agenda'), null);
+  assert.equal(see('agenda', 'agenda'), null);
+  assert.equal(see('ripof', 'rip-off'), 'rip-of_');
 });

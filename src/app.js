@@ -1,5 +1,5 @@
 import * as S from './srs.js';
-import { check, editSlots, heard, keepCorrect, newSlots, normalize, slotOk, slotText } from './answer.js';
+import { check, editSlots, heard, keepCorrect, newSlots, normalize, slotOk, slotText, rightLetters } from './answer.js';
 import { DECKS, TOPICS, parseDeck, allWords, pickExample, userSentence } from './words.js';
 import { decode, parseCsv, importRows, customId } from './csv.js';
 import * as T from './stats.js';
@@ -829,7 +829,8 @@ function blank() {
       el.classList.add(n === w.length ? 'ok' : here ? 'now' : 'todo');
     } else {
       const now = all.length === 1 || i === at;
-      text.append(slots[i] || '', now ? caret() : '');
+      const seen = q.seen?.[i], n = slots[i].length; // 절반 넘게 맞았을 때 맞은 글자만 흐리게 깔아 둔다
+      text.append(slots[i] || '', now ? caret() : '', seen && n < w.length ? h('u', { class: 'seen' }, [...w].map((c, j) => (seen[j] ? c : '_')).slice(n).join('')) : '');
       if (all.length > 1) el.classList.add(slotOk(q.input, i, answer) ? 'ok' : now ? 'now' : 'todo');
     }
     from += w.length + 1;
@@ -945,7 +946,7 @@ function typing() {
   const mic = window.SpeechRecognition ?? window.webkitSpeechRecognition;
   return h('div', {},
     h('div', { class: 'tools' }, q.phase === 'ask' && [
-      q.hinted ? h('button', { onclick: reveal }, '정답 보기') : h('button', { onclick: hint }, '힌트 보기'),
+      q.asked ? h('button', { onclick: reveal }, '정답 보기') : h('button', { onclick: hint }, '힌트 보기'),
       q.listen ? h('button', { onclick: readInstead }, '뜻 보고 풀기') : mic && h('button', { class: listening ? 'on' : '', onclick: listen }, listening ? '듣는 중… 누르면 중지' : '말로 답하기')]),
     h('div', { class: 'kb', lang: 'en', onpointerdown: press, oncontextmenu: (e) => e.preventDefault() },
       h('div', {}, [...'qwertyuiop'].map((k) => key(k))), h('div', {}, [...'asdfghjkl'].map((k) => key(k))),
@@ -1024,7 +1025,13 @@ function submit() {
     q.second = true;
     return shake(r === 'form' ? '단어는 맞아요. 문장에 맞게 형태를 바꿔 보세요.' : '거의 맞았어요. 한 글자만 다시 보세요.');
   }
-  const kept = keepCorrect(q.input, q.ex.answer);
+  const kept = keepCorrect(q.input, q.ex.answer), was = q.input.slots, words = q.ex.answer.split(' ');
+  // 절반 이상 맞았으면 맞은 글자를 남겨 두고 한 번 더 기회를 준다. 힌트를 쓴 것으로 친다.
+  const seen = q.seen ? [] : words.map((w, i) => (slotOk(q.input, i, q.ex.answer) ? null : rightLetters(was[i], w)));
+  if (seen.some(Boolean)) {
+    q.seen = seen; q.second = q.hinted = true; q.input = kept;
+    return shake('절반 이상 맞았어요. 맞은 글자를 보고 다시 써 보세요.');
+  }
   if (!q.second && kept.slots.some(Boolean)) {
     q.second = true; q.input = kept;
     return shake('맞힌 단어는 그대로 뒀어요. 나머지를 다시 써 보세요.');
@@ -1039,7 +1046,7 @@ function submit() {
 function toCopy(msg) { stopListening(); grade(false); q.typed = ''; q.phase = 'copy'; q.failed = true; shake(msg); }
 /** 아직 못 맞힌 첫 단어의 첫 글자를 보여 준다 */
 function hint() {
-  q.hinted = true;
+  q.hinted = q.asked = true;
   const kept = keepCorrect(q.input, q.ex.answer);
   q.input = editSlots(kept, q.ex.answer.split(' ')[kept.at][0], q.ex.answer);
   if (check(slotText(q.input), q.ex.answer, q.word.word) === 'correct') return submit();
